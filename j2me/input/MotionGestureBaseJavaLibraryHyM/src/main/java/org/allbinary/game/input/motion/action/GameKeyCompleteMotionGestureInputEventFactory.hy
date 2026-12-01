@@ -1,0 +1,51 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.game.input.motion.action
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass GameKeyCompleteMotionGestureInputEventFactory []
+  (setv #^ GameKeyCompleteMotionGestureInputEventFactory SINGLETON None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (setv self.logUtil (LogUtil.getInstance))
+    (setv self.eventList (BasicArrayListD))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return GameKeyCompleteMotionGestureInputEventFactory.SINGLETON))
+  (defn add [self gameKeyCompleteMotionGestureInputEvent]
+    (self.eventList.add gameKeyCompleteMotionGestureInputEvent)
+    None)
+  (defn updateAll [self]
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.string.CommonLabels [CommonLabels])
+    (self.logUtil.putF (str (. (StringMaker) (append (. (CommonLabels.getInstance) START_LABEL)) (appendint (self.eventList.size)))) self "updateAll")
+    (for [index (range (- (self.eventList.size) 1) (- 0 1) (- 1))]
+      (setv gameKeyCompleteMotionGestureInputEvent (get self.eventList.objectArray index))
+      (gameKeyCompleteMotionGestureInputEvent.update))
+    None))
+
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.string.StringMaker import StringMaker
+; from org.allbinary.string.CommonLabels import CommonLabels
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+(defn _GameKeyCompleteMotionGestureInputEventFactory_SINGLETON []
+  (return (GameKeyCompleteMotionGestureInputEventFactory)))
+
+(lazy_static GameKeyCompleteMotionGestureInputEventFactory "SINGLETON" _GameKeyCompleteMotionGestureInputEventFactory_SINGLETON)
+

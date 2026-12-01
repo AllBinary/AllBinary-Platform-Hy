@@ -1,0 +1,80 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.animation.image
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_divide])
+(import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
+(defclass [java_inherited_overloads] VectorToImageArrayRotationAnimationFactory [BaseImageAnimationFactory]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "imageArray" None))
+    (. (vars self) (setdefault "angleIncrement" 0))
+    None)
+  (defn _init_fields [self]
+    (import javax.microedition.lcdui.NullImage [NullImage])
+    (setv self.imageArray NullImage.NULL_IMAGE_ARRAY)
+    (when (not-in "angleIncrement" (vars self))
+      (setv self.angleIncrement 0))
+    None)
+  (defn __init__ [self vectorInfo basicColor animationBehaviorFactory]
+    (__class__._java_defaults self)
+    (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
+    (import org.allbinary.animation.VectorAnimation [VectorAnimation])
+    (import org.allbinary.graphics.color.BasicColor [BasicColor])
+    (import org.allbinary.image.AnimationFrameToImageUtil [AnimationFrameToImageUtil])
+    (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
+    (import org.allbinary.vector.VectorInfo [VectorInfo])
+    (. (super) (__init__ (. (AnimationFrameToImageUtil.getInstance) (getInstanceTranslate (vectorInfo.getWidth) (vectorInfo.getHeight) (VectorAnimation.createVectorAnimation (vectorInfo.getPoints) basicColor (animationBehaviorFactory.getOrCreateInstance)))) (PrimitiveIntUtil.getArrayInstance) 0 0 0 0 animationBehaviorFactory))
+    (__class__._init_fields self)
+    (self.init)
+    None)
+  (defn init [self]
+    (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
+    (import org.allbinary.math.AngleFactory [AngleFactory])
+    (import org.allbinary.media.image.ImageToRotationImageArrayUtil [ImageToRotationImageArrayUtil])
+    (setv angleFactory (AngleFactory.getInstance))
+    (setv self.angleIncrement (java_divide angleFactory.TOTAL_ANGLE (. (GameConfigurationCentral.getInstance) (getGameControlFidelity))))
+    (setv self.imageArray (. (ImageToRotationImageArrayUtil.getInstance) (generate (self.getImage) (self.getAngleIncrement) (int angleFactory.TOTAL_ANGLE))))
+    None)
+  (defn getInstance [self instanceId]
+    (import org.allbinary.animation.image.AdjustedImageArrayRotationAnimation [AdjustedImageArrayRotationAnimation])
+    (import org.allbinary.animation.image.AdjustedImageArrayRotationAnimation [AdjustedImageArrayRotationAnimation])
+    (import org.allbinary.animation.Animation [Animation])
+    (import org.allbinary.math.AngleFactory [AngleFactory])
+    (import org.allbinary.math.AngleInfo [AngleInfo])
+    (if (or (!= self.animationFactoryInitializationVisitor.dx 0) (!= self.animationFactoryInitializationVisitor.dy 0))
+      (return (AdjustedImageArrayRotationAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int (self.getAngleIncrement)) 32768) 65536) 32768)) (int (. (AngleFactory.getInstance) TOTAL_ANGLE)) self.animationFactoryInitializationVisitor.dx self.animationFactoryInitializationVisitor.dy (self.animationBehaviorFactory.getOrCreateInstance)))
+      (return (AdjustedImageArrayRotationAnimation.createAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int self.angleIncrement) 32768) 65536) 32768)) (int (. (AngleFactory.getInstance) TOTAL_ANGLE)) (self.animationBehaviorFactory.getOrCreateInstance))))
+    None)
+  (defn getAngleIncrement [self]
+    (return self.angleIncrement))
+  (defn setInitialScale [self scaleProperties]
+    (import org.allbinary.media.ScaleProperties [ScaleProperties])
+    None))
+
+; from javax.microedition.lcdui.Image import Image
+; from javax.microedition.lcdui.NullImage import NullImage
+; from org.allbinary.animation.Animation import Animation
+; from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+; from org.allbinary.animation.VectorAnimation import VectorAnimation
+; from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
+; from org.allbinary.graphics.color.BasicColor import BasicColor
+; from org.allbinary.image.AnimationFrameToImageUtil import AnimationFrameToImageUtil
+; from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
+; from org.allbinary.math.AngleFactory import AngleFactory
+; from org.allbinary.math.AngleInfo import AngleInfo
+; from org.allbinary.media.ScaleProperties import ScaleProperties
+; from org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
+; from org.allbinary.vector.VectorInfo import VectorInfo
+

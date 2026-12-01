@@ -1,0 +1,35 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.logic.control.workflow
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass WorkFlowData []
+  (setv #^ WorkFlowData instance None)
+  (defn _init_fields [self]
+    (setv self.WORKFLOWS "WORKFLOWS")
+    (setv self.WORKFLOW "WORKFLOW")
+    (setv self.NAME "WORKFLOW_NAME")
+    (setv self.DATA "WORKFLOW_DATA")
+    None)
+  (defn [staticmethod] getInstance []
+    (return WorkFlowData.instance))
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None))
+
+(defn _WorkFlowData_instance []
+  (return (WorkFlowData)))
+
+(lazy_static WorkFlowData "instance" _WorkFlowData_instance)
+

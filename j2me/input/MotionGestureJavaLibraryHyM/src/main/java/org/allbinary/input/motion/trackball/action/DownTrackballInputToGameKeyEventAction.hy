@@ -1,0 +1,40 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.input.motion.trackball.action
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent [GameKeyCompleteMotionGestureInputEvent])
+(defclass [java_inherited_overloads] DownTrackballInputToGameKeyEventAction [GameKeyCompleteMotionGestureInputEvent]
+  (setv #^ object instance None)
+  (defn [staticmethod] getInstance []
+    (import org.allbinary.logic.NullUtil [NullUtil])
+    (when (= DownTrackballInputToGameKeyEventAction.instance (. (NullUtil.getInstance) NULL_OBJECT))
+      (setv DownTrackballInputToGameKeyEventAction.instance (DownTrackballInputToGameKeyEventAction)))
+    (return DownTrackballInputToGameKeyEventAction.instance))
+  (defn __init__ [self]
+    (import org.allbinary.game.input.PlatformInputMappingFactory [PlatformInputMappingFactory])
+    (import org.allbinary.input.motion.gesture.TrackballMotionGestureFactory [TrackballMotionGestureFactory])
+    (. (super) (__init__ "Down Action" (. (TrackballMotionGestureFactory.getInstance) DOWN) (. (PlatformInputMappingFactory.getInstance) (getPersistentInputMappingInstance) (getInputMapping))))
+    None))
+
+; from org.allbinary.game.input.PlatformInputMappingFactory import PlatformInputMappingFactory
+; from org.allbinary.input.motion.gesture.TrackballMotionGestureFactory import TrackballMotionGestureFactory
+; from org.allbinary.logic.NullUtil import NullUtil
+(defn _DownTrackballInputToGameKeyEventAction_instance []
+  (import org.allbinary.logic.NullUtil [NullUtil])
+  (return (. (NullUtil.getInstance) NULL_OBJECT)))
+
+(lazy_static DownTrackballInputToGameKeyEventAction "instance" _DownTrackballInputToGameKeyEventAction_instance)
+

@@ -1,0 +1,36 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.animation.compound
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import org.allbinary.animation.compound.CompoundAnimationInterfaceFactory [CompoundAnimationInterfaceFactory])
+(defclass [java_inherited_overloads] SimultaneousCompoundIndexedAnimationInterfaceFactory [CompoundAnimationInterfaceFactory]
+  (defn __init__ [self basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory]
+    (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
+    (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
+    (. (super) (__init__ basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory))
+    None)
+  (defn createArray [self size]
+    (import org.allbinary.animation.Animation [Animation])
+    (return (* [None] size)))
+  (defn createAnimation [self animationArray]
+    (import org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation [SimultaneousCompoundIndexedAnimation])
+    (import org.allbinary.animation.Animation [Animation])
+    (return (SimultaneousCompoundIndexedAnimation animationArray (self.animationBehaviorFactory.getOrCreateInstance)))))
+
+; from org.allbinary.animation.Animation import Animation
+; from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+; from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
+; from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+

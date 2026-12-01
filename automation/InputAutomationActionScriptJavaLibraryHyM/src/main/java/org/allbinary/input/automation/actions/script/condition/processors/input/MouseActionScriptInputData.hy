@@ -1,0 +1,25 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.input.automation.actions.script.condition.processors.input
+(import __future__ [annotations])
+(defclass MouseActionScriptInputData []
+  (setv #^ str NAME "MOUSE_ACTION_INPUT_NAME")
+  (setv #^ str BUTTONS "MOUSE_ACTION_INPUT_BUTTONS")
+  (setv #^ str MOVE "MOUSE_ACTION_INPUT_MOVE")
+  (setv #^ str MOVE_X "MOUSE_ACTION_INPUT_MOVE_X")
+  (setv #^ str MOVE_Y "MOUSE_ACTION_INPUT_MOVE_Y")
+  (defn __init__ [self]
+    None))
+
+

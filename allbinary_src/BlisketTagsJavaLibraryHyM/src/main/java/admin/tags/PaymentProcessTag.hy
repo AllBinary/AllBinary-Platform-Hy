@@ -1,0 +1,76 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package admin.tags
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import tags.StoreValidationTransformTag [StoreValidationTransformTag])
+(defclass [java_inherited_overloads] PaymentProcessTag [StoreValidationTransformTag]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "logUtil" None))
+    None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    None)
+  (defn __init__ [self]
+    (__class__._java_defaults self)
+    (. (super) (__init__))
+    (__class__._init_fields self)
+    None)
+  (defn process [self]
+    (import admin.taghelpers.PaymentProcessHelperFactory [PaymentProcessHelperFactory])
+    (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (setv anyType (. (PaymentProcessHelperFactory) (getInstance (self.getPropertiesHashMap) self.pageContext)))
+      (setv helperClass (type anyType))
+      (setv method (helperClass.getMethod self.commonStrings.PROCESS None))
+      (setv result (method.invoke anyType None))
+      (return result)
+      (except [e LicensingException]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) LICENSINGERROR))
+          (self.logUtil.put "LicensingException" self self.commonStrings.PROCESS e))
+        (raise e))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGERROR))
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.PROCESS e))
+        (raise e)))
+    None)
+  (defn doStartTag [self]
+    (import org.allbinary.logic.communication.http.request.AbResponseHandler [AbResponseHandler])
+    (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
+    (try
+      (if (or (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDERANDEVALBODY)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) 0))
+        (do
+          (. (self.pageContext.getOut) (print_ (+ (str (self.process)) "<br />")))
+          (if (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0)
+            (return self.SKIP_BODY)
+            (return self.EVAL_BODY_INCLUDE)))
+        (raise (Exception "No Such Payment Processing Command")))
+      (except [e Exception]
+        (AbResponseHandler.sendJspTagRedirect self.pageContext e)
+        (return self.SKIP_BODY)))
+    None))
+
+; from java.lang.reflect.Method import Method
+; from javax.servlet.jsp.JspTagException import JspTagException
+; from admin.taghelpers.PaymentProcessHelperFactory import PaymentProcessHelperFactory
+; from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+; from org.allbinary.globals.GLOBALS2 import GLOBALS2
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

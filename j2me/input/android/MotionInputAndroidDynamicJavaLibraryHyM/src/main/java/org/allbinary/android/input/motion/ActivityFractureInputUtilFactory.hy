@@ -1,0 +1,42 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2009 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.android.input.motion
+(import __future__ [annotations])
+(defclass ActivityFractureInputUtilFactory []
+  (defn [staticmethod] getInstance []
+    (import org.allbinary.android.ActivityFractureUtil [ActivityFractureUtil])
+    (import org.allbinary.android.AndroidInfoFactory [AndroidInfoFactory])
+    (import org.allbinary.android.api1.ActivityFractureUtilAPI1 [ActivityFractureUtilAPI1])
+    (import org.allbinary.android.api16.ActivityFractureUtilAPI16 [ActivityFractureUtilAPI16])
+    (import org.allbinary.android.api19.ActivityFractureUtilAPI19 [ActivityFractureUtilAPI19])
+    (import org.allbinary.android.api5.ActivityFractureUtilAPI5 [ActivityFractureUtilAPI5])
+    (setv SDK_VERSION (. (AndroidInfoFactory.getInstance) (getVersion)))
+    (cond
+      (<= SDK_VERSION 4)
+        (return (ActivityFractureUtilAPI1.getInstance))
+      (<= SDK_VERSION 15)
+        (return (ActivityFractureUtilAPI5.getInstance))
+      (<= SDK_VERSION 16)
+        (return (ActivityFractureUtilAPI16.getInstance))
+      True
+        (return (ActivityFractureUtilAPI19.getInstance)))
+    None))
+
+; from org.allbinary.android.ActivityFractureUtil import ActivityFractureUtil
+; from org.allbinary.android.AndroidInfoFactory import AndroidInfoFactory
+; from org.allbinary.android.api1.ActivityFractureUtilAPI1 import ActivityFractureUtilAPI1
+; from org.allbinary.android.api16.ActivityFractureUtilAPI16 import ActivityFractureUtilAPI16
+; from org.allbinary.android.api19.ActivityFractureUtilAPI19 import ActivityFractureUtilAPI19
+; from org.allbinary.android.api5.ActivityFractureUtilAPI5 import ActivityFractureUtilAPI5
+

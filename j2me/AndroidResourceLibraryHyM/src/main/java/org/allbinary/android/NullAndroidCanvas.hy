@@ -1,0 +1,33 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2025 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.android
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass NullAndroidCanvas []
+  (setv #^ Canvas NULL_CANVAS None)
+  (setv #^ MediaPlayer NULL_MEDIA_PLAYER None))
+
+; from android.graphics.Canvas import Canvas
+; from android.media.MediaPlayer import MediaPlayer
+(defn _NullAndroidCanvas_NULL_CANVAS []
+  (import android.graphics.Canvas [Canvas])
+  (return (Canvas)))
+
+(lazy_static NullAndroidCanvas "NULL_CANVAS" _NullAndroidCanvas_NULL_CANVAS)
+(defn _NullAndroidCanvas_NULL_MEDIA_PLAYER []
+  (import android.media.MediaPlayer [MediaPlayer])
+  (return (MediaPlayer)))
+
+(lazy_static NullAndroidCanvas "NULL_MEDIA_PLAYER" _NullAndroidCanvas_NULL_MEDIA_PLAYER)
+

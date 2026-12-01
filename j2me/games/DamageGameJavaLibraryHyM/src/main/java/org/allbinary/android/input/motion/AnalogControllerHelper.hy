@@ -1,0 +1,60 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.android.input.motion
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_predicate])
+(defclass AnalogControllerHelper []
+  (defn _init_fields [self]
+    (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
+    (when (not-in "reduceTimeFactor" (vars self))
+      (setv self.reduceTimeFactor 0))
+    (setv self.SCALE_VALUE (. (AnalogControllerConfigurationFactory.getInstance) SCALE_VALUE))
+    (setv self.rightTimeElapsedHelper (TimeDelayHelper 0))
+    (setv self.leftTimeElapsedHelper (TimeDelayHelper 0))
+    (setv self.downTimeElapsedHelper (TimeDelayHelper 0))
+    (setv self.upTimeElapsedHelper (TimeDelayHelper 0))
+    None)
+  (defn __init__ [self reduceTimeFactor]
+    (__class__._init_fields self)
+    (setv self.reduceTimeFactor reduceTimeFactor)
+    None)
+  (defn right [self collidableDestroyableDamageableLayer xAnalogValue]
+    (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
+    (setv self.rightTimeElapsedHelper.delay (>> (int (- self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (when (java_predicate self.rightTimeElapsedHelper "isTimeTNT")
+      (collidableDestroyableDamageableLayer.right))
+    None)
+  (defn left [self collidableDestroyableDamageableLayer xAnalogValue]
+    (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
+    (setv self.leftTimeElapsedHelper.delay (>> (int (+ self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (when (java_predicate self.leftTimeElapsedHelper "isTimeTNT")
+      (collidableDestroyableDamageableLayer.left))
+    None)
+  (defn up [self collidableDestroyableDamageableLayer xAnalogValue]
+    (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
+    (setv self.upTimeElapsedHelper.delay (>> (int (- self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (when (java_predicate self.upTimeElapsedHelper "isTimeTNT")
+      (collidableDestroyableDamageableLayer.up))
+    None)
+  (defn down [self collidableDestroyableDamageableLayer xAnalogValue]
+    (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
+    (setv self.downTimeElapsedHelper.delay (>> (int (+ self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (when (java_predicate self.downTimeElapsedHelper "isTimeTNT")
+      (collidableDestroyableDamageableLayer.down))
+    None))
+
+; from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+; from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+(import org.allbinary.android.input.motion.AnalogControllerConfigurationFactory [AnalogControllerConfigurationFactory])
+

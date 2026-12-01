@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPHy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPHy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibraryHyM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibraryHyM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibraryHyM</module>
+
+        <module>../../graphics/VectorJavaLibraryHyM</module>
+
+        <module>../../graphics/BoundsJavaLibraryHyM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibraryHyM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibraryHyM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibraryHyM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryHyM</module>
+
+        <!--
+        ../../
+        <module>../../../../../work/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryHyM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../work/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibraryHyM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibraryHyM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibraryHyM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibraryHyM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibraryHyM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibraryHyM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../work/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryHyM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibraryHyM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibraryHyM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibraryHyM</module>
+
+    </modules>
+
+</project>
+

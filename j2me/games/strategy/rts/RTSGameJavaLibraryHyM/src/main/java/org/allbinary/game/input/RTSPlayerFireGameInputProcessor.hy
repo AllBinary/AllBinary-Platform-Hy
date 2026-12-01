@@ -1,0 +1,30 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2003 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.game.input
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import org.allbinary.game.input.RTSPlayerGameInputProcessor [RTSPlayerGameInputProcessor])
+(defclass [java_inherited_overloads] RTSPlayerFireGameInputProcessor [RTSPlayerGameInputProcessor]
+  (defn __init__ [self rtsPlayerGameInput]
+    (. (super) (__init__ rtsPlayerGameInput))
+    None)
+  (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
+    (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
+    (self.rtsPlayerGameInput.addForRemoval gameKeyEvent)
+    None))
+
+; from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+; from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+

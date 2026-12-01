@@ -1,0 +1,33 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.input.gyro
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass OrientationData []
+  (setv #^ OrientationData SINGLETON None)
+  (defn _init_fields [self]
+    (setv self.ORIENTATION_SENSOR_INPUT "Orientation Sensor Input")
+    (setv self.ORIENTATION_TYPE "Orientation Type")
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return OrientationData.SINGLETON)))
+
+(defn _OrientationData_SINGLETON []
+  (return (OrientationData)))
+
+(lazy_static OrientationData "SINGLETON" _OrientationData_SINGLETON)
+

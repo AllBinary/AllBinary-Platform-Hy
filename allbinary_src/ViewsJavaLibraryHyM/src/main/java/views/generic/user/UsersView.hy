@@ -1,0 +1,88 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package views.generic.user
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
+(import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
+(defclass [java_inherited_overloads] UsersView [#* (java_bases HttpStoreComponentView DomNodeInterface)]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "logUtil" None))
+    (. (vars self) (setdefault "userVector" None))
+    None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    (when (not-in "userVector" (vars self))
+      (setv self.userVector None))
+    None)
+  (defn __init__ [self transformInfoInterface]
+    (__class__._java_defaults self)
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (. (super) (__init__ transformInfoInterface))
+    (__class__._init_fields self)
+    None)
+  (defn toXmlNode [self document]
+    (import org.allbinary.business.user.UserDomNode [UserDomNode])
+    (import org.allbinary.business.user.UsersData [UsersData])
+    (import org.allbinary.business.user.modules.User [User])
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (setv usersNode (document.createElement UsersData.NAME))
+      (setv size (self.userVector.size))
+      (for [index (range 0 size)]
+        (setv userInterface (self.userVector.get index))
+        (if (is-not userInterface None)
+          (do
+            (setv node (. (UserDomNode userInterface) (toXmlNode document)))
+            (usersNode.appendChild node))
+          (self.logUtil.putF "UserHelper" self "toXmlNode")))
+      (return usersNode)
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) XSLLOGGINGERROR))
+          (self.logUtil.put self.commonStrings.FAILURE self "toXmlNode" e))
+        (return None)))
+    None)
+  (defn addDomNodeInterfaces [self]
+    (self.addDomNodeInterface self)
+    None)
+  (defn view [self]
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (self.addDomNodeInterfaces)
+      (return (java_super_call (super) "view"))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))
+          (self.logUtil.put self.commonStrings.EXCEPTION self "view()" e))
+        (raise e)))
+    None))
+
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+; from org.allbinary.business.user.UserDomNode import UserDomNode
+; from org.allbinary.business.user.UsersData import UsersData
+; from org.allbinary.business.user.modules.User import User
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

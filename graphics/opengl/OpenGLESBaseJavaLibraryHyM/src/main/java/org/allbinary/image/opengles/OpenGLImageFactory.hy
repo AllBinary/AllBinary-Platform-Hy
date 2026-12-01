@@ -1,0 +1,32 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.image.opengles
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass OpenGLImageFactory []
+  (setv #^ OpenGLImageFactory NULL_OPENGL_IMAGE_FACTORY None)
+  (defn getInstance [self image bitmapFactory textureFactory]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.platform.graphics.PlatformBitmapBaseFactory [PlatformBitmapBaseFactory])
+    (import org.allbinary.platform.opengles.PlatformTextureBaseFactory [PlatformTextureBaseFactory])
+    (raise (RuntimeError))))
+
+; from javax.microedition.lcdui.Image import Image
+; from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
+; from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
+(defn _OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY []
+  (return (OpenGLImageFactory)))
+
+(lazy_static OpenGLImageFactory "NULL_OPENGL_IMAGE_FACTORY" _OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY)
+

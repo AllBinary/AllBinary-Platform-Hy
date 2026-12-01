@@ -1,0 +1,38 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.category.store.theme
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
+(import org.allbinary.business.category.store.theme.StoreThemeCategoryView [StoreThemeCategoryView])
+(defclass [java_inherited_overloads] StoreThemeCategoryValidationView [#* (java_bases StoreThemeCategoryView ValidationInterface)]
+  (defn __init__ [self categoryInterface]
+    (. (super) (__init__ categoryInterface))
+    None)
+  (defn isValid [self]
+    (return True))
+  (defn toValidationInfoDoc [self]
+    (import org.w3c.dom.Document [Document])
+    (return None))
+  (defn toValidationInfoNode [self document]
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (return None))
+  (defn validationInfo [self]
+    (return "Error")))
+
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+

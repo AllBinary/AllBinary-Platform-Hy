@@ -1,0 +1,32 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.audio
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.media.audio.CompositeSound [CompositeSound])
+;Use 8hz16bitmono for most J2ME
+(defclass [java_inherited_overloads] SelectSound [CompositeSound]
+  (setv #^ Sound soundInterface None)
+  (defn __init__ [self]
+    (. (super) (__init__ "resource:/wav/select.wav"))
+    None)
+  (defn [staticmethod] getInstance []
+    (return SelectSound.soundInterface)))
+
+(defn _SelectSound_soundInterface []
+  (return (SelectSound)))
+
+(lazy_static SelectSound "soundInterface" _SelectSound_soundInterface)
+

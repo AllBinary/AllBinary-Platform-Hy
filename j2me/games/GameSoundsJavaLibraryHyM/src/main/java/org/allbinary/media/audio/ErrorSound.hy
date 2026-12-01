@@ -1,0 +1,31 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.audio
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.media.audio.CompositeSound [CompositeSound])
+(defclass [java_inherited_overloads] ErrorSound [CompositeSound]
+  (setv #^ Sound soundInterface None)
+  (defn __init__ [self]
+    (. (super) (__init__ "resource:/wav/error.wav"))
+    None)
+  (defn [staticmethod] getInstance []
+    (return ErrorSound.soundInterface)))
+
+(defn _ErrorSound_soundInterface []
+  (return (ErrorSound)))
+
+(lazy_static ErrorSound "soundInterface" _ErrorSound_soundInterface)
+

@@ -1,0 +1,126 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package views.generic.order.history
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
+(import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
+(defclass [java_inherited_overloads] OrderHistoryView [#* (java_bases HttpStoreComponentView DomNodeInterface)]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "logUtil" None))
+    (. (vars self) (setdefault "request" None))
+    (. (vars self) (setdefault "shipped" None))
+    (. (vars self) (setdefault "partiallyShipped" None))
+    (. (vars self) (setdefault "processing" None))
+    (. (vars self) (setdefault "preprocessing" None))
+    (. (vars self) (setdefault "cancelled" None))
+    None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    (when (not-in "request" (vars self))
+      (setv self.request None))
+    (when (not-in "shipped" (vars self))
+      (setv self.shipped None))
+    (when (not-in "partiallyShipped" (vars self))
+      (setv self.partiallyShipped None))
+    (when (not-in "processing" (vars self))
+      (setv self.processing None))
+    (when (not-in "preprocessing" (vars self))
+      (setv self.preprocessing None))
+    (when (not-in "cancelled" (vars self))
+      (setv self.cancelled None))
+    None)
+  (defn __init__ [self transformInfoInterface]
+    (__class__._java_defaults self)
+    (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (. (super) (__init__ transformInfoInterface))
+    (__class__._init_fields self)
+    (setv self.request (. (self.getPageContext) (getRequest)))
+    (setv self.preprocessing (self.request.getParameter OrderHistoryData.PREPROCESSINGNAME))
+    (setv self.shipped (self.request.getParameter OrderHistoryData.SHIPPEDNAME))
+    (setv self.partiallyShipped (self.request.getParameter OrderHistoryData.PARTIALLYSHIPPEDNAME))
+    (setv self.processing (self.request.getParameter OrderHistoryData.PROCESSINGNAME))
+    (setv self.cancelled (self.request.getParameter OrderHistoryData.CANCELLEDNAME))
+    None)
+  (defn toXmlNode [self document]
+    (import org.allbinary.util.BasicArrayList [BasicArrayList])
+    (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
+    (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
+    (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
+    (import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity [OrderHistoryEntity])
+    (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
+    (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (setv node (document.createElement OrderData.ORDERS))
+      (setv orderHistoryEntity (OrderHistoryEntity))
+      (setv orderReviewVector (orderHistoryEntity.getOrders (. (self.getWeblisketSession) (getUserName))))
+      (setv size (orderReviewVector.size))
+      (for [index (range 0 size)]
+        (setv orderHistory (orderReviewVector.get index))
+        (setv orderHistoryNode (orderHistory.toXmlNode document))
+        (setv orderNode (document.createElement (orderHistory.getPaymentMethod)))
+        (node.appendChild (orderHistory.toXmlNode document)))
+      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
+        (self.logUtil.putF "Attempt to View a users order history" self "view"))
+      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PREPROCESSINGNAME OrderHistoryData.PREPROCESSING))
+      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PROCESSINGNAME OrderHistoryData.PROCESSING))
+      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.CANCELLEDNAME OrderHistoryData.CANCELLED))
+      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PARTIALLYSHIPPEDNAME OrderHistoryData.PARTIALLYSHIPPED))
+      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.SHIPPEDNAME OrderHistoryData.SHIPPED))
+      (node.appendChild (ModDomHelper.createNameValueNodes document GLOBALS2.VIEWNAME GLOBALS2.VIEW))
+      (return node)
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) XSLLOGGINGERROR))
+          (self.logUtil.put self.commonStrings.FAILURE self "toXmlNode" e))
+        (raise e)))
+    None)
+  (defn addDomNodeInterfaces [self]
+    (self.addDomNodeInterface self)
+    None)
+  (defn view [self]
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (self.addDomNodeInterfaces)
+      (return (java_super_call (super) "view"))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))
+          (self.logUtil.put self.commonStrings.EXCEPTION self "view()" e))
+        (raise e)))
+    None))
+
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+; from javax.servlet.http.HttpServletRequest import HttpServletRequest
+; from org.allbinary.business.user.commerce.inventory.order.OrderData import OrderData
+; from org.allbinary.business.user.commerce.inventory.order.OrderHistory import OrderHistory
+; from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
+; from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity import OrderHistoryEntity
+; from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
+; from org.allbinary.globals.GLOBALS2 import GLOBALS2
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

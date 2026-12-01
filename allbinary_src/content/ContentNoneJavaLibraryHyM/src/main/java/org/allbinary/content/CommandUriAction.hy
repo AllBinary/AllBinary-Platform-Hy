@@ -1,0 +1,41 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.content
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass CommandUriAction []
+  (setv #^ CommandUriAction instance None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return CommandUriAction.instance))
+  (defn add [self command url]
+    (import javax.microedition.lcdui.Command [Command])
+    None)
+  (defn process [self command]
+    (import javax.microedition.lcdui.Command [Command])
+    None))
+
+; from javax.microedition.lcdui.Command import Command
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+(defn _CommandUriAction_instance []
+  (return (CommandUriAction)))
+
+(lazy_static CommandUriAction "instance" _CommandUriAction_instance)
+

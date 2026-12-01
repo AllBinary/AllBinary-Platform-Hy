@@ -1,0 +1,30 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.logic.util.cache
+; Java interface
+(import __future__ [annotations])
+(defclass CacheInterface []
+  (defn add [self cacheableInterface]
+    (import jsinterop.annotations.JsMethod [JsMethod])
+    (raise (NotImplementedError)))
+  (defn addArray [self cacheableInterfaces]
+    (import jsinterop.annotations.JsMethod [JsMethod])
+    (raise (NotImplementedError)))
+  (defn clear [self]
+    (import jsinterop.annotations.JsMethod [JsMethod])
+    (raise (NotImplementedError))))
+
+; from jsinterop.annotations.JsType import JsType
+; from jsinterop.annotations.JsMethod import JsMethod
+

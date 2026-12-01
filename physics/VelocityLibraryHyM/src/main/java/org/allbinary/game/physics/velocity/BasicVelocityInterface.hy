@@ -1,0 +1,60 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.game.physics.velocity
+; Java interface
+(import __future__ [annotations])
+(defclass BasicVelocityInterface []
+  (defn getVelocityXBasicDecimalP [self]
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (raise (NotImplementedError)))
+  (defn getVelocityYBasicDecimalP [self]
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (raise (NotImplementedError)))
+  (defn zero [self]
+    (raise (NotImplementedError)))
+  (defn setVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+    (import org.allbinary.direction.Direction [Direction])
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (raise (NotImplementedError)))
+  (defn addVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+    (import org.allbinary.direction.Direction [Direction])
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (raise (NotImplementedError)))
+  (defn setVelocityWithDirection [self magnitude direction otherDirection]
+    (import org.allbinary.direction.Direction [Direction])
+    (raise (NotImplementedError)))
+  (defn addVelocityWithDirection [self magnitude direction otherDirection]
+    (import org.allbinary.direction.Direction [Direction])
+    (raise (NotImplementedError)))
+  (defn setVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (import org.allbinary.math.Angle [Angle])
+    (raise (NotImplementedError)))
+  (defn addVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+    (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
+    (import org.allbinary.math.Angle [Angle])
+    (raise (NotImplementedError)))
+  (defn setVelocity [self magnitude angle otherAngle]
+    (import org.allbinary.math.Angle [Angle])
+    (raise (NotImplementedError)))
+  (defn addVelocity [self magnitude angle otherAngle]
+    (import org.allbinary.math.Angle [Angle])
+    (raise (NotImplementedError)))
+  (defn addVelocityi [self magnitude angle otherAngle]
+    (raise (NotImplementedError))))
+
+; from org.allbinary.direction.Direction import Direction
+; from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+; from org.allbinary.math.Angle import Angle
+

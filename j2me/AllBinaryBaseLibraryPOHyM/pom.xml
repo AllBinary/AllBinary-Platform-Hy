@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMHy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMHy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryHyM</module>
+        <module>../TempBaseJavaLibraryHyM</module>
+        
+        <module>../../allbinary_src/LogHyM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcHyM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryHyM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryHyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryHyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryHyM</module>
+
+        <module>../ExceptionHTMLJavaLibraryHyM</module>
+        <module>../J2MEExceptionLibraryHyM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryHyM</module>
+        <module>../J2MEUtilJavaLibraryHyM</module>
+        <module>../J2MEColorJavaLibraryHyM</module>
+        <module>../EventJ2MELibraryHyM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryHyM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryHyM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryHyM</module>
+<!--        <module>../../allbinary_src/LogAndroidJavaLibraryHyM</module>-->
+        <module>../logging/LoggingNoneHyM</module>
+        <module>../logging/LoggingJ2MEAllHyM</module>
+        <module>../logging/LoggingJ2MEExceptionHyM</module>
+<!--        <module>../logging/LoggingAndroidAllHyM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionHyM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryHyM</module>
+        
+        <module>../lib/BaseMathLibraryHyM</module>
+        <module>../lib/BasicMathLibraryHyM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryHyM</module>
+        <module>../../allbinary_src/ThreadHTMLLibraryHyM</module>
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryHyM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryHyM</module>
+        <module>../time/TimeJavaLibraryHyM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryHyM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryHyM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryHyM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryHyM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryHyM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOHyM</module>
+
+        <module>../lib/TrigBaseLibraryHyM</module>
+
+    </modules>
+
+</project>
+

@@ -1,0 +1,53 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.logic.control.workflow
+(import __future__ [annotations])
+(defclass RequestWorkFlowFactory []
+  (defn __init__ [self]
+    None)
+  (defn [staticmethod] getInstance_j4 [request response servletConfig servletContext]
+    (import org.allbinary.data.tables.workflow.WorkFlowEntityFactory [WorkFlowEntityFactory])
+    (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+    (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])
+    (setv httpRequest request)
+    (setv requestCommand (httpRequest.getPathInfo))
+    (setv index (requestCommand.find (. (AbPathData.getInstance) SEPARATOR)))
+    (setv storeName (cut requestCommand 0 index None))
+    (setv requestName (cut requestCommand index (len requestCommand) None))
+    (return (. (WorkFlowEntityFactory.getInstance) (create2) (get requestName storeName))))
+  (defn [staticmethod] getInstance_j2 [hashMap pageContext]
+    (import org.allbinary.logic.control.workflow.WorkFlowData [WorkFlowData])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.data.tables.workflow.WorkFlowEntityFactory [WorkFlowEntityFactory])
+    (import org.allbinary.logic.communication.http.request.session.WeblisketSession [WeblisketSession])
+    (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])
+    (setv workFlowName (. (pageContext.getRequest) (getParameter (. (WorkFlowData.getInstance) NAME))))
+    (setv weblisketSession (WeblisketSession hashMap pageContext))
+    (setv storeName (weblisketSession.getStoreName))
+    (return (. (WorkFlowEntityFactory.getInstance) (create2) (get workFlowName storeName))))
+  (defn [staticmethod] getInstance [#* args]
+    (return ((getattr RequestWorkFlowFactory (+ "getInstance_j" (str (len args)))) #* args))))
+
+; from java.util.HashMap import HashMap
+; from javax.servlet.ServletConfig import ServletConfig
+; from javax.servlet.ServletContext import ServletContext
+; from javax.servlet.ServletRequest import ServletRequest
+; from javax.servlet.ServletResponse import ServletResponse
+; from javax.servlet.http.HttpServletRequest import HttpServletRequest
+; from javax.servlet.jsp.PageContext import PageContext
+; from org.allbinary.data.tables.workflow.WorkFlowEntityFactory import WorkFlowEntityFactory
+; from org.allbinary.logic.communication.http.request.session.WeblisketSession import WeblisketSession
+; from org.allbinary.logic.io.path.AbPathData import AbPathData
+; from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+

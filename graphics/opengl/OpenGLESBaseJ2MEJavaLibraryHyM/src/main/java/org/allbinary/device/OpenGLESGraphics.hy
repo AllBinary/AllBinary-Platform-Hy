@@ -1,0 +1,44 @@
+; Generated Code Do Not Modify
+; package org.allbinary.device
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface [OpenGLSurfaceChangedInterface])
+(import org.allbinary.device.GraphicsInterface [GraphicsInterface])
+(defclass OpenGLESGraphics [#* (java_bases OpenGLSurfaceChangedInterface GraphicsInterface)]
+  (defn _init_fields [self]
+    (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv self.commonStrings (CommonStrings.getInstance))
+    (setv self.gl NullGL10.NULL_GL10)
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn updateGL [self gl]
+    (import javax.microedition.khronos.opengles.GL [GL])
+    None)
+  (defn set [self gl]
+    (import javax.microedition.khronos.opengles.GL [GL])
+    None)
+  (defn init [self]
+    None)
+  (defn update [self]
+    None)
+  (defn setOrthoginalMode [self]
+    None)
+  (defn setCameraMode [self]
+    None)
+  (defn getGlP [self]
+    (import javax.microedition.khronos.opengles.GL10 [GL10])
+    (return self.gl))
+  (defn setFontDebug [self font fontDebug]
+    (import javax.microedition.lcdui.Font [Font])
+    (import org.allbinary.graphics.font.FontDebugBase [FontDebugBase])
+    (raise (RuntimeError))))
+
+; from javax.microedition.khronos.opengles.GL import GL
+; from javax.microedition.khronos.opengles.GL10 import GL10
+; from javax.microedition.lcdui.Font import Font
+; from org.allbinary.graphics.font.FontDebugBase import FontDebugBase
+; from org.allbinary.string.CommonStrings import CommonStrings
+(import org.allbinary.device.NullGL10 [NullGL10])
+

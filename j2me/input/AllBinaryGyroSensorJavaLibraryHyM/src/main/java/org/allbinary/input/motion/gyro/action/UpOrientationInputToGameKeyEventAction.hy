@@ -1,0 +1,40 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.input.motion.gyro.action
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent [GameKeyCompleteMotionGestureInputEvent])
+(defclass [java_inherited_overloads] UpOrientationInputToGameKeyEventAction [GameKeyCompleteMotionGestureInputEvent]
+  (setv #^ object instance None)
+  (defn [staticmethod] getInstance []
+    (import org.allbinary.logic.NullUtil [NullUtil])
+    (when (= UpOrientationInputToGameKeyEventAction.instance (. (NullUtil.getInstance) NULL_OBJECT))
+      (setv UpOrientationInputToGameKeyEventAction.instance (UpOrientationInputToGameKeyEventAction)))
+    (return UpOrientationInputToGameKeyEventAction.instance))
+  (defn __init__ [self]
+    (import org.allbinary.game.input.PlatformInputMappingFactory [PlatformInputMappingFactory])
+    (import org.allbinary.input.gyro.OrientationMotionGestureFactory [OrientationMotionGestureFactory])
+    (. (super) (__init__ "Up Action" (. (OrientationMotionGestureFactory.getInstance) UP) (. (PlatformInputMappingFactory.getInstance) (getPersistentInputMappingInstance) (getInputMapping))))
+    None))
+
+; from org.allbinary.game.input.PlatformInputMappingFactory import PlatformInputMappingFactory
+; from org.allbinary.input.gyro.OrientationMotionGestureFactory import OrientationMotionGestureFactory
+; from org.allbinary.logic.NullUtil import NullUtil
+(defn _UpOrientationInputToGameKeyEventAction_instance []
+  (import org.allbinary.logic.NullUtil [NullUtil])
+  (return (. (NullUtil.getInstance) NULL_OBJECT)))
+
+(lazy_static UpOrientationInputToGameKeyEventAction "instance" _UpOrientationInputToGameKeyEventAction_instance)
+

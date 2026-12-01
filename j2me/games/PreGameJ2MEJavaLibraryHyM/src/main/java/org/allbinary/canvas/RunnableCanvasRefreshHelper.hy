@@ -1,0 +1,38 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.canvas
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import org.allbinary.canvas.Processor [Processor])
+(defclass [java_inherited_overloads] RunnableCanvasRefreshHelper [Processor]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "runnableCanvas" None))
+    None)
+  (defn _init_fields [self]
+    (when (not-in "runnableCanvas" (vars self))
+      (setv self.runnableCanvas None))
+    None)
+  (defn __init__ [self runnableCanvas]
+    (__class__._java_defaults self)
+    (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
+    (. (super) (__init__))
+    (__class__._init_fields self)
+    (setv self.runnableCanvas runnableCanvas)
+    None)
+  (defn process [self]
+    (self.runnableCanvas.repaint)
+    None))
+
+; from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
+

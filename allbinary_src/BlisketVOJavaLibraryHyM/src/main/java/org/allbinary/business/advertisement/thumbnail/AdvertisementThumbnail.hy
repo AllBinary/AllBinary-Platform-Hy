@@ -1,0 +1,38 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.advertisement.thumbnail
+(import __future__ [annotations])
+(import org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface [AdvertisementThumbnailInterface])
+(defclass AdvertisementThumbnail [AdvertisementThumbnailInterface]
+  (defn _init_fields [self]
+    (when (not-in "imageFileName" (vars self))
+      (setv self.imageFileName None))
+    (when (not-in "imageUrl" (vars self))
+      (setv self.imageUrl None))
+    (when (not-in "constraint" (vars self))
+      (setv self.constraint None))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn getFileName [self]
+    (return self.imageFileName))
+  (defn getUrl [self]
+    (return self.imageUrl))
+  (defn getTwoDimensionalConstraint [self]
+    (import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface [TwoDimensionalConstraintInterface])
+    (return self.constraint)))
+
+; from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
+

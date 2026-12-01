@@ -1,0 +1,46 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package views.generic.order.history
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
+(import views.generic.order.history.OrderHistoryView [OrderHistoryView])
+(defclass [java_inherited_overloads] ValidationView [#* (java_bases OrderHistoryView ValidationComponentInterface)]
+  (defn __init__ [self transformInfoInterface]
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (. (super) (__init__ transformInfoInterface))
+    None)
+  (defn isValid [self]
+    (return True))
+  (defn toValidationInfoDoc [self]
+    (import org.w3c.dom.Document [Document])
+    (return None))
+  (defn toValidationInfoNode [self document]
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (return None))
+  (defn validationInfo [self]
+    (import org.allbinary.globals.MESSAGES [MESSAGES])
+    (return MESSAGES.CONTACTADMIN))
+  (defn getTransformInfoInterface [self]
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (return (java_super_call (super) "getTransformInfoInterface"))))
+
+; from org.allbinary.globals.MESSAGES import MESSAGES
+; from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+

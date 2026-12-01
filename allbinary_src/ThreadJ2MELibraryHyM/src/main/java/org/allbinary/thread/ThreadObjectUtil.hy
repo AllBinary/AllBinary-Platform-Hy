@@ -1,0 +1,39 @@
+; Generated Code Do Not Modify
+; package org.allbinary.thread
+(import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaThread [JavaThread])
+(import threading)
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass ThreadObjectUtil []
+  (setv #^ ThreadObjectUtil instance None)
+  (defn _init_fields [self]
+    (setv self.NULL_PRIORITY_RUNNABLE (NullPriorityRunnable))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return ThreadObjectUtil.instance))
+  (defn notifyObject [self anyType]
+    (. (java_monitor anyType) (notify))
+    None)
+  (defn waitObject [self anyType]
+    (java_wait anyType)
+    None)
+  (defn waitObjectFor [self anyType delay]
+    (import org.allbinary.TsUtil [TsUtil])
+    (. (TsUtil.getInstance) (waitFor anyType delay))
+    None)
+  (defn processThread [self runnable]
+    (setv thread (JavaThread :target runnable.run))
+    (thread.start)
+    None))
+
+; from org.allbinary.TsUtil import TsUtil
+(import org.allbinary.thread.NullPriorityRunnable [NullPriorityRunnable])
+(defn _ThreadObjectUtil_instance []
+  (return (ThreadObjectUtil)))
+
+(lazy_static ThreadObjectUtil "instance" _ThreadObjectUtil_instance)
+

@@ -1,0 +1,49 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2025 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.image
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+;ImageCacheBaseAndroidJavaLibrary
+(defclass ImageFactory []
+  (setv #^ ImageFactory instance None)
+  (defn [staticmethod] getInstance []
+    (return ImageFactory.instance))
+  (defn createImageUrl [self url]
+    (import javax.microedition.lcdui.Image [Image])
+    (return (Image.createImage url)))
+  (defn createImage [self caller width height]
+    (import javax.microedition.lcdui.Image [Image])
+    (return (Image.createImageWH width height)))
+  (defn createImageFromInputStream_j2 [self key inputStream]
+    (import java.io.InputStream [InputStream])
+    (import javax.microedition.lcdui.Image [Image])
+    (setv image (Image.createImageFromInputStream inputStream))
+    (return image))
+  (defn createImageFromInputStream_j1 [self inputStream]
+    (import java.io.InputStream [InputStream])
+    (import javax.microedition.lcdui.Image [Image])
+    (return (Image.createImageFromInputStream inputStream)))
+  (defn createImageFromInputStream [self #* args]
+    (setv implementation (__class__.__dict__.get (+ "createImageFromInputStream_j" (str (len args)))))
+    (when (is-not implementation None)
+      (return ((implementation.__get__ self __class__) #* args)))
+    (return (. (super) (createImageFromInputStream #* args)))))
+
+; from java.io.InputStream import InputStream
+; from javax.microedition.lcdui.Image import Image
+(defn _ImageFactory_instance []
+  (return (ImageFactory)))
+
+(lazy_static ImageFactory "instance" _ImageFactory_instance)
+

@@ -1,0 +1,32 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.game.input.mapping
+(import __future__ [annotations])
+(import org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface [InputMappingEventListenerInterface])
+(defclass MotionInputMappingEventListener [InputMappingEventListenerInterface]
+  (defn onEvent [self eventObject]
+    (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
+    (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
+    (import org.allbinary.logic.util.event.EventStrings [EventStrings])
+    (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
+    None)
+  (defn onInputMappingEvent [self inputMappingEvent]
+    (import org.allbinary.game.input.mapping.event.InputMappingEvent [InputMappingEvent])
+    None))
+
+; from org.allbinary.game.input.mapping.event.InputMappingEvent import InputMappingEvent
+; from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+; from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+; from org.allbinary.logic.util.event.EventStrings import EventStrings
+

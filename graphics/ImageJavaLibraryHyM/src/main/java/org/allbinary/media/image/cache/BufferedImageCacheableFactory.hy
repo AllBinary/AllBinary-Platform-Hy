@@ -1,0 +1,26 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.image.cache
+(import __future__ [annotations])
+(import org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface [CacheableInterfaceFactoryInterface])
+(defclass BufferedImageCacheableFactory [CacheableInterfaceFactoryInterface]
+  (defn __init__ [self]
+    None)
+  (defn getInstance [self key]
+    (import org.allbinary.media.image.cache.BufferedImageCacheable [BufferedImageCacheable])
+    (import org.allbinary.logic.util.cache.CacheableInterface [CacheableInterface])
+    (return (BufferedImageCacheable key))))
+
+; from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+

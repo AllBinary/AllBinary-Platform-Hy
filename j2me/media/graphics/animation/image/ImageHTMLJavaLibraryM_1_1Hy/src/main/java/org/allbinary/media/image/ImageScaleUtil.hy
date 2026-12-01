@@ -1,0 +1,75 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.image
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass ImageScaleUtil []
+  (setv #^ ImageScaleUtil instance None)
+  (defn [staticmethod] getInstance []
+    (return ImageScaleUtil.instance))
+  (defn __init__ [self]
+    None)
+  (defn createImage2 [self imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.image.ImageCache [ImageCache])
+    (return (self.createImage3 imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached True)))
+  (defn createImage3 [self imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached mutable]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.image.ImageCache [ImageCache])
+    (setv scaleX (/ scaleNominatorX scaleDenominatorX))
+    (setv scaleY (/ scaleNominatorY scaleDenominatorY))
+    (return (self.createImage imageCache originalImage scaleX scaleY cached)))
+  (defn createImage [self imageCache originalImage scaleX scaleY cached]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.image.ImageCache [ImageCache])
+    (return (self.createImageInternal originalImage scaleX scaleY)))
+  (defn createImageInternal [self originalImage scaleX scaleY]
+    (import org.allbinary.media.image.ImageCreationUtil [ImageCreationUtil])
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.microemu.device.playn.PlaynImmutableImage [PlaynImmutableImage])
+    (import org.microemu.device.playn.PlaynMutableImage [PlaynMutableImage])
+    (import playn.core.CanvasImage [CanvasImage])
+    (import playn.core.CanvasSurface [CanvasSurface])
+    (setv image (. (ImageCreationUtil.getInstance) (createImageWH (int (* (originalImage.getWidth) scaleX)) (int (* (originalImage.getHeight) scaleY)))))
+    (if (java_predicate image "isMutable")
+      (do
+        (setv originalPlayNImage None)
+        (if (java_predicate originalImage "isMutable")
+          (do
+            (setv originalHTMLImage originalImage)
+            (setv originalPlayNImage (originalHTMLImage.getImage)))
+          (do
+            (setv originalHTMLImage originalImage)
+            (setv originalPlayNImage (originalHTMLImage.getImage))))
+        (setv htmlImage image)
+        (setv canvasImage (htmlImage.getImage))
+        (setv canvasSurface (htmlImage.getCanvasSurface canvasImage))
+        (canvasSurface.drawImage originalPlayNImage 0 0 (image.getWidth) (image.getHeight) 0 0 (originalImage.getWidth) (originalImage.getHeight))
+        (return image))
+      (raise (Exception "Not Mutable")))
+    None))
+
+; from javax.microedition.lcdui.Image import Image
+; from org.allbinary.image.ImageCache import ImageCache
+; from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
+; from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+; from playn.core.CanvasImage import CanvasImage
+; from playn.core.CanvasSurface import CanvasSurface
+(defn _ImageScaleUtil_instance []
+  (return (ImageScaleUtil)))
+
+(lazy_static ImageScaleUtil "instance" _ImageScaleUtil_instance)
+

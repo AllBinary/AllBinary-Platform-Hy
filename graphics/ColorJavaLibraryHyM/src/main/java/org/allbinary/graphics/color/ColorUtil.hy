@@ -1,0 +1,36 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2022 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.graphics.color
+(import __future__ [annotations])
+(import math)
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass ColorUtil []
+  (setv #^ ColorUtil instance None)
+  (defn [staticmethod] getInstance []
+    (return ColorUtil.instance))
+  (defn isGreyishOrWhiteLike [self color]
+    (when (or (> (abs (- (color.getRed) (color.getGreen))) 20) (> (abs (- (color.getRed) (color.getBlue))) 20) (> (abs (- (color.getGreen) (color.getBlue))) 20))
+      (return False))
+    (return True))
+  (defn isDark [self color]
+    (when (and (< (color.getRed) 0x77) (< (color.getRed) 0x77) (< (color.getRed) 0x77))
+      (return True))
+    (return False)))
+
+; from java.awt.Color import Color
+(defn _ColorUtil_instance []
+  (return (ColorUtil)))
+
+(lazy_static ColorUtil "instance" _ColorUtil_instance)
+

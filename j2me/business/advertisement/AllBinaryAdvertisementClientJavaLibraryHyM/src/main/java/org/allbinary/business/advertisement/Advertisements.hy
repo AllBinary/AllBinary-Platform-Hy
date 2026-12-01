@@ -1,0 +1,82 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.advertisement
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_predicate])
+(defclass Advertisements []
+  (defn _init_fields [self]
+    (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (setv self.bannerList (BasicArrayListD))
+    (setv self.pageList (BasicArrayListD))
+    (setv self.myRandomFactory (MyRandomFactory.getInstance))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn addPage [self advertisementProcessorInterface]
+    (when (not (self.pageList.contains advertisementProcessorInterface))
+      (self.pageList.add advertisementProcessorInterface))
+    None)
+  (defn startRandomPage [self]
+    (setv size (self.pageList.size))
+    (when (> size 0)
+      (setv random (self.myRandomFactory.getAbsoluteNextInt size))
+      (setv advertisementProcessorInterface (get self.pageList.objectArray random))
+      (advertisementProcessorInterface.start))
+    None)
+  (defn processRandomPage [self]
+    (import org.allbinary.logic.system.security.licensing.LockedUtil [LockedUtil])
+    (when (java_predicate (LockedUtil.getInstance) "isLocked")
+      (setv size (self.pageList.size))
+      (when (> size 0)
+        (setv random (self.myRandomFactory.getAbsoluteNextInt size))
+        (setv advertisementProcessorInterface (get self.pageList.objectArray random))
+        (advertisementProcessorInterface.process)))
+    None)
+  (defn stopAllPage [self]
+    (setv index (self.pageList.size))
+    (while (>= (setx index (- index 1)) 0)
+      (setv advertisementProcessorInterface (get self.pageList.objectArray index))
+      (advertisementProcessorInterface.stop))
+    None)
+  (defn addBanner [self advertisementProcessorInterface]
+    (when (not (self.bannerList.contains advertisementProcessorInterface))
+      (self.bannerList.add advertisementProcessorInterface))
+    None)
+  (defn startAll [self]
+    (setv index (self.bannerList.size))
+    (while (>= (setx index (- index 1)) 0)
+      (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
+      (advertisementProcessorInterface.start))
+    None)
+  (defn stopAllBanner [self]
+    (setv index (self.bannerList.size))
+    (while (>= (setx index (- index 1)) 0)
+      (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
+      (advertisementProcessorInterface.stop))
+    None)
+  (defn getBanner [self index]
+    (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
+    (return advertisementProcessorInterface))
+  (defn stopAll [self]
+    (self.stopAllBanner)
+    (self.stopAllPage)
+    None))
+
+; from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
+; from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+

@@ -1,0 +1,91 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2026 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.java.runtime.process.git
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+;Do not use this instead just skip target, build, Application paths.
+(defclass GitProcessHelper []
+  (setv #^ GitProcessHelper instance None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.io.file.directory.TrackedStrings [TrackedStrings])
+    (setv self.trackedStrings (TrackedStrings.getInstance))
+    None)
+  (defn [staticmethod] getInstance []
+    (return GitProcessHelper.instance))
+  (defn __init__ [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (import org.allbinary.string.CommonStrings [CommonStrings])
+    (__class__._init_fields self)
+    (setv logUtil (LogUtil.getInstance))
+    (setv commonStrings (CommonStrings.getInstance))
+    (setv THIS_IS_SLOW "This is slow consider path exclusion instead")
+    (logUtil.putF THIS_IS_SLOW self commonStrings.CONSTRUCTOR)
+    None)
+  (defn trackedFiles_j2 [self rootAsString pathspec]
+    (import java.util.List [List])
+    (return (self.trackedFiles rootAsString pathspec ".java")))
+  (defn trackedFiles_j3 [self rootAsString pathspec suffix]
+    (import java.util.ArrayList [ArrayList])
+    (import java.util.List [List])
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (setv process (. (ProcessBuilder self.trackedStrings.GIT_COMMAND self.trackedStrings.CHANGE_DIRECTORY_OPTION rootAsString self.trackedStrings.LIST_FILES_COMMAND self.trackedStrings.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE self.trackedStrings.PATHSPEC_SEPARATOR pathspec) (redirectError ProcessBuilder.Redirect.INHERIT) (start)))
+    (setv output (. (process.getInputStream) (readAllBytes)))
+    (setv exitCode (process.waitFor))
+    (when (!= exitCode 0)
+      (raise (RuntimeError (str (. (StringMaker) (append "git ls-files failed for ") (append rootAsString) (append " with exit code ") (appendint exitCode))))))
+    (setv files (ArrayList))
+    (setv start 0)
+    (setv relativePath None)
+    (for [index (range 0 (len output))]
+      (when (= (get output index) 0)
+        (setv relativePath (. (bytes output start (- index start) StandardCharsets.UTF_8) (decode)))
+        (when (relativePath.endswith suffix)
+          (files.add relativePath))
+        (setv start (+ index 1))))
+    (return files))
+  (defn trackedFiles [self #* args]
+    (setv implementation (__class__.__dict__.get (+ "trackedFiles_j" (str (len args)))))
+    (when (is-not implementation None)
+      (return ((implementation.__get__ self __class__) #* args)))
+    (return (. (super) (trackedFiles #* args))))
+  (defn isTracked [self file]
+    (import java.io.File [File])
+    (import org.allbinary.logic.io.file.AbFile [AbFile])
+    (import org.allbinary.logic.io.file.AbFileNativeUtil [AbFileNativeUtil])
+    (try
+      (setv nativeFile (AbFileNativeUtil.get file))
+      (setv parentFile (nativeFile.getParentFile))
+      (setv process (. (ProcessBuilder self.trackedStrings.GIT_COMMAND self.trackedStrings.CHANGE_DIRECTORY_OPTION (parentFile.getPath) self.trackedStrings.LIST_FILES_COMMAND self.trackedStrings.ERROR_UNMATCH_OPTION self.trackedStrings.PATHSPEC_SEPARATOR (nativeFile.getName)) (redirectErrorStream True) (start)))
+      (. (process.getInputStream) (readAllBytes))
+      (return (= (process.waitFor) 0))
+      (except [e Exception]
+        (return False)))
+    None))
+
+; from java.io.File import File
+; from java.io.IOException import IOException
+; from java.nio.charset.StandardCharsets import StandardCharsets
+; from java.util.ArrayList import ArrayList
+; from java.util.List import List
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.io.file.AbFile import AbFile
+; from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
+; from org.allbinary.logic.io.file.directory.TrackedStrings import TrackedStrings
+; from org.allbinary.logic.string.StringMaker import StringMaker
+; from org.allbinary.string.CommonStrings import CommonStrings
+(defn _GitProcessHelper_instance []
+  (return (GitProcessHelper)))
+
+(lazy_static GitProcessHelper "instance" _GitProcessHelper_instance)
+

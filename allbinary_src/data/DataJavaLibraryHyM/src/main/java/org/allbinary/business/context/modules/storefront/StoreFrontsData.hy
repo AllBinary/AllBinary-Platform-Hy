@@ -1,0 +1,38 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.context.modules.storefront
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass StoreFrontsData []
+  (setv #^ StoreFrontsData instance None)
+  (defn _init_fields [self]
+    (setv self.TYPE "STOREFRONTS_TYPE")
+    (setv self.RETAIL "STOREFRONTS_RETAIL")
+    (setv self.SUBSCRIPTION "STOREFRONTS_SUBSCRIPTION")
+    (setv self.AUCTION "STOREFRONTS_AUCTION")
+    (setv self.NEWS "STOREFRONTS_NEWS")
+    (setv self.BLOG "STOREFRONTS_BLOG")
+    (setv self.FORUM "STOREFRONTS_FORUM")
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return StoreFrontsData.instance)))
+
+(defn _StoreFrontsData_instance []
+  (return (StoreFrontsData)))
+
+(lazy_static StoreFrontsData "instance" _StoreFrontsData_instance)
+

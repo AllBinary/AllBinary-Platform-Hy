@@ -1,0 +1,48 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.image
+(import __future__ [annotations])
+(defclass ImageUnifierProperties []
+  (defn _init_fields [self]
+    (when (not-in "rows" (vars self))
+      (setv self.rows None))
+    (when (not-in "columns" (vars self))
+      (setv self.columns None))
+    (when (not-in "imageUnifierCell" (vars self))
+      (setv self.imageUnifierCell None))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn getWidth [self]
+    (return (* (int (self.getColumns)) (int (. (self.getImageUnifierCell) (getWidth))))))
+  (defn getHeight [self]
+    (return (* (int (self.getRows)) (int (. (self.getImageUnifierCell) (getHeight))))))
+  (defn getRows [self]
+    (return self.rows))
+  (defn setRows [self rows]
+    (setv self.rows rows)
+    None)
+  (defn getColumns [self]
+    (return self.columns))
+  (defn setColumns [self columns]
+    (setv self.columns columns)
+    None)
+  (defn getImageUnifierCell [self]
+    (return self.imageUnifierCell))
+  (defn setImageUnifierCell [self imageUnifierCell]
+    (setv self.imageUnifierCell imageUnifierCell)
+    None))
+
+

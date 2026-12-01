@@ -1,0 +1,30 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.logic.system.os
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.logic.system.os.GenericOperatingSystem [GenericOperatingSystem])
+(defclass [java_inherited_overloads] NoOperatingSystem [GenericOperatingSystem]
+  (setv #^ GenericOperatingSystem NO_OPERATING_SYSTEM None)
+  (defn __init__ [self]
+    (. (super) (__init__))
+    None))
+
+(defn _NoOperatingSystem_NO_OPERATING_SYSTEM []
+  (import org.allbinary.logic.system.os.GenericOperatingSystem [GenericOperatingSystem])
+  (return (GenericOperatingSystem)))
+
+(lazy_static NoOperatingSystem "NO_OPERATING_SYSTEM" _NoOperatingSystem_NO_OPERATING_SYSTEM)
+

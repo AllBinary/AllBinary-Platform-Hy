@@ -1,0 +1,34 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+;
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+;
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;
+; Created By: Travis Berthelot
+; 
+; Generated Code Do Not Modify
+; package org.allbinary.animation
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import org.allbinary.animation.NullRotationAnimation [NullRotationAnimation])
+(defclass [java_inherited_overloads] NullRotationAnimation2 [NullRotationAnimation]
+  (defn __init__ [self]
+    (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
+    (import org.allbinary.math.AngleFactory [AngleFactory])
+    (import org.allbinary.math.AngleInfo [AngleInfo])
+    (import org.allbinary.util.CircularIndexUtil [CircularIndexUtil])
+    (. (super) (__init__ (AngleInfo.getInstance (. (AngleFactory.getInstance) QUARTER_TOTAL_ANGLE)) (CircularIndexUtil.createInstance 4) (IndexedAnimationBehavior 1 250)))
+    None)
+  (defn paintXY [self graphics x y]
+    (import javax.microedition.lcdui.Graphics [Graphics])
+    None))
+
+; from javax.microedition.lcdui.Graphics import Graphics
+; from org.allbinary.math.AngleFactory import AngleFactory
+; from org.allbinary.math.AngleInfo import AngleInfo
+; from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
+

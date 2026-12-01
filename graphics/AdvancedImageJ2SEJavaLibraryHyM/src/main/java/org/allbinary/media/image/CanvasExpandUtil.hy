@@ -1,0 +1,50 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2022 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.media.image
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass CanvasExpandUtil []
+  (setv #^ CanvasExpandUtil instance None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    (setv self.stringUtil (StringUtil.getInstance))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return CanvasExpandUtil.instance))
+  (defn process [self imageProcessorInput increaseX increaseY visitor]
+    (import org.allbinary.media.image.ImageUtil [ImageUtil])
+    (setv imageUtil (ImageUtil.getInstance))
+    (setv bufferedImageArray (imageProcessorInput.getBufferedImageArray))
+    (setv subBufferedImageArray (* [None] (len bufferedImageArray)))
+    (setv size (len bufferedImageArray))
+    (setv bufferedImage None)
+    (for [index (range 0 size)]
+      (setv bufferedImage (get bufferedImageArray index))
+      (setv (get subBufferedImageArray index) (imageUtil.createBufferedImage bufferedImage (+ (bufferedImage.getWidth) increaseX) (+ (bufferedImage.getHeight) increaseY) False))
+      (visitor.visit (get subBufferedImageArray index) self.stringUtil.EMPTY_STRING index))
+    None))
+
+; from java.awt.image.BufferedImage import BufferedImage
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.string.StringUtil import StringUtil
+(defn _CanvasExpandUtil_instance []
+  (return (CanvasExpandUtil)))
+
+(lazy_static CanvasExpandUtil "instance" _CanvasExpandUtil_instance)
+

@@ -1,0 +1,788 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.context.modules.storefront
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_divide])
+(import datetime)
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
+(defclass StoreFront [StoreFrontInterface]
+  (setv #^ str RESOURCES None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (import org.allbinary.logic.io.file.directory.Directory [Directory])
+    (import org.allbinary.logic.io.path.AbPathUtil [AbPathUtil])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv self.logUtil (LogUtil.getInstance))
+    (setv self.commonStrings (CommonStrings.getInstance))
+    (setv self.directory (Directory.getInstance))
+    (setv self.stringUtil (StringUtil.getInstance))
+    (setv self.abPathUtil (AbPathUtil.getInstance))
+    (setv self.name self.stringUtil.EMPTY_STRING)
+    (setv self.basketName self.stringUtil.EMPTY_STRING)
+    (setv self.homeHostName self.stringUtil.EMPTY_STRING)
+    (setv self.homeHostNamePath self.abPathUtil.NO_ABPATH)
+    (setv self.hostName self.stringUtil.EMPTY_STRING)
+    (setv self.hostNamePath self.abPathUtil.NO_ABPATH)
+    (setv self.testHomeHostName self.stringUtil.EMPTY_STRING)
+    (setv self.testHomeHostNamePath self.abPathUtil.NO_ABPATH)
+    (setv self.testHostName self.stringUtil.EMPTY_STRING)
+    (setv self.testHostNamePath self.abPathUtil.NO_ABPATH)
+    (setv self.imagePath self.abPathUtil.NO_ABPATH)
+    (setv self.staticPath self.abPathUtil.NO_ABPATH)
+    (setv self.categoryPath self.abPathUtil.NO_ABPATH)
+    (setv self.inventoryControl self.stringUtil.EMPTY_STRING)
+    (when (not-in "contextConfigurationInterface" (vars self))
+      (setv self.contextConfigurationInterface None))
+    (setv self.subStores self.stringUtil.EMPTY_STRING)
+    (setv self.tagLocation self.stringUtil.EMPTY_STRING)
+    (setv self.packageLocation self.stringUtil.EMPTY_STRING)
+    (setv self.ftp self.stringUtil.EMPTY_STRING)
+    (setv self.ftpPath self.abPathUtil.NO_ABPATH)
+    (setv self.ftpUserName self.stringUtil.EMPTY_STRING)
+    (setv self.ftpPassword self.stringUtil.EMPTY_STRING)
+    (setv self.testFtp self.stringUtil.EMPTY_STRING)
+    (setv self.testFtpPath self.abPathUtil.NO_ABPATH)
+    (setv self.testFtpUserName self.stringUtil.EMPTY_STRING)
+    (setv self.testFtpPassword self.stringUtil.EMPTY_STRING)
+    (setv self.timeCreated self.stringUtil.EMPTY_STRING)
+    (setv self.lastModified self.stringUtil.EMPTY_STRING)
+    (setv self.MINCHAR 0)
+    (setv self.MINSTORENAMELENGTH 1)
+    (setv self.MAXCHAR 255)
+    (setv self.EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
+    (setv self.ONE_EMPTY_STRING_ARRAY (. (StringUtil.getInstance) ONE_EMPTY_STRING_ARRAY))
+    None)
+  (defn __init__ [self #* args]
+    (cond
+      (= (len args) 0)
+        (__class__._constructor0 self #* args)
+      (= (len args) 1)
+        (__class__.__jconstructor1 self #* args))
+    None)
+  (defn __jconstructor1 [self #* args]
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HttpServletRequest")))))
+      (__class__._constructor1_1 self #* args)
+      (__class__._constructor1_2 self #* args))
+    None)
+  (defn _constructor0 [self]
+    (import org.allbinary.business.context.configuration.ContextConfiguration [ContextConfiguration])
+    (__class__._init_fields self)
+    (setv self.contextConfigurationInterface (ContextConfiguration))
+    None)
+  (defn _constructor1_1 [self request]
+    (import org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory [ContextConfigurationInterfaceFactory])
+    (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (__class__._init_fields self)
+    (self.getFormData (. (RequestParams request) (toHashMap)))
+    (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
+      (self.logUtil.putF "TWB- needs update for adding and updating context configuration - currently defaults to admin context config" self "StoreFront"))
+    (self.setContextConfigurationInterface (. (ContextConfigurationInterfaceFactory.getInstance) (getInstance "Admin")))
+    None)
+  (defn _constructor1_2 [self hashMap]
+    (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory [ContextConfigurationInterfaceFactory])
+    (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
+    (import org.w3c.dom.Document [Document])
+    (__class__._init_fields self)
+    (self.getFormData hashMap)
+    (setv domDocumentString (hashMap.get (. (StoreFrontData.getInstance) CONFIGURATION)))
+    (when (is domDocumentString None)
+      (setv document (DomDocumentHelper.create domDocumentString))
+      (self.setContextConfigurationInterface (. (ContextConfigurationInterfaceFactory.getInstance) (getInstance document))))
+    None)
+  (defn isColumn [self columnName]
+    (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
+    (import org.allbinary.business.user.UserData [UserData])
+    (if (or (= (- (> columnName (. (StoreFrontData.getInstance) NAME)) (< columnName (. (StoreFrontData.getInstance) NAME))) 0) (= (- (> columnName UserData.MAINEMAIL) (< columnName UserData.MAINEMAIL)) 0))
+      (return True)
+      (return False))
+    None)
+  (defn createPath_j2 [self key hashMap]
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (return (AbPath (self.create self.EMPTY_STRING key hashMap) (. (StringUtil.getInstance) EMPTY_STRING))))
+  (defn createPath_j3 [self append key hashMap]
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (return (AbPath (self.create append key hashMap) (. (StringUtil.getInstance) EMPTY_STRING))))
+  (defn createPath [self #* args]
+    (setv implementation (__class__.__dict__.get (+ "createPath_j" (str (len args)))))
+    (when (is-not implementation None)
+      (return ((implementation.__get__ self __class__) #* args)))
+    (return (. (super) (createPath #* args))))
+  (defn get [self key hashMap]
+    (import java.util.HashMap [HashMap])
+    (return (self.create self.EMPTY_STRING key hashMap)))
+  (defn create [self append key hashMap]
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
+    (setv path (hashMap.get key))
+    (if (. (StringValidationUtil.getInstance) (isEmpty path))
+      (return self.EMPTY_STRING)
+      (if (self.isColumn path)
+        (return (+ (str (hashMap.get path)) append))
+        (return path)))
+    None)
+  (defn getFormData [self storeHashMap]
+    (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.business.entry.EntryData [EntryData])
+    (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+    (setv storeFrontData (StoreFrontData.getInstance))
+    (setv self.name (storeHashMap.get storeFrontData.NAME))
+    (setv self.basketName (storeHashMap.get storeFrontData.NAME))
+    (setv self.homeHostName (storeHashMap.get storeFrontData.HOMEHOSTNAME))
+    (setv self.homeHostNamePath (self.createPath storeFrontData.HOMEHOSTNAMEPATH storeHashMap))
+    (setv self.hostName (storeHashMap.get storeFrontData.HOSTNAME))
+    (setv self.hostNamePath (self.createPath storeFrontData.HOSTNAMEPATH storeHashMap))
+    (setv self.testHomeHostName (storeHashMap.get storeFrontData.TESTHOMEHOSTNAME))
+    (setv self.testHomeHostNamePath (self.createPath storeFrontData.TESTHOMEHOSTNAMEPATH storeHashMap))
+    (setv self.testHostName (storeHashMap.get storeFrontData.TESTHOSTNAME))
+    (setv self.testHostNamePath (self.createPath storeFrontData.TESTHOSTNAMEPATH storeHashMap))
+    (setv self.imagePath (self.createPath StoreFront.RESOURCES storeFrontData.IMAGEPATH storeHashMap))
+    (setv self.staticPath (self.createPath (+ " Products" (str (. (AbPathData.getInstance) SEPARATOR))) storeFrontData.STATICPATH storeHashMap))
+    (setv self.categoryPath (self.createPath StoreFront.RESOURCES storeFrontData.CATEGORYPATH storeHashMap))
+    (setv self.inventoryControl (storeHashMap.get storeFrontData.INVENTORYCONTROL))
+    (setv self.subStores (storeHashMap.get storeFrontData.SUBSTORES))
+    (setv self.tagLocation (storeHashMap.get storeFrontData.TAGLOCATION))
+    (setv self.packageLocation (storeHashMap.get storeFrontData.PACKAGELOCATION))
+    (setv self.ftp (storeHashMap.get storeFrontData.FTP))
+    (setv self.ftpPath (self.createPath storeFrontData.FTPPATH storeHashMap))
+    (setv self.ftpUserName (storeHashMap.get storeFrontData.FTPUSERNAME))
+    (setv self.ftpPassword (storeHashMap.get storeFrontData.FTPPASSWORD))
+    (setv self.testFtp (storeHashMap.get storeFrontData.TESTFTP))
+    (setv self.testFtpPath (self.createPath storeFrontData.TESTFTPPATH storeHashMap))
+    (setv self.testFtpUserName (storeHashMap.get storeFrontData.TESTFTPUSERNAME))
+    (setv self.testFtpPassword (storeHashMap.get storeFrontData.TESTFTPPASSWORD))
+    (setv self.timeCreated (storeHashMap.get (. (EntryData.getInstance) TIMECREATED)))
+    (setv self.lastModified (storeHashMap.get (. (EntryData.getInstance) LASTMODIFIED)))
+    None)
+  (defn isNameValid [self]
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.string.SpecialCharacterUtil [SpecialCharacterUtil])
+    (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
+    (import org.allbinary.logic.string.regex.replace.Replace [Replace])
+    (import org.allbinary.string.CommonSeps [CommonSeps])
+    (import org.apache.commons.lang3.StringEscapeUtils [StringEscapeUtils])
+    (if (not (. (StringValidationUtil.getInstance) (isValidRequired self.name self.MINSTORENAMELENGTH self.MAXCHAR)))
+      (return False)
+      (do
+        (setv isEscapedCharactersContained False)
+        (setv storeNameEscaped (StringEscapeUtils.escapeHtml3 self.name))
+        (when (!= (- (> self.name storeNameEscaped) (< self.name storeNameEscaped)) 0)
+          (setv isEscapedCharactersContained True))
+        (setv stringValidationUtil (StringValidationUtil.getInstance))
+        (setv isSpacesContained False)
+        (when (stringValidationUtil.containsSpaces self.name)
+          (setv isSpacesContained True))
+        (when (or isSpacesContained isEscapedCharactersContained)
+          (setv hashMap (SpecialCharacterUtil.getHashMap))
+          (hashMap.put [(. (CommonSeps.getInstance) SPACE)] self.ONE_EMPTY_STRING_ARRAY)
+          (setv self.name (. (Replace hashMap) (all self.name))))))
+    (return True))
+  (defn isValid [self]
+    (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
+    (setv valid True)
+    (setv valid (java_predicate self "isNameValid"))
+    (setv stringValidationUtil (StringValidationUtil.getInstance))
+    (when (not (stringValidationUtil.isValidRequired self.basketName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired self.homeHostName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired (str self.homeHostNamePath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired self.hostName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired (str self.hostNamePath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.testHomeHostName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired (str self.testHomeHostNamePath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.testHostName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired (str self.testHostNamePath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired (str self.imagePath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired (str self.staticPath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired (str self.categoryPath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired self.inventoryControl self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.subStores self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.tagLocation self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidRequired self.packageLocation self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.ftp self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired (str self.ftpPath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.ftpUserName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.ftpPassword self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.testFtp self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired (str self.testFtpPath) self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.testFtpUserName self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (when (not (stringValidationUtil.isValidNotRequired self.testFtpPassword self.MINCHAR self.MAXCHAR))
+      (setv valid False))
+    (if (= valid True)
+      (return True)
+      (return False))
+    None)
+  (defn nameValidationInfo [self]
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
+    (setv stringValidationUtil (StringValidationUtil.getInstance))
+    (when (not (stringValidationUtil.isValidRequired self.name self.MINCHAR self.MAXCHAR))
+      (setv stringBuffer (StringMaker))
+      (stringBuffer.append "Name is invalid. Must be < ")
+      (stringBuffer.appendint self.MAXCHAR)
+      (stringBuffer.append " and > 0 characters.<br>")
+      (return (str stringBuffer)))
+    (return self.EMPTY_STRING))
+  (defn validationInfo [self]
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (setv stringValidationUtil (StringValidationUtil.getInstance))
+      (setv stringBuffer (StringMaker))
+      (stringBuffer.append (self.nameValidationInfo))
+      (when (not (stringValidationUtil.isValidRequired self.basketName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append "Basket name is invalid. Must be < ")
+        (stringBuffer.appendint self.MAXCHAR)
+        (stringBuffer.append " and > 0 characters.<br>"))
+      (when (not (stringValidationUtil.isValidRequired self.homeHostName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append "Home host name is invalid. Must be < ")
+        (stringBuffer.appendint self.MAXCHAR)
+        (stringBuffer.append " and > 0 characters.<br>"))
+      (when (not (stringValidationUtil.isValidNotRequired (str self.homeHostNamePath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append "Home host name path is invalid. Must be < ")
+        (stringBuffer.appendint self.MAXCHAR)
+        (stringBuffer.append " and > 0 characters.<br>"))
+      (when (not (stringValidationUtil.isValidRequired self.hostName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append "Host name is invalid. Must be < ")
+        (stringBuffer.appendint self.MAXCHAR)
+        (stringBuffer.append " and > 0 characters.<br>"))
+      (when (not (stringValidationUtil.isValidRequired (str self.hostNamePath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append "Host name path is invalid. Must be < ")
+        (stringBuffer.appendint self.MAXCHAR)
+        (stringBuffer.append " and > 0 characters.<br>"))
+      (when (not (stringValidationUtil.isValidNotRequired self.testHomeHostName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test home host name is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired (str self.testHomeHostNamePath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test home host name path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.testHostName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test host name is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired (str self.testHostNamePath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test host name path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidRequired (str self.imagePath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Image path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidRequired (str self.staticPath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Static path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidRequired (str self.categoryPath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Category path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidRequired self.inventoryControl self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Inventory control is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.subStores self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Sub stores is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.tagLocation self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Tag location is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidRequired self.packageLocation self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Package location is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.ftp self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Ftp is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired (str self.ftpPath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Ftp path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.ftpUserName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Ftp username is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.ftpPassword self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Ftp password is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.testFtp self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test ftp is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired (str self.testFtpPath) self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test ftp Path is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.testFtpUserName self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test ftp username is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (when (not (stringValidationUtil.isValidNotRequired self.testFtpPassword self.MINCHAR self.MAXCHAR))
+        (stringBuffer.append (+ "Test ftp password is invalid. Must be < " (str self.MAXCHAR) " and > 0 characters.<br>")))
+      (return (str stringBuffer))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
+          (self.logUtil.put "Failed to generate validation error info" self "validationInfo()" e))
+        (return "Error Validating Form")))
+    None)
+  (defn getTestHtmlPath [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (return (+ (URLGLOBALS.getTestHtmlPath) (self.getCurrentHostNamePath))))
+  (defn getCurrentHostName [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (setv location self.EMPTY_STRING)
+    (if (java_predicate URLGLOBALS "isTestingMode")
+      (setv location (self.getTestHostName))
+      (setv location (self.getHostName)))
+    (return location))
+  (defn getCurrentHostNamePath [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (setv location self.EMPTY_STRING)
+    (if (java_predicate URLGLOBALS "isTestingMode")
+      (setv location (self.getTestHostNamePath))
+      (setv location (self.getHostNamePath)))
+    (return location))
+  (defn getCurrentHomeHostName [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (setv location self.EMPTY_STRING)
+    (if (java_predicate URLGLOBALS "isTestingMode")
+      (setv location (self.getTestHomeHostName))
+      (setv location (self.getHomeHostName)))
+    (return location))
+  (defn getCurrentHomeHostNamePath [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (setv location self.EMPTY_STRING)
+    (if (java_predicate URLGLOBALS "isTestingMode")
+      (setv location (self.getTestHomeHostNamePath))
+      (setv location (self.getHomeHostNamePath)))
+    (return location))
+  (defn getName [self]
+    (return self.name))
+  (defn getBasketName [self]
+    (return self.basketName))
+  (defn getHomeHostName [self]
+    (return self.homeHostName))
+  (defn getHomeHostNamePath [self]
+    (return (str self.homeHostNamePath)))
+  (defn getHostName [self]
+    (return self.hostName))
+  (defn getHostNamePath [self]
+    (return (str self.hostNamePath)))
+  (defn getTestHomeHostName [self]
+    (return self.testHomeHostName))
+  (defn getTestHomeHostNamePath [self]
+    (return (str self.testHomeHostNamePath)))
+  (defn getTestHostName [self]
+    (return self.testHostName))
+  (defn getTestHostNamePath [self]
+    (return (str self.testHostNamePath)))
+  (defn getStaticPath [self]
+    (return (str self.staticPath)))
+  (defn getCategoryPath [self]
+    (return (str self.categoryPath)))
+  (defn getInventoryControl [self]
+    (return self.inventoryControl))
+  (defn getSubStores [self]
+    (import org.allbinary.util.BasicArrayList [BasicArrayList])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (import org.allbinary.logic.string.tokens.Tokenizer [Tokenizer])
+    (import org.allbinary.string.CommonSeps [CommonSeps])
+    (import org.allbinary.util.BasicArrayList [BasicArrayList])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (try
+      (setv tokenizer (Tokenizer (. (CommonSeps.getInstance) SEMICOLON)))
+      (setv subStoreVector (tokenizer.getTokensFromString self.subStores (BasicArrayListD)))
+      (return subStoreVector)
+      (except [e Exception]
+        (raise e)))
+    None)
+  (defn getTagLocation [self]
+    (return self.tagLocation))
+  (defn getPackageLocation_j0 [self]
+    (return self.packageLocation))
+  (defn getFtp [self]
+    (return self.ftp))
+  (defn getFtpUserName [self]
+    (return self.ftpUserName))
+  (defn getFtpPassword [self]
+    (return self.ftpPassword))
+  (defn getTestFtp [self]
+    (return self.testFtp))
+  (defn getTestFtpUserName [self]
+    (return self.testFtpUserName))
+  (defn getTestFtpPassword [self]
+    (return self.testFtpPassword))
+  (defn getFtpPath [self]
+    (return (str self.ftpPath)))
+  (defn getTestFtpPath [self]
+    (return (str self.testFtpPath)))
+  (defn getTimeCreated [self]
+    (return self.timeCreated))
+  (defn getLastModified [self]
+    (return self.lastModified))
+  (defn setName [self value]
+    (setv self.name value)
+    None)
+  (defn setBasketName [self value]
+    (setv self.basketName value)
+    None)
+  (defn setHomeHostName [self value]
+    (setv self.homeHostName value)
+    None)
+  (defn setHomeHostNamePath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.homeHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setHostName [self value]
+    (setv self.hostName value)
+    None)
+  (defn setHostNamePath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.hostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setTestHomeHostName [self value]
+    (setv self.testHomeHostName value)
+    None)
+  (defn setTestHomeHostNamePath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.testHomeHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setTestHostName [self value]
+    (setv self.testHostName value)
+    None)
+  (defn setTestHostNamePath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.testHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setImagePath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.imagePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setStaticPath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.staticPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setCategoryPath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.categoryPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setSubStores [self value]
+    (setv self.subStores value)
+    None)
+  (defn setTagLocation [self value]
+    (setv self.tagLocation value)
+    None)
+  (defn setPackageLocation [self value]
+    (setv self.packageLocation value)
+    None)
+  (defn setInventoryControl [self value]
+    (setv self.inventoryControl value)
+    None)
+  (defn getPackageLocation_j1 [self value]
+    (setv self.packageLocation value)
+    None)
+  (defn getPackageLocation [self #* args]
+    (setv implementation (__class__.__dict__.get (+ "getPackageLocation_j" (str (len args)))))
+    (when (is-not implementation None)
+      (return ((implementation.__get__ self __class__) #* args)))
+    (return (. (super) (getPackageLocation #* args))))
+  (defn setFtp [self value]
+    (setv self.ftp value)
+    None)
+  (defn setFtpUserName [self value]
+    (setv self.ftpUserName value)
+    None)
+  (defn setFtpPassword [self value]
+    (setv self.ftpPassword value)
+    None)
+  (defn setTestFtp [self value]
+    (setv self.testFtp value)
+    None)
+  (defn setTestFtpUserName [self value]
+    (setv self.testFtpUserName value)
+    None)
+  (defn setTestFtpPassword [self value]
+    (setv self.testFtpPassword value)
+    None)
+  (defn setTimeCreated [self value]
+    (setv self.timeCreated value)
+    None)
+  (defn setLastModified [self value]
+    (setv self.lastModified value)
+    None)
+  (defn setFtpPath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.ftpPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn setTestFtpPath [self value]
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv self.testFtpPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
+    None)
+  (defn createDirectories [self]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv storeAbPath (AbPath (+ (URLGLOBALS.getWebappPath) (self.getCurrentHomeHostNamePath)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (when (not (self.directory.create storeAbPath))
+      (return False))
+    (when (not (self.directory.create (AbPath (+ storeAbPath (self.getCategoryPath)) (. (StringUtil.getInstance) EMPTY_STRING))))
+      (return False))
+    (when (not (self.directory.create (AbPath (+ storeAbPath (self.getStaticPath)) (. (StringUtil.getInstance) EMPTY_STRING))))
+      (return False))
+    (return True))
+  (defn install [self current total]
+    (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (import org.allbinary.logic.io.file.AbFile [AbFile])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (when (not (self.createDirectories))
+        (raise (Exception "Unable to create store directories")))
+      (setv stringBuffer (StringMaker))
+      (stringBuffer.delete 0 (stringBuffer.length))
+      (stringBuffer.append (URLGLOBALS.getMainPath))
+      (stringBuffer.append (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH))
+      (setv viewPath (str stringBuffer))
+      (stringBuffer.delete 0 (stringBuffer.length))
+      (stringBuffer.append viewPath)
+      (stringBuffer.append (. (FREEBLISKET_PATH_GLOBALS.getInstance) INSTALLPATH))
+      (setv fromDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (stringBuffer.delete 0 (stringBuffer.length))
+      (stringBuffer.append viewPath)
+      (stringBuffer.append "special")
+      (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+      (setv fromSpecialDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (stringBuffer.delete 0 (stringBuffer.length))
+      (stringBuffer.append viewPath)
+      (stringBuffer.append (self.getName))
+      (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+      (setv toDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (when (= current 0)
+        (when (not (self.directory.create toDirectoryAbPath))
+          (raise (Exception (+ "Unable to create store view directory: " (str toDirectoryAbPath))))))
+      (setv viewTotal (int (/ (* total 85) 100)))
+      (setv installTotal (int (/ (* total 93) 100)))
+      (cond
+        (< current viewTotal)
+          (do
+            (setv file (AbFile.createAbFileFromAbPath fromSpecialDirectoryAbPath))
+            (if (java_predicate file "isDirectory")
+              (do
+                (setv halfViewTotal (int (/ viewTotal 2)))
+                (cond
+                  (< current halfViewTotal)
+                    (self.installViews fromSpecialDirectoryAbPath toDirectoryAbPath current halfViewTotal)
+                  (< current viewTotal)
+                    (self.installViews fromDirectoryAbPath toDirectoryAbPath (- current halfViewTotal) (- viewTotal halfViewTotal))))
+              (self.installViews fromDirectoryAbPath toDirectoryAbPath current viewTotal)))
+        (< current installTotal)
+          (self.installResources fromDirectoryAbPath (- current viewTotal) (- installTotal viewTotal))
+        True
+          (self.installMedia fromDirectoryAbPath (- current installTotal) (- total installTotal)))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
+          (self.logUtil.put self.commonStrings.EXCEPTION self "install()" e))
+        (raise e)))
+    None)
+  (defn installViews [self fromDirectoryAbPath toDirectoryAbPath current total]
+    (import org.allbinary.logic.io.file.FileUtil [FileUtil])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (. (FileUtil.getInstance) (copyDirectoryPortion fromDirectoryAbPath toDirectoryAbPath True False current total))
+    None)
+  (defn installResources [self fromDirectoryAbPath current total]
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (import org.allbinary.logic.io.file.FileUtil [FileUtil])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv stringBuffer (StringMaker))
+    (stringBuffer.append (str fromDirectoryAbPath))
+    (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+    (stringBuffer.append "Resources")
+    (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+    (setv installCategoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (stringBuffer.delete 0 (stringBuffer.length))
+    (stringBuffer.append (URLGLOBALS.getMainPath))
+    (stringBuffer.append (self.getCurrentHomeHostNamePath))
+    (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+    (stringBuffer.append (self.getCategoryPath))
+    (setv categoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (. (FileUtil.getInstance) (copyDirectoryPortion installCategoryAbPath categoryAbPath True False current total))
+    None)
+  (defn installMedia [self fromDirectoryAbPath current total]
+    (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
+    (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
+    (import org.allbinary.logic.io.file.FileUtil [FileUtil])
+    (import org.allbinary.logic.io.path.AbPath [AbPath])
+    (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (setv stringBuffer (StringMaker))
+    (stringBuffer.append (str fromDirectoryAbPath))
+    (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+    (stringBuffer.append (. (FREEBLISKET_PATH_GLOBALS.getInstance) TEMPLATEPATH))
+    (stringBuffer.append "images")
+    (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
+    (setv viewStoreImagesDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv storeAbPath (AbPath (+ (URLGLOBALS.getWebappPath) (self.getCurrentHomeHostNamePath)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (. (FileUtil.getInstance) (copyDirectoryPortion viewStoreImagesDirectoryAbPath storeAbPath True False current total))
+    None)
+  (defn toVector [self]
+    (import org.allbinary.util.BasicArrayList [BasicArrayList])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (import org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping [ContextConfigurationDomDocumentMapping])
+    (import org.allbinary.util.BasicArrayList [BasicArrayList])
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (setv dataVector (BasicArrayListD))
+    (dataVector.add self.name)
+    (dataVector.add self.homeHostName)
+    (dataVector.add (str self.homeHostNamePath))
+    (dataVector.add self.hostName)
+    (dataVector.add (str self.hostNamePath))
+    (dataVector.add self.testHomeHostName)
+    (dataVector.add (str self.testHomeHostNamePath))
+    (dataVector.add self.testHostName)
+    (dataVector.add (str self.testHostNamePath))
+    (dataVector.add (str self.imagePath))
+    (dataVector.add (str self.staticPath))
+    (dataVector.add (str self.categoryPath))
+    (dataVector.add self.inventoryControl)
+    (setv contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping (self.getContextConfigurationInterface)))
+    (dataVector.add (contextConfigurationDomDocumentMapping.toDomDocumentString))
+    (dataVector.add self.subStores)
+    (dataVector.add self.tagLocation)
+    (dataVector.add self.packageLocation)
+    (dataVector.add self.ftp)
+    (dataVector.add (str self.ftpPath))
+    (dataVector.add self.ftpUserName)
+    (dataVector.add self.ftpPassword)
+    (dataVector.add self.testFtp)
+    (dataVector.add (str self.testFtpPath))
+    (dataVector.add self.testFtpUserName)
+    (dataVector.add self.testFtpPassword)
+    (setv calendar (datetime.datetime.now))
+    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (dataVector.add time)
+    (dataVector.add time)
+    (return dataVector))
+  (defn toHashMap [self]
+    (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping [ContextConfigurationDomDocumentMapping])
+    (import org.allbinary.business.entry.EntryData [EntryData])
+    (import org.allbinary.logic.StdUtil [StdUtil])
+    (setv storeFrontData (StoreFrontData.getInstance))
+    (setv dataHashMap (. (StdUtil.getInstance) (createHashMap)))
+    (dataHashMap.put storeFrontData.NAME self.name)
+    (dataHashMap.put storeFrontData.HOMEHOSTNAME self.homeHostName)
+    (dataHashMap.put storeFrontData.HOMEHOSTNAMEPATH (str self.homeHostNamePath))
+    (dataHashMap.put storeFrontData.HOSTNAME self.hostName)
+    (dataHashMap.put storeFrontData.HOSTNAMEPATH (str self.hostNamePath))
+    (dataHashMap.put storeFrontData.TESTHOMEHOSTNAME self.testHomeHostName)
+    (dataHashMap.put storeFrontData.TESTHOMEHOSTNAMEPATH (str self.testHomeHostNamePath))
+    (dataHashMap.put storeFrontData.TESTHOSTNAME self.testHostName)
+    (dataHashMap.put storeFrontData.TESTHOSTNAMEPATH (str self.testHostNamePath))
+    (dataHashMap.put storeFrontData.IMAGEPATH (str self.imagePath))
+    (dataHashMap.put storeFrontData.STATICPATH (str self.staticPath))
+    (dataHashMap.put storeFrontData.CATEGORYPATH (str self.categoryPath))
+    (dataHashMap.put storeFrontData.INVENTORYCONTROL self.inventoryControl)
+    (setv contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping (self.getContextConfigurationInterface)))
+    (dataHashMap.put storeFrontData.CONFIGURATION (contextConfigurationDomDocumentMapping.toDomDocumentString))
+    (dataHashMap.put storeFrontData.SUBSTORES self.subStores)
+    (dataHashMap.put storeFrontData.TAGLOCATION self.tagLocation)
+    (dataHashMap.put storeFrontData.PACKAGELOCATION self.packageLocation)
+    (dataHashMap.put storeFrontData.FTP self.ftp)
+    (dataHashMap.put storeFrontData.FTPPATH (str self.ftpPath))
+    (dataHashMap.put storeFrontData.FTPUSERNAME self.ftpUserName)
+    (dataHashMap.put storeFrontData.FTPPASSWORD self.ftpPassword)
+    (dataHashMap.put storeFrontData.TESTFTP self.testFtp)
+    (dataHashMap.put storeFrontData.TESTFTPPATH (str self.testFtpPath))
+    (dataHashMap.put storeFrontData.TESTFTPUSERNAME self.testFtpUserName)
+    (dataHashMap.put storeFrontData.TESTFTPPASSWORD self.testFtpPassword)
+    (setv calendar (datetime.datetime.now))
+    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (dataHashMap.put (. (EntryData.getInstance) LASTMODIFIED) time)
+    (return dataHashMap))
+  (defn getKey [self]
+    (return (self.getName)))
+  (defn getContextConfigurationInterface [self]
+    (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
+    (return self.contextConfigurationInterface))
+  (defn setContextConfigurationInterface [self contextConfigurationInterface]
+    (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
+    (setv self.contextConfigurationInterface contextConfigurationInterface)
+    None))
+
+; from java.util.Calendar import Calendar
+; from java.util.HashMap import HashMap
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+; from javax.servlet.http.HttpServletRequest import HttpServletRequest
+; from org.allbinary.business.context.configuration.ContextConfiguration import ContextConfiguration
+; from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
+; from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface
+; from org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory import ContextConfigurationInterfaceFactory
+; from org.allbinary.business.entry.EntryData import EntryData
+; from org.allbinary.business.user.UserData import UserData
+; from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
+; from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
+; from org.allbinary.globals.URLGLOBALS import URLGLOBALS
+; from org.allbinary.logic.StdUtil import StdUtil
+; from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.io.file.AbFile import AbFile
+; from org.allbinary.logic.io.file.FileUtil import FileUtil
+; from org.allbinary.logic.io.file.directory.Directory import Directory
+; from org.allbinary.logic.io.path.AbPath import AbPath
+; from org.allbinary.logic.io.path.AbPathData import AbPathData
+; from org.allbinary.logic.io.path.AbPathUtil import AbPathUtil
+; from org.allbinary.logic.string.SpecialCharacterUtil import SpecialCharacterUtil
+; from org.allbinary.logic.string.StringMaker import StringMaker
+; from org.allbinary.logic.string.StringUtil import StringUtil
+; from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+; from org.allbinary.logic.string.regex.replace.Replace import Replace
+; from org.allbinary.logic.string.tokens.Tokenizer import Tokenizer
+; from org.allbinary.string.CommonSeps import CommonSeps
+; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+; from org.apache.commons.lang3.StringEscapeUtils import StringEscapeUtils
+; from org.w3c.dom.Document import Document
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+(defn _StoreFront_RESOURCES []
+  (import org.allbinary.logic.io.path.AbPathData [AbPathData])
+  (return (+ " Resources" (str (. (AbPathData.getInstance) SEPARATOR)))))
+
+(lazy_static StoreFront "RESOURCES" _StoreFront_RESOURCES)
+

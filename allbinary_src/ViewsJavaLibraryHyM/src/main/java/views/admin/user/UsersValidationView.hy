@@ -1,0 +1,88 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package views.admin.user
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_bases])
+(import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
+(import views.admin.user.UsersView [UsersView])
+(defclass [java_inherited_overloads] UsersValidationView [#* (java_bases UsersView ValidationComponentInterface)]
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "logUtil" None))
+    None)
+  (defn _init_fields [self]
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.logUtil (LogUtil.getInstance))
+    None)
+  (defn __init__ [self transformInfoInterface]
+    (__class__._java_defaults self)
+    (import org.allbinary.business.user.role.UserRole [UserRole])
+    (import org.allbinary.business.user.role.UserRoleB [UserRoleB])
+    (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
+    (import org.allbinary.data.tables.user.UserEntityFactory [UserEntityFactory])
+    (import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface [TransformInfoHttpInterface])
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (. (super) (__init__ transformInfoInterface))
+    (__class__._init_fields self)
+    (setv httpTransformInfoInterface (self.getTransformInfoInterface))
+    (setv role (. (httpTransformInfoInterface.getPropertiesHashMap) (get (str UserRoleData.NAME))))
+    (setv userRole (UserRoleB.getRole role))
+    (setv self.userVector (. (UserEntityFactory.getInstance) (getUsersWithRole userRole)))
+    None)
+  (defn isValid [self]
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (if (> (self.userVector.size) 0)
+        (return True)
+        (return False))
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
+          (self.logUtil.put "Failed to validate" self self.commonStrings.IS_VALID e))
+        (return False)))
+    None)
+  (defn validationInfo [self]
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
+    (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
+    (try
+      (return "No Users")
+      (except [e Exception]
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
+          (self.logUtil.put "Failed to generate validation error info" self "validationInfo()" e))
+        (return "Error Getting Validation Info")))
+    None)
+  (defn toValidationInfoDoc [self]
+    (import org.w3c.dom.Document [Document])
+    (return None))
+  (defn toValidationInfoNode [self document]
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (return None))
+  (defn getTransformInfoInterface [self]
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
+    (return (java_super_call (super) "getTransformInfoInterface"))))
+
+; from org.allbinary.business.user.role.UserRole import UserRole
+; from org.allbinary.business.user.role.UserRoleB import UserRoleB
+; from org.allbinary.business.user.role.UserRoleData import UserRoleData
+; from org.allbinary.data.tables.user.UserEntityFactory import UserEntityFactory
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
+; from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+

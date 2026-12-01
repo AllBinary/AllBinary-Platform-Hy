@@ -1,0 +1,77 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.game.input
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.logic.util.event.handler.BasicEventHandler [BasicEventHandler])
+(defclass [java_inherited_overloads] CompleteMotionGestureInputEventHandler [BasicEventHandler]
+  (setv #^ CompleteMotionGestureInputEventHandler SINGLETON None)
+  (defn _java_defaults [self]
+    (. (vars self) (setdefault "list_" None))
+    None)
+  (defn _init_fields [self]
+    (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (setv self.list_ (BasicArrayListD))
+    None)
+  (defn [staticmethod] getInstance []
+    (return CompleteMotionGestureInputEventHandler.SINGLETON))
+  (defn __init__ [self]
+    (__class__._java_defaults self)
+    (. (super) (__init__))
+    (__class__._init_fields self)
+    None)
+  (defn addListener [self completeMotionGestureInputEventListener]
+    (when (not (self.list_.contains completeMotionGestureInputEventListener))
+      (self.list_.add completeMotionGestureInputEventListener))
+    None)
+  (defn removeAllListeners [self]
+    (self.list_.clear)
+    (java_super_call (super) "removeAllListeners")
+    None)
+  (defn removeListener [self eventListenerInterface]
+    (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
+    (self.list_.remove eventListenerInterface)
+    (java_super_call (super) "removeListener" eventListenerInterface)
+    None)
+  (defn fireEvent [self eventObject]
+    (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
+    (import org.allbinary.logic.util.event.EventStrings [EventStrings])
+    (setv index (self.list_.size))
+    (while (>= (setx index (- index 1)) 0)
+      (try
+        (setv completeMotionGestureInputEventListener (get self.list_.objectArray index))
+        (completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent eventObject)
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self (. (EventStrings.getInstance) FIRE_EVENT) e))))
+    (java_super_call (super) "fireEvent" eventObject)
+    None)
+  (defn process [self eventObject eventListenerInterface]
+    (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
+    (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
+    (setv completeMotionGestureInputEventListenerInterface eventListenerInterface)
+    (completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent eventObject)
+    None))
+
+; from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+; from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+; from org.allbinary.logic.util.event.EventStrings import EventStrings
+; from org.allbinary.util.BasicArrayList import BasicArrayList
+; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+(defn _CompleteMotionGestureInputEventHandler_SINGLETON []
+  (return (CompleteMotionGestureInputEventHandler)))
+
+(lazy_static CompleteMotionGestureInputEventHandler "SINGLETON" _CompleteMotionGestureInputEventHandler_SINGLETON)
+

@@ -1,0 +1,31 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.input.motion.button
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(import org.allbinary.input.motion.button.TouchButtonResource [TouchButtonResource])
+(defclass [java_inherited_overloads] TouchButtonBlankResource [TouchButtonResource]
+  (setv #^ TouchButtonResource instance None)
+  (defn [staticmethod] getInstance []
+    (return TouchButtonBlankResource.instance))
+  (defn __init__ [self]
+    (. (super) (__init__ "/touch_button_64_by_64.png" "/touch_button_hint_64_by_64.png"))
+    None))
+
+(defn _TouchButtonBlankResource_instance []
+  (return (TouchButtonBlankResource)))
+
+(lazy_static TouchButtonBlankResource "instance" _TouchButtonBlankResource_instance)
+

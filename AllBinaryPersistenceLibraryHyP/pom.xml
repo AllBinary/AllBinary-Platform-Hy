@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPHy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPHy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibraryHyM</module>
+        <module>../allbinary_src/PermutationsJavaLibraryHyM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibraryHyM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibraryHyM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibraryHyM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibraryHyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibraryHyM</module>-->
+        <module>../j2me/PCResourceLibraryHyM</module>
+        <module>../j2me/ProgressJ2MEJavaLibraryHyM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryHyM</module>
+        <module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryHyM</module>
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryHyM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibraryHyM</module>
+        -->
+    </modules>
+
+</project>
+

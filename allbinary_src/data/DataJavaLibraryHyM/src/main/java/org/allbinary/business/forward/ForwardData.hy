@@ -1,0 +1,34 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.forward
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass ForwardData []
+  (setv #^ ForwardData instance None)
+  (defn _init_fields [self]
+    (setv self.PAGE "FORWARD_PAGE")
+    (setv self.NAME "FORWARD_NAME")
+    (setv self.VALUE "FORWARD_VALUE")
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return ForwardData.instance)))
+
+(defn _ForwardData_instance []
+  (return (ForwardData)))
+
+(lazy_static ForwardData "instance" _ForwardData_instance)
+

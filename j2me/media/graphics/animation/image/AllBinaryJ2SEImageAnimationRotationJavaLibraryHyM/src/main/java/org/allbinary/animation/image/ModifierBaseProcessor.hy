@@ -1,0 +1,38 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2022 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.animation.image
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass ModifierBaseProcessor []
+  (setv #^ ModifierBaseProcessor instance None)
+  (defn [staticmethod] getInstance []
+    (return ModifierBaseProcessor.instance))
+  (defn updateColor [self imageModifierUtil originalImage imageToShow index basicColor]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.graphics.color.BasicColor [BasicColor])
+    (import org.allbinary.media.image.ImageModifierUtil [ImageModifierUtil])
+    None)
+  (defn updateAlpha [self imageModifierUtil originalImage imageToShow index alpha]
+    (import javax.microedition.lcdui.Image [Image])
+    (import org.allbinary.media.image.ImageModifierUtil [ImageModifierUtil])
+    None))
+
+; from javax.microedition.lcdui.Image import Image
+; from org.allbinary.graphics.color.BasicColor import BasicColor
+; from org.allbinary.media.image.ImageModifierUtil import ImageModifierUtil
+(defn _ModifierBaseProcessor_instance []
+  (return (ModifierBaseProcessor)))
+
+(lazy_static ModifierBaseProcessor "instance" _ModifierBaseProcessor_instance)
+

@@ -1,0 +1,46 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package admin.taghelpers
+(import __future__ [annotations])
+(import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
+(defclass AuthenticationHelperFactory [TagHelperFactoryInterface]
+  (setv #^ str CLASSNAME "admin.taghelpers.AuthenticationHelper")
+  (setv #^ str FACTORYNAME "AuthenticationHelperFactory")
+  (defn __init__ [self]
+    None)
+  (defn getInstance_j2_1 [self hashMap pageContext]
+    (import admin.taghelpers.HelperFactory [HelperFactory])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])
+    (return (HelperFactory.getInstance AuthenticationHelperFactory.FACTORYNAME AuthenticationHelperFactory.CLASSNAME hashMap pageContext)))
+  (defn getInstance_j2_2 [self hashMap httpServletRequest]
+    (import admin.taghelpers.HelperFactory [HelperFactory])
+    (import java.util.HashMap [HashMap])
+    (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])
+    (return (HelperFactory.getInstance AuthenticationHelperFactory.FACTORYNAME AuthenticationHelperFactory.CLASSNAME hashMap httpServletRequest)))
+  (defn getInstance [self #* args]
+    (when (and (= (len args) 2) True (not (isinstance (get args 0) #(str list int float))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
+      (return ((. (get __class__.__dict__ "getInstance_j2_1") (__get__ self __class__)) #* args)))
+    (when (= (len args) 2)
+      (return ((. (get __class__.__dict__ "getInstance_j2_2") (__get__ self __class__)) #* args)))
+    (setv implementation (__class__.__dict__.get (+ "getInstance_j" (str (len args)))))
+    (when (is-not implementation None)
+      (return ((implementation.__get__ self __class__) #* args)))
+    (return (. (super) (getInstance #* args)))))
+
+; from java.util.HashMap import HashMap
+; from javax.servlet.jsp.PageContext import PageContext
+; from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
+; from javax.servlet.http.HttpServletRequest import HttpServletRequest
+

@@ -1,0 +1,34 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.time
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass TimeData []
+  (setv #^ TimeData instance None)
+  (defn _init_fields [self]
+    (setv self.NAME "TIME_NAME")
+    (setv self.START "TIME_START")
+    (setv self.END "TIME_END")
+    None)
+  (defn [staticmethod] getInstance []
+    (return TimeData.instance))
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None))
+
+(defn _TimeData_instance []
+  (return (TimeData)))
+
+(lazy_static TimeData "instance" _TimeData_instance)
+

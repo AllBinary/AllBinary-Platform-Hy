@@ -1,0 +1,34 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.audio.music
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass MusicStrings []
+  (setv #^ MusicStrings instance None)
+  (defn _init_fields [self]
+    (setv self.SONG_EXTRA "SONG")
+    (setv self.LEFT_VOLUME "LEFT_VOLUME")
+    (setv self.RIGHT_VOLUME "RIGHT_VOLUME")
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return MusicStrings.instance)))
+
+(defn _MusicStrings_instance []
+  (return (MusicStrings)))
+
+(lazy_static MusicStrings "instance" _MusicStrings_instance)
+

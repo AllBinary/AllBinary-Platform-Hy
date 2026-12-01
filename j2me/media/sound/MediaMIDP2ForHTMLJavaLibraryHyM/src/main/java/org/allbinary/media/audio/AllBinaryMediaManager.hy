@@ -1,0 +1,83 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.media.audio
+(import __future__ [annotations])
+(import threading)
+;MediaMIDP2ForHTMLJavaLibrary
+(defclass AllBinaryMediaManager []
+  (setv #^ str THIS "AllBinaryMediaManagerHTML5")
+  (setv _lock (threading.RLock))
+  (defn __init__ [self]
+    None)
+  (defn [staticmethod] isMuted []
+    (return False))
+  (defn [staticmethod] setMuted [aMuted]
+    None)
+  (defn [staticmethod] update []
+    (return True))
+  (defn [staticmethod] init [soundsFactoryInterface]
+    (import org.allbinary.media.audio.Sounds [Sounds])
+    (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
+    (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv logUtil (LogUtil.getInstance))
+    (setv commonString (CommonStrings.getInstance))
+    (logUtil.putF commonString.START AllBinaryMediaManager.THIS commonString.INIT)
+    (. (ProgressCanvasFactory.getInstance) (addNormalPortion 50 "Media Manager"))
+    (. (Sounds soundsFactoryInterface) (init))
+    None)
+  (defn [staticmethod] shutdown [soundsFactoryInterface]
+    (import org.allbinary.media.audio.Sounds [Sounds])
+    (import org.allbinary.media.audio.Sounds [Sounds])
+    (import org.allbinary.TsUtil [TsUtil])
+    (. (Sounds soundsFactoryInterface) (stopAll))
+    (. (Sounds soundsFactoryInterface) (closeAll))
+    (. (TsUtil.getInstance) (gc))
+    None)
+  (defn [staticmethod] createPlayer [resource]
+    (import org.allbinary.media.audio.NoPlayer [NoPlayer])
+    (import javax.microedition.media.Manager [Manager])
+    (import javax.microedition.media.Player [Player])
+    (import org.allbinary.TsUtil [TsUtil])
+    (import org.allbinary.game.configuration.feature.Features [Features])
+    (import org.allbinary.game.configuration.feature.GameFeatureFactory [GameFeatureFactory])
+    (if (. (Features.getInstance) (isFeature (. (GameFeatureFactory.getInstance) SOUND)))
+      (if (= (. (TsUtil.getInstance) (compareTo resource Manager.TONE_DEVICE_LOCATOR)) 0)
+        (return (Manager.createPlayer resource))
+        (return (Manager.createPlayer (cut resource 0 (- (len resource) 4) None))))
+      (return NoPlayer.NO_PLAYER))
+    None)
+  (defn [staticmethod] playTone [frequency time volume]
+    (with [AllBinaryMediaManager._lock]
+      (return (AllBinaryMediaManager._playTone_unlocked frequency time volume)))
+    None)
+  (defn [staticmethod] _playTone_unlocked [frequency time volume]
+    (import javax.microedition.media.Manager [Manager])
+    (import javax.microedition.media.MediaException [MediaException])
+    (import org.allbinary.game.configuration.feature.Features [Features])
+    (import org.allbinary.game.configuration.feature.GameFeatureFactory [GameFeatureFactory])
+    (when (. (Features.getInstance) (isFeature (. (GameFeatureFactory.getInstance) SOUND)))
+      (Manager.playTone frequency time volume))
+    None))
+
+; from javax.microedition.media.Manager import Manager
+; from javax.microedition.media.MediaException import MediaException
+; from javax.microedition.media.Player import Player
+; from org.allbinary.TsUtil import TsUtil
+; from org.allbinary.game.configuration.feature.Features import Features
+; from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
+; from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
+; from org.allbinary.logic.communication.log.LogUtil import LogUtil
+; from org.allbinary.string.CommonStrings import CommonStrings
+

@@ -1,0 +1,41 @@
+;
+; AllBinary Open License Version 1
+; Copyright (c) 2011 AllBinary
+; 
+; By agreeing to this license you and any business entity you represent are
+; legally bound to the AllBinary Open License Version 1 legal agreement.
+; 
+; You may obtain the AllBinary Open License Version 1 legal agreement from
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; 
+; Created By: Travis Berthelot
+;  
+; Generated Code Do Not Modify
+; package org.allbinary.business.category
+(import __future__ [annotations])
+(import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
+(defclass CategoriesView [DomNodeInterface]
+  (defn _init_fields [self]
+    (when (not-in "categoryInterface" (vars self))
+      (setv self.categoryInterface None))
+    None)
+  (defn __init__ [self categoryInterface]
+    (__class__._init_fields self)
+    (setv self.categoryInterface categoryInterface)
+    None)
+  (defn toXmlNode [self document]
+    (import org.allbinary.business.category.CategoryView [CategoryView])
+    (import org.w3c.dom.Document [Document])
+    (import org.w3c.dom.Node [Node])
+    (setv node (. (CategoryView self.categoryInterface) (toXmlNode document)))
+    (setv childArray (. (self.categoryInterface.getChildNodes) (toArray)))
+    (setv size (len childArray))
+    (for [i (range 0 size)]
+      (setv childCategoryInterface (get childArray i))
+      (setv childCategoryNode (. (CategoriesView childCategoryInterface) (toXmlNode document)))
+      (node.appendChild childCategoryNode))
+    (return node)))
+
+; from org.w3c.dom.Document import Document
+; from org.w3c.dom.Node import Node
+

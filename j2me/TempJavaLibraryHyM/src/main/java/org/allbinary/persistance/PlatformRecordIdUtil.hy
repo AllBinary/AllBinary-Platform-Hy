@@ -1,0 +1,40 @@
+; 
+; AllBinary Open License Version 1 
+; Copyright (c) 2022 AllBinary 
+;  
+; By agreeing to this license you and any business entity you represent are 
+; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;  
+; You may obtain the AllBinary Open License Version 1 legal agreement from 
+; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;  
+; Created By: Travis Berthelot 
+;   
+; Generated Code Do Not Modify
+; package org.allbinary.persistance
+(import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [lazy_static])
+(defclass PlatformRecordIdUtil []
+  (setv #^ PlatformRecordIdUtil instance None)
+  (defn _init_fields [self]
+    (setv self.PLATFORM_SHORT_NAME "AVN")
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
+  (defn [staticmethod] getInstance []
+    (return PlatformRecordIdUtil.instance))
+  (defn getRecordId [self abeClientInformation baseRecordId]
+    (import org.allbinary.string.CommonSeps [CommonSeps])
+    (import org.allbinary.logic.string.StringMaker [StringMaker])
+    (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
+    (return (str (. (StringMaker) (append (abeClientInformation.toShortString)) (append (. (CommonSeps.getInstance) UNDERSCORE)) (append self.PLATFORM_SHORT_NAME) (append baseRecordId))))))
+
+; from org.allbinary.string.CommonSeps import CommonSeps
+; from org.allbinary.logic.string.StringMaker import StringMaker
+; from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
+(defn _PlatformRecordIdUtil_instance []
+  (return (PlatformRecordIdUtil)))
+
+(lazy_static PlatformRecordIdUtil "instance" _PlatformRecordIdUtil_instance)
+
