@@ -48,7 +48,7 @@
       (setv stringBuffer (StringMaker))
       (stringBuffer.append self.TRYING)
       (stringBuffer.appendint (int (self.getServer)))
-      (stringBuffer.append SEP)
+      (stringBuffer.append self.SEP)
       (stringBuffer.append server)
       (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START_LABEL)) (str stringBuffer)) self self.commonStrings.GET)
       (setv param (BasicArrayListD))

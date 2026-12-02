@@ -43,4 +43,20 @@
   (return (_JavaListenerN65746 (. (OpenGLCapabilities.getInstance) VERSION_2_0) [(Shader) (Shader)] (CompositeShaderUpdater.getInstance) (ShaderInitializer.getInstance) (ModelViewProjection.getInstance) (NullOpenGLProcessorFactory.getInstance) (NullOpenGLProcessorFactory.getInstance) (NullOpenGLProcessorFactory.getInstance))))
 
 (lazy_static NullShaderComposite "instance" _NullShaderComposite_instance)
+; Cython: the anonymous class of a static field initializer
+(defn _JavaListenerN65746 [#* args]
+  (import org.allbinary.graphics.opengles.shader.Shader [Shader])
+  (import org.allbinary.graphics.opengles.shader.Shader [Shader])
+  (import org.allbinary.graphics.opengles.shader.CompositeShaderUpdater [CompositeShaderUpdater])
+  (import org.allbinary.graphics.opengles.shader.ShaderInitializer [ShaderInitializer])
+  (import org.allbinary.graphics.opengles.shader.ModelViewProjection [ModelViewProjection])
+  (import javax.microedition.khronos.opengles.GL10 [GL10])
+  (import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory [NullOpenGLProcessorFactory])
+  (import org.allbinary.graphics.opengles.OpenGLCapabilities [OpenGLCapabilities])
+  (defclass _JavaListenerN65746 [NullShaderComposite]
+    (defn init [self gl]
+      (import javax.microedition.khronos.opengles.GL10 [GL10])
+      None))
+  (return (_JavaListenerN65746 #* args)))
+
 

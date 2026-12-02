@@ -52,7 +52,7 @@
       (setv stringBuffer (StringMaker))
       (stringBuffer.append self.TRYING)
       (stringBuffer.appendint (int (self.getServer)))
-      (stringBuffer.append SEP)
+      (stringBuffer.append self.SEP)
       (stringBuffer.append serverUrl)
       (self.logUtil.putF (str stringBuffer) self self.commonStrings.GET)
       (setv xmlRpcClient (XmlRpcClient serverUrl))
