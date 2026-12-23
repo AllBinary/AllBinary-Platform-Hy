@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/PaulTagliamonte_Hy.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/PaulTagliamonte_Hy.png" width="400" alt="Paul Tagliamonte — Hy"></a>
+<!-- /polyglot-cards -->
