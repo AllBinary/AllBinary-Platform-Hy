@@ -14,6 +14,7 @@
 ; package bundle.input.automation
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.osgi.framework.BundleActivator [BundleActivator])
@@ -33,7 +34,7 @@
   (defn [staticmethod] getBundleContext []
     (import org.osgi.framework.BundleContext [BundleContext])
     (return InputAutomationBundleActivator.bundleContext))
-  (defn start [self bundleContext]
+  (defn start [self #^ BundleContext bundleContext]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import org.allbinary.input.automation.InputAutomationJFrame [InputAutomationJFrame])
     (import org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable [InputAutomationNewBundleRunnable])
@@ -61,7 +62,7 @@
     (. (InputAutomationRobotServiceConsumer (self.getBundleContext)) (process))
     (. (InputAutomationModuleServiceConsumer (self.getBundleContext)) (process))
     None)
-  (defn stop [self context]
+  (defn stop [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import org.allbinary.input.automation.InputAutomationJFrame [InputAutomationJFrame])
     (self.logUtil.putF self.commonStrings.START self "stop")

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
 (defclass [java_inherited_overloads] SelectedRTSLayersPlayerGameInput [PlayerGameInput]
   (defn _java_defaults [self]
@@ -53,7 +55,7 @@
     (when (not-in "downgradeGameNotificationEvent" (vars self))
       (setv self.downgradeGameNotificationEvent None))
     None)
-  (defn __init__ [self towerInfoPaintable rtsPlayerLayerInterface list_ playerInputId selectRTSLayerVisitorFactoryInterface]
+  (defn __init__ [self #^ RTSLayerInfoPaintable towerInfoPaintable #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ BasicArrayList list_ #^ int playerInputId #^ SelectRTSLayerVisitorFactoryInterface selectRTSLayerVisitorFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.RTSGameStrings [RTSGameStrings])
     (import org.allbinary.game.layer.RTSLayerInfoPaintable [RTSLayerInfoPaintable])
@@ -76,7 +78,7 @@
     (setv self.noMoneyGameNotificationEvent (GameNotificationEvent self (. (RTSGameStrings.getInstance) NO_MONEY) (smallIntegerSingletonFactory.getAt 2) basicColorFactory.PINK (. (BooleanFactory.getInstance) FALSE)))
     (setv self.downgradeGameNotificationEvent (GameNotificationEvent self (. (RTSGameStrings.getInstance) DOWNGRADE) (smallIntegerSingletonFactory.getAt 2) basicColorFactory.PINK (. (BooleanFactory.getInstance) FALSE)))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface [GeographicMapCompositeInterface])
@@ -86,7 +88,7 @@
     (self.noMoneyGameNotificationEvent.setBasicColorP (geographicMapInterface.getForegroundBasicColor))
     (self.downgradeGameNotificationEvent.setBasicColorP (geographicMapInterface.getForegroundBasicColor))
     None)
-  (defn isSelected [self rtsLayer]
+  (defn isSelected [self #^ RTSLayer rtsLayer]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (if (self.selectedRTSLayersList.contains rtsLayer)
       (return True)
@@ -99,7 +101,7 @@
     (import org.allbinary.game.layer.hud.event.GameNotificationEventHandler [GameNotificationEventHandler])
     (import org.allbinary.media.audio.ErrorSound [ErrorSound])
     (setv anyChanged False)
-    (for [index (range (- (self.selectedRTSLayersList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.selectedRTSLayersList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv rtsLayer (self.selectedRTSLayersList.get index))
       (when (java_predicate rtsLayer "isUpgradeable")
         (setv capital (self.rtsPlayerLayerInterface.getCapital))
@@ -127,7 +129,7 @@
     (import org.allbinary.game.layer.hud.event.GameNotificationEventHandler [GameNotificationEventHandler])
     (setv anyChanged False)
     (setv index (self.selectedRTSLayersList.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv rtsLayer (self.selectedRTSLayersList.get index))
       (when (java_predicate rtsLayer "isDowngradeable")
         (setv anyChanged True)
@@ -147,17 +149,17 @@
     (import org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor [SelectedRTSLayersPlayerDowngradeGameInputProcessor])
     (import org.allbinary.game.input.GameInputProcessorUtil [GameInputProcessorUtil])
     (import javax.microedition.lcdui.Canvas [Canvas])
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM1) (SelectedRTSLayersPlayerUpgradeGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM3) (SelectedRTSLayersPlayerDowngradeGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM1 (SelectedRTSLayersPlayerUpgradeGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM3 (SelectedRTSLayersPlayerDowngradeGameInputProcessor self))
     (GameInputProcessorUtil.init self.inputProcessorArray)
     None)
-  (defn processInputKey [self key]
+  (defn processInputKey [self #^ int key]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (when (is-not self.selectedRTSLayersList None)
       (. (get self.inputProcessorArray key) (processEvent (AllBinaryGameLayerManager.getNullInstance) GameKeyEvent.NONE)))
     None)
-  (defn processInput [self layerManager]
+  (defn processInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (try
@@ -176,12 +178,12 @@
   (defn getSelectedBasicArrayList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.selectedRTSLayersList))
-  (defn addSelectedRTSLayer [self selectedLayer]
+  (defn addSelectedRTSLayer [self #^ RTSLayer selectedLayer]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv self.paintSelectedRTSLayersList (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
-    (if (= selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance))
+    (if (is selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance))
       (do
         (self.deselectAll)
         (self.selectedRTSLayersList.clear))
@@ -189,7 +191,7 @@
         (self.selectedRTSLayersList.add selectedLayer)))
     (setv self.paintSelectedRTSLayersList self.selectedRTSLayersList)
     None)
-  (defn setSelectedRTSLayer [self selectedLayer]
+  (defn setSelectedRTSLayer [self #^ CollidableDestroyableDamageableLayer selectedLayer]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -208,14 +210,14 @@
       (setv self.preSelectedRTSLayersList self.selectedRTSLayersList)
       (setv self.selectedRTSLayersList tempList)
       (self.logUtil.putF (str (. (StringMaker) (append "Preselected: ") (append (str self.preSelectedRTSLayersList)))) self "setSelectedRTSLayer"))
-    (when (!= selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance))
       (self.selectedRTSLayersList.add selectedLayer))
     (setv self.paintSelectedRTSLayersList self.selectedRTSLayersList)
     None)
   (defn getLastSelectedRtsLayer [self]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (if (java_predicate self "isAnyRTSLayerSelected")
-      (return (self.selectedRTSLayersList.get (- (self.selectedRTSLayersList.size) 1)))
+      (return (self.selectedRTSLayersList.get (if (and (<= (setx _jw (- (self.selectedRTSLayersList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (return (CollidableDestroyableDamageableLayer.getNullInstance)))
     None)
   (defn selectAllPreselected [self]
@@ -225,7 +227,7 @@
     (stringBuffer.append "Select all Preselected: ")
     (stringBuffer.append (str self.preSelectedRTSLayersList))
     (self.logUtil.putF (str stringBuffer) self "selectAllPreselected")
-    (for [index (range (- (self.preSelectedRTSLayersList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.preSelectedRTSLayersList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv rtsLayer (self.preSelectedRTSLayersList.get index))
       (rtsLayer.select))
     None)
@@ -236,14 +238,14 @@
     (stringBuffer.append "Deselect all Preselected: ")
     (stringBuffer.append (str self.preSelectedRTSLayersList))
     (self.logUtil.putF (str stringBuffer) self "deselectAllPreselected")
-    (for [index (range (- (self.preSelectedRTSLayersList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.preSelectedRTSLayersList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv rtsLayer (self.preSelectedRTSLayersList.get index))
       (rtsLayer.deselect))
     (self.preSelectedRTSLayersList.clear)
     None)
   (defn deselectAll [self]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
-    (for [index (range (- (self.selectedRTSLayersList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.selectedRTSLayersList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv rtsLayer (self.selectedRTSLayersList.get index))
       (rtsLayer.deselect))
     None)

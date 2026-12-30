@@ -13,8 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.displayable
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import javax.microedition.lcdui.Canvas [Canvas])
@@ -23,6 +25,7 @@
 (defclass [java_inherited_overloads] MyCanvas [#* (java_bases Canvas DisplayableInterface MyCommandInterface)]
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "commonStrings" None))
     (. (vars self) (setdefault "canvasStrings" None))
@@ -41,6 +44,8 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.canvasStrings (CanvasStrings.getInstance))
@@ -57,7 +62,7 @@
       (setv self.paused False))
     (setv self.touchME (TouchJ2ME))
     None)
-  (defn __init__ [self name childNameList]
+  (defn __init__ [self #^ str name #^ BasicArrayList childNameList]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.StdUtil [StdUtil])
@@ -73,11 +78,11 @@
     (return (java_super_call (super) "getWidth")))
   (defn getHeight [self]
     (return (java_super_call (super) "getHeight")))
-  (defn setFullScreenMode [self mode]
+  (defn setFullScreenMode [self #^ bool mode]
     (java_super_call (super) "setFullScreenMode" mode)
     (self.displayInfo.update self self.canvasStrings.SET_FULL_SCREEN_MODE)
     None)
-  (defn sizeChanged [self w h]
+  (defn sizeChanged [self #^ int w #^ int h]
     (self.displayInfo.update self self.canvasStrings.SIZE_CHANGED)
     None)
   (setv _declared_sizeChanged sizeChanged)
@@ -88,43 +93,32 @@
   (defn getCommandStack [self]
     (import org.allbinary.util.ABStack [ABStack])
     (return self.commandStack))
-  (defn isCommand [self command]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isCommand_unlocked") (__get__ self __class__)) command)))
-    None)
-  (defn _isCommand_unlocked [self command]
+  (defn isCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
-    (return (self.commandStack.contains command)))
-  (defn addCommand [self command]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addCommand_unlocked") (__get__ self __class__)) command)))
+    (with [(java_monitor self.lockObject)]
+      (return (self.commandStack.contains command)))
     None)
-  (defn _addCommand_unlocked [self command]
+  (defn addCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
-    (when (not (self.commandStack.contains command))
-      (self.commandStack.push command)
-      (java_super_call (super) "addCommand" command))
+    (with [(java_monitor self.lockObject)]
+      (when (not (self.commandStack.contains command))
+        (self.commandStack.push command)
+        (java_super_call (super) "addCommand" command)))
     None)
-  (defn removeCommand [self command]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeCommand_unlocked") (__get__ self __class__)) command)))
-    None)
-  (defn _removeCommand_unlocked [self command]
+  (defn removeCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
-    (self.commandStack.removeElement command)
-    (java_super_call (super) "removeCommand" command)
+    (with [(java_monitor self.lockObject)]
+      (self.commandStack.removeElement command)
+      (java_super_call (super) "removeCommand" command))
     None)
   (defn removeAllCommands [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeAllCommands_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _removeAllCommands_unlocked [self]
     (import javax.microedition.lcdui.Command [Command])
-    (setv size (self.commandStack.size))
-    (for [index (range 0 size)]
-      (java_super_call (super) "removeCommand" (self.commandStack.pop)))
+    (with [(java_monitor self.lockObject)]
+      (setv size (self.commandStack.size))
+      (for [index (range 0 size)]
+        (java_super_call (super) "removeCommand" (self.commandStack.pop))))
     None)
-  (defn setCommandListener [self l]
+  (defn setCommandListener [self #^ CommandListener l]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (java_super_call (super) "setCommandListener" l)
     (setv self.commandListener l)
@@ -133,70 +127,62 @@
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (return self.commandListener))
   (defn isPaused [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isPaused_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.paused))
     None)
-  (defn _isPaused_unlocked [self]
-    (return self.paused))
   (defn removePauseCommand [self]
     (import org.allbinary.graphics.displayable.command.MyCommandsFactory [MyCommandsFactory])
     (self.removeCommand (. (MyCommandsFactory.getInstance) PAUSE_COMMAND))
     None)
   (defn pause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_pause_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _pause_unlocked [self]
     (import org.allbinary.graphics.displayable.command.MyCommandsFactory [MyCommandsFactory])
-    (self.logUtil.putF self.commonStrings.START self self.canvasStrings.PAUSE)
-    (self.removePauseCommand)
-    (self.addCommand (. (MyCommandsFactory.getInstance) RESUME_COMMAND))
-    (self.setPaused True)
+    (with [(java_monitor self.lockObject)]
+      (self.logUtil.putF self.commonStrings.START self self.canvasStrings.PAUSE)
+      (self.removePauseCommand)
+      (self.addCommand (. (MyCommandsFactory.getInstance) RESUME_COMMAND))
+      (self.setPaused True))
     None)
   (defn unPause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_unPause_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _unPause_unlocked [self]
     (import org.allbinary.graphics.displayable.command.MyCommandsFactory [MyCommandsFactory])
-    (self.logUtil.putF self.commonStrings.START self self.canvasStrings.UN_PAUSE)
-    (self.removeCommand (. (MyCommandsFactory.getInstance) RESUME_COMMAND))
-    (self.addCommand (. (MyCommandsFactory.getInstance) PAUSE_COMMAND))
-    (self.setPaused False)
+    (with [(java_monitor self.lockObject)]
+      (self.logUtil.putF self.commonStrings.START self self.canvasStrings.UN_PAUSE)
+      (self.removeCommand (. (MyCommandsFactory.getInstance) RESUME_COMMAND))
+      (self.addCommand (. (MyCommandsFactory.getInstance) PAUSE_COMMAND))
+      (self.setPaused False))
     None)
   (defn process [self]
     (self.displayInfo.process)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn draw [self graphics]
+  (defn draw [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn hasChild [self displayable]
+  (defn hasChild [self #^ MyCanvas displayable]
     (return (self.childNameList.contains displayable.name)))
   (defn destroy [self]
     (self.logUtil.putF "Destroyed MyCanvas" self "destroy")
     None)
-  (defn setPaused [self isPaused]
+  (defn setPaused [self #^ bool isPaused]
     (setv self.paused isPaused)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     None)
-  (defn keyRepeatedByDevice [self keyCode deviceId]
+  (defn keyRepeatedByDevice [self #^ int keyCode #^ int deviceId]
     None)
-  (defn keyReleasedByDevice [self keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ int keyCode #^ int deviceId]
     None)
-  (defn pointerDragged [self x y]
+  (defn pointerDragged [self #^ int x #^ int y]
     (self.touchME.pointerDragged x y)
     None)
-  (defn pointerPressed [self x y]
+  (defn pointerPressed [self #^ int x #^ int y]
     (self.touchME.pointerPressed x y)
     None)
-  (defn pointerReleased [self x y]
+  (defn pointerReleased [self #^ int x #^ int y]
     (self.touchME.pointerReleased x y)
     None)
-  (defn nextSong [self nextSongSound leftVolume rightVolume]
+  (defn nextSong [self #^ Sound nextSongSound #^ int leftVolume #^ int rightVolume]
     (import org.allbinary.media.audio.Sound [Sound])
     None))
 
@@ -212,6 +198,7 @@
 ; from org.allbinary.string.CommonStrings import CommonStrings
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.logic.StdUtil import StdUtil
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.ABStack import ABStack
 (import org.allbinary.graphics.displayable.CanvasStrings [CanvasStrings])
 (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])

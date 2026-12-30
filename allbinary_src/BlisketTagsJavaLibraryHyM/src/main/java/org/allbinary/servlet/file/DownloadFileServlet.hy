@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 ; from javax.servlet.http.HttpServlet import HttpServlet
 (defclass [java_inherited_overloads] DownloadFileServlet [HttpServlet]
   (defn _java_defaults [self]
@@ -36,7 +39,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn processRequest [self request response]
+  (defn processRequest [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (import java.io.InputStream [InputStream])
     (import java.util.HashMap [HashMap])
     (import admin.taghelpers.AuthenticationHelper [AuthenticationHelper])
@@ -63,9 +66,9 @@
       (setv beginIndex (requestPath.find self.DOWNLOAD))
       (setv filePath (. (StringUtil.getInstance) EMPTY_STRING))
       (if (>= beginIndex 0)
-        (setv filePath (cut requestPath (+ beginIndex (len self.DOWNLOAD)) None None))
+        (setv filePath (java_substring requestPath (if (and (<= (setx _jw (+ beginIndex (len self.DOWNLOAD))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (response.sendError HttpServletResponse.SC_NOT_FOUND))
-      (setv file (AbFile.createAbFile (+ (str (URLGLOBALS.getWebappPath)) filePath)))
+      (setv file (AbFile.createAbFile (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not filePath None) filePath "null"))))
       (when (not (file.exists))
         (response.sendError HttpServletResponse.SC_NOT_FOUND)
         (return))
@@ -99,10 +102,10 @@
         (when (not (. (StreamUtil.getInstance) (close inputStream)))
           None)))
     None)
-  (defn doGet [self request response]
+  (defn doGet [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (self.processRequest request response)
     None)
-  (defn doPost [self request response]
+  (defn doPost [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (self.processRequest request response)
     None)
   (defn getServletInfo [self]

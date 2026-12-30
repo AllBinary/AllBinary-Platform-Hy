@@ -13,10 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.media.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass InputImageIOInterfaceFactory []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getInstance [imageType]
+  (defn [staticmethod] getInstance [#^ InputImageType imageType]
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
@@ -25,14 +27,14 @@
     (import org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput [MotionRectanglesImageInputOutput])
     (import org.allbinary.media.image.io.ImageIOInterface [ImageIOInterface])
     (cond
-      (= imageType InputImageType.CAPTURE)
+      (is imageType InputImageType.CAPTURE)
         (return (CapturedImageInputOutput))
-      (= imageType InputImageType.COMPARISON)
+      (is imageType InputImageType.COMPARISON)
         (return (ComparisonImageInputOutput))
-      (= imageType InputImageType.MOTION)
+      (is imageType InputImageType.MOTION)
         (return (MotionRectanglesImageInputOutput))
       True
-        (raise (Exception (+ "No ImageIOInterface for: " (str imageType)))))
+        (raise (Exception (+ "No ImageIOInterface for: " (if (is-not (setx _js (str imageType)) None) _js "null")))))
     None))
 
 ; from org.allbinary.input.media.image.capture.CapturedImageInputOutput import CapturedImageInputOutput

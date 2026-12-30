@@ -14,6 +14,7 @@
 ; package org.allbinary.business.user.commerce.money.payment.gateway
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
 ; Java interface
 (defclass [java_inherited_overloads] PaymentGatewayInterface [TableMappingInterface]
@@ -85,78 +86,78 @@
     (raise (NotImplementedError)))
   (defn getTimeEntered [self]
     (raise (NotImplementedError)))
-  (defn setEnable [self value]
+  (defn setEnable [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPaymentMethod [self value]
+  (defn setPaymentMethod [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setMode [self value]
+  (defn setMode [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestProtocol [self value]
+  (defn setTestProtocol [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestServer [self value]
+  (defn setTestServer [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestPort [self value]
+  (defn setTestPort [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestPath [self value]
+  (defn setTestPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setServerProtocol [self value]
+  (defn setServerProtocol [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setServer [self value]
+  (defn setServer [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setServerPort [self value]
+  (defn setServerPort [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setServerPath [self value]
+  (defn setServerPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyProtocol [self value]
+  (defn setProxyProtocol [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyServer [self value]
+  (defn setProxyServer [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyPath [self value]
+  (defn setProxyPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyPort [self value]
+  (defn setProxyPort [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyUserName [self value]
+  (defn setProxyUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyPassword [self value]
+  (defn setProxyPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTimeout [self value]
+  (defn setTimeout [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProxyTimeout [self value]
+  (defn setProxyTimeout [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial1 [self value]
+  (defn setSpecial1 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial2 [self value]
+  (defn setSpecial2 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial3 [self value]
+  (defn setSpecial3 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial4 [self value]
+  (defn setSpecial4 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial5 [self value]
+  (defn setSpecial5 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial6 [self value]
+  (defn setSpecial6 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial7 [self value]
+  (defn setSpecial7 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial8 [self value]
+  (defn setSpecial8 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecial9 [self value]
+  (defn setSpecial9 [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTimeEntered [self value]
+  (defn setTimeEntered [self #^ str value]
     (raise (NotImplementedError)))
-  (defn toHashMap [self isEncrypted]
+  (defn toHashMap [self #^ bool isEncrypted]
     (import java.util.HashMap [HashMap])
     (raise (NotImplementedError)))
-  (defn toVector [self isEncrypted]
+  (defn toVector [self #^ bool isEncrypted]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError))))
 

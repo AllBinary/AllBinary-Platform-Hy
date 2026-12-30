@@ -14,6 +14,8 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.RTSLayer2LogHelper [RTSLayer2LogHelper])
 (defclass [java_inherited_overloads] RTSLayer2SelectedLogHelper [RTSLayer2LogHelper]
@@ -36,43 +38,43 @@
     None)
   (defn [staticmethod] getInstance []
     (return RTSLayer2SelectedLogHelper.instanceC))
-  (defn steeringUp [self pathFindingLayerInterface]
+  (defn steeringUp [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Up"))) self self.TRACK_TO_FIRE_OR_MOVE)
     None)
-  (defn steeringFireOrStop [self pathFindingLayerInterface]
+  (defn steeringFireOrStop [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Fire/All Stop"))) self self.TRACK_TO_FIRE_OR_MOVE)
     None)
-  (defn buildingAbove [self pathFindingLayerInterface]
+  (defn buildingAbove [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " Building Above"))) self self.BUILDING_CHASE)
     None)
-  (defn buildingChaseLeft [self pathFindingLayerInterface angle]
+  (defn buildingChaseLeft [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Going Left: ") (appendint angle))) self self.BUILDING_CHASE)
     None)
-  (defn buildingChaseRight [self pathFindingLayerInterface angle]
+  (defn buildingChaseRight [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Going Right: ") (appendint angle))) self self.BUILDING_CHASE)
     None)
-  (defn buildingDown [self pathFindingLayerInterface]
+  (defn buildingDown [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " Building Below"))) self self.BUILDING_CHASE)
     None)
-  (defn buildingChaseDown [self pathFindingLayerInterface angle]
+  (defn buildingChaseDown [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Going Down: ") (appendint angle))) self self.BUILDING_CHASE)
     None)
-  (defn buildingChaseUp [self pathFindingLayerInterface angle]
+  (defn buildingChaseUp [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " steering - Going Up: ") (appendint angle))) self self.BUILDING_CHASE)
     None)
-  (defn buildingLeft [self pathFindingLayerInterface]
+  (defn buildingLeft [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " Building Left"))) self self.BUILDING_CHASE)
     None)
-  (defn buildingRight [self pathFindingLayerInterface]
+  (defn buildingRight [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (pathFindingLayerInterface.getName)) (append " Building Right"))) self self.BUILDING_CHASE)
     None))

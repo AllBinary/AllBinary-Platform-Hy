@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.visual.transform.data
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument [TransformHttpRequestDocument])
 (defclass [java_inherited_overloads] TransformStoreDocument [TransformHttpRequestDocument]
   (defn _java_defaults [self]
@@ -30,7 +31,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor2 [self pageContext weblisketSession]
+  (defn _constructor2 [self #^ PageContext pageContext #^ WeblisketSession weblisketSession]
     (__class__._java_defaults self)
     (import org.allbinary.business.context.modules.storefront.StoreFrontViewFactory [StoreFrontViewFactory])
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
@@ -42,7 +43,7 @@
     (try
       (setv storeName (weblisketSession.getStoreName))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Using Session StoreName: " storeName) self self.commonStrings.CONSTRUCTOR))
+        (self.logUtil.putF (+ "Using Session StoreName: " (if (is-not storeName None) storeName "null")) self self.commonStrings.CONSTRUCTOR))
       (. (self.getBaseNode) (appendChild (. (StoreFrontViewFactory.getInstance storeName) (toXmlNode (self.getDoc)))))
       (. (self.getBaseNode) (appendChild (. (RequestParams (pageContext.getRequest)) (toXmlNode (self.getDoc)))))
       (except [e Exception]
@@ -50,7 +51,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.CONSTRUCTOR e))
         (raise e)))
     None)
-  (defn _constructor1 [self searchRequest]
+  (defn _constructor1 [self #^ SearchRequest searchRequest]
     (__class__._java_defaults self)
     (import org.allbinary.business.context.modules.storefront.StoreFrontViewFactory [StoreFrontViewFactory])
     (import org.allbinary.logic.control.search.SearchRequest [SearchRequest])

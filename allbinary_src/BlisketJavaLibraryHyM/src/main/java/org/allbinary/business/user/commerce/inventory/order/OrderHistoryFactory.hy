@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.order
-;Retrieves a single order for a user
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+;Retrieves a single order for a user
 (defclass OrderHistoryFactory []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -22,7 +23,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn [staticmethod] getInstance [id]
+  (defn [staticmethod] getInstance [#^ str id]
     (import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity [OrderHistoryEntity])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.ag.ai.ArrayAI [ArrayAI])
 (defclass [java_inherited_overloads] SequenceAI [ArrayAI]
   (setv #^ str SEQUENCE_AI "Sequence AI")
@@ -25,7 +27,7 @@
     (when (not-in "index" (vars self))
       (setv self.index 0))
     None)
-  (defn __init__ [self artificialIntelligenceInterfaceArray ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get list ArtificialIntelligenceInterface) artificialIntelligenceInterfaceArray #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.ai.ArtificialIntelligenceInterface [ArtificialIntelligenceInterface])
     (import org.allbinary.game.input.GameInput [GameInput])
@@ -33,7 +35,7 @@
     (. (super) (__init__ artificialIntelligenceInterfaceArray ownerLayerInterface gameInput))
     (__class__._init_fields self)
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (. (get (self.getArtificialIntelligenceInterface) self.index) (processAI allBinaryLayerManager))
     None)
@@ -41,7 +43,7 @@
     (import org.allbinary.ai.ArtificialIntelligence [ArtificialIntelligence])
     (import org.allbinary.ai.ArtificialIntelligenceInterface [ArtificialIntelligenceInterface])
     (import org.allbinary.ai.ArtificialIntelligenceTransitionInterface [ArtificialIntelligenceTransitionInterface])
-    (+= self.index 1)
+    (setv self.index (if (!= self.index 2147483647) (+ self.index 1) (- 2147483648)))
     (setv artificialIntelligenceInterface (self.getSelectedArtificialIntelligenceInterface))
     (when (= (artificialIntelligenceInterface.getId) ArtificialIntelligence.AI_ID)
       (setv artificialIntelligenceTransitionInterface artificialIntelligenceInterface)
@@ -49,7 +51,7 @@
     None)
   (defn getIndex [self]
     (return self.index))
-  (defn setIndex [self index]
+  (defn setIndex [self #^ int index]
     (setv self.index index)
     None)
   (defn getSelectedArtificialIntelligenceInterface [self]

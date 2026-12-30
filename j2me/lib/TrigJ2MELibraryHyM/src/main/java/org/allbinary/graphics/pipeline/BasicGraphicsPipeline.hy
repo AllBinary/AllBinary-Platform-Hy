@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.pipeline
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass BasicGraphicsPipeline []
   (defn _init_fields [self]
     (import org.allbinary.math.NoDecimalTrigTable [NoDecimalTrigTable])
@@ -21,18 +22,18 @@
       (setv self.pointBasicArrayList None))
     (setv self.noDecimalTrigTable (NoDecimalTrigTable.getInstance))
     None)
-  (defn __init__ [self points]
+  (defn __init__ [self #^ BasicArrayList points]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
     (setv self.pointBasicArrayList points)
     None)
-  (defn setInitMatrix [self points]
+  (defn setInitMatrix [self #^ BasicArrayList points]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.pointBasicArrayList points)
     None)
   (defn createMatrix [self]
     None)
-  (defn translate [self x y]
+  (defn translate [self #^ int x #^ int y]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -48,11 +49,11 @@
         (newBasicArrayList.add secondPoint)))
     (setv self.pointBasicArrayList newBasicArrayList)
     None)
-  (defn rotateToAngle [self angle]
+  (defn rotateToAngle [self #^ Angle angle]
     (import org.allbinary.math.Angle [Angle])
     (self.rotate (int (angle.getValue)))
     None)
-  (defn rotate [self angle]
+  (defn rotate [self #^ int angle]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -76,12 +77,12 @@
           (setv y (* (secondPoint.getY) sin))
           (setv secondX (- (* (secondPoint.getX) cos) y))
           (setv secondY (+ (* (secondPoint.getX) sin) (* (secondPoint.getY) cos)))
-          (setv point (pointFactory.createXY (int (/ secondX 10000)) (int (/ secondY 10000))))
+          (setv point (pointFactory.createXY (java_idiv (if (and (<= (setx _jw secondX) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 10000) (java_idiv (if (and (<= (setx _jw secondY) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 10000)))
           (newBasicArrayList.add point))
         (newBasicArrayList.add secondPoint)))
     (setv self.pointBasicArrayList newBasicArrayList)
     None)
-  (defn mirror [self width]
+  (defn mirror [self #^ int width]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])

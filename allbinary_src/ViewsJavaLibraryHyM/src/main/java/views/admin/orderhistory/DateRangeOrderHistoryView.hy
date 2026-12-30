@@ -15,7 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
@@ -96,7 +99,7 @@
     (setv self.ON "on")
     (setv self.MAXLEN 15)
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -137,7 +140,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "view()" e))
         (raise e)))
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
@@ -160,7 +163,7 @@
         (stringBuffer.append ") and status")
         (self.logUtil.putF (str stringBuffer) self "view"))
       (setv node (document.createElement OrderData.ORDERS))
-      (when (and (is-not self.preprocessing None) (= (- (> self.preprocessing self.ON) (< self.preprocessing self.ON)) 0))
+      (when (and (is-not self.preprocessing None) (= (java_compare_to self.preprocessing self.ON) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (self.logUtil.putF "Adding Preprocessing Orders" self "toXmlNode"))
         (setv orderHistoryVector (. (OrderHistoryEntityFactory.getInstance) (getOrders OrderHistoryData.PREPROCESSING self.fromDate self.toDate)))
@@ -168,7 +171,7 @@
         (for [index (range 0 size)]
           (setv orderHistory (orderHistoryVector.get index))
           (node.appendChild (orderHistory.toXmlNode document))))
-      (when (and (is-not self.shipped None) (= (- (> self.shipped self.ON) (< self.shipped self.ON)) 0))
+      (when (and (is-not self.shipped None) (= (java_compare_to self.shipped self.ON) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (self.logUtil.putF "Adding Shipped Orders" self "toXmlNode"))
         (setv orderHistoryVector (. (OrderHistoryEntityFactory.getInstance) (getOrders OrderHistoryData.SHIPPED self.fromDate self.toDate)))
@@ -176,7 +179,7 @@
         (for [index (range 0 size)]
           (setv orderHistory (orderHistoryVector.get index))
           (node.appendChild (orderHistory.toXmlNode document))))
-      (when (and (is-not self.partiallyShipped None) (= (- (> self.partiallyShipped self.ON) (< self.partiallyShipped self.ON)) 0))
+      (when (and (is-not self.partiallyShipped None) (= (java_compare_to self.partiallyShipped self.ON) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (self.logUtil.putF "Adding Partially Shipped Orders" self "toDomNode"))
         (setv orderHistoryVector (. (OrderHistoryEntityFactory.getInstance) (getOrders OrderHistoryData.PARTIALLYSHIPPED self.fromDate self.toDate)))
@@ -184,7 +187,7 @@
         (for [index (range 0 size)]
           (setv orderHistory (orderHistoryVector.get index))
           (node.appendChild (orderHistory.toXmlNode document))))
-      (when (and (is-not self.processing None) (= (- (> self.processing self.ON) (< self.processing self.ON)) 0))
+      (when (and (is-not self.processing None) (= (java_compare_to self.processing self.ON) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (self.logUtil.putF "Adding Processing Orders" self "toXmlNode"))
         (setv orderHistoryVector (. (OrderHistoryEntityFactory.getInstance) (getOrders OrderHistoryData.PROCESSING self.fromDate self.toDate)))
@@ -192,7 +195,7 @@
         (for [index (range 0 size)]
           (setv orderHistory (orderHistoryVector.get index))
           (node.appendChild (orderHistory.toXmlNode document))))
-      (when (and (is-not self.cancelled None) (= (- (> self.cancelled self.ON) (< self.cancelled self.ON)) 0))
+      (when (and (is-not self.cancelled None) (= (java_compare_to self.cancelled self.ON) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (self.logUtil.putF "Adding Cancelled Orders" self "view"))
         (setv orderHistoryVector (. (OrderHistoryEntityFactory.getInstance) (getOrders OrderHistoryData.CANCELLED self.fromDate self.toDate)))
@@ -200,12 +203,12 @@
         (for [index (range 0 size)]
           (setv orderHistory (orderHistoryVector.get index))
           (node.appendChild (orderHistory.toXmlNode document))))
-      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PREPROCESSINGNAME OrderHistoryData.PREPROCESSING))
-      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PROCESSINGNAME OrderHistoryData.PROCESSING))
-      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.CANCELLEDNAME OrderHistoryData.CANCELLED))
-      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.PARTIALLYSHIPPEDNAME OrderHistoryData.PARTIALLYSHIPPED))
-      (node.appendChild (ModDomHelper.createNameValueNodes document OrderHistoryData.SHIPPEDNAME OrderHistoryData.SHIPPED))
-      (node.appendChild (ModDomHelper.createNameValueNodes document GLOBALS2.VIEWNAME GLOBALS2.VIEW))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document OrderHistoryData.PREPROCESSINGNAME OrderHistoryData.PREPROCESSING))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document OrderHistoryData.PROCESSINGNAME OrderHistoryData.PROCESSING))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document OrderHistoryData.CANCELLEDNAME OrderHistoryData.CANCELLED))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document OrderHistoryData.PARTIALLYSHIPPEDNAME OrderHistoryData.PARTIALLYSHIPPED))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document OrderHistoryData.SHIPPEDNAME OrderHistoryData.SHIPPED))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document GLOBALS2.VIEWNAME GLOBALS2.VIEW))
       (return node)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) XSLLOGGINGERROR))
@@ -222,41 +225,41 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv isValid True)
-      (when (or (is self.dateType None) (and (!= (- (> self.dateType OrderHistoryData.TYPELONG) (< self.dateType OrderHistoryData.TYPELONG)) 0) (!= (- (> self.dateType OrderHistoryData.TYPECAESAR) (< self.dateType OrderHistoryData.TYPECAESAR)) 0)))
+      (when (or (is self.dateType None) (and (!= (java_compare_to self.dateType OrderHistoryData.TYPELONG) 0) (!= (java_compare_to self.dateType OrderHistoryData.TYPECAESAR) 0)))
         (setv isValid False))
       (when (is-not self.dateType None)
         (cond
-          (= (- (> self.dateType OrderHistoryData.TYPELONG) (< self.dateType OrderHistoryData.TYPELONG)) 0)
+          (= (java_compare_to self.dateType OrderHistoryData.TYPELONG) 0)
             (do
-              (setv calendar (datetime.datetime.now))
+              (setv calendar (Calendar.getInstance))
               (setv currentTime (calendar.getTimeInMillis))
               (setv rangeDate (. (StringUtil.getInstance) EMPTY_STRING))
               (cond
-                (= (- (> self.command self.VIEWORDERSINLASTHOUR) (< self.command self.VIEWORDERSINLASTHOUR)) 0)
+                (= (java_compare_to self.command self.VIEWORDERSINLASTHOUR) 0)
                   (do
-                    (setv oneHour (* 60 60 1000))
+                    (setv oneHour (if (and (<= (setx _jw (* 60 60 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
                     (setv rangeDate (str (int oneHour))))
-                (= (- (> self.command self.VIEWORDERSINLASTDAY) (< self.command self.VIEWORDERSINLASTDAY)) 0)
+                (= (java_compare_to self.command self.VIEWORDERSINLASTDAY) 0)
                   (do
-                    (setv oneDay (* 24 60 60 1000))
+                    (setv oneDay (if (and (<= (setx _jw (* 24 60 60 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
                     (setv rangeDate (str (int oneDay))))
-                (= (- (> self.command self.VIEWORDERSINLASTWEEK) (< self.command self.VIEWORDERSINLASTWEEK)) 0)
+                (= (java_compare_to self.command self.VIEWORDERSINLASTWEEK) 0)
                   (do
-                    (setv oneWeek (* 7 24 60 60 1000))
+                    (setv oneWeek (if (and (<= (setx _jw (* 7 24 60 60 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
                     (setv rangeDate (str (int oneWeek))))
-                (= (- (> self.command self.VIEWORDERSINLAST30DAYS) (< self.command self.VIEWORDERSINLAST30DAYS)) 0)
+                (= (java_compare_to self.command self.VIEWORDERSINLAST30DAYS) 0)
                   (do
-                    (setv thirtyDays (* 30 24 60 60 1000))
+                    (setv thirtyDays (if (and (<= (setx _jw (* 30 24 60 60 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
                     (setv rangeDate (str (int thirtyDays))))
-                (= (- (> self.command self.VIEWALLORDERS) (< self.command self.VIEWALLORDERS)) 0)
+                (= (java_compare_to self.command self.VIEWALLORDERS) 0)
                   (setv rangeDate (str (int currentTime))))
               (setv rangeDateLong (int (int rangeDate)))
-              (setv self.fromDate (str (int (- currentTime rangeDateLong))))
-              (setv time (str (str (int currentTime))))
+              (setv self.fromDate (str (int (if (and (<= (setx _jw (- currentTime rangeDateLong)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))))
+              (setv time (java_new_string (str (int currentTime))))
               (setv self.toDate time))
-          (= (- (> self.dateType OrderHistoryData.TYPECAESAR) (< self.dateType OrderHistoryData.TYPECAESAR)) 0)
+          (= (java_compare_to self.dateType OrderHistoryData.TYPECAESAR) 0)
             (do
-              (setv calendar (datetime.datetime.now))
+              (setv calendar (Calendar.getInstance))
               (. (TimeUtil.getInstance) (setCalendar calendar self.fromYear self.fromMonth self.fromDay self.fromHour))
               (setv self.fromDate (str (int (calendar.getTimeInMillis))))
               (. (TimeUtil.getInstance) (setCalendar calendar self.toYear self.toMonth self.toDay self.toHour))
@@ -282,7 +285,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -294,7 +297,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv result (StringMaker))
-      (when (or (is self.dateType None) (and (!= (- (> self.dateType OrderHistoryData.TYPELONG) (< self.dateType OrderHistoryData.TYPELONG)) 0) (!= (- (> self.dateType OrderHistoryData.TYPECAESAR) (< self.dateType OrderHistoryData.TYPECAESAR)) 0)))
+      (when (or (is self.dateType None) (and (!= (java_compare_to self.dateType OrderHistoryData.TYPELONG) 0) (!= (java_compare_to self.dateType OrderHistoryData.TYPECAESAR) 0)))
         (result.append "DATETYPE not recognized"))
       (when (or (. (StringValidationUtil.getInstance) (isEmpty self.toDate)) (> (len self.toDate) self.MAXLEN))
         (result.append "Invalid To Date"))

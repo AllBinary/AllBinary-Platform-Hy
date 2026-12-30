@@ -13,16 +13,21 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.score.HighScores [HighScores])
 (defclass [java_inherited_overloads] RecordStoreHighScores [HighScores]
+  (setv #^ SynchObject CLASS_LOCK_OBJECT None)
   (setv #^ (get ABHashtable #(object object)) hashTable None)
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "commonStrings" None))
     (. (vars self) (setdefault "platformRecordIdUtil" None))
@@ -38,6 +43,8 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.persistance.PlatformRecordIdUtil [PlatformRecordIdUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.platformRecordIdUtil (PlatformRecordIdUtil.getInstance))
@@ -51,7 +58,7 @@
     (when (not-in "recordComparatorInterface" (vars self))
       (setv self.recordComparatorInterface None))
     None)
-  (defn __init__ [self abeClientInformation gameInfo name heading columnTwoHeading recordComparatorInterface]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ str name #^ str heading #^ str columnTwoHeading #^ RecordComparator recordComparatorInterface]
     (__class__._java_defaults self)
     (import javax.microedition.rms.RecordComparator [RecordComparator])
     (import org.allbinary.game.GameInfo [GameInfo])
@@ -63,58 +70,53 @@
     (setv self.recordComparatorInterface recordComparatorInterface)
     (self.load)
     None)
-  (defn [staticmethod] getInstance [abeClientInformation gameInfo highScoreName heading columnTwoHeading recordComparatorInterface]
-    (with [RecordStoreHighScores._lock]
-      (return (RecordStoreHighScores._getInstance_unlocked abeClientInformation gameInfo highScoreName heading columnTwoHeading recordComparatorInterface)))
-    None)
-  (defn [staticmethod] _getInstance_unlocked [abeClientInformation gameInfo highScoreName heading columnTwoHeading recordComparatorInterface]
+  (defn [staticmethod] getInstance [#^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ str highScoreName #^ str heading #^ str columnTwoHeading #^ RecordComparator recordComparatorInterface]
     (import javax.microedition.rms.RecordComparator [RecordComparator])
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
-    (setv highScoresCanBeNull (RecordStoreHighScores.hashTable.get highScoreName))
-    (when (is highScoresCanBeNull None)
-      (setv highScores (RecordStoreHighScores abeClientInformation gameInfo highScoreName heading columnTwoHeading recordComparatorInterface))
-      (RecordStoreHighScores.hashTable.put (highScores.getName) highScores)
-      (return highScores))
-    (return highScoresCanBeNull))
-  (defn getRecordId [self abeClientInformation]
+    (with [(java_monitor RecordStoreHighScores.CLASS_LOCK_OBJECT)]
+      (setv highScoresCanBeNull (RecordStoreHighScores.hashTable.get highScoreName))
+      (when (is highScoresCanBeNull None)
+        (setv highScores (RecordStoreHighScores abeClientInformation gameInfo highScoreName heading columnTwoHeading recordComparatorInterface))
+        (RecordStoreHighScores.hashTable.put (highScores.getName) highScores)
+        (return highScores))
+      (return highScoresCanBeNull))
+    None)
+  (defn getRecordId [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (return (self.platformRecordIdUtil.getRecordId abeClientInformation (str (. (StringMaker) (append (. (CommonSeps.getInstance) UNDERSCORE)) (append (self.getName)) (append self.RECORD_ID))))))
-  (defn addHighScore [self newHighScore]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addHighScore_unlocked") (__get__ self __class__)) newHighScore)))
-    None)
-  (defn _addHighScore_unlocked [self newHighScore]
+  (defn addHighScore [self #^ HighScore newHighScore]
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import javax.microedition.rms.RecordStoreException [RecordStoreException])
     (import org.allbinary.game.configuration.persistance.NullRecordStore [NullRecordStore])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (setv recordStore NullRecordStore.NULL_RECORD_STORE)
-    (try
-      (self.logUtil.putF (str (. (StringMaker) (append "Adding HighScore: ") (appendlong (int (newHighScore.getScore))))) self self.commonStrings.ADD)
-      (when (java_predicate self "isTooManyHighScores")
-        (self.logUtil.putF "Removing Lowest Score" self self.commonStrings.ADD)
-        (self.removeLowestHighScore))
-      (setv recordStore (RecordStore.openRecordStore (self.getRecordId self.abeClientInformation) True))
-      (setv highScoreBytes (newHighScore.getAsBytes))
-      (setv recordId (recordStore.addRecord highScoreBytes 0 (len highScoreBytes)))
-      (self.load)
-      (except [e RecordStoreException]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
-      (except [e OSError]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
-      (finally
-        (try
-          (when (is-not recordStore None)
-            (PreLogUtil.put "Closing RecordStore" self self.commonStrings.ADD)
-            (recordStore.closeRecordStore))
-          (except [e RecordStoreException]
-            (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e)))))
+    (with [(java_monitor self.lockObject)]
+      (setv recordStore NullRecordStore.NULL_RECORD_STORE)
+      (try
+        (self.logUtil.putF (str (. (StringMaker) (append "Adding HighScore: ") (appendlong (int (newHighScore.getScore))))) self self.commonStrings.ADD)
+        (when (java_predicate self "isTooManyHighScores")
+          (self.logUtil.putF "Removing Lowest Score" self self.commonStrings.ADD)
+          (self.removeLowestHighScore))
+        (setv recordStore (RecordStore.openRecordStore (self.getRecordId self.abeClientInformation) True))
+        (setv highScoreBytes (newHighScore.getAsBytes))
+        (setv recordId (recordStore.addRecord highScoreBytes 0 (len highScoreBytes)))
+        (self.load)
+        (except [e RecordStoreException]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
+        (except [e OSError]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))
+        (finally
+          (try
+            (when (is-not recordStore None)
+              (PreLogUtil.put "Closing RecordStore" self self.commonStrings.ADD)
+              (recordStore.closeRecordStore))
+            (except [e RecordStoreException]
+              (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e))))))
     None)
   (defn removeLowestHighScore [self]
     (import org.allbinary.game.score.HighScore [HighScore])
@@ -236,31 +238,28 @@
         (self.logUtil.putF (str (. (StringMaker) (append "HighScores RecordStore Max Reached: ") (appendint self.MAXHIGHSCORES))) self "isTooManyHighScores")
         (return True)))
     None)
-  (defn isBestScore [self newHighScore]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isBestScore_unlocked") (__get__ self __class__)) newHighScore)))
-    None)
-  (defn _isBestScore_unlocked [self newHighScore]
+  (defn isBestScore [self #^ HighScore newHighScore]
     (import javax.microedition.rms.RecordComparator [RecordComparator])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (try
-      (if (not (java_predicate self "isTooManyHighScores"))
-        (do
-          (self.logUtil.putF "Slot Available for a High Score" self "isBestScore")
-          (return True))
-        (do
-          (setv list_ (self.getList))
-          (setv size (list_.size))
-          (for [index (range 0 size)]
-            (setv highScore (get list_.objectArray index))
-            (when (= (self.recordComparatorInterface.compare (newHighScore.getAsBytes) (highScore.getAsBytes)) RecordComparator.FOLLOWS)
-              (self.logUtil.putF "Obtained a High Score" self "isBestScore")
-              (return True)))))
-      (self.logUtil.putF "Not a High Score" self "isBestScore")
-      (return False)
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e)
-        (raise e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (if (not (java_predicate self "isTooManyHighScores"))
+          (do
+            (self.logUtil.putF "Slot Available for a High Score" self "isBestScore")
+            (return True))
+          (do
+            (setv list_ (self.getList))
+            (setv size (list_.size))
+            (for [index (range 0 size)]
+              (setv highScore (get list_.objectArray index))
+              (when (= (self.recordComparatorInterface.compare (newHighScore.getAsBytes) (highScore.getAsBytes)) RecordComparator.FOLLOWS)
+                (self.logUtil.putF "Obtained a High Score" self "isBestScore")
+                (return True)))))
+        (self.logUtil.putF "Not a High Score" self "isBestScore")
+        (return False)
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.ADD e)
+          (raise e))))
     None)
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -300,9 +299,15 @@
 ; from org.allbinary.persistance.PlatformRecordIdUtil import PlatformRecordIdUtil
 ; from org.allbinary.string.CommonSeps import CommonSeps
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.ABHashtable import ABHashtable
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+(defn _RecordStoreHighScores_CLASS_LOCK_OBJECT []
+  (import org.allbinary.thread.SynchObject [SynchObject])
+  (return (SynchObject)))
+
+(lazy_static RecordStoreHighScores "CLASS_LOCK_OBJECT" _RecordStoreHighScores_CLASS_LOCK_OBJECT)
 (defn _RecordStoreHighScores_hashTable []
   (import org.allbinary.logic.StdUtil [StdUtil])
   (import org.allbinary.util.ABHashtable [ABHashtable])

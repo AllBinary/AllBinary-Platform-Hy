@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.media.image.capture
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.image.io.ImageIOInterface [ImageIOInterface])
 (defclass CapturedImageInputOutput [ImageIOInterface]
   (defn _init_fields [self]
@@ -22,17 +24,17 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn save_j1 [self frame]
+  (defn save_j1 [self #^ int frame]
     (import org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton [CapturedBufferedImagesCacheSingleton])
     (import org.allbinary.logic.util.cache.AutomaticCacheInterface [AutomaticCacheInterface])
     (import org.allbinary.media.image.cache.BufferedImageFrameCacheable [BufferedImageFrameCacheable])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
     (setv capturedBufferedImageCacheable (. (CapturedBufferedImagesCacheSingleton.getInstance) (get frame)))
-    (self.logUtil.putF (+ "Saving: " (str capturedBufferedImageCacheable)) self commonStrings.SAVE)
+    (self.logUtil.putF (+ "Saving: " (if (is-not (setx _js (str capturedBufferedImageCacheable)) None) _js "null")) self commonStrings.SAVE)
     (self.save (capturedBufferedImageCacheable.getBufferedImage) frame)
     None)
-  (defn save_j2 [self bufferedImage frame]
+  (defn save_j2 [self #^ BufferedImage bufferedImage #^ int frame]
     (import org.allbinary.input.automation.ImageOutputData [ImageOutputData])
     (import org.allbinary.logic.java.number.LongUtil [LongUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -47,9 +49,9 @@
     (filePathStringBuffer.append (LongUtil.fillIn (str frame)))
     (filePathStringBuffer.append (. (MediaDataFactory.getInstance) JPG (getExtension)))
     (setv filePath (str filePathStringBuffer))
-    (self.logUtil.putF (+ "Image File Path: " filePath (imageUtil.toString bufferedImage)) self commonStrings.SAVE)
+    (self.logUtil.putF (+ "Image File Path: " (if (is-not filePath None) filePath "null") (if (is-not (setx _js (imageUtil.toString bufferedImage)) None) _js "null")) self commonStrings.SAVE)
     (setv imagePersistanceUtil (ImagePersistanceUtil.getInstance))
-    (imagePersistanceUtil.saveWithImageIO filePath bufferedImage)
+    ((if (= (. (type imagePersistanceUtil) __name__) "ImagePersistanceUtil") (getattr imagePersistanceUtil "saveWithImageIO_j2_1" imagePersistanceUtil.saveWithImageIO) imagePersistanceUtil.saveWithImageIO) filePath bufferedImage)
     None)
   (defn save [self #* args]
     (setv implementation (__class__.__dict__.get (+ "save_j" (str (len args)))))

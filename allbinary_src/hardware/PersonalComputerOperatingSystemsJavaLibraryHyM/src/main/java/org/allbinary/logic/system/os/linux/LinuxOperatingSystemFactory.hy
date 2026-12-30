@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.system.os.linux
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LinuxOperatingSystemFactory []
   (setv #^ LinuxOperatingSystemFactory instance None)
@@ -40,11 +41,11 @@
       (setv operatingSystems (OperatingSystems.getInstance))
       (setv osName (. (SystemProperties.getInstance) (getName)))
       (setv operatingSystemInterface None)
-      (if (= (- (> osName operatingSystems.LINUX) (< osName operatingSystems.LINUX)) 0)
+      (if (= (java_compare_to osName operatingSystems.LINUX) 0)
         (setv operatingSystemInterface (LinuxOS))
         (if (java_predicate operatingSystems "isUnknownSpecificOSAllowed")
           (setv operatingSystemInterface (LinuxOS))
-          (raise (Exception (+ "Specific Linux OS Not Supported: " osName)))))
+          (raise (Exception (+ "Specific Linux OS Not Supported: " (if (is-not osName None) osName "null"))))))
       (return operatingSystemInterface)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) FACTORYERROR))

@@ -14,6 +14,9 @@
 ; package org.allbinary.graphics.opengles
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OpenGLCapabilities []
   (setv #^ OpenGLCapabilities instance None)
@@ -66,7 +69,7 @@
     (return self.initialized))
   (defn requireInitialization [self]
     None)
-  (defn initCapabilities [self gl]
+  (defn initCapabilities [self #^ GL10 gl]
     (import org.allbinary.graphics.opengles.OpenGLFeatureFactory [OpenGLFeatureFactory])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.khronos.opengles.GL11 [GL11])
@@ -88,15 +91,16 @@
       (setv stringBuffer (StringMaker))
       (setv self.glVersionString (gl.glGetString GL10.GL_VERSION))
       (setv GL_SHADING_LANGUAGE_VERSION 0x8b8c)
-      (setv self.glShaderVersionString (gl.glGetString GL_SHADING_LANGUAGE_VERSION))
+      (setv fixedES (and (is-not self.glVersionString None) (or (self.glVersionString.startswith "OpenGL ES-CM 1.") (self.glVersionString.startswith "OpenGL ES-CL 1.") (self.glVersionString.startswith "OpenGL ES 1."))))
+      (setv self.glShaderVersionString (if fixedES None (gl.glGetString GL_SHADING_LANGUAGE_VERSION)))
       (when (is self.glShaderVersionString None)
         (setv self.glShaderVersionString self.stringUtil.EMPTY_STRING))
       (try
         (when (and (is-not self.glShaderVersionString None) (>= (self.glShaderVersionString.find ".") 0))
           (setv startIndex (self.glShaderVersionString.rfind " "))
           (when (>= startIndex 0)
-            (setv self.glShaderVersionString (cut self.glShaderVersionString (+ startIndex 1) None None)))
-          (setv self.shaderVersion (int (self.glShaderVersionString.replace (. (CommonSeps.getInstance) PERIOD) (. (StringUtil.getInstance) EMPTY_STRING)))))
+            (setv self.glShaderVersionString (java_substring self.glShaderVersionString (if (and (<= (setx _jw (+ startIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
+          (setv self.shaderVersion (java_parse_int (self.glShaderVersionString.replace (. (CommonSeps.getInstance) PERIOD) (. (StringUtil.getInstance) EMPTY_STRING)) 10)))
         (except [e Exception]
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put commonStrings.EXCEPTION self METHOD_NAME e)))
@@ -113,10 +117,10 @@
         (setv self.glRenderer self.stringUtil.EMPTY_STRING))
       (if (>= (. (self.glRenderer.lower) (find "pixelflinger")) 0)
         (do
-          (setv self.acceleratedString (+ "Probably Not for " self.glRenderer))
+          (setv self.acceleratedString (+ "Probably Not for " (if (is-not self.glRenderer None) self.glRenderer "null")))
           (setv self.possiblyAccelerated False))
         (do
-          (setv self.acceleratedString (+ "Probably for " self.glRenderer))
+          (setv self.acceleratedString (+ "Probably for " (if (is-not self.glRenderer None) self.glRenderer "null")))
           (setv self.possiblyAccelerated True)))
       (setv self.glExtensionDrawTexture False)
       (cond
@@ -128,6 +132,14 @@
           (setv self.glVersion self.VERSION_1_0)
         (>= (self.glVersionString.find " 1.1") 0)
           (setv self.glVersion self.VERSION_1_1)
+        (self.glVersionString.startswith "OpenGL ES 2.0")
+          (setv self.glVersion self.VERSION_2_0)
+        (self.glVersionString.startswith "OpenGL ES 3.0")
+          (setv self.glVersion self.VERSION_3_0)
+        (self.glVersionString.startswith "OpenGL ES 3.1")
+          (setv self.glVersion self.VERSION_3_1)
+        (self.glVersionString.startswith "OpenGL ES 3.2")
+          (setv self.glVersion self.VERSION_3_2)
         True
           (setv self.glVersion self.VERSION_UNK))
       (cond
@@ -168,7 +180,7 @@
         (setv commonStrings (CommonStrings.getInstance))
         (self.logUtil.put commonStrings.EXCEPTION self METHOD_NAME e)))
     None)
-  (defn isExtension [self gameFeature]
+  (defn isExtension [self #^ OpenGLFeature gameFeature]
     (setv index (self.glExtensions.find (gameFeature.getName)))
     (if (>= index 0)
       (return True)
@@ -200,7 +212,7 @@
   (defn isVertexBufferObjectSupport [self]
     (self.requireInitialization)
     (return self.vertexBufferObjectSupport))
-  (defn isTextureSizeValid [self widthAndHeight]
+  (defn isTextureSizeValid [self #^ int widthAndHeight]
     (self.requireInitialization)
     (when (>= self.maxTextureSize widthAndHeight)
       (return True))

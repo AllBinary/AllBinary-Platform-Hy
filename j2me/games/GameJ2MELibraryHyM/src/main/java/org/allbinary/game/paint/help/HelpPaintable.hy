@@ -14,6 +14,7 @@
 ; package org.allbinary.game.paint.help
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
@@ -51,7 +52,7 @@
     (when (not-in "charHeight" (vars self))
       (setv self.charHeight 0))
     None)
-  (defn __init__ [self title backgroundBasicColor basicColor]
+  (defn __init__ [self #^ str title #^ BasicColor backgroundBasicColor #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__))
@@ -59,7 +60,7 @@
     (setv self.title title)
     (setv self.basicColor basicColor)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -68,23 +69,23 @@
     (setv self.charHeight (font.getHeight))
     (setv size (len self.inputInfo))
     (for [index (range 0 size)]
-      (setv (get self.beginWidthArray index) (>> (font.stringWidth (get self.inputInfo index)) 1)))
+      (self.beginWidthArray.__setitem__ index (>> (font.stringWidth (get self.inputInfo index)) 1)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn setInputInfoP [self inputInfo]
+  (defn setInputInfoP [self #^ (get list str) inputInfo]
     (setv self.inputInfo inputInfo)
     (setv self.beginWidthArray (* [0] (len self.inputInfo)))
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (setv halfWidth (self.displayInfo.getLastHalfWidth))
     (graphics.setColor (int self.basicColor))
-    (graphics.drawString self.title (- halfWidth self.titleBeginWidth) self.charHeight self.anchor)
+    (graphics.drawString self.title (if (and (<= (setx _jw (- halfWidth self.titleBeginWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.charHeight self.anchor)
     (setv size (len self.inputInfo))
     (for [index (range 0 size)]
-      (graphics.drawString (get self.inputInfo index) (- halfWidth (get self.beginWidthArray index)) (* (+ index 3) self.charHeight) self.anchor))
+      (graphics.drawString (get self.inputInfo index) (if (and (<= (setx _jw (- halfWidth (get self.beginWidthArray index))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (* (+ index 3) self.charHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor))
     None))
 
 ; from javax.microedition.lcdui.Font import Font

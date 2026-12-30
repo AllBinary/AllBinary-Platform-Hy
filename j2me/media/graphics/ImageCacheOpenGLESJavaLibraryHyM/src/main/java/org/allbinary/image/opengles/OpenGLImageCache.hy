@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.image.ImageCache [ImageCache])
 ;ImageCacheOpenGLESJavaLibrary
@@ -47,50 +48,50 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addListener [self renderer]
+  (defn addListener [self #^ object renderer]
     (import org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3 [AllBinaryRendererBase3])
     (setv self.renderer renderer)
     None)
-  (defn update [self gl]
+  (defn update [self #^ GL10 gl]
     (import org.allbinary.image.opengles.OpenGLESImage [OpenGLESImage])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (setv self.gl gl)
     (with [(java_monitor self.lock)]
-      (for [index (range (- (self.list_.size) 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- (self.list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv openGLESImage (get self.list_.objectArray index))
-        (when (!= openGLESImage OpenGLESImage.NULL_OPENGL_IMAGE)
+        (when (is-not openGLESImage OpenGLESImage.NULL_OPENGL_IMAGE)
           (openGLESImage.set gl))))
     None)
-  (defn createImage [self caller width height]
+  (defn createImage [self #^ str caller #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (setv textureSize width)
     (when (> height width)
       (setv textureSize height))
-    (while (!= (% textureSize 4) 0)
-      (+= textureSize 1))
+    (while (!= (if (>= textureSize 0) (% textureSize 4) (- (% (- textureSize) 4))) 0)
+      (setv textureSize (if (!= textureSize 2147483647) (+ textureSize 1) (- 2147483648))))
     (setv width textureSize)
     (setv height textureSize)
     (setv image2 (self.imageCache.get caller width height))
     (setv image (self.preResourceImageUtil.encapsulate image2))
     (with [(java_monitor self.lock)]
-      (when (!= image NullImage.NULL_IMAGE)
+      (when (is-not image NullImage.NULL_IMAGE)
         (self.list_.add image)))
     (return image))
-  (defn createImageFromInputStream [self key inputStream]
+  (defn createImageFromInputStream [self #^ object key #^ InputStream inputStream]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (setv cachedImage (self.imageCache.getWithKey key))
     (setv image (self.preResourceImageUtil.encapsulate cachedImage))
     (with [(java_monitor self.lock)]
-      (when (!= image NullImage.NULL_IMAGE)
+      (when (is-not image NullImage.NULL_IMAGE)
         (self.list_.add image)))
     (return image))
   (defn getGlP [self]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (return self.gl))
-  (defn init [self image]
+  (defn init [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (try
       (with [(java_monitor self.lock)]

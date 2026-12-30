@@ -13,33 +13,39 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.licensing
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LicenseUtil []
   (setv #^ LicenseUtil instance None)
   (setv _lock (threading.RLock))
+  (defn _init_fields [self]
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
+    None)
+  (defn __init__ [self]
+    (__class__._init_fields self)
+    None)
   (defn [staticmethod] getInstance []
     (return LicenseUtil.instance))
   (defn init [self]
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return False))
     None)
-  (defn _isRunning_unlocked [self]
-    (return False))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      None)
     None)
-  (defn _setRunning_unlocked [self running]
-    None)
-  (defn shouldWait [self commandListener]
+  (defn shouldWait [self #^ CommandListener commandListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (return (java_predicate self "isRunning"))))
 
 ; from javax.microedition.lcdui.CommandListener import CommandListener
+; from org.allbinary.thread.SynchObject import SynchObject
 (defn _LicenseUtil_instance []
   (return (LicenseUtil)))
 

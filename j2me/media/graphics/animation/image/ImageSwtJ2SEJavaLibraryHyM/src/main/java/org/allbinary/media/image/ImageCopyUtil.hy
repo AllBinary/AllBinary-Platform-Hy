@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageCopyUtil []
   (setv #^ ImageCopyUtil instance None)
@@ -43,7 +45,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn createImageForRotation [self originalImage]
+  (defn createImageForRotation [self #^ Image originalImage]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import javax.microedition.lcdui.Image [Image])
     (if (self.features.isFeature self.openGLFeatureFactory.OPENGL)
@@ -53,7 +55,7 @@
         (return image))
       (return (self.createImage originalImage)))
     None)
-  (defn createImage [self originalImage]
+  (defn createImage [self #^ Image originalImage]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
@@ -80,7 +82,7 @@
         (setv image (SwtMutableImage (SwtDeviceComponent.createImage (originalImmutableImage.image.getImageData))))))
     (setv image (SwtOpenGLESImageBridge.addImage self.openGLUtil image))
     (return image))
-  (defn createImageWH [self originalImage width height mutable]
+  (defn createImageWH [self #^ Image originalImage #^ int width #^ int height #^ bool mutable]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
@@ -111,7 +113,7 @@
           (do
             (setv imageData2 (originalMutableImage.image.getImageData))
             (setv imageData (imageData2.scaledTo width height))
-            (setv image (SwtMutableImage (SwtDeviceComponent.createImage imageData))))
+            (setv image (SwtMutableImage ((getattr SwtDeviceComponent "createImage_j1_2" SwtDeviceComponent.createImage) imageData))))
           (setv image (SwtMutableImage (originalMutableImage.getName) (PostLoadSwtMutableImageProcessor originalMutableImage)))))
       (do
         (setv originalImmutableImage originalImage2)
@@ -121,14 +123,14 @@
             (if (and (> width 0) (> height 0))
               (do
                 (setv imageData (imageData2.scaledTo width height))
-                (setv image (SwtImmutableImage (originalImage.getName) (SwtDeviceComponent.createImage imageData))))
+                (setv image (SwtImmutableImage (originalImage.getName) ((getattr SwtDeviceComponent "createImage_j1_2" SwtDeviceComponent.createImage) imageData))))
               (do
                 (self.logUtil.putF self.UNABLE self self.commonStrings.CONSTRUCTOR)
                 (setv image (SwtImmutableImage (originalImmutableImage.getName) (PostLoadSwtImmutableImageProcessor originalImmutableImage))))))
           (setv image (SwtImmutableImage (originalImmutableImage.getName) (PostLoadSwtImmutableImageProcessor originalImmutableImage))))))
     (setv image (SwtOpenGLESImageBridge.addImage self.openGLUtil image))
     (return image))
-  (defn createImage2 [self originalImage width height mutable]
+  (defn createImage2 [self #^ Image originalImage #^ int width #^ int height #^ bool mutable]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
@@ -160,40 +162,36 @@
             (setv openGLESImageProperties openGLESImage.openGLESImageProperties)
             (setv openGLWidth (openGLESImage.openGLBitmap.getWidth))
             (setv openGLHeight (openGLESImage.openGLBitmap.getHeight))
-            (setv openGLESImageProperties.scaleX2 (/ (float width) (float openGLWidth)))
-            (setv openGLESImageProperties.scaleX openGLESImageProperties.scaleX2)
-            (setv openGLESImageProperties.scaleY2 (/ (float height) (float openGLHeight)))
-            (setv openGLESImageProperties.scaleY openGLESImageProperties.scaleY2)
+            (setattr openGLESImageProperties "scaleX" (or (setattr openGLESImageProperties "scaleX2" (setx _jv1 (if (float openGLWidth) (/ (float width) (float openGLWidth)) (java_fdiv (float width) (float openGLWidth))))) _jv1))
+            (setattr openGLESImageProperties "scaleY" (or (setattr openGLESImageProperties "scaleY2" (setx _jv1 (if (float openGLHeight) (/ (float height) (float openGLHeight)) (java_fdiv (float height) (float openGLHeight))))) _jv1))
             (setv openGLESImageProperties.scaleX (* openGLESImageProperties.scaleX 0.75))
             (setv openGLESImageProperties.scaleY (* openGLESImageProperties.scaleY 0.75))
             (when (!= (% (originalImage.getHeight) 2) 0)
-              (+= openGLESImageProperties.scaleX2 (/ 1.0 (float openGLWidth)))
-              (+= openGLESImageProperties.scaleY2 (/ 1.0 (float openGLHeight))))
+              (+= openGLESImageProperties.scaleX2 (if (float openGLWidth) (/ 1.0 (float openGLWidth)) (java_fdiv 1.0 (float openGLWidth))))
+              (+= openGLESImageProperties.scaleY2 (if (float openGLHeight) (/ 1.0 (float openGLHeight)) (java_fdiv 1.0 (float openGLHeight)))))
             (setv image (SwtOpenGLESImageBridge.asImage openGLESImage)))
           (do
             (setv image originalImage)
             (setv openGLESImage (SwtOpenGLESImageBridge.getOpenGLESImage (SwtOpenGLESImageBridge.addImage self.openGLUtil image)))
             (setv openGLESImageProperties openGLESImage.openGLESImageProperties)
-            (setv openGLESImageProperties.scaleX2 (float (/ (float width) (openGLESImage.getWidth))))
-            (setv openGLESImageProperties.scaleX openGLESImageProperties.scaleX2)
-            (setv openGLESImageProperties.scaleY2 (float (/ (float height) (openGLESImage.getHeight))))
-            (setv openGLESImageProperties.scaleY openGLESImageProperties.scaleY2)
-            (if (. (image.getName) (startsWith self.INFORMATION))
+            (setattr openGLESImageProperties "scaleX" (or (setattr openGLESImageProperties "scaleX2" (setx _jv1 (float (java_fdiv (float width) (openGLESImage.getWidth))))) _jv1))
+            (setattr openGLESImageProperties "scaleY" (or (setattr openGLESImageProperties "scaleY2" (setx _jv1 (float (java_fdiv (float height) (openGLESImage.getHeight))))) _jv1))
+            (if (. (image.getName) (startswith self.INFORMATION))
               (do
                 (setv openGLESImage.openGLESImageTranslate (OpenGLESDeviceImageTranslate))
                 (setv openGLESDeviceImageTranslate openGLESImage.openGLESImageTranslate)
-                (setv openGLESDeviceImageTranslate.translateX (java_divide (/ (displayInfoSingleton.getLastWidth) 1.4) openGLESImageProperties.scaleX))
-                (setv openGLESDeviceImageTranslate.translateY (java_divide (java_divide (displayInfoSingleton.getLastHeight) 4) openGLESImageProperties.scaleY))
+                (setv openGLESDeviceImageTranslate.translateX (java_fdiv (java_fdiv (displayInfoSingleton.getLastWidth) 1.4) openGLESImageProperties.scaleX))
+                (setv openGLESDeviceImageTranslate.translateY (java_fdiv (java_divide (displayInfoSingleton.getLastHeight) 4) openGLESImageProperties.scaleY))
                 (setv openGLESImageProperties.scaleX (* openGLESImageProperties.scaleX 0.25))
                 (setv openGLESImageProperties.scaleY (* openGLESImageProperties.scaleY 0.25)))
               (do
                 (setv openGLESImageProperties.scaleX (* openGLESImageProperties.scaleX 0.75))
                 (setv openGLESImageProperties.scaleY (* openGLESImageProperties.scaleY 0.75))
-                (when (. (image.getName) (startsWith self.LEADERBOARD))
+                (when (. (image.getName) (startswith self.LEADERBOARD))
                   (setv openGLESImage.openGLESImageTranslate (OpenGLESDeviceImageTranslate))
                   (setv openGLESDeviceImageTranslate openGLESImage.openGLESImageTranslate)
-                  (setv openGLESDeviceImageTranslate.translateX (java_divide (java_divide (- (displayInfoSingleton.getLastWidth)) 40) openGLESImageProperties.scaleX)))
-                (if (. (image.getName) (startsWith self.LEADERBOARD))
+                  (setv openGLESDeviceImageTranslate.translateX (java_fdiv (java_divide (- (displayInfoSingleton.getLastWidth)) 40) openGLESImageProperties.scaleX)))
+                (if (. (image.getName) (startswith self.LEADERBOARD))
                   None
                   (do
                     (setv openGLESImageProperties.scaleX 1.0)
@@ -207,7 +205,7 @@
               (do
                 (setv imageData2 (originalMutableImage.image.getImageData))
                 (setv imageData (imageData2.scaledTo width height))
-                (setv image (SwtMutableImage (SwtDeviceComponent.createImage imageData))))
+                (setv image (SwtMutableImage ((getattr SwtDeviceComponent "createImage_j1_2" SwtDeviceComponent.createImage) imageData))))
               (setv image (SwtMutableImage (originalMutableImage.getName) (PostLoadSwtMutableImageProcessor originalMutableImage)))))
           (do
             (setv originalImmutableImage originalImage2)
@@ -215,11 +213,11 @@
               (do
                 (setv imageData2 (originalImmutableImage.image.getImageData))
                 (setv imageData (imageData2.scaledTo width height))
-                (setv image (SwtImmutableImage (originalImage.getName) (SwtDeviceComponent.createImage imageData))))
+                (setv image (SwtImmutableImage (originalImage.getName) ((getattr SwtDeviceComponent "createImage_j1_2" SwtDeviceComponent.createImage) imageData))))
               (setv image (SwtImmutableImage (originalImmutableImage.getName) (PostLoadSwtImmutableImageProcessor originalImmutableImage))))))
         (setv image (SwtOpenGLESImageBridge.addImage self.openGLUtil image))))
     (return image))
-  (defn createImageScale [self originalImage canvasScale resize]
+  (defn createImageScale [self #^ Image originalImage #^ float canvasScale #^ bool resize]
     (import javax.microedition.lcdui.Image [Image])
     (import org.eclipse.swt.graphics.ImageData [ImageData])
     (import org.microemu.device.swt.SwtImmutableImage [SwtImmutableImage])
@@ -246,11 +244,11 @@
         (setv width (originalImage.getWidth))
         (setv height (originalImage.getHeight))
         (for [i (range 0 height)]
-          (originalImageData.getPixels 0 i width originalPixelArray (* i width)))
+          ((getattr originalImageData "getPixels_j5_2" originalImageData.getPixels) 0 i width originalPixelArray (if (and (<= (setx _jw (* i width)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (for [index (range halfWidthDelta width)]
           (for [index2 (range halfHeightDelta height)]
             (setv (get newPixelArray (+ index (* index2 width))) (get originalPixelArray (+ (- index halfWidthDelta) (* (- index2 halfHeightDelta) width))))))
-        (. (mutableImage2.getImage) (getImageData) (setPixels 0 0 (image.getWidth) newPixelArray 0))
+        (((fn [_jvr] (if (= (. (type _jvr) __name__) "ImageData") (getattr _jvr "setPixels_j5_2" _jvr.setPixels) _jvr.setPixels)) (. (mutableImage2.getImage) (getImageData))) 0 0 (image.getWidth) newPixelArray 0)
         (return image))
       (do
         (setv originalImmutableImage image)
@@ -262,11 +260,11 @@
         (setv width (originalImage.getWidth))
         (setv height (originalImage.getHeight))
         (for [i (range 0 height)]
-          (originalImageData.getPixels 0 i width originalPixelArray (* i width)))
+          ((getattr originalImageData "getPixels_j5_2" originalImageData.getPixels) 0 i width originalPixelArray (if (and (<= (setx _jw (* i width)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (for [index (range halfWidthDelta width)]
           (for [index2 (range halfHeightDelta height)]
             (setv (get newPixelArray (+ index (* index2 width))) (get originalPixelArray (+ (- index halfWidthDelta) (* (- index2 halfHeightDelta) width))))))
-        (. (originalImmutableImage.getImage) (getImageData) (setPixels 0 0 (image.getWidth) newPixelArray 0))
+        (((fn [_jvr] (if (= (. (type _jvr) __name__) "ImageData") (getattr _jvr "setPixels_j5_2" _jvr.setPixels) _jvr.setPixels)) (. (originalImmutableImage.getImage) (getImageData))) 0 0 (image.getWidth) newPixelArray 0)
         (return image)))
     None))
 

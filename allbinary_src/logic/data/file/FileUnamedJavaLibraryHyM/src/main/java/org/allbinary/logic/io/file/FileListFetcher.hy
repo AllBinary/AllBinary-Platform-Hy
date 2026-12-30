@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.io.file
 (import __future__ [annotations])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import traceback)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FileListFetcher []
@@ -27,7 +28,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return FileListFetcher.instance))
-  (defn getFiles_j1 [self path]
+  (defn getFiles_j1 [self #^ str path]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (try
@@ -35,9 +36,9 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
-  (defn getFiles_j2_1 [self path includeExtensions]
+  (defn getFiles_j2_1 [self #^ str path #^ (get list str) includeExtensions]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor [DirectoryOrIncludeFileExtensionBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -53,9 +54,9 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
-  (defn getFiles_j2_2 [self path includeExtension]
+  (defn getFiles_j2_2 [self #^ str path #^ str includeExtension]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor [DirectoryOrIncludeFileExtensionBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -69,9 +70,9 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
-  (defn getFiles_j3 [self path pathIncludes includeExtension]
+  (defn getFiles_j3 [self #^ str path #^ str pathIncludes #^ str includeExtension]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor [DirectoryOrIncludeFileExtensionBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -85,7 +86,7 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
   (defn getFiles [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (isinstance (get args 0) str)) (or (is (get args 1) None) (isinstance (get args 1) list)))
@@ -96,7 +97,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getFiles #* args))))
-  (defn getTrackedFiles_j2_1 [self path includeExtensions]
+  (defn getTrackedFiles_j2_1 [self #^ str path #^ (get list str) includeExtensions]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor [DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -112,9 +113,9 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
-  (defn getTrackedFiles_j2_2 [self path includeExtension]
+  (defn getTrackedFiles_j2_2 [self #^ str path #^ str includeExtension]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor [DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -128,7 +129,7 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None))
   (defn getTrackedFiles [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (isinstance (get args 0) str)) (or (is (get args 1) None) (isinstance (get args 1) list)))
@@ -139,7 +140,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getTrackedFiles #* args))))
-  (defn getDirectories [self path]
+  (defn getDirectories [self #^ str path]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor [DirectoryBooleanFileVisitor])
     (import org.allbinary.logic.io.file.filter.VisitorFileFilter [VisitorFileFilter])
@@ -150,7 +151,7 @@
       (return files)
       (except [e Exception]
         (traceback.print_exception e)
-        (print (+ "Error: " (str e) "\nMsg: " (str e)))))
+        (print (+ "Error: " (java_str e) "\nMsg: " (if (is-not (setx _js (str e)) None) _js "null")))))
     (return None)))
 
 ; from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor

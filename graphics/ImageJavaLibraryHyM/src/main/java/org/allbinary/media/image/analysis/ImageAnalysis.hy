@@ -14,6 +14,9 @@
 ; package org.allbinary.media.image.analysis
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageAnalysis []
   (setv #^ ImageAnalysis instance None)
@@ -26,16 +29,16 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn process_j2_1 [self bufferedImageArray colorRangeInterface]
+  (defn process_j2_1 [self #^ (get list BufferedImage) bufferedImageArray #^ ColorRangeInterface colorRangeInterface]
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
-    (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START)) (str colorRangeInterface)) self commonStrings.PROCESS)
+    (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (if (is-not (setx _js (str colorRangeInterface)) None) _js "null")) self commonStrings.PROCESS)
     (setv imageAnalysisResultsArray (* [None] (len bufferedImageArray)))
     (for [index (range 0 (len bufferedImageArray))]
-      (setv (get imageAnalysisResultsArray index) (ImageAnalysis.process (get bufferedImageArray index) colorRangeInterface)))
+      (setv (get imageAnalysisResultsArray index) ((getattr ImageAnalysis "process_j2_2" ImageAnalysis.process) (get bufferedImageArray index) colorRangeInterface)))
     (return imageAnalysisResultsArray))
-  (defn [staticmethod] process_j2_2 [bufferedImage colorRangeInterface]
+  (defn [staticmethod] process_j2_2 [#^ BufferedImage bufferedImage #^ ColorRangeInterface colorRangeInterface]
     (import org.allbinary.media.image.analysis.ImageAnalysisResults [ImageAnalysisResults])
     (import org.allbinary.graphics.color.ColorCacheFactory [ColorCacheFactory])
     (import org.allbinary.graphics.color.ColorCacheable [ColorCacheable])
@@ -45,7 +48,7 @@
     (setv blueTotal 0)
     (for [indexY (range 0 (bufferedImage.getHeight))]
       (for [indexX (range 0 (bufferedImage.getWidth))]
-        (setv keyInteger (str (bufferedImage.getRGB indexX indexY)))
+        (setv keyInteger (int (bufferedImage.getRGB indexX indexY)))
         (setv colorCacheable (. (ColorCacheFactory.getInstance) (get keyInteger)))
         (setv color (colorCacheable.getColor))
         (ImageAnalysis.processColorRangeResults imageAnalysisResults colorRangeInterface color)
@@ -55,9 +58,9 @@
         (+= blueTotal (color.getBlue))))
     (setv totalPixels (. (imageAnalysisResults.getImageColorRangeResults) (getTotalPixelsChecked)))
     (setv colorAverage (. (imageAnalysisResults.getImageColorResults) (getColorAverage)))
-    (colorAverage.setAvgRed (/ (float redTotal) (float totalPixels)))
-    (colorAverage.setAvgGreen (/ (float greenTotal) (float totalPixels)))
-    (colorAverage.setAvgBlue (/ (float blueTotal) (float totalPixels)))
+    (colorAverage.setAvgRed (if (float totalPixels) (/ (float redTotal) (float totalPixels)) (java_fdiv (float redTotal) (float totalPixels))))
+    (colorAverage.setAvgGreen (if (float totalPixels) (/ (float greenTotal) (float totalPixels)) (java_fdiv (float greenTotal) (float totalPixels))))
+    (colorAverage.setAvgBlue (if (float totalPixels) (/ (float blueTotal) (float totalPixels)) (java_fdiv (float blueTotal) (float totalPixels))))
     (return imageAnalysisResults))
   (defn process [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (isinstance (get args 0) list)) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "ColorRangeInterface")))))
@@ -68,13 +71,13 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (process #* args))))
-  (defn [staticmethod] processColorRangeResults [imageAnalysisResults colorRangeInterface color]
+  (defn [staticmethod] processColorRangeResults [#^ ImageAnalysisResults imageAnalysisResults #^ ColorRangeInterface colorRangeInterface #^ Color color]
     (if (colorRangeInterface.isInRange color)
       (. (imageAnalysisResults.getImageColorRangeResults) (addMatchingPixelsChecked))
       None)
     (. (imageAnalysisResults.getImageColorRangeResults) (addTotalPixelsChecked))
     None)
-  (defn [staticmethod] processImageColorResults [imageColorResults colorRangeInterface color]
+  (defn [staticmethod] processImageColorResults [#^ ImageColorResults imageColorResults #^ ColorRangeInterface colorRangeInterface #^ Color color]
     (when (< (color.getRed) (. (imageColorResults.getColorRange) (getMinRed)))
       (. (imageColorResults.getColorRange) (setMinRed (color.getRed))))
     (when (< (color.getGreen) (. (imageColorResults.getColorRange) (getMinGreen)))

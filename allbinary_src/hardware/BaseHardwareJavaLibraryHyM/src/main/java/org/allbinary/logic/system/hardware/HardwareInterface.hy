@@ -12,19 +12,20 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.hardware
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass HardwareInterface []
-  (defn getComponent [self index]
+  (defn getComponent [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
     (raise (NotImplementedError)))
   (defn toString [self]
     (raise (NotImplementedError)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn compareTo [self hardwareInterface]
+  (defn compareTo [self #^ HardwareInterface hardwareInterface]
     (raise (NotImplementedError)))
-  (defn difference [self hardwareInterface]
+  (defn difference [self #^ HardwareInterface hardwareInterface]
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (raise (NotImplementedError))))
 

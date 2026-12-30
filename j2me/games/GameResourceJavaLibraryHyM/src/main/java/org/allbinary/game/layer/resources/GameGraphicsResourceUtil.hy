@@ -14,6 +14,8 @@
 ; package org.allbinary.game.layer.resources
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameGraphicsResourceUtil []
   (setv #^ object instance None)
@@ -27,7 +29,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= GameGraphicsResourceUtil.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is GameGraphicsResourceUtil.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv GameGraphicsResourceUtil.instance (GameGraphicsResourceUtil)))
     (return GameGraphicsResourceUtil.instance))
   (defn __init__ [self]
@@ -56,7 +58,7 @@
       (features.isFeature graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY)
         (setv graphicsFeature graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY))
     (return (self.getStringForFeature graphicsFeature)))
-  (defn getStringForFeature [self graphicsFeature]
+  (defn getStringForFeature [self #^ GraphicsFeature graphicsFeature]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.GraphicsFeature [GraphicsFeature])
     (import org.allbinary.game.configuration.feature.GraphicsFeatureFactory [GraphicsFeatureFactory])
@@ -72,11 +74,11 @@
         None
       (features.isFeature graphicsFeatureFactory.IMAGE_GRAPHICS)
         (cond
-          (or (= graphicsFeature graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS) (= graphicsFeature graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY))
+          (or (is graphicsFeature graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS) (is graphicsFeature graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY))
             None
-          (= graphicsFeature graphicsFeatureFactory.SPRITE_FULL_GRAPHICS)
+          (is graphicsFeature graphicsFeatureFactory.SPRITE_FULL_GRAPHICS)
             (stringBuffer.append self.SPRITE)
-          (= graphicsFeature graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS)
+          (is graphicsFeature graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS)
             (do
               (stringBuffer.append self.QUARTER)
               (stringBuffer.append self.SPRITE))

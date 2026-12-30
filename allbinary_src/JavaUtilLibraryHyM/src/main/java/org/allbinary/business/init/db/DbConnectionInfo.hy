@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init.db
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.business.init.db.DatabaseConnectionInfoInterface [DatabaseConnectionInfoInterface])
 (defclass DbConnectionInfo [DatabaseConnectionInfoInterface]
   (defn _init_fields [self]
@@ -71,7 +73,7 @@
     (stringBuffer.append (self.getSchema))
     (stringBuffer.append self.SCHEMA_SEP)
     (stringBuffer.append (self.getServer))
-    (when (and (is-not (self.getPort) None) (> (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (self.getPort))) 1))
+    (when (and (is-not (self.getPort) None) (> (len (self.getPort)) 1))
       (stringBuffer.append (. (CommonSeps.getInstance) COLON))
       (stringBuffer.append (self.getPort)))
     (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
@@ -85,30 +87,30 @@
     (return self.server))
   (defn getPort [self]
     (return self.port))
-  (defn setJdbcDriver [self value]
+  (defn setJdbcDriver [self #^ str value]
     (setv self.jdbcDriver value)
     None)
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     (self.updateUrl)
     None)
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.userName value)
     (self.updateUrl)
     None)
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (setv self.password value)
     (self.updateUrl)
     None)
-  (defn setSchema [self value]
+  (defn setSchema [self #^ str value]
     (setv self.schema value)
     (self.updateUrl)
     None)
-  (defn setServer [self value]
+  (defn setServer [self #^ str value]
     (setv self.server value)
     (self.updateUrl)
     None)
-  (defn setPort [self value]
+  (defn setPort [self #^ str value]
     (setv self.port value)
     (self.updateUrl)
     None)

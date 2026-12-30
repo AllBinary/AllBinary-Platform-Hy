@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.android.input.api3
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass ShowVirtualKeyboardRunnable [object]
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -20,7 +21,7 @@
     (when (not-in "activity" (vars self))
       (setv self.activity None))
     None)
-  (defn __init__ [self activity]
+  (defn __init__ [self #^ Activity activity]
     (import android.app.Activity [Activity])
     (__class__._init_fields self)
     (setv self.activity activity)

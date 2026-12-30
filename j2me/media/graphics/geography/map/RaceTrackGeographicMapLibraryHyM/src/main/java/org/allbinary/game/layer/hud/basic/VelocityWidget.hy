@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.graphics.hud.BasicHud [BasicHud])
 (defclass [java_inherited_overloads] VelocityWidget [BasicHud]
   (defn _java_defaults [self]
@@ -47,7 +48,7 @@
     (setv self.offset 0)
     (setv self.offset2 0)
     None)
-  (defn __init__ [self powerOfTenVelocity location direction basicColor]
+  (defn __init__ [self #^ int powerOfTenVelocity #^ int location #^ int direction #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.logic.math.PrimitiveLongUtil [PrimitiveLongUtil])
@@ -59,7 +60,7 @@
     (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen powerOfTenVelocity))
     (setv self.updateMaxHeight 14)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -72,26 +73,26 @@
     None)
   (defn get [self]
     (return self.velocity))
-  (defn add [self value]
-    (self.set (+ self.velocity value))
+  (defn add [self #^ int value]
+    (self.set (if (and (<= (setx _jw (+ self.velocity value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn set [self value]
+  (defn set [self #^ int value]
     (import org.allbinary.graphics.opengles.OpenGLFeatureUtil [OpenGLFeatureUtil])
     (setv lastVelocity self.velocity)
     (setv self.velocity value)
     (when (> self.velocity self.maxVelocity)
       (setv self.velocity 0))
     (when (!= lastVelocity self.velocity)
-      (setv self.string (self.primitiveLongUtil.getCharArray (* self.velocity 18)))
+      (setv self.string (self.primitiveLongUtil.getCharArray (if (and (<= (setx _jw (* self.velocity 18)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (if (java_predicate (OpenGLFeatureUtil.getInstance) "isAnyThreed")
         (setv self.totalDigits (+ (self.primitiveLongUtil.getCurrentTotalDigits) 1))
         (setv self.totalDigits (self.primitiveLongUtil.getCurrentTotalDigits)))
       (setv self.myFontProcessor self.updateMyFontProcessor))
     None)
-  (defn reduce [self value]
-    (self.set (- self.velocity value))
+  (defn reduce [self #^ int value]
+    (self.set (if (and (<= (setx _jw (- self.velocity value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paintDXY" graphics self.string 0 self.totalDigits self.KILOMETERS_PER_HOUR_STR 0 self.totalChars self.offset2 self.offset)
     None))

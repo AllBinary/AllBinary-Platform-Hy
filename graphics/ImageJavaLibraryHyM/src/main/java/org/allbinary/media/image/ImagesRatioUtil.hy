@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImagesRatioUtil []
   (setv #^ ImagesRatioUtil instance None)
@@ -27,38 +28,38 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn isEqual [self bufferedImageArray totalImages]
+  (defn isEqual [self #^ (get list BufferedImage) bufferedImageArray #^ int totalImages]
     (setv end totalImages)
     (when (< (len bufferedImageArray) totalImages)
       (setv end (len bufferedImageArray)))
-    (setv ratio (/ (float (. (get bufferedImageArray 0) (getWidth))) (. (get bufferedImageArray 0) (getHeight))))
+    (setv ratio (java_fdiv (float (. (get bufferedImageArray 0) (getWidth))) (. (get bufferedImageArray 0) (getHeight))))
     (for [index (range 1 end)]
-      (when (!= ratio (/ (float (. (get bufferedImageArray index) (getWidth))) (. (get bufferedImageArray index) (getHeight))))
+      (when (!= ratio (java_fdiv (float (. (get bufferedImageArray index) (getWidth))) (. (get bufferedImageArray index) (getHeight))))
         (return False)))
     (return True))
-  (defn getAverage [self bufferedImageArray totalImages]
+  (defn getAverage [self #^ (get list BufferedImage) bufferedImageArray #^ int totalImages]
     (setv ratio 0.0)
     (setv end totalImages)
     (when (< (len bufferedImageArray) totalImages)
       (setv end (len bufferedImageArray)))
     (for [index (range 0 end)]
-      (+= ratio (/ (float (. (get bufferedImageArray index) (getWidth))) (. (get bufferedImageArray index) (getHeight)))))
-    (return (/ ratio (float end))))
-  (defn fudge_j2 [self bufferedImage ratio]
+      (+= ratio (java_fdiv (float (. (get bufferedImageArray index) (getWidth))) (. (get bufferedImageArray index) (getHeight)))))
+    (return (if (float end) (/ ratio (float end)) (java_fdiv ratio (float end)))))
+  (defn fudge_j2 [self #^ BufferedImage bufferedImage #^ float ratio]
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (setv imageRatio (/ (float (bufferedImage.getWidth)) (bufferedImage.getHeight)))
+    (setv imageRatio (java_fdiv (float (bufferedImage.getWidth)) (bufferedImage.getHeight)))
     (setv point (Point))
     (setv newHeight (bufferedImage.getHeight))
     (setv newWidth (bufferedImage.getWidth))
     (if (> ratio imageRatio)
       (do
-        (setv newWidth (int (* (float (bufferedImage.getHeight)) ratio)))
+        (setv newWidth (java_d2i (* (float (bufferedImage.getHeight)) ratio)))
         (setv point.x (java_divide (- newWidth (bufferedImage.getWidth)) 2)))
       (do
-        (setv newHeight (int (/ (float (bufferedImage.getWidth)) ratio)))
+        (setv newHeight (java_d2i (if ratio (/ (float (bufferedImage.getWidth)) ratio) (java_fdiv (float (bufferedImage.getWidth)) ratio))))
         (setv point.y (java_divide (- newHeight (bufferedImage.getHeight)) 2))))
     (setv commonLabels (CommonLabels.getInstance))
-    (self.logUtil.putF (+ (str (+ commonLabels.WIDTH_LABEL (bufferedImage.getWidth))) " newWidth: " (str newWidth) (str commonLabels.HEIGHT_LABEL) (str (bufferedImage.getHeight)) " newHeight: " (str newHeight) " needed ratio: " (str (/ (float newWidth) (float newHeight)))) self "fudge")
+    (self.logUtil.putF (+ (if (is-not commonLabels.WIDTH_LABEL None) commonLabels.WIDTH_LABEL "null") (java_str (bufferedImage.getWidth)) " newWidth: " (str newWidth) (if (is-not commonLabels.HEIGHT_LABEL None) commonLabels.HEIGHT_LABEL "null") (java_str (bufferedImage.getHeight)) " newHeight: " (str newHeight) " needed ratio: " (java_double_str (if (float newHeight) (/ (float newWidth) (float newHeight)) (java_fdiv (float newWidth) (float newHeight))))) self "fudge")
     (setv newBufferedImage (self.imageUtil.create newWidth newHeight))
     (setv g (newBufferedImage.createGraphics))
     (when (> point.x 0)
@@ -67,17 +68,17 @@
       (self.logUtil.putF "Draw some columns to fill in gap" self "fudge")
       (for [index (range 0 point.x)]
         (g.drawImage firstColumnBufferedImage index 0 None)
-        (g.drawImage lastColumnBufferedImage (- newWidth index) 0 None)))
+        (g.drawImage lastColumnBufferedImage (if (and (<= (setx _jw (- newWidth index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 None)))
     (when (> point.y 0)
       (setv firstRowBufferedImage (bufferedImage.getSubimage 0 0 (bufferedImage.getWidth) 1))
       (setv lastRowBufferedImage (bufferedImage.getSubimage 0 (- (bufferedImage.getHeight) 1) (bufferedImage.getWidth) 1))
       (self.logUtil.putF "Draw some rows to fill in gap" self "fudge")
       (for [index (range 0 point.y)]
         (g.drawImage firstRowBufferedImage 0 index None)
-        (g.drawImage lastRowBufferedImage 0 (- newHeight index) None)))
+        (g.drawImage lastRowBufferedImage 0 (if (and (<= (setx _jw (- newHeight index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) None)))
     (g.drawImage bufferedImage point.x point.y (bufferedImage.getWidth) (bufferedImage.getHeight) None)
     (return newBufferedImage))
-  (defn fudge_j3 [self bufferedImageArray totalImages ratio]
+  (defn fudge_j3 [self #^ (get list BufferedImage) bufferedImageArray #^ int totalImages #^ float ratio]
     (setv end totalImages)
     (when (< (len bufferedImageArray) totalImages)
       (setv end (len bufferedImageArray)))

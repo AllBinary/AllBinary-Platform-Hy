@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.score.HighScoresHelperBase [HighScoresHelperBase])
 (defclass [java_inherited_overloads] HighScoresHelper2 [HighScoresHelperBase]
   (defn _java_defaults [self]
@@ -31,12 +32,12 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setSelectedHighScores [self selectedHighScores]
+  (defn setSelectedHighScores [self #^ HighScores selectedHighScores]
     (setv self.selectedHighScores selectedHighScores)
     None)
   (defn getSelectedHighScores [self]
     (return self.selectedHighScores))
-  (defn setHighScoresArray [self highScoresArrayP]
+  (defn setHighScoresArray [self #^ (get list HighScores) highScoresArrayP]
     (java_super_call (super) "setHighScoresArray" highScoresArrayP)
     (self.circularIndexUtil.setSize (len self.highScoresArrayP))
     (self.selectHighScores)
@@ -51,7 +52,7 @@
     (setv index 0)
     (while (and (< (highScores.getTotal) 1) (< index (len self.highScoresArrayP)))
       (setv highScores (get self.highScoresArrayP (self.circularIndexUtil.next)))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (self.setSelectedHighScores highScores)
     None))
 

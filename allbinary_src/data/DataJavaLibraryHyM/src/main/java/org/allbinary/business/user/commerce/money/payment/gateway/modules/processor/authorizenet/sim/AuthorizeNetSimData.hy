@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass AuthorizeNetSimData []
   (setv #^ str X_FP_HASH "x_fp_hash")
   (setv #^ str X_FP_SEQUENCE "x_fp_sequence")

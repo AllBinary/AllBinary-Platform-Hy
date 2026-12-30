@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.style.css.property
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass CssPropertyValues [DomNodeInterface]
   (defn _init_fields [self]
@@ -33,7 +35,7 @@
     (__class__._init_fields self)
     (setv self.propertyValueVector (BasicArrayListD))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData [CssPropertyValueData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -57,7 +59,7 @@
       (setv valueNode (DomSearchHelper.getNode DomData.VALUE (cssPropertyValueNode.getChildNodes)))
       (setv propertyValue (DomNodeHelper.getTextNodeValue valueNode))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) STYLE))
-        (self.logUtil.putF (+ "Property Value: " propertyValue) self "CssProperties()"))
+        (self.logUtil.putF (+ "Property Value: " (if (is-not propertyValue None) propertyValue "null")) self "CssProperties()"))
       (setv indexNode (DomSearchHelper.getNode DomData.INDEX (cssPropertyValueNode.getChildNodes)))
       (setv indexValue (DomNodeHelper.getTextNodeValue indexNode))
       (indexPropertyValueHashMap.put indexValue propertyValue))
@@ -87,10 +89,10 @@
       (stringBuffer.appendint index)
       (stringBuffer.append commonSeps.BRACKET_CLOSE)
       (hashMap.put (str stringBuffer) value)
-      (+= index 1)
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))
       (+= index 1))
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData [CssPropertyData])
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData [CssPropertyValueData])
     (import java.util.HashMap [HashMap])
@@ -101,8 +103,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
       (setv hashMap (self.toHashMap))
-      (self.logUtil.putF (+ "CssPropertyValues HashMap: " (str hashMap)) self "toXmlNode()"))
-    (return (ModDomHelper.createNameValueIndexNodes document (. (CssPropertyData.getInstance) VALUES) (. (CssPropertyValueData.getInstance) NAME) self.propertyValueVector))))
+      (self.logUtil.putF (+ "CssPropertyValues HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toXmlNode()"))
+    (return ((getattr ModDomHelper "createNameValueIndexNodes_j4_2" ModDomHelper.createNameValueIndexNodes) document (. (CssPropertyData.getInstance) VALUES) (. (CssPropertyValueData.getInstance) NAME) self.propertyValueVector))))
 
 ; from java.util.HashMap import HashMap
 ; from org.allbinary.util.BasicArrayList import BasicArrayList

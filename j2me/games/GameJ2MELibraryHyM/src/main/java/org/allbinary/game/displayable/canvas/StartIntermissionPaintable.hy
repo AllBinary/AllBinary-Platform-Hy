@@ -14,6 +14,8 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
@@ -70,7 +72,7 @@
     (setv self.BEGIN_LEVEL "Begin Level ")
     (setv self.EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn __init__ [self gameCanvas stringArray basicColor font]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas #^ (get list str) stringArray #^ BasicColor basicColor #^ Font font]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Font [Font])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -84,7 +86,7 @@
     (setv self.fontSize (font.getSize))
     (setv self.font font)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -92,7 +94,7 @@
     (setv self.fontHeightP (font.getHeight))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
@@ -102,9 +104,9 @@
     (setv displayInfo (DisplayInfoSingleton.getInstance))
     (self.basicSetColorUtil.setBasicColorP3 graphics self.basicColor self.color)
     (setv beginWidth 0)
-    (for [index (range (- (len self.lineYOffsetArray) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len self.lineYOffsetArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (when self.hasChanged
-        (setv (get self.lastWidth index) (>> (. (graphics.getFont) (stringWidth (get self.stringArray index))) 1)))
+        (self.lastWidth.__setitem__ index (>> (. (graphics.getFont) (stringWidth (get self.stringArray index))) 1)))
       (setv beginWidth (get self.lastWidth index))
       (graphics.drawString (get self.stringArray index) (- (displayInfo.getLastHalfWidth) beginWidth) (- (displayInfo.getLastHalfHeight) (get self.lineYOffsetArray index)) self.anchor))
     (setv self.hasChanged False)
@@ -113,11 +115,11 @@
   (defn update [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv level (. (self.gameCanvas.getLayerManager) (getGameInfo) (getCurrentLevel)))
-    (setv (get self.stringArray 0) (str (. (StringMaker) (append self.BEGIN_LEVEL) (appendint level))))
-    (for [index (range (- (len self.stringArray) 1) (- 1 1) (- 1))]
+    (self.stringArray.__setitem__ 0 (str (. (StringMaker) (append self.BEGIN_LEVEL) (appendint level))))
+    (for [index (range (if (and (<= (setx _jw (- (len self.stringArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 1 1) (- 1))]
       (setv (get self.stringArray index) self.EMPTY_STRING))
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.basicColor basicColor)
     None)

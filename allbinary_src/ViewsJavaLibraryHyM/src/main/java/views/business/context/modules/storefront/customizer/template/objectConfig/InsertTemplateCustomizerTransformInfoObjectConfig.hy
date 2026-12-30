@@ -14,6 +14,7 @@
 ; package views.business.context.modules.storefront.customizer.template.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig [NoTemplateTransformInfoObjectConfig])
 (defclass [java_inherited_overloads] InsertTemplateCustomizerTransformInfoObjectConfig [NoTemplateTransformInfoObjectConfig]
   (defn _java_defaults [self]
@@ -32,13 +33,13 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn _constructor2 [self transformInfoInterface document]
+  (defn _constructor2 [self #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.w3c.dom.Document [Document])
@@ -46,14 +47,14 @@
     (__class__._init_fields self)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn _constructor3 [self transformInfoInterface name type_]
+  (defn _constructor3 [self #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface name type_))
     (__class__._init_fields self)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn set [self aParentViewName]
+  (defn set [self #^ str aParentViewName]
     (import org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView [TransformInfoDomNodeView])
     (import org.allbinary.logic.visual.transform.info.TransformInfosData [TransformInfosData])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
@@ -63,7 +64,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Setting: " aParentViewName) self "set()"))
+      (self.logUtil.putF (+ "Setting: " (if (is-not aParentViewName None) aParentViewName "null")) self "set()"))
     (setv document (self.toXmlDoc))
     (setv parentComponentsNodeList (document.getElementsByTagName (. (TransformInfosData.getInstance) NAME)))
     (if (and (is-not parentComponentsNodeList None) (> (parentComponentsNodeList.getLength) 0))

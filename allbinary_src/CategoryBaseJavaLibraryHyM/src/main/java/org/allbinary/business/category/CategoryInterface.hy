@@ -14,6 +14,7 @@
 ; package org.allbinary.business.category
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
 (import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
@@ -22,25 +23,25 @@
   (defn getChildNodes [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn addChildProperty [self categoryPropertiesInterface]
+  (defn addChildProperty [self #^ CategoryPropertiesInterface categoryPropertiesInterface]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
     (raise (NotImplementedError)))
-  (defn addChild [self categoryInterface]
+  (defn addChild [self #^ CategoryInterface categoryInterface]
     (raise (NotImplementedError)))
-  (defn removeChild [self categoryInterface]
+  (defn removeChild [self #^ CategoryInterface categoryInterface]
     (raise (NotImplementedError)))
   (defn isLeaf [self]
     (raise (NotImplementedError)))
   (defn getProperties [self]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
     (raise (NotImplementedError)))
-  (defn setProperties [self categoryPropertiesInterface]
+  (defn setProperties [self #^ CategoryPropertiesInterface categoryPropertiesInterface]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
     (raise (NotImplementedError)))
   (defn getHierarchy [self]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (raise (NotImplementedError)))
-  (defn setHierarchy [self categoryHierarchyInterface]
+  (defn setHierarchy [self #^ CategoryHierarchyInterface categoryHierarchyInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (raise (NotImplementedError)))
   (defn getPath [self]

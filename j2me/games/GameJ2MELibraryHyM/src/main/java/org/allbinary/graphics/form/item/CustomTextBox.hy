@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.displayable.canvas.GameCommandCanvas [GameCommandCanvas])
 (import org.allbinary.game.input.event.RawKeyEventListener [RawKeyEventListener])
@@ -30,7 +32,7 @@
       (setv self.textFieldItem None))
     (setv self.inputFactory (InputFactory.getInstance))
     None)
-  (defn __init__ [self cmdListener label text maxSize constraints font backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener cmdListener #^ str label #^ str text #^ int maxSize #^ int constraints #^ Font font #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.form.item.ABTextFieldItem [ABTextFieldItem])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -48,21 +50,21 @@
     None)
   (defn submit [self]
     None)
-  (defn onEventRaw [self keyCode deviceId repeated]
+  (defn onEventRaw [self #^ int keyCode #^ int deviceId #^ bool repeated]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append self.commonStrings.START) (appendint keyCode))) self "onEvent")
     (self.keyPressedByDevice keyCode deviceId)
     None)
-  (defn keyPressed [self keyCode]
+  (defn keyPressed [self #^ int keyCode]
     (self.keyPressedByDevice keyCode 0)
     None)
-  (defn keyReleased [self keyCode]
+  (defn keyReleased [self #^ int keyCode]
     (self.keyReleasedByDevice keyCode 0)
     None)
-  (defn keyRepeated [self keyCode]
+  (defn keyRepeated [self #^ int keyCode]
     (self.keyRepeatedByDevice keyCode 0)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.game.input.PlatformKeyFactory [PlatformKeyFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -77,9 +79,9 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.KEY_PRESSED e)))
     None)
-  (defn keyReleasedByDevice [self keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ int keyCode #^ int deviceId]
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.J2MEUtil [J2MEUtil])
     (graphics.setColor self.backgroundColor)
@@ -90,7 +92,7 @@
     (self.paintXY graphics 8 (+ (. (graphics.getFont) (getHeight)) 2))
     (java_super_call (super) "paint" graphics)
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.textFieldItem.paintXY graphics x y)
     None)

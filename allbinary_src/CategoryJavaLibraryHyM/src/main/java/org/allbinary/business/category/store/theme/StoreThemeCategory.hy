@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.category.Category [Category])
 (import org.allbinary.business.category.store.theme.StoreThemeCategoryInterface [StoreThemeCategoryInterface])
@@ -44,7 +45,7 @@
       (__class__._constructor4_1 self #* args)
       (__class__._constructor4_2 self #* args))
     None)
-  (defn _constructor3 [self transformInfoInterface categoryPropertiesFactoryInterface level]
+  (defn _constructor3 [self #^ TransformInfoInterface transformInfoInterface #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface #^ int level]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
@@ -54,7 +55,7 @@
     (setv self.transformInfoInterface transformInfoInterface)
     (setv self.themeVector (BasicArrayListD))
     None)
-  (defn _constructor4_1 [self transformInfoInterface rootCategoryInterface parentCategoryInterface categoryPropertiesFactoryInterface]
+  (defn _constructor4_1 [self #^ TransformInfoInterface transformInfoInterface #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
@@ -65,7 +66,7 @@
     (setv self.transformInfoInterface transformInfoInterface)
     (setv self.themeVector (BasicArrayListD))
     None)
-  (defn _constructor4_2 [self transformInfoInterface node categoryPropertiesFactoryInterface level]
+  (defn _constructor4_2 [self #^ TransformInfoInterface transformInfoInterface #^ Node node #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface #^ int level]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
@@ -77,7 +78,7 @@
     (setv self.themeVector (BasicArrayListD))
     (self.addThemes node)
     None)
-  (defn _constructor5 [self transformInfoInterface node rootCategoryInterface parentCategoryInterface categoryPropertiesFactoryInterface]
+  (defn _constructor5 [self #^ TransformInfoInterface transformInfoInterface #^ Node node #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
@@ -93,7 +94,7 @@
   (defn getTransformInfoInterface [self]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (return self.transformInfoInterface))
-  (defn addThemes [self node]
+  (defn addThemes [self #^ Node node]
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import org.allbinary.logic.visual.theme.ThemeValidation [ThemeValidation])
@@ -102,12 +103,14 @@
     (import org.w3c.dom.NodeList [NodeList])
     (setv themesNode (DomSearchHelper.getNode (. (ThemesData.getInstance) NAME) (node.getChildNodes)))
     (setv nodeList (themesNode.getChildNodes))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv themeNode (nodeList.item index))
-      (when (= (. (themeNode.getNodeName) (compareTo (. (ThemeData.getInstance) NAME))) 0)
-        (self.themeVector.add (ThemeValidation self themeNode))))
+      (when (= (java_compare_to (themeNode.getNodeName) (. (ThemeData.getInstance) NAME)) 0)
+        (self.themeVector.add (ThemeValidation self themeNode)))
+      (+= index 1))
     None)
-  (defn addTheme [self themeValidation]
+  (defn addTheme [self #^ ThemeValidation themeValidation]
     (import org.allbinary.logic.visual.theme.ThemeValidation [ThemeValidation])
     (self.themeVector.add themeValidation)
     None)

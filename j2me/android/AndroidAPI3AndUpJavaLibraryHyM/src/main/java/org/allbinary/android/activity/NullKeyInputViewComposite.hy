@@ -13,11 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.android.activity
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.android.activity.KeyInputViewCompositeInterface [KeyInputViewCompositeInterface])
 (defclass NullKeyInputViewComposite [KeyInputViewCompositeInterface]
   (setv #^ NullKeyInputViewComposite NULL_KEY_INPUT_VIEW_COMPOSITE None)
-  (defn setKeyInputView [self keyInputView]
+  (defn setKeyInputView [self #^ View keyInputView]
     (import android.view.View [View])
     None)
   (defn getRootView [self]
@@ -26,7 +27,7 @@
   (defn getView [self]
     (import android.view.View [View])
     (raise (RuntimeError)))
-  (defn runOnUiThread [self action]
+  (defn runOnUiThread [self #^ object action]
     None))
 
 ; from android.view.View import View

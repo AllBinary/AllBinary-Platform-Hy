@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.form.item.validation
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.util.visitor.Visitor [Visitor])
 (defclass [java_inherited_overloads] TextItemUserIdentifierVisitor [Visitor]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn visit [self anyType]
+  (defn visit [self #^ object anyType]
     (import org.allbinary.game.input.TextNotificationUtil [TextNotificationUtil])
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -53,7 +54,7 @@
               (return (. (BooleanFactory.getInstance) FALSE)))))
       (return (. (BooleanFactory.getInstance) FALSE)))
     None)
-  (defn isLetter [self charValue]
+  (defn isLetter [self #^ str charValue]
     (setv value (ord charValue))
     (return (or (and (> value 64) (< value 91)) (and (> value 96) (< value 123))))))
 

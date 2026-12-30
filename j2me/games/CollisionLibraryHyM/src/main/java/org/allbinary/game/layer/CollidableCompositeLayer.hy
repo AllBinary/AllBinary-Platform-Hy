@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.collision.CollidableInterfaceCompositeInterface [CollidableInterfaceCompositeInterface])
@@ -34,10 +36,10 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER (. (NullUtil.getInstance) NULL_OBJECT))
       (setv CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER (CollidableCompositeLayer (. (StringUtil.getInstance) EMPTY_STRING) RectangleFactory.SINGLETON ViewPositionBase.NULL_VIEW_POSITION (CollidableNeverCollideBehaviorFactory.getInstance))))
     (return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER))
-  (defn __init__ [self name layerInfo viewPosition collidableBaseBehaviorFactory]
+  (defn __init__ [self #^ str name #^ Rectangle layerInfo #^ ViewPositionBase viewPosition #^ CollidableBaseBehaviorFactory collidableBaseBehaviorFactory]
     (__class__._java_defaults self)
     (import org.allbinary.game.collision.CollidableBaseBehaviorFactory [CollidableBaseBehaviorFactory])
     (import org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory [CollidableNeverCollideBehaviorFactory])
@@ -45,7 +47,7 @@
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (. (super) (__init__ name layerInfo viewPosition))
     (__class__._init_fields self)
-    (when (!= collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory.getInstance))
+    (when (is-not collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory.getInstance))
       (self.setCollidableInferface (collidableBaseBehaviorFactory.createBehavior)))
     None)
   (defn getArtificialIntelligenceInterface [self]
@@ -57,13 +59,13 @@
   (defn getCollidableInferface [self]
     (import org.allbinary.game.collision.CollidableBaseBehavior [CollidableBaseBehavior])
     (return self.collidableInferface))
-  (defn setCollidableInferface [self collidableInferface]
+  (defn setCollidableInferface [self #^ CollidableBaseBehavior collidableInferface]
     (import org.allbinary.game.collision.CollidableBaseBehavior [CollidableBaseBehavior])
     (setv self.collidableInferface collidableInferface)
     None)
   (defn implmentsCollidableInterface [self]
     (return True))
-  (defn toStringAppend [self stringBuffer]
+  (defn toStringAppend [self #^ StringMaker stringBuffer]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv commonSeps (CommonSeps.getInstance))

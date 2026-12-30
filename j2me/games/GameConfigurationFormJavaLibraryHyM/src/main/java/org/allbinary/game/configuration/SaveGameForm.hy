@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import time)
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.graphics.displayable.screen.CommandForm [CommandForm])
 (defclass [java_inherited_overloads] SaveGameForm [CommandForm]
@@ -26,14 +28,14 @@
     (import org.allbinary.MIDPUtil [MIDPUtil])
     (setv self.meUtil (MIDPUtil.getInstance))
     None)
-  (defn [staticmethod] createForm [commandListener title backgrounBasicColor foregroundBasicColor]
+  (defn [staticmethod] createForm [#^ CommandListener commandListener #^ str title #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv SaveGameForm.FORM (SaveGameForm commandListener title backgrounBasicColor foregroundBasicColor))
     (return SaveGameForm.FORM))
   (defn [staticmethod] getInstance []
     (return SaveGameForm.FORM))
-  (defn __init__ [self commandListener title backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener commandListener #^ str title #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import javax.microedition.lcdui.TextField [TextField])
@@ -46,7 +48,7 @@
     (self.meUtil.appendItem self (TextField "Name: " timeString 30 TextField.ANY))
     (self.initCommands commandListener)
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (setv gameCommandsFactory (GameCommandsFactory.getInstance))

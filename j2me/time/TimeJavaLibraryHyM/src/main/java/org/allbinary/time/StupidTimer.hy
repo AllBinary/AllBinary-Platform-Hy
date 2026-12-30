@@ -3,6 +3,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (defclass StupidTimer []
   (setv _lock (threading.RLock))
@@ -19,12 +21,12 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn visitBool [self visitorInterface]
+  (defn visitBool [self #^ Visitor visitorInterface]
     (import org.allbinary.logic.util.visitor.Visitor [Visitor])
     (setv result (visitorInterface.visit self.nullUtil.NULL_OBJECT))
     (setv result2 result)
     (return result2))
-  (defn visit [self visitorInterface timeDelayHelper]
+  (defn visit [self #^ Visitor visitorInterface #^ TimeDelayHelper timeDelayHelper]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -34,9 +36,9 @@
     (PreLogUtil.put (str (. (StringMaker) (append WAITING_FOR) (append (. (StringUtil.getInstance) (toString visitorInterface))))) self self.commonStrings.VISIT)
     (setv index 0)
     (while (self.visitBool visitorInterface)
-      (when (= (% index 10) 0)
+      (when (= (if (>= index 0) (% index 10) (- (% (- index) 10))) 0)
         (PreLogUtil.put (str (. (StringMaker) (append WAITING_FOR) (appendint index))) self self.commonStrings.VISIT))
-      (+= index 1)
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))
       (with [(java_monitor self)]
         (self.threadObjectUtil.waitObjectFor self 1800))
       (when (java_predicate timeDelayHelper "isTimeTNT")

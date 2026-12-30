@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.system.security.licensing
 (import __future__ [annotations])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import traceback)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass SetLicenseInitInfo []
@@ -21,12 +22,12 @@
   (defn _init_fields [self]
     (setv self.vector (BasicArrayListD))
     None)
-  (defn __init__ [self options]
+  (defn __init__ [self #^ (get list str) options]
     (import org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo [PrintLicenseInitInfo])
     (import org.allbinary.business.init.LicenseInitInfoUtil [LicenseInitInfoUtil])
     (import org.allbinary.globals.PATH_GLOBALS [PATH_GLOBALS])
     (__class__._init_fields self)
-    (. (LicenseInitInfoUtil.getInstance) (setFilePath (+ PrintLicenseInitInfo.PATH (. (PATH_GLOBALS.getInstance) INIT_PATH))))
+    (. (LicenseInitInfoUtil.getInstance) (setFilePath (+ (if (is-not PrintLicenseInitInfo.PATH None) PrintLicenseInitInfo.PATH "null") (if (is-not (setx _js (. (PATH_GLOBALS.getInstance) INIT_PATH)) None) _js "null"))))
     (for [index (range 1 (len options))]
       (self.vector.add (get options index)))
     None)
@@ -39,7 +40,7 @@
       (return (licenseInitInfoUtil.read))
       (return (LicenseInitInfo)))
     None)
-  (defn createNewLicenseInitInfo [self licenceServerVector]
+  (defn createNewLicenseInitInfo [self #^ BasicArrayList licenceServerVector]
     (import org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo [PrintLicenseInitInfo])
     (import org.allbinary.business.init.LicenseInitInfo [LicenseInitInfo])
     (import org.allbinary.business.init.LicenseInitInfoUtil [LicenseInitInfoUtil])
@@ -51,7 +52,7 @@
       (setv licenseInitInfo (self.getLicenseInitInfo))
       (print "License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
       (licenseInitInfo.clearServers)
-      (setv file (File (+ (str PrintLicenseInitInfo.PATH) "licenseservers.txt")))
+      (setv file (File (+ (if (is-not PrintLicenseInitInfo.PATH None) PrintLicenseInitInfo.PATH "null") "licenseservers.txt")))
       (setv reader (FileReader file))
       (setv lineNumberReader (LineNumberReader reader))
       (while (lineNumberReader.ready)
@@ -59,10 +60,10 @@
       (. (LicenseInitInfoUtil.getInstance) (write licenseInitInfo))
       (. (LicenseInitInfoUtil.getInstance) (read))
       (except [e Exception]
-        (print (+ "Error: " (str e)) :end "")
+        (print (+ "Error: " (java_str e)) :end "")
         (traceback.print_exception e)))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (setv initInfo (SetLicenseInitInfo args))
     (initInfo.createNewLicenseInitInfo (BasicArrayListD))
     None))

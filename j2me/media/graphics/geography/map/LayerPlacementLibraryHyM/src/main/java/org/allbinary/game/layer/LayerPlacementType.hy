@@ -13,18 +13,19 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass LayerPlacementType []
   (defn _init_fields [self]
     (when (not-in "type_" (vars self))
       (setv self.type_ 0))
     None)
-  (defn __init__ [self type_]
+  (defn __init__ [self #^ int type_]
     (__class__._init_fields self)
     (setv self.type_ type_)
     None)
   (defn getType [self]
     (return self.type_))
-  (defn setType [self type_]
+  (defn setType [self #^ int type_]
     (setv self.type_ type_)
     None))
 

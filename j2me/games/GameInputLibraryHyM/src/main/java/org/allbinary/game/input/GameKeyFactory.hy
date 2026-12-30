@@ -13,13 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameKeyFactory []
   (setv #^ object instance None)
   (defn _init_fields [self]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.string.CommonPhoneStrings [CommonPhoneStrings])
-    (setv self.NONE (GameKey (- (. (InputFactory.getInstance) MAX) 1) "None"))
+    (setv self.NONE (GameKey (- (& (+ (- (. (InputFactory.getInstance) MAX) 1) 0x80000000) 0xffffffff) 0x80000000) "None"))
     (setv self.UP (GameKey Canvas.UP (. (CommonPhoneStrings.getInstance) UP)))
     (setv self.DOWN (GameKey Canvas.DOWN (. (CommonPhoneStrings.getInstance) DOWN)))
     (setv self.LEFT (GameKey Canvas.LEFT (. (CommonPhoneStrings.getInstance) LEFT)))
@@ -41,15 +42,15 @@
     (setv self.GAME_C (GameKey Canvas.GAME_C "Game C"))
     (setv self.GAME_D (GameKey Canvas.GAME_D "Game D"))
     (setv self.FIRE (GameKey Canvas.FIRE (. (CommonPhoneStrings.getInstance) FIRE)))
-    (setv self.LEVEL_DOWN (GameKey (+ Canvas.KEY_NUM9 1) "Cheat Level Up"))
-    (setv self.LEVEL_UP (GameKey (+ Canvas.KEY_NUM9 2) "Cheat Level Down"))
+    (setv self.LEVEL_DOWN (GameKey (- (& (+ Canvas.KEY_NUM9 1 0x80000000) 0xffffffff) 0x80000000) "Cheat Level Up"))
+    (setv self.LEVEL_UP (GameKey (- (& (+ Canvas.KEY_NUM9 2 0x80000000) 0xffffffff) 0x80000000) "Cheat Level Down"))
     None)
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= GameKeyFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is GameKeyFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv GameKeyFactory.instance (GameKeyFactory)))
     (return GameKeyFactory.instance)))
 

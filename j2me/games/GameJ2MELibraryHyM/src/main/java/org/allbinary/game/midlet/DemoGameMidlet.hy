@@ -13,12 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.midlet
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.game.midlet.GameMidlet [GameMidlet])
 (defclass [java_inherited_overloads] DemoGameMidlet [GameMidlet]
   (setv _lock (threading.RLock))
-  (defn __init__ [self clientInformationFactory]
+  (defn __init__ [self #^ ClientInformationFactory clientInformationFactory]
     (import org.allbinary.logic.system.security.licensing.ClientInformationFactory [ClientInformationFactory])
     (. (super) (__init__ clientInformationFactory))
     None)
@@ -36,7 +38,7 @@
     (import org.allbinary.game.displayable.canvas.NullGameCanvasRunnable [NullGameCanvasRunnable])
     (self.logUtil.putF self.commonStrings.NOT_IMPLEMENTED self self.commonStrings.CREATE)
     (return NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE))
-  (defn createGameCanvasRunnable [self allBinaryGameLayerManager]
+  (defn createGameCanvasRunnable [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface [GameCanvasRunnableInterface])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
@@ -48,38 +50,32 @@
   (defn postDemoSetup [self]
     None)
   (defn setDemo [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setDemo_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _setDemo_unlocked [self]
     (import org.allbinary.game.midlet.DemoRunnable [DemoRunnable])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.thread.PrimaryThreadPool [PrimaryThreadPool])
-    (self.logUtil.putF self.commonStrings.START self "setDemo")
-    (setv progressCanvas (ProgressCanvasFactory.getInstance))
-    (progressCanvas.start)
-    (. (PrimaryThreadPool.getInstance) (runTask (DemoRunnable self)))
+    (with [(java_monitor self.lockObject)]
+      (self.logUtil.putF self.commonStrings.START self "setDemo")
+      (setv progressCanvas (ProgressCanvasFactory.getInstance))
+      (progressCanvas.start)
+      (. (PrimaryThreadPool.getInstance) (runTask (DemoRunnable self))))
     None)
   (defn createGame [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_createGame_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _createGame_unlocked [self]
     (import org.allbinary.game.midlet.CreateGameRunnable [CreateGameRunnable])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.thread.PrimaryThreadPool [PrimaryThreadPool])
     (import org.allbinary.util.ABHashtable [ABHashtable])
-    (setv CREATE_GAME "createGame")
-    (self.logUtil.putF self.commonStrings.START self CREATE_GAME)
-    (setv progressCanvas (ProgressCanvasFactory.getInstance))
-    (progressCanvas.start)
-    (setv hashtable (self.getStartStateHashtable))
-    (self.setStartStateHashtable (. (StdUtil.getInstance) NULL_TABLE))
-    (. (PrimaryThreadPool.getInstance) (runTask (CreateGameRunnable self hashtable)))
-    (self.logUtil.putF self.commonStrings.END self CREATE_GAME)
+    (with [(java_monitor self.lockObject)]
+      (setv CREATE_GAME "createGame")
+      (self.logUtil.putF self.commonStrings.START self CREATE_GAME)
+      (setv progressCanvas (ProgressCanvasFactory.getInstance))
+      (progressCanvas.start)
+      (setv hashtable (self.getStartStateHashtable))
+      (self.setStartStateHashtable (. (StdUtil.getInstance) NULL_TABLE))
+      (. (PrimaryThreadPool.getInstance) (runTask (CreateGameRunnable self hashtable)))
+      (self.logUtil.putF self.commonStrings.END self CREATE_GAME))
     None)
   (defn isReady [self]
     (return True)))

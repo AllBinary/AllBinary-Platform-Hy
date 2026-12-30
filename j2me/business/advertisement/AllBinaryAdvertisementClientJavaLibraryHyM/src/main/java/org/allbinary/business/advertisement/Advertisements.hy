@@ -14,6 +14,7 @@
 ; package org.allbinary.business.advertisement
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass Advertisements []
   (defn _init_fields [self]
     (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn addPage [self advertisementProcessorInterface]
+  (defn addPage [self #^ AdvertisementProcessorInterface advertisementProcessorInterface]
     (when (not (self.pageList.contains advertisementProcessorInterface))
       (self.pageList.add advertisementProcessorInterface))
     None)
@@ -47,27 +48,27 @@
     None)
   (defn stopAllPage [self]
     (setv index (self.pageList.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv advertisementProcessorInterface (get self.pageList.objectArray index))
       (advertisementProcessorInterface.stop))
     None)
-  (defn addBanner [self advertisementProcessorInterface]
+  (defn addBanner [self #^ AdvertisementProcessorInterface advertisementProcessorInterface]
     (when (not (self.bannerList.contains advertisementProcessorInterface))
       (self.bannerList.add advertisementProcessorInterface))
     None)
   (defn startAll [self]
     (setv index (self.bannerList.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
       (advertisementProcessorInterface.start))
     None)
   (defn stopAllBanner [self]
     (setv index (self.bannerList.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
       (advertisementProcessorInterface.stop))
     None)
-  (defn getBanner [self index]
+  (defn getBanner [self #^ int index]
     (setv advertisementProcessorInterface (get self.bannerList.objectArray index))
     (return advertisementProcessorInterface))
   (defn stopAll [self]

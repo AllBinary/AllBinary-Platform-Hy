@@ -14,6 +14,8 @@
 ; package views.business.context.modules.storefront.customizer.template.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig [TransformInfoObjectConfig])
 (defclass [java_inherited_overloads] NoTemplateTransformInfoObjectConfig [TransformInfoObjectConfig]
   (defn _java_defaults [self]
@@ -32,13 +34,13 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn _constructor2 [self transformInfoInterface document]
+  (defn _constructor2 [self #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.w3c.dom.Document [Document])
@@ -46,14 +48,14 @@
     (__class__._init_fields self)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn _constructor3 [self transformInfoInterface name type_]
+  (defn _constructor3 [self #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface name type_))
     (__class__._init_fields self)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn generate [self objectConfigDocument]
+  (defn generate [self #^ Document objectConfigDocument]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -68,19 +70,19 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv docString (XmlDocumentHelper.toString objectConfigDocument))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Initial ObjectConfig: " docString) self "generate()"))
+      (self.logUtil.putF (+ "Initial ObjectConfig: " (if (is-not docString None) docString "null")) self "generate()"))
     (setv storeName (. (self.getTransformInfoInterface) (getStoreName)))
     (setv viewName (. (self.getTransformInfoInterface) (getName)))
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
     (setv VARKEY (. (TransformInfoObjectConfigData.getInstance) VARKEY))
-    (hashMap.put (+ VARKEY (str (. (StoreFrontData.getInstance) NAME))) storeName)
-    (hashMap.put (+ VARKEY (str (. (TransformInfoData.getInstance) OWNER))) viewName)
+    (hashMap.put (+ (if (is-not VARKEY None) VARKEY "null") (if (is-not (setx _js (. (StoreFrontData.getInstance) NAME)) None) _js "null")) storeName)
+    (hashMap.put (+ (if (is-not VARKEY None) VARKEY "null") (if (is-not (setx _js (. (TransformInfoData.getInstance) OWNER)) None) _js "null")) viewName)
     (setv pageName (. (TransformTemplateCustomizerUtil.getInstance) (getPageNameHack (. (self.getTransformInfoInterface) (getName)) (. (self.getTransformInfoInterface) (getStoreName)))))
-    (hashMap.put (+ VARKEY (str (. (TransformInfoData.getInstance) PARTIAL))) pageName)
+    (hashMap.put (+ (if (is-not VARKEY None) VARKEY "null") (if (is-not (setx _js (. (TransformInfoData.getInstance) PARTIAL)) None) _js "null")) pageName)
     (setv replace (Replace hashMap))
-    (setv newObjectConfigDocument (DomDocumentHelper.create (replace.all docString)))
+    (setv newObjectConfigDocument ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (replace.all docString)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Final ObjectConfig: " (XmlDocumentHelper.toString newObjectConfigDocument)) self "generate()"))
+      (self.logUtil.putF (+ "Final ObjectConfig: " (if (is-not (setx _js (XmlDocumentHelper.toString newObjectConfigDocument)) None) _js "null")) self "generate()"))
     (return newObjectConfigDocument)))
 
 ; from java.util.HashMap import HashMap

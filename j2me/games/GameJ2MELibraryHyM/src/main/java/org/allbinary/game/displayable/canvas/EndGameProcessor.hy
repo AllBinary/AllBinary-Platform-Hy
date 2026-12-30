@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.canvas.Processor [Processor])
 (defclass [java_inherited_overloads] EndGameProcessor [Processor]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
       (setv self.gameCanvas None))
     (setv self.WAIT 5000)
     None)
-  (defn __init__ [self gameCanvas]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -43,16 +44,16 @@
     (when (java_predicate self.gameCanvas "isHighScoreSubmitted")
       (when (. (self.gameCanvas.getGameStateTimeHelper) (isElapsedTNT self.WAIT))
         (cond
-          (= (self.gameCanvas.getGameState) self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
+          (is (self.gameCanvas.getGameState) self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
             (do
               (setv highScoresBase self.gameCanvas.highScoresHelper)
               (setv highScores (highScoresBase.getSelectedHighScores))
-              (when (!= highScores (NullHighScoresSingletonFactory.getInstance))
+              (when (is-not highScores (NullHighScoresSingletonFactory.getInstance))
                 (highScoresBase.selectHighScores)
                 (. (self.gameCanvas.getRealHighScoresPaintable) (setHighScores highScores))
                 (self.gameCanvas.setGameState self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
                 (self.gameCanvas.setHighScoresPaintable (self.gameCanvas.getRealHighScoresPaintable))))
-          (= (self.gameCanvas.getGameState) self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
+          (is (self.gameCanvas.getGameState) self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
             (do
               (self.gameCanvas.setGameState self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
               (self.gameCanvas.setHighScoresPaintable (NullPaintable.getInstance))))))

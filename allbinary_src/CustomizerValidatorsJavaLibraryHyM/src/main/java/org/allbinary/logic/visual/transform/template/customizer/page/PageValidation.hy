@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.Validation [Validation])
@@ -48,7 +50,7 @@
     (__class__._init_fields self)
     (setv self.title (TitleValidation))
     None)
-  (defn _constructor1_1 [self document]
+  (defn _constructor1_1 [self #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.business.page.PageData [PageData])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -61,14 +63,14 @@
     (setv node (DomSearchHelper.getNode (. (TitleData.getInstance) NAME) (document.getElementsByTagName (. (PageData.getInstance) NAME))))
     (setv self.title (TitleValidation node))
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (. (super) (__init__))
     (__class__._init_fields self)
     (self.getFormData hashMap)
     None)
-  (defn getFormData [self hashMap]
+  (defn getFormData [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation [TitleValidation])
     (setv self.title (TitleValidation hashMap))
@@ -83,7 +85,7 @@
       (when (not (java_predicate self.title "isValid"))
         (setv valid False))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "PageValidation: " (str valid)) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "PageValidation: " (java_str valid)) self self.commonStrings.IS_VALID))
       (return valid)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -107,11 +109,11 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.page.PageData [PageData])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])

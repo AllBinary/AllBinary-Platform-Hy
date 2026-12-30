@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
 (import org.allbinary.graphics.displayable.event.DisplayChangeEventListener [DisplayChangeEventListener])
@@ -81,7 +83,7 @@
     (setv self.isSingleKeyRepeatableProcessing (. (Features.getInstance) (isFeature (. (InputFeatureFactory.getInstance) SINGLE_KEY_REPEAT_PRESS))))
     (setv self.fontHeight 0)
     None)
-  (defn __init__ [self cmdListener name backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener cmdListener #^ str name #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import javax.microedition.lcdui.NullCommandListener [NullCommandListener])
@@ -96,14 +98,14 @@
     (setv self.foregroundColor (int self.foregroundBasicColor))
     (setv self.backgroundColor (int self.backgroundBasicColor))
     (self.initCommands cmdListener)
-    (when (!= cmdListener NullCommandListener.NULL_COMMAND_LISTENER)
+    (when (is-not cmdListener NullCommandListener.NULL_COMMAND_LISTENER)
       (try
         (self.initMenu)
         (self.repaintProcessor.process)
         (except [e Exception]
           (raise (RuntimeError)))))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.Rectangle [Rectangle])
@@ -121,20 +123,20 @@
         (self.logUtil.put self.commonStrings.EXCEPTION self self.canvasStrings.ON_DISPLAY_CHANGE_EVENT e)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onDisplayChangeEvent [self displayChangeEvent]
+  (defn onDisplayChangeEvent [self #^ DisplayChangeEvent displayChangeEvent]
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEvent [DisplayChangeEvent])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append self.commonStrings.START) (append (str (DisplayInfoSingleton.getInstance))))) self self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (self.removeAllCommands)
@@ -149,7 +151,7 @@
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv form (self.createForm))
     (setv self.menuForm form)
-    (when (!= form (ScrollSelectionFormNoneFactory.getInstance))
+    (when (is-not form (ScrollSelectionFormNoneFactory.getInstance))
       (self.setMenuInputProcessor (ImmediateCommandFormInputProcessor (BasicArrayListD) (- 1) self form))
       (setv self.menuPaintable (FormPaintable form)))
     (self.repaintBehavior.onChangeRepaint self)
@@ -166,10 +168,10 @@
     (setv items (. (CommandTextItemArrayFactory (AllCommandsVisitor)) (getInstance (self.getCommandStack) self.backgroundBasicColor self.foregroundBasicColor)))
     (setv rectangle (self.createRectangle (len items)))
     (return (CommandCurrentSelectionFormFactory.getInstance (. (StringUtil.getInstance) EMPTY_STRING) items rectangle (. (FormTypeFactory.getInstance) VERTICAL_CENTER_FORM) 15 False self.backgroundBasicColor self.foregroundBasicColor)))
-  (defn createRectangle [self size]
+  (defn createRectangle [self #^ int size]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.graphics.Rectangle [Rectangle])
-    (setv height (* size self.fontHeight))
+    (setv height (if (and (<= (setx _jw (* size self.fontHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv startY (- (java_divide (* (self.displayInfo.getLastHeight) 2) 3) height))
     (setv pointFactory (PointFactory.getInstance))
     (setv rectangle (Rectangle (pointFactory.createXY 30 startY) (- (self.displayInfo.getLastWidth) 30) startY))
@@ -197,35 +199,35 @@
     None)
   (defn getSourceId [self]
     (return GameCommandCanvas.id))
-  (defn keyPressed [self keyCode]
+  (defn keyPressed [self #^ int keyCode]
     (self.keyPressedByDevice keyCode 0)
     None)
-  (defn keyReleased [self keyCode]
+  (defn keyReleased [self #^ int keyCode]
     (self.keyReleasedByDevice keyCode 0)
     None)
-  (defn keyRepeated [self keyCode]
+  (defn keyRepeated [self #^ int keyCode]
     (self.keyRepeatedByDevice keyCode 0)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (self.logUtil.putF (str (. (StringMaker) (append (. (CommonSeps.getInstance) SPACE)) (appendint keyCode))) self self.gameInputStrings.KEY_PRESSED)
     (self.addGameKeyEvent keyCode 0 False)
     None)
-  (defn keyReleasedByDevice [self keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ int keyCode #^ int deviceId]
     (self.removeGameKeyEvent keyCode deviceId False)
     None)
-  (defn keyRepeatedByDevice [self keyCode deviceId]
+  (defn keyRepeatedByDevice [self #^ int keyCode #^ int deviceId]
     (when self.isSingleKeyRepeatableProcessing
       (self.addGameKeyEvent keyCode deviceId True))
     None)
-  (defn addGameKeyEvent [self keyCode deviceId repeated]
+  (defn addGameKeyEvent [self #^ int keyCode #^ int deviceId #^ bool repeated]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
       (setv gameKey (self.inputToGameKeyMapping.getInstanceForCanvas self keyCode))
-      (if (!= gameKey self.gameKeyFactory.NONE)
+      (if (is-not gameKey self.gameKeyFactory.NONE)
         (do
           (setv gameKeyEvent (self.gameKeyEventFactory.getInstanceForInput self gameKey))
           (self.downGameKeyEventHandler.fireEvent gameKeyEvent)
@@ -234,13 +236,13 @@
       (except [e Exception]
         (self.logUtil.put "Key Event Error" self self.gameInputStrings.ADD_KEY_EVENT e)))
     None)
-  (defn removeGameKeyEvent [self keyCode deviceId repeated]
+  (defn removeGameKeyEvent [self #^ int keyCode #^ int deviceId #^ bool repeated]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
       (setv gameKey (self.inputToGameKeyMapping.getInstanceForCanvas self keyCode))
-      (if (!= gameKey self.gameKeyFactory.NONE)
+      (if (is-not gameKey self.gameKeyFactory.NONE)
         (do
           (setv gameKeyEvent (self.gameKeyEventFactory.getInstanceForInput self gameKey))
           (self.upGameKeyEventHandler.fireEvent gameKeyEvent)
@@ -249,13 +251,13 @@
       (except [e Exception]
         (self.logUtil.put "Key Event Error" self self.gameInputStrings.REMOVE_KEY_EVENT e)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (self.menuPaintable.paint graphics)
     (self.repaintBehavior.repaint self)
     None)
-  (defn setMenuInputProcessor [self menuInputProcessor]
+  (defn setMenuInputProcessor [self #^ BasicMenuInputProcessor menuInputProcessor]
     (setv self.menuInputProcessor menuInputProcessor)
     None)
   (defn getMenuInputProcessor [self]

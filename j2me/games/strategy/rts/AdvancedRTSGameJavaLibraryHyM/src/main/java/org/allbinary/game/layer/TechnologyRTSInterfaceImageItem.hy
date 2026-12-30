@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.form.item.ABCustomImageItem [ABCustomImageItem])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
@@ -64,7 +65,7 @@
     (when (not-in "adjustedLevelY" (vars self))
       (setv self.adjustedLevelY 0))
     None)
-  (defn __init__ [self label img layout altText basicColor rtsInterface]
+  (defn __init__ [self #^ str label #^ Image img #^ int layout #^ str altText #^ BasicColor basicColor #^ RTSInterface rtsInterface]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -73,7 +74,7 @@
     (setv self.rtsInterface rtsInterface)
     (self.update)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import javax.microedition.lcdui.Image [Image])
@@ -83,13 +84,13 @@
     (setv fontHeight (font.getHeight))
     (setv imageHeight 0)
     (setv image (self.getImage))
-    (when (!= image NullImage.NULL_IMAGE)
+    (when (is-not image NullImage.NULL_IMAGE)
       (setv imageHeight (image.getHeight)))
-    (setv self.adjustedCostLabelY (- (+ (- self.yOffset) imageHeight) (* 3 fontHeight)))
-    (setv self.adjustedCostY (- (+ (- self.yOffset) imageHeight) (* 2 fontHeight)))
-    (setv self.adjustedCostX (+ 2 (* (len self.DOLLAR) (- fontHeight 1))))
-    (setv self.adjustedLevelY (- (+ (- self.yOffset) imageHeight) fontHeight))
-    (setv self.adjustedLevelX (+ 2 (* (len self.LEVEL) (- fontHeight 1))))
+    (setv self.adjustedCostLabelY (if (and (<= (setx _jw (- (+ (if (and (<= (setx _jw (- self.yOffset)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) imageHeight) (* 3 fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.adjustedCostY (if (and (<= (setx _jw (- (+ (if (and (<= (setx _jw (- self.yOffset)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) imageHeight) (* 2 fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.adjustedCostX (if (and (<= (setx _jw (+ 2 (* (len self.DOLLAR) (- fontHeight 1)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.adjustedLevelY (if (and (<= (setx _jw (- (+ (if (and (<= (setx _jw (- self.yOffset)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) imageHeight) fontHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.adjustedLevelX (if (and (<= (setx _jw (+ 2 (* (len self.LEVEL) (- fontHeight 1)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
   (defn getRtsInterface [self]
@@ -98,16 +99,16 @@
     (setv self.costString (self.primitiveLongUtil.getCharArray (. (self.getRtsInterface) (getUpgradeCost))))
     (setv self.levelString (self.primitiveLongUtil.getCharArray (. (self.getRtsInterface) (getLevel))))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (java_super_call (super) "paintXY" graphics x y)
-    (setv xa (+ x 2))
-    (graphics.drawString self.COST xa (+ y self.adjustedCostLabelY) 0)
-    (graphics.drawString self.DOLLAR xa (+ y self.adjustedCostY) 0)
-    (graphics.drawChars self.costString 0 self.costLength (+ x self.adjustedCostX) (+ y self.adjustedCostY) 0)
-    (graphics.drawString self.LEVEL xa (+ y self.adjustedLevelY) 0)
-    (graphics.drawChars self.levelString 0 self.levelLength (+ x self.adjustedLevelX) (+ y self.adjustedLevelY) 0)
+    (setv xa (if (and (<= (setx _jw (+ x 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (graphics.drawString self.COST xa (if (and (<= (setx _jw (+ y self.adjustedCostLabelY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
+    (graphics.drawString self.DOLLAR xa (if (and (<= (setx _jw (+ y self.adjustedCostY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
+    (graphics.drawChars self.costString 0 self.costLength (if (and (<= (setx _jw (+ x self.adjustedCostX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.adjustedCostY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
+    (graphics.drawString self.LEVEL xa (if (and (<= (setx _jw (+ y self.adjustedLevelY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
+    (graphics.drawChars self.levelString 0 self.levelLength (if (and (<= (setx _jw (+ x self.adjustedLevelX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.adjustedLevelY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
     None))
 
 ; from javax.microedition.lcdui.Font import Font

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.layer.PlayerOwnedRTSLayers [PlayerOwnedRTSLayers])
 (defclass [java_inherited_overloads] AdvancedPlayerOwnedRTSLayers [PlayerOwnedRTSLayers]
   (defn _java_defaults [self]
@@ -43,44 +45,44 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addUnit [self rtsLayer]
+  (defn addUnit [self #^ RTSLayer rtsLayer]
     (self.unitsList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addWaypoint [self rtsLayer]
+  (defn addWaypoint [self #^ RTSLayer rtsLayer]
     (self.waypointsList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addBase [self rtsLayer]
+  (defn addBase [self #^ RTSLayer rtsLayer]
     (self.baseList.add rtsLayer)
     (self.buildingList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addGarrison [self rtsLayer]
+  (defn addGarrison [self #^ RTSLayer rtsLayer]
     (self.garrisonList.add rtsLayer)
     (self.buildingList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addHouse [self rtsLayer]
+  (defn addHouse [self #^ RTSLayer rtsLayer]
     (self.houseList.add rtsLayer)
     (self.buildingList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addLab [self rtsLayer]
+  (defn addLab [self #^ RTSLayer rtsLayer]
     (self.labList.add rtsLayer)
     (self.buildingList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn addFactory [self rtsLayer]
+  (defn addFactory [self #^ RTSLayer rtsLayer]
     (self.factoryList.add rtsLayer)
     (self.buildingList.add rtsLayer)
     (self.rtsLayerList.add rtsLayer)
     None)
-  (defn removeUnit [self gameLayer]
+  (defn removeUnit [self #^ AllBinaryGameLayer gameLayer]
     (self.unitsList.remove gameLayer)
     (self.rtsLayerList.remove gameLayer)
     None)
-  (defn removeWaypoint [self gameLayer]
+  (defn removeWaypoint [self #^ AllBinaryGameLayer gameLayer]
     (self.waypointsList.remove gameLayer)
     (self.rtsLayerList.remove gameLayer)
     None)
@@ -106,8 +108,8 @@
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.factoryList))
   (defn getTotalBuildings [self]
-    (return (+ (self.baseList.size) (self.garrisonList.size) (self.houseList.size) (self.labList.size) (self.factoryList.size))))
-  (defn removeBuilding [self layerInterface]
+    (return (if (and (<= (setx _jw (+ (self.baseList.size) (self.garrisonList.size) (self.houseList.size) (self.labList.size) (self.factoryList.size))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+  (defn removeBuilding [self #^ AllBinaryGameLayer layerInterface]
     (self.buildingList.add layerInterface)
     (cond
       (. (self.getBaseList) (remove layerInterface))

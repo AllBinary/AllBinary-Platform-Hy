@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image.sprite
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
 (defclass [java_inherited_overloads] OneRowSpriteIndexedAnimationFactory [BaseImageAnimationFactory]
   (defn _java_defaults [self]
@@ -23,46 +24,46 @@
     (import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil [AnimationFactorySpriteScaleUtil])
     (setv self.animationFactorySpriteScaleUtil (AnimationFactorySpriteScaleUtil.getInstance))
     None)
-  (defn [staticmethod] createFactoryDX [image dx animationBehaviorFactory]
+  (defn [staticmethod] createFactoryDX [#^ Image image #^ int dx #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (setv oneRowSpriteIndexedAnimationFactory (OneRowSpriteIndexedAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (image.getHeight) (image.getHeight) 0 0 animationBehaviorFactory))
     (oneRowSpriteIndexedAnimationFactory.initW dx)
     (return oneRowSpriteIndexedAnimationFactory))
-  (defn [staticmethod] createFactoryDXY [image dx dy animationBehaviorFactory]
+  (defn [staticmethod] createFactoryDXY [#^ Image image #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (setv oneRowSpriteIndexedAnimationFactory (OneRowSpriteIndexedAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (image.getHeight) (image.getHeight) 0 0 animationBehaviorFactory))
     (oneRowSpriteIndexedAnimationFactory.init dx dy)
     (return oneRowSpriteIndexedAnimationFactory))
-  (defn [staticmethod] createFactoryWH [image width height animationBehaviorFactory]
+  (defn [staticmethod] createFactoryWH [#^ Image image #^ int width #^ int height #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (OneRowSpriteIndexedAnimationFactory image (PrimitiveIntUtil.getArrayInstance) width height 0 0 animationBehaviorFactory)))
-  (defn [staticmethod] createFactory [image animationBehaviorFactory]
+  (defn [staticmethod] createFactory [#^ Image image #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (OneRowSpriteIndexedAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (image.getHeight) (image.getHeight) 0 0 animationBehaviorFactory)))
-  (defn __init__ [self image sequenceArray width height dx dy animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ (get list int) sequenceArray #^ int width #^ int height #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (. (super) (__init__ image sequenceArray width height dx dy animationBehaviorFactory))
     (__class__._init_fields self)
     None)
-  (defn init [self dx dy]
+  (defn init [self #^ int dx #^ int dy]
     (setv self.animationFactoryInitializationVisitor.dx dx)
     (setv self.animationFactoryInitializationVisitor.dy dy)
     None)
-  (defn initW [self dx]
+  (defn initW [self #^ int dx]
     (self.init dx 0)
-    (+= self.animationFactoryInitializationVisitor.dx (>> (- self.animationFactoryInitializationVisitor.width) 2))
+    (setv self.animationFactoryInitializationVisitor.dx (if (and (<= (setx _jw (+ self.animationFactoryInitializationVisitor.dx (if (and (<= (setx _jw (>> (- (int self.animationFactoryInitializationVisitor.width)) (& (int 2) 31))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.sprite.SpriteIndexedAnimation [SpriteIndexedAnimation])
     (import org.allbinary.animation.image.sprite.AdjustedSpriteIndexedAnimation [AdjustedSpriteIndexedAnimation])
     (import javax.microedition.lcdui.game.Sprite [Sprite])

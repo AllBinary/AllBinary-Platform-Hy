@@ -4,6 +4,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
@@ -27,7 +29,7 @@
     (setv self.logged False)
     (setv self.fontHeight 0)
     None)
-  (defn [staticmethod] createForm [title items rectangle formType border backgroundBasicColor foregroundBasicColor]
+  (defn [staticmethod] createForm [#^ str title #^ (get list ABCustomItem) items #^ Rectangle rectangle #^ FormType formType #^ int border #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.form.ItemPaintableFactory [ItemPaintableFactory])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -35,7 +37,7 @@
     (setv scrollSelectionForm (MultipleScrollSelectionHorizontalForm title items (ItemPaintableFactory.getInstance) border backgroundBasicColor foregroundBasicColor))
     (scrollSelectionForm.init rectangle formType)
     (return scrollSelectionForm))
-  (defn __init__ [self title items formPaintableFactory border backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ (get list ABCustomItem) items #^ ItemPaintableFactory formPaintableFactory #^ int border #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.form.MultipleScrollSelectionFormRectPaintable [MultipleScrollSelectionFormRectPaintable])
     (import org.allbinary.J2MEUtil [J2MEUtil])
@@ -47,12 +49,12 @@
       None
       (setv self.rectPaintable (MultipleScrollSelectionFormRectPaintable self)))
     None)
-  (defn fillRect [self graphics]
+  (defn fillRect [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.setColor self.backgroundColor)
     (graphics.fillRect self.x self.y (self.rectangle.getWidth) (self.rectangle.getHeight))
     None)
-  (defn init [self rectangle formType]
+  (defn init [self #^ Rectangle rectangle #^ FormType formType]
     (import org.allbinary.graphics.form.FormTypeFactory [FormTypeFactory])
     (import org.allbinary.graphics.form.MultipleScrollSelectionFormVerticalPaintable [MultipleScrollSelectionFormVerticalPaintable])
     (import org.allbinary.graphics.form.MultipleScrollSelectionFormHorizontalPaintable [MultipleScrollSelectionFormHorizontalPaintable])
@@ -60,16 +62,16 @@
     (java_super_call (super) "init" rectangle formType)
     (setv formTypeFactory (FormTypeFactory.getInstance))
     (cond
-      (= formType formTypeFactory.HORIZONTAL_FORM)
+      (is formType formTypeFactory.HORIZONTAL_FORM)
         (setv self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable (MultipleScrollSelectionFormHorizontalPaintable self))
-      (= formType formTypeFactory.VERTICAL_CENTER_FORM)
+      (is formType formTypeFactory.VERTICAL_CENTER_FORM)
         (setv self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable (MultipleScrollSelectionFormVerticalPaintable self))
-      (= formType formTypeFactory.NULL_FORM_TYPE)
+      (is formType formTypeFactory.NULL_FORM_TYPE)
         None
       True
         (raise (Exception formTypeFactory.UNK)))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -77,14 +79,14 @@
     (setv self.fontHeight (font.getHeight))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn paintHorizontal [self graphics index item dx dy]
+  (defn paintHorizontal [self #^ Graphics graphics #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (setv dx2 (+ (self.paintItem graphics index item dx dy) self.border))
     (self.paintable.paint graphics index dx dy)
     (setv dx dx2)
     (return dx))
-  (defn paintVertical [self graphics index item dx dy]
+  (defn paintVertical [self #^ Graphics graphics #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (self.paintItem graphics index item dx dy)
@@ -92,7 +94,7 @@
     (return dx))
   (defn getStartIndex [self]
     (return (self.getSelectedIndex)))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -104,7 +106,7 @@
       (setv dx self.x)
       (setv dy self.y)
       (self.rectPaintable.paint graphics)
-      (graphics.drawString (self.getTitle) self.x (- self.y self.fontHeight) 0)
+      (graphics.drawString (self.getTitle) self.x (if (and (<= (setx _jw (- self.y self.fontHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
       (setv item None)
       (for [index (range start size)]
         (setv item (self.get index))

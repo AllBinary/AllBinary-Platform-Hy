@@ -14,6 +14,7 @@
 ; package org.allbinary.business.category.store.theme
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
@@ -21,7 +22,7 @@
 (import org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface [CompositeTransformInfoInterface])
 ; Java interface
 (defclass [java_inherited_overloads] StoreThemeCategoryInterface [#* (java_bases CategoryInterface TableMappingInterface ValidationInterface CompositeTransformInfoInterface)]
-  (defn addTheme [self themeValidation]
+  (defn addTheme [self #^ ThemeValidation themeValidation]
     (import org.allbinary.logic.visual.theme.ThemeValidation [ThemeValidation])
     (raise (NotImplementedError)))
   (defn getThemes [self]

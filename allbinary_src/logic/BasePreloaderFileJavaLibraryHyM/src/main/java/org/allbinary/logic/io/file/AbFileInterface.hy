@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.file
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass AbFileInterface []
   (defn canRead [self]
     (raise (NotImplementedError)))
@@ -49,14 +50,14 @@
     (raise (NotImplementedError)))
   (defn list_ [self]
     (raise (NotImplementedError)))
-  (defn listWithFilter [self filter]
+  (defn listWithFilter [self #^ FilenameFilter filter]
     (import java.io.FilenameFilter [FilenameFilter])
     (raise (NotImplementedError)))
   (defn mkdir [self]
     (raise (NotImplementedError)))
   (defn mkdirs [self]
     (raise (NotImplementedError)))
-  (defn setLastModified [self time]
+  (defn setLastModified [self #^ long time]
     (raise (NotImplementedError)))
   (defn setReadOnly [self]
     (raise (NotImplementedError)))

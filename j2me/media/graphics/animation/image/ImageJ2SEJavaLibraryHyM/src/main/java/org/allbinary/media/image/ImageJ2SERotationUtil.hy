@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import math)
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageJ2SERotationUtil []
   (setv #^ ImageJ2SERotationUtil instance None)
@@ -28,41 +29,41 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getRotatedImage [self bufferedImage totalAngle]
+  (defn getRotatedImage [self #^ Image bufferedImage #^ int totalAngle]
     (return (self.getRotatedImageRadians bufferedImage (/ (* self.TWO_PIE (float totalAngle)) 360.0))))
-  (defn getRotatedImageRadians [self bufferedImage radians]
+  (defn getRotatedImageRadians [self #^ Image bufferedImage #^ float radians]
     (setv newBufferedImage (self.imageUtil.create (bufferedImage.getWidth None) (bufferedImage.getHeight None)))
     (return (self.drawRotatedImageRadians bufferedImage newBufferedImage (newBufferedImage.createGraphics) radians)))
-  (defn drawRotatedImageRadians [self bufferedImage newBufferedImage g radians]
+  (defn drawRotatedImageRadians [self #^ Image bufferedImage #^ BufferedImage newBufferedImage #^ Graphics2D g #^ float radians]
     (g.rotate radians (java_divide (newBufferedImage.getWidth None) 2) (java_divide (newBufferedImage.getHeight None) 2))
     (g.drawImage bufferedImage 0 0 (bufferedImage.getWidth None) (bufferedImage.getHeight None) None)
     (g.dispose)
     (return newBufferedImage))
-  (defn rotateImage [self bufferedImage newBufferedImage totalAngle]
+  (defn rotateImage [self #^ Image bufferedImage #^ BufferedImage newBufferedImage #^ int totalAngle]
     (setv g (newBufferedImage.createGraphics))
     (g.setBackground self.imageJ2SEUtil.TRANSPARENT_COLOR)
     (g.clearRect 0 0 (newBufferedImage.getWidth) (newBufferedImage.getHeight))
     (return (self.drawRotatedImageRadians bufferedImage newBufferedImage g (/ (* self.TWO_PIE (float totalAngle)) 360.0))))
-  (defn createRotatedImage [self bufferedImage newBufferedImage totalAngle]
+  (defn createRotatedImage [self #^ Image bufferedImage #^ BufferedImage newBufferedImage #^ int totalAngle]
     (setv g (newBufferedImage.createGraphics))
     (return (self.drawRotatedImageRadians bufferedImage newBufferedImage g (/ (* self.TWO_PIE (float totalAngle)) 360.0))))
-  (defn getRotatedImages [self bufferedImage numberOfFrames totalAngle]
+  (defn getRotatedImages [self #^ Image bufferedImage #^ int numberOfFrames #^ int totalAngle]
     (setv bufferedImageArray (* [None] numberOfFrames))
     (setv arc (/ (* self.TWO_PIE (float totalAngle)) 360.0))
     (setv size (len bufferedImageArray))
     (for [index (range 0 size)]
-      (setv radians (* (/ arc (float size)) (float index)))
+      (setv radians (* (if (float size) (/ arc (float size)) (java_fdiv arc (float size))) (float index)))
       (setv (get bufferedImageArray index) (self.getRotatedImageRadians bufferedImage radians)))
     (return bufferedImageArray))
-  (defn createSpriteImage [self bufferedImageArray]
+  (defn createSpriteImage [self #^ (get list BufferedImage) bufferedImageArray]
     (setv columns 9)
     (setv rows 0)
     (setv size (len bufferedImageArray))
     (when (< size columns)
       (setv columns size))
-    (setv rows (int (/ size columns)))
-    (when (!= (% size columns) 0)
-      (+= rows 1))
+    (setv rows (java_idiv size columns))
+    (when (!= (java_irem size columns) 0)
+      (setv rows (if (!= rows 2147483647) (+ rows 1) (- 2147483648))))
     (setv firstBufferedImage (get bufferedImageArray 0))
     (setv bufferedImage (self.imageUtil.create (* (firstBufferedImage.getWidth None) columns) (* (firstBufferedImage.getHeight None) rows)))
     (setv g (bufferedImage.createGraphics))
@@ -70,12 +71,12 @@
     (setv rowIndex 0)
     (setv nextBufferedImage None)
     (for [index (range 0 size)]
-      (when (and (!= (int (/ index 9)) 0) (= (% index 9) 0))
-        (+= rowIndex 1)
+      (when (and (!= (java_idiv index 9) 0) (= (if (>= index 0) (% index 9) (- (% (- index) 9))) 0))
+        (setv rowIndex (if (!= rowIndex 2147483647) (+ rowIndex 1) (- 2147483648)))
         (setv columnIndex 0))
       (setv nextBufferedImage (get bufferedImageArray index))
       (g.drawImage nextBufferedImage (* (nextBufferedImage.getWidth None) columnIndex) (* (nextBufferedImage.getHeight None) rowIndex) (nextBufferedImage.getWidth None) (nextBufferedImage.getHeight None) None)
-      (+= columnIndex 1))
+      (setv columnIndex (if (!= columnIndex 2147483647) (+ columnIndex 1) (- 2147483648))))
     (g.dispose)
     (return bufferedImage)))
 

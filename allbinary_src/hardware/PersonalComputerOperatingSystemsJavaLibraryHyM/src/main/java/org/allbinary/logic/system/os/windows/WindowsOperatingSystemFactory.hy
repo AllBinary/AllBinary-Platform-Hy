@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.system.os.windows
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass WindowsOperatingSystemFactory []
   (setv #^ WindowsOperatingSystemFactory instance None)
@@ -46,22 +47,22 @@
       (setv osName (. (SystemProperties.getInstance) (getName)))
       (setv operatingSystemInterface None)
       (cond
-        (= (- (> osName operatingSystems.WINDOWS_NT) (< osName operatingSystems.WINDOWS_NT)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS_NT) 0)
           (setv operatingSystemInterface (WindowsOS))
-        (= (- (> osName operatingSystems.WINDOWS_10) (< osName operatingSystems.WINDOWS_10)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS_10) 0)
           (setv operatingSystemInterface (WindowsOS))
-        (= (- (> osName operatingSystems.WINDOWS_11) (< osName operatingSystems.WINDOWS_11)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS_11) 0)
           (setv operatingSystemInterface (WindowsOS))
-        (= (- (> osName operatingSystems.WINDOWS2000) (< osName operatingSystems.WINDOWS2000)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS2000) 0)
           (setv operatingSystemInterface (WindowsOS))
-        (= (- (> osName operatingSystems.WINDOWS_XP) (< osName operatingSystems.WINDOWS_XP)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS_XP) 0)
           (setv operatingSystemInterface (WindowsOS))
-        (= (- (> osName operatingSystems.WINDOWS_VISTA) (< osName operatingSystems.WINDOWS_VISTA)) 0)
+        (= (java_compare_to osName operatingSystems.WINDOWS_VISTA) 0)
           (setv operatingSystemInterface (WindowsOS))
         True
           (if (java_predicate operatingSystems "isUnknownSpecificOSAllowed")
             (setv operatingSystemInterface (WindowsOS))
-            (raise (Exception (+ "Specific Windows OS Not Supported: " osName)))))
+            (raise (Exception (+ "Specific Windows OS Not Supported: " (if (is-not osName None) osName "null"))))))
       (return operatingSystemInterface)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) FACTORYERROR))

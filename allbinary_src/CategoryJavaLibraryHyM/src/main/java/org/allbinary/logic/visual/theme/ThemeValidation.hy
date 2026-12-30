@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.theme
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
@@ -48,11 +50,11 @@
         (__class__.__jconstructor2 self #* args))
     None)
   (defn __jconstructor2 [self #* args]
-    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "TransformInfoInterface")))) (not (isinstance (get args 1) #(str list int float))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "TransformInfoInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "HashMap")))))
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor3 [self transformInfoInterface cssStyleValidation categoryThemePath]
+  (defn _constructor3 [self #^ TransformInfoInterface transformInfoInterface #^ CssStyleValidation cssStyleValidation #^ str categoryThemePath]
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
     (import org.allbinary.logic.io.path.PathUtil [PathUtil])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -66,7 +68,7 @@
     (setv self.styleValidationInterface cssStyleValidation)
     (self.init)
     None)
-  (defn _constructor2_1 [self transformInfoInterface hashMap]
+  (defn _constructor2_1 [self #^ TransformInfoInterface transformInfoInterface #^ HashMap hashMap]
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
@@ -95,7 +97,7 @@
       (self.logUtil.putF "Http Request Constructor" self (str stringBuffer)))
     (self.init)
     None)
-  (defn _constructor2_2 [self storeThemeCategoryInterface node]
+  (defn _constructor2_2 [self #^ StoreThemeCategoryInterface storeThemeCategoryInterface #^ Node node]
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import org.allbinary.business.category.store.theme.StoreThemeCategoryInterface [StoreThemeCategoryInterface])
@@ -126,11 +128,11 @@
     (setv rootStoreThemeCategoryInterface (categoryFactoryInterface.getRootInstance))
     (self.init rootStoreThemeCategoryInterface)
     None)
-  (defn init_j1 [self storeThemeCategoryInterface]
+  (defn init_j1 [self #^ StoreThemeCategoryInterface storeThemeCategoryInterface]
     (import org.allbinary.business.category.store.theme.StoreThemeCategoryInterface [StoreThemeCategoryInterface])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
-    (setv self.fileAbPath (AbPath (+ (str (storeThemeCategoryInterface.getRootFilePath)) (str self.categoryAbPath)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv self.fileAbPath (AbPath (+ (if (is-not (setx _js (str (storeThemeCategoryInterface.getRootFilePath))) None) _js "null") (if (is-not (setx _js (str self.categoryAbPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
     (setv self.webAppAbPath (storeThemeCategoryInterface.getWebAppPath))
     None)
   (defn init [self #* args]
@@ -146,7 +148,7 @@
   (defn getPreviewImageName [self]
     (return self.themePreviewImageName))
   (defn getPreviewImagePath [self]
-    (return (+ (str self.webAppAbPath) (str self.categoryAbPath))))
+    (return (+ (if (is-not (setx _js (str self.webAppAbPath)) None) _js "null") (if (is-not (setx _js (str self.categoryAbPath)) None) _js "null"))))
   (defn getPath [self]
     (return (str self.categoryAbPath)))
   (defn getCssStyleValidation [self]
@@ -158,9 +160,9 @@
     (import org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation [CssStyleValidation])
     (import org.w3c.dom.Document [Document])
     (when (is self.styleValidationInterface None)
-      (setv cssStyleFileAbPath (AbPath (str self.fileAbPath) (+ self.themeName (str (. (AbPathData.getInstance) EXTENSION_SEP)) (str (. (CategoryData.getInstance) UNCRYPTED_EXTENSION)))))
+      (setv cssStyleFileAbPath (AbPath (str self.fileAbPath) (+ (if (is-not self.themeName None) self.themeName "null") (if (is-not (setx _js (. (AbPathData.getInstance) EXTENSION_SEP)) None) _js "null") (if (is-not (setx _js (. (CategoryData.getInstance) UNCRYPTED_EXTENSION)) None) _js "null"))))
       (setv cryptFileReader (CryptFileReader (. (CategoryData.getInstance) UNCRYPTED_EXTENSION) (. (CategoryData.getInstance) ENCRYPTED_EXTENSION)))
-      (setv document (DomDocumentHelper.create (cryptFileReader.get cssStyleFileAbPath)))
+      (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (cryptFileReader.get cssStyleFileAbPath)))
       (setv self.styleValidationInterface (CssStyleValidation document)))
     (return self.styleValidationInterface))
   (defn isValid [self]
@@ -179,7 +181,7 @@
       (when (not (java_predicate (self.getCssStyleValidation) "isValid"))
         (setv isValid False))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "End: " (str isValid)) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "End: " (java_str isValid)) self self.commonStrings.IS_VALID))
       (return isValid)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -202,7 +204,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -228,12 +230,12 @@
     (hashMap.put themeData.PREVIEW_IMAGE_NAME (self.getPreviewImageName))
     (hashMap.put themeData.PREVIEW_IMAGE_PATH (self.getPreviewImagePath))
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv node (ModDomHelper.createNameValueNodes document (. (ThemeData.getInstance) NAME) (self.toHashMap)))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document (. (ThemeData.getInstance) NAME) (self.toHashMap)))
     (setv domNodeInterface (self.getCssStyleValidation))
     (node.appendChild (domNodeInterface.toXmlNode document))
     (return node)))

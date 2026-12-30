@@ -13,22 +13,23 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.theme
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass ThemePropertiesView [DomNodeInterface]
   (defn _init_fields [self]
     (when (not-in "themeInterface" (vars self))
       (setv self.themeInterface None))
     None)
-  (defn __init__ [self themeInterface]
+  (defn __init__ [self #^ ThemeInterface themeInterface]
     (__class__._init_fields self)
     (setv self.themeInterface themeInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.theme.ThemeData [ThemeData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv node (ModDomHelper.createNameValueNodes document (. (ThemeData.getInstance) NAME) (self.themeInterface.toHashMap)))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document (. (ThemeData.getInstance) NAME) (self.themeInterface.toHashMap)))
     (return node)))
 
 ; from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

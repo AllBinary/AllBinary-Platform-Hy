@@ -13,9 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.osgi
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.System [System])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import os)
 (import platform)
 (import threading)
@@ -29,6 +33,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "inputAutomationBundleActivator" (vars self))
@@ -38,27 +44,22 @@
     (when (not-in "fileBasicArrayList" (vars self))
       (setv self.fileBasicArrayList None))
     None)
-  (defn __init__ [self inputAutomationBundleActivator]
+  (defn __init__ [self #^ InputAutomationBundleActivator inputAutomationBundleActivator]
     (import bundle.input.automation.InputAutomationBundleActivator [InputAutomationBundleActivator])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (__class__._init_fields self)
     (setv self.inputAutomationBundleActivator inputAutomationBundleActivator)
     (setv self.fileBasicArrayList (BasicArrayListD))
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn updateModules [self]
     (import java.net.URL [URL])
@@ -86,7 +87,7 @@
     (self.logUtil.putF self.commonStrings.START self "getAllJarSymbolicNameHashMap")
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
     (setv jarFileBasicArrayList (self.getJarModuleFileBasicArrayList))
-    (self.logUtil.putF (+ "Jar Module Files: " (str jarFileBasicArrayList)) self "getAllJarSymbolicNameHashMap")
+    (self.logUtil.putF (+ "Jar Module Files: " (java_str jarFileBasicArrayList)) self "getAllJarSymbolicNameHashMap")
     (setv size (jarFileBasicArrayList.size))
     (setv file None)
     (for [index (range 0 size)]
@@ -100,7 +101,7 @@
           (do
             (setv symbolicName (. (manifest.getMainAttributes) (getValue Constants.BUNDLE_SYMBOLICNAME)))
             (when (is-not symbolicName None)
-              (hashMap.put symbolicName (URL (+ InputAutomationNewBundleRunnable.FILE (file.getAbsolutePath)))))))))
+              (hashMap.put symbolicName (URL (+ (if (is-not InputAutomationNewBundleRunnable.FILE None) InputAutomationNewBundleRunnable.FILE "null") (if (is-not (setx _js (file.getAbsolutePath)) None) _js "null")))))))))
     (return hashMap))
   (defn getJarModuleFileBasicArrayList [self]
     (import java.io.File [File])
@@ -111,12 +112,12 @@
     (self.logUtil.putF self.commonStrings.START self "getJarModuleFileBasicArrayList")
     (setv baseJarPath (System.getProperty InputAutomationNewBundleRunnable.JAR_DIR_PROP))
     (when (baseJarPath.startswith InputAutomationNewBundleRunnable.FILE)
-      (setv baseJarPath (cut baseJarPath (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length InputAutomationNewBundleRunnable.FILE)) None None)))
+      (setv baseJarPath (java_substring baseJarPath (len InputAutomationNewBundleRunnable.FILE))))
     (setv jarFileFilter (BasicFileFilterUtil.getInstance ".jar"))
-    (setv path (+ baseJarPath (str InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)))
-    (self.logUtil.putF (+ "Path: " path) self "getJarModuleFileBasicArrayList")
+    (setv path (+ (if (is-not baseJarPath None) baseJarPath "null") (if (is-not InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH None) InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH "null")))
+    (self.logUtil.putF (+ "Path: " (if (is-not path None) path "null")) self "getJarModuleFileBasicArrayList")
     (setv file (File path))
-    (self.logUtil.putF (+ "File: " (str (file.getAbsolutePath)) " isDirectory: " (str (java_predicate file "isDirectory"))) self "getJarModuleFileBasicArrayList")
+    (self.logUtil.putF (+ "File: " (if (is-not (setx _js (file.getAbsolutePath)) None) _js "null") " isDirectory: " (java_str (java_predicate file "isDirectory"))) self "getJarModuleFileBasicArrayList")
     (return (. (SubDirectory.getInstance) (search jarFileFilter (FileWrapperUtil.wrapFile file)))))
   (defn getInstalledJarSymbolicNameBasicArrayList [self]
     (import org.osgi.framework.Bundle [Bundle])
@@ -134,16 +135,16 @@
         (setv bundle (get bundleArray index))
         (vector.add (bundle.getSymbolicName))))
     (return vector))
-  (defn isInstalled [self symbolicName]
+  (defn isInstalled [self #^ str symbolicName]
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START)) symbolicName) self "isInstalled")
+    (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (if (is-not symbolicName None) symbolicName "null")) self "isInstalled")
     (setv list_ (self.getInstalledJarSymbolicNameBasicArrayList))
     (setv size (list_.size))
     (setv nextSymbolicName None)
     (for [index (range 0 size)]
       (setv nextSymbolicName (list_.get index))
-      (when (= (- (> nextSymbolicName symbolicName) (< nextSymbolicName symbolicName)) 0)
+      (when (= (java_compare_to nextSymbolicName symbolicName) 0)
         (return True)))
     (return False))
   (defn findNewModules [self]
@@ -154,7 +155,7 @@
     (self.logUtil.putF self.commonStrings.START self "findNewModules")
     (setv vector (BasicArrayListD))
     (setv hashMap (self.getAllJarSymbolicNameHashMap))
-    (self.logUtil.putF (+ "All: " (str hashMap)) self "findNewModules")
+    (self.logUtil.putF (+ "All: " (java_str hashMap)) self "findNewModules")
     (setv set (hashMap.keySet))
     (setv symbolicNameArray (set.toArray))
     (setv size (len symbolicNameArray))
@@ -163,13 +164,13 @@
       (when (not (self.isInstalled symbolicName))
         (vector.add (hashMap.get symbolicName))))
     (return vector))
-  (defn install [self url]
+  (defn install [self #^ URL url]
     (import java.net.URL [URL])
     (import org.osgi.framework.Bundle [Bundle])
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.InputAutomationBundleActivator [InputAutomationBundleActivator])
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (self.logUtil.putF (+ (. (CommonLabels.getInstance) START) url) self "install")
+    (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (java_str url)) self "install")
     (setv bundleContext (InputAutomationBundleActivator.getBundleContext))
     (return (bundleContext.installBundle (str url))))
   (defn run [self]
@@ -181,7 +182,7 @@
       (setv timeHelper (TimeDelayHelper 1000))
       (while (java_predicate self "isRunning")
         (timeHelper.setStartTimeTNT)
-        (self.logUtil.putF (+ (. (CommonLabels.getInstance) ELAPSED) (timeHelper.getElapsedTNT)) self self.commonStrings.RUN)
+        (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) ELAPSED)) None) _js "null") (java_str (timeHelper.getElapsedTNT))) self self.commonStrings.RUN)
         (self.updateModules)
         (break))
       (self.logUtil.putF self.commonStrings.END self self.commonStrings.RUN)
@@ -208,6 +209,7 @@
 ; from org.allbinary.logic.io.file.filter.BasicFileFilterUtil import BasicFileFilterUtil
 ; from org.allbinary.string.CommonLabels import CommonLabels
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.util.BasicArrayListD import BasicArrayListD

@@ -14,6 +14,7 @@
 ; package admin.tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.CustomTagSupport [CustomTagSupport])
 (defclass [java_inherited_overloads] ShippingTag [CustomTagSupport]
   (defn _java_defaults [self]
@@ -37,10 +38,10 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setCommand [self command]
+  (defn setCommand [self #^ str command]
     (setv self.command command)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
   (defn setShippingType [self]
@@ -72,7 +73,7 @@
       (when (is-not self.command None)
         (setv self.propertiesHashMap (. (StdUtil.getInstance) (createHashMap)))
         (self.propertiesHashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
-        (when (= (- (> self.command GLOBALS2.SETSHIPPINGTYPE) (< self.command GLOBALS2.SETSHIPPINGTYPE)) 0)
+        (when (= (java_compare_to self.command GLOBALS2.SETSHIPPINGTYPE) 0)
           (self.setShippingType)))
       (return self.SKIP_BODY)
       (except [e LicensingException]

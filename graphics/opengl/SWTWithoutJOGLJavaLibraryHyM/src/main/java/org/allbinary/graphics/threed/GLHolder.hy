@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.threed
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass GLHolder []
   (defn _init_fields [self]
     (setv self.isCreated True)
@@ -20,11 +21,11 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn runOnSurfaceCreated [self renderer]
+  (defn runOnSurfaceCreated [self #^ object renderer]
     None)
-  (defn runOnSurfaceChanged [self renderer width height]
+  (defn runOnSurfaceChanged [self #^ object renderer #^ int width #^ int height]
     None)
-  (defn run [self renderer]
+  (defn run [self #^ object renderer]
     None))
 
 

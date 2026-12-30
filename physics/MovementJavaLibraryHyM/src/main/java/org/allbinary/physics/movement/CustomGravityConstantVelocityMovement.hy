@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.physics.movement.BasicConstantVelocityMovement [BasicConstantVelocityMovement])
 (defclass [java_inherited_overloads] CustomGravityConstantVelocityMovement [BasicConstantVelocityMovement]
   (defn _java_defaults [self]
@@ -27,7 +28,7 @@
       (setv self.customGravity 0))
     (setv self.gravityUtil (GravityUtil.getInstance))
     None)
-  (defn __init__ [self speedBasicDecimal customGravity]
+  (defn __init__ [self #^ BasicDecimal speedBasicDecimal #^ int customGravity]
     (__class__._java_defaults self)
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
@@ -35,7 +36,7 @@
     (__class__._init_fields self)
     (setv self.customGravity customGravity)
     None)
-  (defn process [self layer]
+  (defn process [self #^ AllBinaryGameLayer layer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (java_super_call (super) "process" layer)

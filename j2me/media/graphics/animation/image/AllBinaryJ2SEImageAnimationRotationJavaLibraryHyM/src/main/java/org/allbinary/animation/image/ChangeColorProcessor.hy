@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.animation.image.ModifierBaseProcessor [ModifierBaseProcessor])
 (defclass [java_inherited_overloads] ChangeColorProcessor [ModifierBaseProcessor]
@@ -23,7 +24,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return ChangeColorProcessor.instanceC))
-  (defn updateColor [self imageModifierUtil originalImage imageToShow index basicColor]
+  (defn updateColor [self #^ ImageModifierUtil imageModifierUtil #^ Image originalImage #^ Image imageToShow #^ int index #^ BasicColor basicColor]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.media.image.ImageModifierUtil [ImageModifierUtil])

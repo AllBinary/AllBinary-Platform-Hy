@@ -14,6 +14,9 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass SpriteSplitterUtil []
   (setv #^ SpriteSplitterUtil instance None)
@@ -36,7 +39,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return SpriteSplitterUtil.instance))
-  (defn process [self imageProcessorInput totalFrames totalAnimations widthReduction heightReduction increaseWidth increaseHeight spriteType visitor]
+  (defn process [self #^ ImageProcessorInput imageProcessorInput #^ int totalFrames #^ int totalAnimations #^ int widthReduction #^ int heightReduction #^ int increaseWidth #^ int increaseHeight #^ str spriteType #^ ImageProcessedVisitor visitor]
     (import org.allbinary.media.image.ImageUtil [ImageUtil])
     (import org.allbinary.media.image.ImageUnifierProperties [ImageUnifierProperties])
     (import org.allbinary.media.image.ImageUnifierCell [ImageUnifierCell])
@@ -67,22 +70,22 @@
             (setv x 0)
             (setv y 0)
             (for [index2 (range 0 rows)]
-              (setv y (* cellHeight index2))
+              (setv y (if (and (<= (setx _jw (* cellHeight index2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
               (for [index3 (range 0 columns)]
-                (setv x (* cellWidth index3))
-                (setv (get (get generatedBufferedImageArray index2) index3) (bufferedImage.getSubimage (+ x widthReduction) (+ y heightReduction) (- cellWidth (* widthReduction 2)) (- cellHeight (* heightReduction 2))))
+                (setv x (if (and (<= (setx _jw (* cellWidth index3)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+                (. (get generatedBufferedImageArray index2) (__setitem__ index3 (bufferedImage.getSubimage (if (and (<= (setx _jw (+ x widthReduction)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y heightReduction)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- cellWidth (* widthReduction 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- cellHeight (* heightReduction 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
                 (when (or (!= increaseWidth 0) (!= increaseHeight 0))
-                  (setv (get (get generatedBufferedImageArray index2) index3) (imageUtil.createBufferedImageAllowTranslate (get (get generatedBufferedImageArray index2) index3) (+ cellWidth increaseWidth) (+ cellHeight increaseHeight) False True)))
+                  (. (get generatedBufferedImageArray index2) (__setitem__ index3 (imageUtil.createBufferedImageAllowTranslate (get (get generatedBufferedImageArray index2) index3) (if (and (<= (setx _jw (+ cellWidth increaseWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ cellHeight increaseHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) False True))))
                 (setv nameEnding (str (. (StringMaker) (appendint index2) (append self.commonSeps.UNDERSCORE) (appendint index3))))
                 (visitor.visit (get (get generatedBufferedImageArray index2) index3) nameEnding index)))
             (self.logUtil.putF "Processing Rows from Cells" self self.commonStrings.RUN)
             (setv imageUnifierProperties (ImageUnifierProperties))
-            (imageUnifierProperties.setRows (str 1))
-            (imageUnifierProperties.setColumns (str columns))
-            (setv imageUnifierCell (ImageUnifierCell (str (- cellWidth (* 2 widthReduction))) (str (- cellHeight (* 2 heightReduction)))))
+            (imageUnifierProperties.setRows 1)
+            (imageUnifierProperties.setColumns columns)
+            (setv imageUnifierCell (ImageUnifierCell (if (and (<= (setx _jw (- cellWidth (* 2 widthReduction))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- cellHeight (* 2 heightReduction))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
             (imageUnifierProperties.setImageUnifierCell imageUnifierCell)
             (for [index2 (range 0 rows)]
-              (setv y (* cellHeight index2))
+              (setv y (if (and (<= (setx _jw (* cellHeight index2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
               (setv tempBufferedImageArray (* [None] columns))
               (for [index3 (range 0 columns)]
                 (setv (get tempBufferedImageArray index3) (get (get generatedBufferedImageArray index2) index3))
@@ -104,22 +107,22 @@
             (setv x 0)
             (setv y 0)
             (for [index2 (range 0 rows)]
-              (setv y (* cellHeight index2))
+              (setv y (if (and (<= (setx _jw (* cellHeight index2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
               (for [index3 (range 0 columns)]
-                (setv x (* cellWidth index3))
-                (setv (get (get generatedBufferedImageArray index2) index3) (bufferedImage.getSubimage (+ x widthReduction) (+ y heightReduction) (- cellWidth (* widthReduction 2)) (- cellHeight (* heightReduction 2))))
+                (setv x (if (and (<= (setx _jw (* cellWidth index3)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+                (. (get generatedBufferedImageArray index2) (__setitem__ index3 (bufferedImage.getSubimage (if (and (<= (setx _jw (+ x widthReduction)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y heightReduction)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- cellWidth (* widthReduction 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- cellHeight (* heightReduction 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
                 (when (or (!= increaseWidth 0) (!= increaseHeight 0))
-                  (setv (get (get generatedBufferedImageArray index2) index3) (. (ImageUtil.getInstance) (createBufferedImageAllowTranslate (get (get generatedBufferedImageArray index2) index3) (+ cellWidth increaseWidth) (+ cellHeight increaseHeight) False True))))
+                  (. (get generatedBufferedImageArray index2) (__setitem__ index3 (. (ImageUtil.getInstance) (createBufferedImageAllowTranslate (get (get generatedBufferedImageArray index2) index3) (if (and (<= (setx _jw (+ cellWidth increaseWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ cellHeight increaseHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) False True)))))
                 (setv nameEnding (str (. (StringMaker) (append (get self.commonStrings.DIRECTION_NAME index2)) (append self.commonSeps.UNDERSCORE) (appendint index3))))
                 (visitor.visit (get (get generatedBufferedImageArray index2) index3) nameEnding index)))
             (setv imageUnifierProperties (ImageUnifierProperties))
-            (imageUnifierProperties.setRows (str 1))
-            (imageUnifierProperties.setColumns (str columns))
-            (setv imageUnifierCell (ImageUnifierCell (+ (str (- cellWidth (* 2 widthReduction))) increaseWidth) (str (+ (- cellHeight (* 2 heightReduction)) increaseHeight))))
+            (imageUnifierProperties.setRows 1)
+            (imageUnifierProperties.setColumns columns)
+            (setv imageUnifierCell (ImageUnifierCell (+ (if (and (<= (setx _jw (- cellWidth (* 2 widthReduction))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) increaseWidth) (if (and (<= (setx _jw (+ (- cellHeight (* 2 heightReduction)) increaseHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
             (imageUnifierProperties.setImageUnifierCell imageUnifierCell)
             (self.logUtil.putF "Processing Rows from Cells for each Direction" self self.commonStrings.RUN)
             (for [index2 (range 0 rows)]
-              (setv y (* cellHeight index2))
+              (setv y (if (and (<= (setx _jw (* cellHeight index2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
               (setv tempBufferedImageArray (* [None] columns))
               (for [index3 (range 0 columns)]
                 (setv (get tempBufferedImageArray index3) (get (get generatedBufferedImageArray index2) index3))

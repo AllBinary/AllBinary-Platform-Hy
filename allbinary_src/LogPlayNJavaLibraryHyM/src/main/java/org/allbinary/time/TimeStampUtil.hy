@@ -13,7 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.time
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import datetime)
+(import java.util.Date [Date])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ActualPlatform
 (defclass TimeStampUtil []
@@ -25,7 +27,7 @@
   (defn getAsString [self]
     (import com.google.gwt.i18n.client.DateTimeFormat [DateTimeFormat])
     (setv simpleDataFormat (DateTimeFormat.getFormat "yyyy-MM-dd HH:mm:ss.SSS"))
-    (setv date (datetime.datetime))
+    (setv date (Date))
     (return (simpleDataFormat.format date))))
 
 ; from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat

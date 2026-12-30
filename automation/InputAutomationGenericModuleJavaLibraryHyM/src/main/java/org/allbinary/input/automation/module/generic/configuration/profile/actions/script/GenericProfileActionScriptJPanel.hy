@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.JTreeInterface [JTreeInterface])
 ; from javax.swing.JPanel import JPanel
@@ -54,12 +55,12 @@
     None)
   (defn getGenericProfileActionScript [self]
     (return self.genericProfileActionScript))
-  (defn setGenericProfileActionScript [self genericProfileActionScript]
+  (defn setGenericProfileActionScript [self #^ GenericProfileActionScript genericProfileActionScript]
     (setv self.genericProfileActionScript genericProfileActionScript)
     None)
   (defn getActionScriptJTree [self]
     (return self.actionScriptJTree))
-  (defn setActionScriptJTree [self actionScriptJTree]
+  (defn setActionScriptJTree [self #^ JTree actionScriptJTree]
     (setv self.actionScriptJTree actionScriptJTree)
     None)
   (defn initComponents [self]
@@ -69,17 +70,17 @@
     (self.actionScriptJTree.setPreferredSize (Dimension 500 500))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66909 [MouseAdapter]
-      (defn mouseClicked [self evt]
+      (defn mouseClicked [self #^ MouseEvent evt]
         (. (if (hasattr self "actionScriptJTreeMouseClicked") self _java_listener_owner) (actionScriptJTreeMouseClicked evt))
         None)
-      (defn mouseReleased [self evt]
+      (defn mouseReleased [self #^ MouseEvent evt]
         (. (if (hasattr self "actionScriptJTreeMouseReleased") self _java_listener_owner) (actionScriptJTreeMouseReleased evt))
         None))
     (self.actionScriptJTree.addMouseListener (_JavaListenerN66909))
     (self.jScrollPane1.setViewportView self.actionScriptJTree)
     (self.add self.jScrollPane1)
     None)
-  (defn actionScriptJTreeMouseReleased [self evt]
+  (defn actionScriptJTreeMouseReleased [self #^ MouseEvent evt]
     (import org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface [CustomTreeNodeInterface])
     (setv button (evt.getButton))
     (when (= button MouseEvent.BUTTON3)
@@ -91,7 +92,7 @@
           (setv jPopupMenu (customTreeNodeInterface.getJPopupMenu))
           (jPopupMenu.show (evt.getSource) (evt.getX) (evt.getY)))))
     None)
-  (defn actionScriptJTreeMouseClicked [self evt]
+  (defn actionScriptJTreeMouseClicked [self #^ MouseEvent evt]
     None))
 
 ; from java.awt.event.MouseEvent import MouseEvent

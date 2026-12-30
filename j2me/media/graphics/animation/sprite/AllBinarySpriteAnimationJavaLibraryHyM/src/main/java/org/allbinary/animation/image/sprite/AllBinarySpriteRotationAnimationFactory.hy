@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface [ProceduralAnimationInterfaceFactoryInterface])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
@@ -26,61 +27,61 @@
     (import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil [AnimationFactorySpriteScaleUtil])
     (setv self.animationFactorySpriteScaleUtil (AnimationFactorySpriteScaleUtil.getInstance))
     None)
-  (defn [staticmethod] createWHDY [image dx dy animationBehaviorFactory]
+  (defn [staticmethod] createWHDY [#^ Image image #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (setv spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (>> (image.getHeight) 2) (>> (image.getHeight) 2) 0 0 animationBehaviorFactory))
     (spriteRotationAnimationFactory.initWH dx dy)
     (return spriteRotationAnimationFactory))
-  (defn [staticmethod] createWH [image animationBehaviorFactory]
+  (defn [staticmethod] createWH [#^ Image image #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (return (AllBinarySpriteRotationAnimationFactory.createWHDY image 0 0 animationBehaviorFactory)))
-  (defn [staticmethod] createDXY [image dx dy animationBehaviorFactory]
+  (defn [staticmethod] createDXY [#^ Image image #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (setv spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (image.getHeight) (image.getHeight) 0 0 animationBehaviorFactory))
     (spriteRotationAnimationFactory.init dx dy)
     (return spriteRotationAnimationFactory))
-  (defn [staticmethod] createDXYQ [image dx dy animationBehaviorFactory]
+  (defn [staticmethod] createDXYQ [#^ Image image #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (setv spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (>> (image.getHeight) 2) (>> (image.getHeight) 2) 0 0 animationBehaviorFactory))
     (spriteRotationAnimationFactory.init dx dy)
     (return spriteRotationAnimationFactory))
-  (defn [staticmethod] createQ [image animationBehaviorFactory]
+  (defn [staticmethod] createQ [#^ Image image #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (AllBinarySpriteRotationAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (>> (image.getHeight) 2) (>> (image.getHeight) 2) 0 0 animationBehaviorFactory)))
-  (defn [staticmethod] createWHF [image animationBehaviorFactory]
+  (defn [staticmethod] createWHF [#^ Image image #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (AllBinarySpriteRotationAnimationFactory image (PrimitiveIntUtil.getArrayInstance) (image.getHeight) (image.getHeight) 0 0 animationBehaviorFactory)))
-  (defn __init__ [self image sequenceArray width height dx dy animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ (get list int) sequenceArray #^ int width #^ int height #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (. (super) (__init__ image sequenceArray width height dx dy animationBehaviorFactory))
     (__class__._init_fields self)
-    (when (= animationBehaviorFactory (AnimationBehaviorFactory.getInstance))
+    (when (is animationBehaviorFactory (AnimationBehaviorFactory.getInstance))
       (ForcedLogUtil.log "Using default AnimationBehaviorFactory with IndexedAnimationFactory" self))
     None)
-  (defn init [self dx dy]
+  (defn init [self #^ int dx #^ int dy]
     (setv self.animationFactoryInitializationVisitor.dx dx)
     (setv self.animationFactoryInitializationVisitor.dy dy)
     None)
-  (defn initWH [self dx dy]
+  (defn initWH [self #^ int dx #^ int dy]
     (self.init dx dy)
-    (+= self.animationFactoryInitializationVisitor.dx (java_divide (- self.animationFactoryInitializationVisitor.width) 5))
-    (+= self.animationFactoryInitializationVisitor.dy (java_divide (- self.animationFactoryInitializationVisitor.height) 5))
+    (setv self.animationFactoryInitializationVisitor.dx (if (and (<= (setx _jw (+ self.animationFactoryInitializationVisitor.dx (java_idiv (if (and (<= (setx _jw (- self.animationFactoryInitializationVisitor.width)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 5))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.animationFactoryInitializationVisitor.dy (if (and (<= (setx _jw (+ self.animationFactoryInitializationVisitor.dy (java_idiv (if (and (<= (setx _jw (- self.animationFactoryInitializationVisitor.height)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 5))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimation [AllBinarySpriteRotationAnimation])
     (import org.allbinary.animation.image.sprite.AllBinaryAdjustedSpriteRotationAnimation [AllBinaryAdjustedSpriteRotationAnimation])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
@@ -90,7 +91,7 @@
       (return (AllBinaryAdjustedSpriteRotationAnimation sprite (self.getImage) self.animationFactoryInitializationVisitor.dx self.animationFactoryInitializationVisitor.dy (self.animationBehaviorFactory.getOrCreateInstance)))
       (return (AllBinarySpriteRotationAnimation sprite (self.getImage) (self.animationBehaviorFactory.getOrCreateInstance))))
     None)
-  (defn getInstanceAnimation [self animationInterface]
+  (defn getInstanceAnimation [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (return (self.getInstance 0))))
 

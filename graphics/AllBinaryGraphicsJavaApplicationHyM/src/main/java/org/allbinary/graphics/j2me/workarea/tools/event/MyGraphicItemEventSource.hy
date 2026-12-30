@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.tools.event
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MyGraphicItemEventSource []
   (defn _init_fields [self]
     (when (not-in "command" (vars self))
@@ -28,12 +29,12 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor2 [self command treeNode]
+  (defn _constructor2 [self #^ str command #^ MutableTreeNode treeNode]
     (__class__._init_fields self)
     (setv self.command command)
     (setv self.treeNode treeNode)
     None)
-  (defn _constructor3 [self command angle treeNode]
+  (defn _constructor3 [self #^ str command #^ float angle #^ MutableTreeNode treeNode]
     (__class__._init_fields self)
     (setv self.command command)
     (setv self.treeNode treeNode)
@@ -45,7 +46,7 @@
     (return self.treeNode))
   (defn getAngle [self]
     (return self.angle))
-  (defn setAngle [self angle]
+  (defn setAngle [self #^ float angle]
     (setv self.angle angle)
     None))
 

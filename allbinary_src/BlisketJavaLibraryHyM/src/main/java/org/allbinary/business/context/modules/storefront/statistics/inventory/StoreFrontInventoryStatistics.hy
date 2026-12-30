@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.context.modules.storefront.statistics.inventory
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface [StoreFrontInventoryStatisticsInterface])
 (defclass StoreFrontInventoryStatistics [StoreFrontInventoryStatisticsInterface]
   (defn _init_fields [self]
@@ -21,7 +24,7 @@
     (when (not-in "totalInventorySaleValueMoney" (vars self))
       (setv self.totalInventorySaleValueMoney None))
     None)
-  (defn __init__ [self storeFrontInterface]
+  (defn __init__ [self #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (import org.allbinary.business.user.commerce.inventory.item.ItemInterface [ItemInterface])
@@ -35,11 +38,11 @@
     (setv size (itemVector.size))
     (for [index (range 0 size)]
       (setv itemInterface (itemVector.get index))
-      (setv numberInStock (int (str (itemInterface.getNumber))))
-      (setv self.totalNumberOfItems (+ self.totalNumberOfItems numberInStock))
+      (setv numberInStock (int (int (itemInterface.getNumber))))
+      (setv self.totalNumberOfItems (if (and (<= (setx _jw (+ self.totalNumberOfItems numberInStock)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
       (setv itemPriceMoney (itemInterface.getPrice))
-      (itemPriceMoney.multiply numberInStock)
-      (self.totalInventorySaleValueMoney.add (str itemPriceMoney)))
+      ((if (= (. (type itemPriceMoney) __name__) "Money") (getattr itemPriceMoney "multiply_j1_2" itemPriceMoney.multiply) itemPriceMoney.multiply) numberInStock)
+      ((if (= (. (type self.totalInventorySaleValueMoney) __name__) "Money") (getattr self.totalInventorySaleValueMoney "add_j1_2" self.totalInventorySaleValueMoney.add) self.totalInventorySaleValueMoney.add) (str itemPriceMoney)))
     None)
   (defn getNumber [self]
     (return (int self.totalNumberOfItems)))

@@ -14,6 +14,7 @@
 ; package org.allbinary.business.category
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
 (import org.allbinary.business.category.CategoryView [CategoryView])
@@ -24,7 +25,7 @@
   (defn _init_fields [self]
     (setv self.NO_TYPE 0)
     None)
-  (defn __init__ [self categoryInterface]
+  (defn __init__ [self #^ CategoryInterface categoryInterface]
     (__class__._java_defaults self)
     (. (super) (__init__ categoryInterface))
     (__class__._init_fields self)
@@ -37,7 +38,7 @@
   (defn getTransformInfoInterface [self]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (return None))
-  (defn setTransformDocumentInterface [self viewDocumentInterface]
+  (defn setTransformDocumentInterface [self #^ TransformDocumentInterface viewDocumentInterface]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     None)
   (defn toXmlDoc [self]

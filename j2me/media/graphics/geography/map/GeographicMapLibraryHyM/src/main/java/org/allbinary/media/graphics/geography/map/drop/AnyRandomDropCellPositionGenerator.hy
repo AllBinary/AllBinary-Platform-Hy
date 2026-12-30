@@ -14,6 +14,7 @@
 ; package org.allbinary.media.graphics.geography.map.drop
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator [BaseDropCellPositionGenerator])
 (defclass [java_inherited_overloads] AnyRandomDropCellPositionGenerator [BaseDropCellPositionGenerator]
   (defn _java_defaults [self]
@@ -31,7 +32,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn update [self allBinaryGameLayerManager geographicMapInterface]
+  (defn update [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
@@ -47,14 +48,14 @@
     (setv randomRow 0)
     (setv geographicMapCellPosition None)
     (setv index total)
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv randomColumn (randomFactory.getAbsoluteNextInt (tiledLayer.getColumns)))
       (setv randomRow (randomFactory.getAbsoluteNextInt (tiledLayer.getRows)))
       (setv geographicMapCellPosition (basicGeographicMapCellPositionFactory.getAt randomColumn randomRow))
       (when (self.isDropAllowedAt geographicMapCellPosition)
         (self.list_.add geographicMapCellPosition)))
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None))
 

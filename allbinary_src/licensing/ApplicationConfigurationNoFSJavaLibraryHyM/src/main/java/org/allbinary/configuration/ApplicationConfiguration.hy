@@ -2,6 +2,8 @@
 ; package org.allbinary.configuration
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ApplicationConfiguration []
   (setv #^ object instance None)
@@ -14,7 +16,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= ApplicationConfiguration.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is ApplicationConfiguration.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv ApplicationConfiguration.instance (ApplicationConfiguration)))
     (return ApplicationConfiguration.instance))
   (defn __init__ [self]
@@ -30,15 +32,15 @@
     (self.setFullscreen True)
     (self.setProgressBarView False)
     (self.setShowTitleBar False)
-    (self.logUtil.putF (+ "Read Configuration: " (str self)) self "read")
+    (self.logUtil.putF (+ "Read Configuration: " (if (is-not (setx _js (str self)) None) _js "null")) self "read")
     None)
   (defn write [self]
     None)
-  (defn update [self gameFeature]
+  (defn update [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.MainFeatureFactory [MainFeatureFactory])
-    (when (= gameFeature (. (MainFeatureFactory.getInstance) FULL_SCREEN))
+    (when (is gameFeature (. (MainFeatureFactory.getInstance) FULL_SCREEN))
       (setv features (Features.getInstance))
       (if (features.isFeature gameFeature)
         (when (not (java_predicate self "isFullscreen"))
@@ -48,17 +50,17 @@
           (self.setFullscreen False)
           (self.write))))
     None)
-  (defn setFullscreen [self fullscreen]
+  (defn setFullscreen [self #^ bool fullscreen]
     (setv self.fullscreen fullscreen)
     None)
   (defn isFullscreen [self]
     (return self.fullscreen))
-  (defn setShowTitleBar [self showTitleBar]
+  (defn setShowTitleBar [self #^ bool showTitleBar]
     (setv self.showTitleBar showTitleBar)
     None)
   (defn isShowTitleBar [self]
     (return self.showTitleBar))
-  (defn setProgressBarView [self progressBarView]
+  (defn setProgressBarView [self #^ bool progressBarView]
     (setv self.progressBarView progressBarView)
     None)
   (defn isProgressBarView [self]

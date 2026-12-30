@@ -12,24 +12,25 @@
 ;   
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.waypoint
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass WaypointLayerInterface []
-  (defn init [self geographicMapCellHistory geographicMapCellPositionBasicArrayList]
+  (defn init [self #^ GeographicMapCellHistory geographicMapCellHistory #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn getMoveOutOfBuildAreaPath [self geographicMapCellPosition]
+  (defn getMoveOutOfBuildAreaPath [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn setClosestGeographicMapCellHistory [self pathsList]
+  (defn setClosestGeographicMapCellHistory [self #^ BasicArrayList pathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn teleportTo [self geographicMapCellPosition]
+  (defn teleportTo [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (raise (NotImplementedError)))
-  (defn setLoad [self resource]
+  (defn setLoad [self #^ int resource]
     (raise (NotImplementedError)))
   (defn getSurroundingGeographicMapCellPositionList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -40,11 +41,11 @@
     (raise (NotImplementedError)))
   (defn isShowMoreCaptionStates [self]
     (raise (NotImplementedError)))
-  (defn trackTo [self reason]
+  (defn trackTo [self #^ str reason]
     (raise (NotImplementedError)))
-  (defn trackToDXY [self dx dy]
+  (defn trackToDXY [self #^ int dx #^ int dy]
     (raise (NotImplementedError)))
-  (defn buildingChase [self allbinaryLayer cellPosition]
+  (defn buildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (raise (NotImplementedError)))

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.path
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AbPathData []
   (setv #^ AbPathData instance None)
@@ -27,7 +29,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getExtensionIndex [self filePath]
+  (defn getExtensionIndex [self #^ str filePath]
     (setv indexOfFileExtensionDelmiter (filePath.rfind self.EXTENSION_SEP))
     (setv indexOfLatDelimiter (filePath.rfind self.SEPARATORCHAR))
     (when (< indexOfFileExtensionDelmiter 0)
@@ -35,36 +37,36 @@
     (when (< indexOfFileExtensionDelmiter indexOfLatDelimiter)
       (return (- 1)))
     (return indexOfFileExtensionDelmiter))
-  (defn getExtensionWithDot [self filePath]
+  (defn getExtensionWithDot [self #^ str filePath]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv indexOfFileExtensionDelmiter (self.getExtensionIndex filePath))
     (setv extension (. (StringUtil.getInstance) EMPTY_STRING))
     (when (>= indexOfFileExtensionDelmiter 0)
-      (setv extension (cut filePath indexOfFileExtensionDelmiter None None)))
+      (setv extension (java_substring filePath indexOfFileExtensionDelmiter)))
     (return extension))
-  (defn getExtension [self filePath]
+  (defn getExtension [self #^ str filePath]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv indexOfFileExtensionDelmiter (self.getExtensionIndex filePath))
     (setv extension (. (StringUtil.getInstance) EMPTY_STRING))
     (when (>= indexOfFileExtensionDelmiter 0)
-      (setv extension (cut filePath (+ indexOfFileExtensionDelmiter 1) None None)))
+      (setv extension (java_substring filePath (if (and (<= (setx _jw (+ indexOfFileExtensionDelmiter 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
     (return extension))
-  (defn getNameFromPath [self path]
+  (defn getNameFromPath [self #^ str path]
     (import org.allbinary.logic.io.file.FilePathData [FilePathData])
     (setv endIndex (path.rfind self.SEPARATORCHAR))
     (when (< endIndex 0)
       (setv endIndex (path.rfind (. (FilePathData.getInstance) SEPARATORCHAR))))
     (when (< endIndex 0)
       (return path))
-    (if (= (len path) (+ endIndex 1))
+    (if (= (len path) (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (do
-        (setv categoryName (cut path 0 endIndex None))
+        (setv categoryName (java_substring path 0 endIndex))
         (return (self.getNameFromPath categoryName)))
       (do
-        (setv categoryName (cut path (+ endIndex 1) None None))
+        (setv categoryName (java_substring path (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (return categoryName)))
     None)
-  (defn removeNameFromPath [self path]
+  (defn removeNameFromPath [self #^ str path]
     (import org.allbinary.logic.io.file.FilePathData [FilePathData])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv endIndex (path.rfind self.SEPARATORCHAR))
@@ -72,10 +74,10 @@
       (setv endIndex (path.rfind (. (FilePathData.getInstance) SEPARATORCHAR))))
     (when (< endIndex 0)
       (return (. (StringUtil.getInstance) EMPTY_STRING)))
-    (if (= (len path) (+ endIndex 1))
-      (return (self.removeNameFromPath (cut path 0 (- endIndex 1) None)))
+    (if (= (len path) (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (return (self.removeNameFromPath (java_substring path 0 (if (and (<= (setx _jw (- endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
       (do
-        (setv pathWithoutName (cut path 0 endIndex None))
+        (setv pathWithoutName (java_substring path 0 endIndex))
         (return pathWithoutName)))
     None))
 

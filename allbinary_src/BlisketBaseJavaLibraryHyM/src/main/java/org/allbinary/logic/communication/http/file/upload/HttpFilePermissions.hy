@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.communication.http.file.upload
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass HttpFilePermissions []
   (defn _init_fields [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -25,7 +26,7 @@
       (setv self.file None))
     (setv self.userRoles (BasicArrayListD))
     None)
-  (defn __init__ [self fullPath]
+  (defn __init__ [self #^ AbPath fullPath]
     (import org.allbinary.logic.communication.http.file.upload.FileUploadData [FileUploadData])
     (import org.allbinary.business.user.role.BasicUserRoleFactory [BasicUserRoleFactory])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
@@ -35,11 +36,11 @@
     (__class__._init_fields self)
     (setv self.file (AbFile.createAbFileFromAbPath (AbPath (fullPath.toFileSystemString) (. (FileUploadData.getInstance) FILE))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-      (self.logUtil.putF (+ "Loading Privileges: " (str (fullPath.toFileSystemString))) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Loading Privileges: " (if (is-not (setx _js (fullPath.toFileSystemString)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (when (java_predicate self "isFile")
       (self.userRoles.add (. (BasicUserRoleFactory.getInstance) ADMINISTRATOR)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-      (self.logUtil.putF (+ "User Roles: " (str self.userRoles)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "User Roles: " (java_str self.userRoles)) self self.commonStrings.CONSTRUCTOR))
     None)
   (defn isFile [self]
     (return (java_predicate self.file "isFile")))

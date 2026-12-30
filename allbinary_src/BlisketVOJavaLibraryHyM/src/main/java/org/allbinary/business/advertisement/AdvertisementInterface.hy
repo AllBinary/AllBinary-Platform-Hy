@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass AdvertisementInterface []
   (defn getArtist [self]
     (raise (NotImplementedError)))
@@ -47,27 +48,27 @@
   (defn getDisplayInBrowserContraintsInterface [self]
     (import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface [DisplayInBrowserContraintsInterface])
     (raise (NotImplementedError)))
-  (defn setArtist [self artist]
+  (defn setArtist [self #^ str artist]
     (raise (NotImplementedError)))
-  (defn setArtistLink [self artistLink]
+  (defn setArtistLink [self #^ str artistLink]
     (raise (NotImplementedError)))
-  (defn setTitle [self title]
+  (defn setTitle [self #^ str title]
     (raise (NotImplementedError)))
-  (defn setDateAdded [self dateAdded]
+  (defn setDateAdded [self #^ str dateAdded]
     (raise (NotImplementedError)))
-  (defn setDirectory [self directory]
+  (defn setDirectory [self #^ str directory]
     (raise (NotImplementedError)))
-  (defn setFramedLink [self framedLink]
+  (defn setFramedLink [self #^ str framedLink]
     (raise (NotImplementedError)))
-  (defn setRank [self rank]
+  (defn setRank [self #^ int rank]
     (raise (NotImplementedError)))
-  (defn setImage [self AdvertisementImageInterface]
+  (defn setImage [self #^ AdvertisementImageInterface AdvertisementImageInterface]
     (import org.allbinary.business.advertisement.image.AdvertisementImageInterface [AdvertisementImageInterface])
     (raise (NotImplementedError)))
-  (defn setProduct [self AdvertisementProductInterface]
+  (defn setProduct [self #^ AdvertisementProductInterface AdvertisementProductInterface]
     (import org.allbinary.business.advertisement.product.AdvertisementProductInterface [AdvertisementProductInterface])
     (raise (NotImplementedError)))
-  (defn setThumbnail [self AdvertisementThumbnailInterface]
+  (defn setThumbnail [self #^ AdvertisementThumbnailInterface AdvertisementThumbnailInterface]
     (import org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface [AdvertisementThumbnailInterface])
     (raise (NotImplementedError))))
 

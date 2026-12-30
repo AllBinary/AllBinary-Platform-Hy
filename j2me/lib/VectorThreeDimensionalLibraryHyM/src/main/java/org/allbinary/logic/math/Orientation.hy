@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.math
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass Orientation []
   (setv #^ Orientation NONE None)
@@ -22,12 +24,12 @@
     (setv self.pitch (BasicDecimal 0))
     (setv self.roll (BasicDecimal 0))
     None)
-  (defn [staticmethod] getInstance [yaw pitch roll]
+  (defn [staticmethod] getInstance [#^ int yaw #^ int pitch #^ int roll]
     (Orientation.SINGLETON.yaw.setint yaw)
     (Orientation.SINGLETON.pitch.setint pitch)
     (Orientation.SINGLETON.roll.setint roll)
     (return Orientation.SINGLETON))
-  (defn __init__ [self yaw pitch roll]
+  (defn __init__ [self #^ int yaw #^ int pitch #^ int roll]
     (__class__._init_fields self)
     (self.yaw.setint yaw)
     (self.pitch.setint pitch)

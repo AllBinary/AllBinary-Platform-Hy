@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.android
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AndroidServicesUtil []
   (setv #^ AndroidServicesUtil instance None)
@@ -30,10 +33,11 @@
     None)
   (defn [staticmethod] getInstance []
     (return AndroidServicesUtil.instance))
-  (defn isServiceRunning [self name]
+  (defn isServiceRunning [self #^ str name]
     (import java.util.List [List])
     (import android.app.ActivityManager [ActivityManager])
-    (import android.app.ActivityManager.RunningServiceInfo [RunningServiceInfo])
+    (import android.app.ActivityManager [ActivityManager])
+    (setv RunningServiceInfo ActivityManager.RunningServiceInfo)
     (import android.content.ComponentName [ComponentName])
     (import android.content.Context [Context])
     (setv activityManager (. (self.resourceUtil.getContext) (getSystemService Context.ACTIVITY_SERVICE)))
@@ -48,7 +52,7 @@
       (setv serviceName (str serviceComponent))
       (when (>= (serviceName.find name) 0)
         (return True)))
-    (self.logUtil.putF (+ self.SERVICE_NOT_FOUND_RUNNING name) self self.IS_SERVICE_RUNNING)
+    (self.logUtil.putF (+ (if (is-not self.SERVICE_NOT_FOUND_RUNNING None) self.SERVICE_NOT_FOUND_RUNNING "null") (if (is-not name None) name "null")) self self.IS_SERVICE_RUNNING)
     (return False)))
 
 ; from java.util.List import List

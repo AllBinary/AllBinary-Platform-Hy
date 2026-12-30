@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.text.TextAnimation [TextAnimation])
 (import org.allbinary.animation.text.TextInterface [TextInterface])
@@ -40,7 +41,7 @@
     (when (not-in "textWidth" (vars self))
       (setv self.textWidth 0))
     None)
-  (defn __init__ [self text fontSize animationBehavior]
+  (defn __init__ [self #^ str text #^ int fontSize #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Font [Font])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -49,7 +50,7 @@
     (setv self.fontSize fontSize)
     (setv self.font (Font.getFont Font.FACE_SYSTEM Font.STYLE_PLAIN fontSize))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
@@ -58,17 +59,17 @@
     (java_super_call (super) "paintXYNoUpdate" graphics x y)
     (self.fontDebugFactory.setFont existingFont graphics)
     None)
-  (defn setScale [self scaleX scaleY]
+  (defn setScale [self #^ float scaleX #^ float scaleY]
     (import javax.microedition.lcdui.Font [Font])
     (when (!= scaleX scaleY)
       (raise (RuntimeError)))
     (setv self.hasChanged True)
-    (setv self.font (Font.getFont Font.FACE_SYSTEM Font.STYLE_PLAIN (int (* (float self.fontSize) scaleX))))
+    (setv self.font (Font.getFont Font.FACE_SYSTEM Font.STYLE_PLAIN (java_d2i (* (float self.fontSize) scaleX))))
     None)
-  (defn setTextWithOnMeasure [self text textChangeListener]
+  (defn setTextWithOnMeasure [self #^ str text #^ TextChangeListener textChangeListener]
     (java_super_call (super) "setTextWithOnMeasure" text textChangeListener)
     None)
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (when (!= self.lastText text)
       (setv self.hasChanged True)
       (setv self.lastText text)

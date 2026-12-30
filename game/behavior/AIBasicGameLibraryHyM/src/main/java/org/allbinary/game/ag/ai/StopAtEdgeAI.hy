@@ -14,14 +14,15 @@
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] StopAtEdgeAI [BasicAI]
-  (defn __init__ [self ownerLayerInterface gameInput]
+  (defn __init__ [self #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (. (super) (__init__ ownerLayerInterface gameInput))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.game.physics.velocity.BasicVelocityProperties [BasicVelocityProperties])
     (import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface [VelocityInterfaceCompositeInterface])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])

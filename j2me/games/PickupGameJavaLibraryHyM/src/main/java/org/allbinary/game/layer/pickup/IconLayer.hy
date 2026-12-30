@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.pickup
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
 (defclass [java_inherited_overloads] IconLayer [AllBinaryLayer]
@@ -25,7 +26,7 @@
     (when (not-in "animationInterface" (vars self))
       (setv self.animationInterface None))
     None)
-  (defn __init__ [self animationInterface width height]
+  (defn __init__ [self #^ Animation animationInterface #^ int width #^ int height]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.graphics.PointFactory [PointFactory])
@@ -36,11 +37,11 @@
     (__class__._init_fields self)
     (setv self.animationInterface animationInterface)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animationInterface.paintXY graphics self.x self.y)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animationInterface.paintThreedXYZ graphics self.x self.y self.z)
     None)

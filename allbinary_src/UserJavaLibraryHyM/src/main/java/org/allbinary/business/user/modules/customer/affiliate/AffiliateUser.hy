@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.user.modules.User [User])
 (defclass [java_inherited_overloads] AffiliateUser [User]
   (defn _java_defaults [self]
@@ -39,7 +40,7 @@
     (__class__._init_fields self)
     (setv self.affiliateSales (AffiliateSales))
     None)
-  (defn _constructor1 [self userHashMap]
+  (defn _constructor1 [self #^ HashMap userHashMap]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.advertisement.affiliate.sales.AffiliateSales [AffiliateSales])
@@ -47,12 +48,12 @@
     (__class__._init_fields self)
     (setv self.affiliateSales (AffiliateSales))
     None)
-  (defn validateSession [self weblisketSession]
+  (defn validateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (java_super_call (super) "validateSession" weblisketSession)
     (self.updateSession weblisketSession)
     None)
-  (defn updateSession [self weblisketSession]
+  (defn updateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (weblisketSession.setStoreName (self.getPermissions))
     None)

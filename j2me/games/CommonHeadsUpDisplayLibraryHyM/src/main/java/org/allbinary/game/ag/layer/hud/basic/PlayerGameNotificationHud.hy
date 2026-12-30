@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud [GameNotificationHud])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
@@ -22,7 +24,7 @@
   (defn _java_defaults [self]
     (. (vars self) (setdefault "gameTickTimeDelayHelper" None))
     (. (vars self) (setdefault "EMPTY_STRING" None))
-    (. (vars self) (setdefault "displayInfo" None))
+    (. (vars self) (setdefault "displayInfo_pPlayerGameNotificationHud" None))
     (. (vars self) (setdefault "timeDelayHelper" None))
     (. (vars self) (setdefault "circularIndexUtil" None))
     (. (vars self) (setdefault "gameNotification" None))
@@ -46,7 +48,7 @@
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
     (setv self.gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory.getInstance))
     (setv self.EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
-    (setv self.displayInfo (DisplayInfoSingleton.getInstance))
+    (setv self.displayInfo_pPlayerGameNotificationHud (DisplayInfoSingleton.getInstance))
     (setv self.timeDelayHelper (TimeDelayHelper 0))
     (when (not-in "circularIndexUtil" (vars self))
       (setv self.circularIndexUtil None))
@@ -62,7 +64,7 @@
     (when (not-in "width" (vars self))
       (setv self.width 0))
     None)
-  (defn __init__ [self location direction bufferZone basicColor]
+  (defn __init__ [self #^ int location #^ int direction #^ int bufferZone #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.hud.event.GameNotificationEventHandler [GameNotificationEventHandler])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -74,7 +76,7 @@
     (gameNotificationEventHandler.removeAllListeners)
     (gameNotificationEventHandler.addListenerInterface self)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.canvas.Processor [Processor])
@@ -91,14 +93,14 @@
         (setv commonStrings (CommonStrings.getInstance))
         (logUtil.put commonStrings.EXCEPTION self commonStrings.UPDATE e)))
     None)
-  (defn getPoint [self x y]
+  (defn getPoint [self #^ int x #^ int y]
     (import org.allbinary.graphics.CustomGPoint [CustomGPoint])
     (import org.allbinary.graphics.GPoint [GPoint])
     (setv self.point (CustomGPoint.getInstance3 0 0))
     (self.point.setX x)
     (self.point.setY y)
     (return self.point))
-  (defn add [self string seconds basicColor permanent]
+  (defn add [self #^ str string #^ int seconds #^ BasicColor basicColor #^ bool permanent]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (if permanent
@@ -129,14 +131,15 @@
   (defn setAndRemove [self]
     (setv self.string (self.gameNotification.stringList.removeAt 0))
     (setv self.processor self.setAndRemoveProcessor)
+    (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
   (defn setAndRemoveProcess [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
-    (self.setX (>> (- (self.displayInfo.getLastWidth) self.width) 1))
+    (self.setX (>> (- (self.displayInfo_pPlayerGameNotificationHud.getLastWidth) self.width) 1))
     (self.point.setX (self.getX))
     (self.point.setY (self.getY))
     (setv time (self.gameNotification.timeList.removeAt 0))
-    (setv iTime (* (int time) 1000))
+    (setv iTime (if (and (<= (setx _jw (* (int time) 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (= iTime 0)
       (setv iTime 500))
     (setv self.timeDelayHelper.delay iTime)
@@ -146,15 +149,16 @@
     (setv index (self.circularIndexUtil.getIndex))
     (setv self.string (get self.permanentGameNotification.stringList.objectArray index))
     (setv self.processor self.nextUnremoveableProcessor)
+    (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
   (defn setNextUnremoveableProcess [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv index (self.circularIndexUtil.getIndex))
-    (self.setX (>> (- (self.displayInfo.getLastWidth) self.width) 1))
+    (self.setX (>> (- (self.displayInfo_pPlayerGameNotificationHud.getLastWidth) self.width) 1))
     (self.point.setX (self.getX))
     (self.point.setY (self.getY))
     (setv time (get self.permanentGameNotification.timeList.objectArray index))
-    (setv self.timeDelayHelper.delay (* (int time) 1000))
+    (setattr self.timeDelayHelper "delay" (if (and (<= (setx _jw (* (int time) 1000)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (self.setBasicColorP (get self.permanentGameNotification.colorList.objectArray index))
     (self.circularIndexUtil.next)
     None)
@@ -162,7 +166,7 @@
     (self.gameNotification.clear)
     (self.permanentGameNotification.clear)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (java_super_call (super) "paintString" graphics self.string)

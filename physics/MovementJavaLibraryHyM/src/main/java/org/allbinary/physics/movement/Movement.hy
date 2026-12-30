@@ -13,14 +13,15 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.physics.movement
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.physics.movement.MovementInterface [MovementInterface])
 (defclass Movement [MovementInterface]
   (defn __init__ [self]
     None)
-  (defn init [self speedBasicDecimal angle otherAngle]
+  (defn init [self #^ BasicDecimal speedBasicDecimal #^ int angle #^ int otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     None)
-  (defn process [self layer]
+  (defn process [self #^ AllBinaryGameLayer layer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     None)
   (defn stop [self]

@@ -14,6 +14,8 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
@@ -32,7 +34,7 @@
     (when (not-in "fileName" (vars self))
       (setv self.fileName None))
     None)
-  (defn __init__ [self fileName]
+  (defn __init__ [self #^ str fileName]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfilesData [GenericProfilesData])
     (import java.io.File [File])
     (import java.io.FileInputStream [FileInputStream])
@@ -51,55 +53,57 @@
         (setv bytes (* [0] 100000))
         (setv idFile (FileInputStream fileName))
         (setv length (idFile.read bytes))
-        (setv data (. (bytes bytes) (decode)))
+        (setv data (java_new_string bytes))
         (setv endIndex (data.rfind ">"))
-        (setv document (DomDocumentHelper.create (cut data 0 (+ endIndex 1) None)))
+        (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (java_substring data 0 (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
         (setv nodeList (document.getElementsByTagName GenericProfilesData.NAME))
-        (self.logUtil.putF (+ "Number Of Profiles Specified: " (str (nodeList.getLength))) self "Contructor")
+        (self.logUtil.putF (+ "Number Of Profiles Specified: " (java_str (nodeList.getLength))) self "Contructor")
         (if (is-not nodeList None)
           (self.initProfiles (nodeList.item 0))
-          (raise (Exception (+ (str GenericProfileActionData.NAME) " Name Node Node Children"))))
+          (raise (Exception (+ (if (is-not GenericProfileActionData.NAME None) GenericProfileActionData.NAME "null") " Name Node Node Children"))))
         (self.logUtil.putF (+ "Loaded: " (str (self.hashMap.size)) " Configuration Profile Actions") self "Contructor"))
-      (self.logUtil.putF (+ "No Generic Profile: " fileName) self "Contructor"))
+      (self.logUtil.putF (+ "No Generic Profile: " (if (is-not fileName None) fileName "null")) self "Contructor"))
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
     None)
-  (defn initProfiles [self node]
+  (defn initProfiles [self #^ Node node]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileData [GenericProfileData])
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile [GenericProfile])
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
     (setv nodeList (node.getChildNodes))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv profileNameNode (nodeList.item index))
-      (when (= (. (profileNameNode.getNodeName) (compareTo GenericProfileData.NAME)) 0)
+      (when (= (java_compare_to (profileNameNode.getNodeName) GenericProfileData.NAME) 0)
         (setv genericProfile (GenericProfile profileNameNode))
         (self.hashMap.put (genericProfile.getName) genericProfile)
-        (. (self.getDefaultListModelHelper) (add (genericProfile.getName)))))
+        (. (self.getDefaultListModelHelper) (add (genericProfile.getName))))
+      (+= index 1))
     None)
   (defn getDefaultListModelHelper [self]
     (import org.allbinary.input.automation.module.DefaultListModelHelper [DefaultListModelHelper])
     (return self.profilesDefaultListModelHelper))
-  (defn get [self name]
+  (defn get [self #^ str name]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv genericProfile (self.hashMap.get name))
     (when (is genericProfile None)
       (setv commonStrings (CommonStrings.getInstance))
-      (self.logUtil.putF (+ "No Generic Profile Named: " name " availability was: " (str self.hashMap)) self commonStrings.GET))
+      (self.logUtil.putF (+ "No Generic Profile Named: " (if (is-not name None) name "null") " availability was: " (java_str self.hashMap)) self commonStrings.GET))
     (return genericProfile))
-  (defn add [self name]
+  (defn add [self #^ str name]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile [GenericProfile])
     (self.hashMap.put name (GenericProfile name))
     (. (self.getDefaultListModelHelper) (add name))
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
     (self.save)
     None)
-  (defn remove [self name]
+  (defn remove [self #^ str name]
     (self.hashMap.remove name)
     (. (self.getDefaultListModelHelper) (remove name))
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
     (self.save)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfilesData [GenericProfilesData])
     (import java.util.Set [Set])
     (import org.w3c.dom.Document [Document])
@@ -147,11 +151,11 @@
 ; from org.w3c.dom.Node import Node
 ; from org.w3c.dom.NodeList import NodeList
 (defn _GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATH []
-  (return (+ (str GenericProfiles.DEFAULT_PROFILES_PATH) "actions/")))
+  (return (+ (if (is-not GenericProfiles.DEFAULT_PROFILES_PATH None) GenericProfiles.DEFAULT_PROFILES_PATH "null") "actions/")))
 
 (lazy_static GenericProfiles "DEFAULT_PROFILE_ACTIONS_PATH" _GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATH)
 (defn _GenericProfiles_DEFAULT_FILE []
-  (return (+ (str GenericProfiles.DEFAULT_PROFILES_PATH) "profiles.xml")))
+  (return (+ (if (is-not GenericProfiles.DEFAULT_PROFILES_PATH None) GenericProfiles.DEFAULT_PROFILES_PATH "null") "profiles.xml")))
 
 (lazy_static GenericProfiles "DEFAULT_FILE" _GenericProfiles_DEFAULT_FILE)
 

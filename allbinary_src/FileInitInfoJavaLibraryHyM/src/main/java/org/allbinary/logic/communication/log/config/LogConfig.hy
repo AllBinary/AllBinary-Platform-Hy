@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log.config
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass LogConfig []
   (defn _init_fields [self]
     (when (not-in "isEnabled_field" (vars self))
@@ -33,7 +35,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor4 [self aName aDescription aPath aFileName]
+  (defn _constructor4 [self #^ str aName #^ str aDescription #^ str aPath #^ str aFileName]
     (__class__._init_fields self)
     (setv self.isEnabled_field False)
     (setv self.name aName)
@@ -41,7 +43,7 @@
     (setv self.path aPath)
     (setv self.fileName aFileName)
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (import org.allbinary.logic.communication.log.config.LogConfigData [LogConfigData])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
@@ -74,16 +76,16 @@
     (return self.description))
   (defn getFileName [self]
     (return self.fileName))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
-  (defn setDescription [self value]
+  (defn setDescription [self #^ str value]
     (setv self.description value)
     None)
-  (defn setPath [self value]
+  (defn setPath [self #^ str value]
     (setv self.path value)
     None)
-  (defn setFileName [self value]
+  (defn setFileName [self #^ str value]
     (setv self.fileName value)
     None)
   (defn getDoc [self]
@@ -99,7 +101,7 @@
     (stringBuffer.append (. (PATH_GLOBALS.getInstance) INIT_PATH))
     (stringBuffer.append (self.getFileName))
     (setv file (AbFile.createAbFile (str stringBuffer)))
-    (setv document (DomDocumentHelper.create (AbFileLocalInputStream file)))
+    (setv document ((getattr DomDocumentHelper "create_j1_1" DomDocumentHelper.create) (AbFileLocalInputStream file)))
     (return document))
   (defn getTypeVector [self]
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])

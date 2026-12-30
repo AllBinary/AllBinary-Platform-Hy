@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.globals
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FREEBLISKET_PATH_GLOBALS []
   (setv #^ FREEBLISKET_PATH_GLOBALS instance None)
@@ -22,11 +24,11 @@
       (setv self.INSTALLPATH None))
     (when (not-in "XSLPATH" (vars self))
       (setv self.XSLPATH None))
-    (setv self.TEMPLATEPATH (+ "template" (str (. (AbPathData.getInstance) SEPARATOR))))
-    (setv self.STYLEPATH (+ self.TEMPLATEPATH "style" (str (. (AbPathData.getInstance) SEPARATOR))))
-    (setv self.THEMEPATH (+ self.STYLEPATH "theme" (str (. (AbPathData.getInstance) SEPARATOR))))
-    (setv self.DBINITPATH (+ (str (. (PATH_GLOBALS.getInstance) INIT_PATH)) "db" (str (. (AbPathData.getInstance) SEPARATOR))))
-    (setv self.LINEDATAPATH (+ (str (. (PATH_GLOBALS.getInstance) INIT_PATH)) "lineData" (str (. (AbPathData.getInstance) SEPARATOR))))
+    (setv self.TEMPLATEPATH (+ "template" (java_str (. (AbPathData.getInstance) SEPARATOR))))
+    (setv self.STYLEPATH (+ (if (is-not self.TEMPLATEPATH None) self.TEMPLATEPATH "null") "style" (java_str (. (AbPathData.getInstance) SEPARATOR))))
+    (setv self.THEMEPATH (+ (if (is-not self.STYLEPATH None) self.STYLEPATH "null") "theme" (java_str (. (AbPathData.getInstance) SEPARATOR))))
+    (setv self.DBINITPATH (+ (java_str (. (PATH_GLOBALS.getInstance) INIT_PATH)) "db" (java_str (. (AbPathData.getInstance) SEPARATOR))))
+    (setv self.LINEDATAPATH (+ (java_str (. (PATH_GLOBALS.getInstance) INIT_PATH)) "lineData" (java_str (. (AbPathData.getInstance) SEPARATOR))))
     (when (not-in "CONFIGURATIONPATH" (vars self))
       (setv self.CONFIGURATIONPATH None))
     (when (not-in "USERCONFIGURATIONPATH" (vars self))

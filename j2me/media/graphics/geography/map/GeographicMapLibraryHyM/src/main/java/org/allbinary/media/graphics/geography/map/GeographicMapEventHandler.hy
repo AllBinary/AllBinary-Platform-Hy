@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.util.event.handler.BasicEventHandler [BasicEventHandler])
 (defclass [java_inherited_overloads] GeographicMapEventHandler [BasicEventHandler]
@@ -33,7 +34,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addListener [self gameLayer]
+  (defn addListener [self #^ AllBinaryGameLayer gameLayer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (when (not (self.list_.contains gameLayer))
       (self.list_.add gameLayer))
@@ -42,7 +43,7 @@
     (self.list_.clear)
     (java_super_call (super) "removeAllListeners")
     None)
-  (defn removeListener [self eventListenerInterface]
+  (defn removeListener [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (self.list_.remove eventListenerInterface)
     (java_super_call (super) "removeListener" eventListenerInterface)
@@ -51,7 +52,7 @@
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (setv index (self.list_.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (try
         (setv gameLayer (self.list_.get index))
         (gameLayer.move)

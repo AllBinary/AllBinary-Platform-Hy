@@ -12,22 +12,23 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.canvas.event
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass MyCanvasEventListener []
-  (defn delete [self evt]
+  (defn delete [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn duplicate [self evt]
+  (defn duplicate [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn select [self evt]
+  (defn select [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn rotate [self evt]
+  (defn rotate [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn explode [self evt]
+  (defn explode [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn autoExplode [self evt]
+  (defn autoExplode [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError)))
-  (defn center [self evt]
+  (defn center [self #^ MyCanvasEvent evt]
     (raise (NotImplementedError))))
 
 

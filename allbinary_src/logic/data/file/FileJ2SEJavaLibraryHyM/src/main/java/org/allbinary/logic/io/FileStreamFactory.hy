@@ -13,24 +13,25 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FileStreamFactory []
   (setv #^ object SINGLETON None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= FileStreamFactory.SINGLETON (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is FileStreamFactory.SINGLETON (. (NullUtil.getInstance) NULL_OBJECT))
       (setv FileStreamFactory.SINGLETON (FileStreamFactory)))
     (return FileStreamFactory.SINGLETON))
   (defn __init__ [self]
     None)
-  (defn getFileInputStreamInstance [self path fileName]
+  (defn getFileInputStreamInstance [self #^ str path #^ str fileName]
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (setv FILEABPATH (AbPath path fileName))
     (setv file (AbFile.createAbFileFromAbPath FILEABPATH))
     (return (AbFileInputStream.createFromAbFile file)))
-  (defn getFileOutputStreamInstance [self path fileName]
+  (defn getFileOutputStreamInstance [self #^ str path #^ str fileName]
     (import org.allbinary.logic.io.AbFileOutputStream [AbFileOutputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
@@ -40,7 +41,7 @@
       (file.delete)
       (file.createNewFile))
     (return (AbFileOutputStream.createFromAbFile file)))
-  (defn delete [self path fileName]
+  (defn delete [self #^ str path #^ str fileName]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (setv FILEABPATH (AbPath path fileName))

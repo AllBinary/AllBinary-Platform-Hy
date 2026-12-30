@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CloudStreamUtil []
   (setv #^ CloudStreamUtil instance None)
@@ -25,7 +26,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return CloudStreamUtil.instance))
-  (defn getFile [self file]
+  (defn getFile [self #^ AbFile file]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -36,7 +37,7 @@
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
         (self.logUtil.putF (+ "Cloud File Bytes: " (str available)) self "processRequest()")))
     (return inputStream))
-  (defn getFileAnyWhere [self file]
+  (defn getFileAnyWhere [self #^ AbFile file]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -53,7 +54,7 @@
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
             (self.logUtil.putF (+ "Cloud File Bytes: " (str available)) self "processRequest()")))))
     (return inputStream))
-  (defn getFileLocal [self file]
+  (defn getFileLocal [self #^ AbFile file]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])

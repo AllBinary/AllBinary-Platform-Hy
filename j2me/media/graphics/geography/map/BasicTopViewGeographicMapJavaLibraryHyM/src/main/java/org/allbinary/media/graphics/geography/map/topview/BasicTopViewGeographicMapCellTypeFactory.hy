@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_equals])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory [GeographicMapCellTypeFactory])
 (defclass [java_inherited_overloads] BasicTopViewGeographicMapCellTypeFactory [GeographicMapCellTypeFactory]
   (defn _java_defaults [self]
@@ -45,7 +47,7 @@
     (when (not-in "maxTileId" (vars self))
       (setv self.maxTileId 0))
     None)
-  (defn __init__ [self tileTypeToTileIdsMap maxTileId]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) tileTypeToTileIdsMap #^ int maxTileId]
     (__class__._java_defaults self)
     (import org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings [BasicTopViewGeographicMapStrings])
     (import org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellType [BasicTopViewGeographicMapCellType])
@@ -125,22 +127,22 @@
     (setv self.STAIRS_UP_CELL_TYPE STAIRS_UP_CELL_TYPE)
     (setv self.STAIRS_DOWN_CELL_TYPE STAIRS_DOWN_CELL_TYPE)
     (setv self.OTHER_CELL_TYPE OTHER_CELL_TYPE)
-    (setv type_ (- self.maxTileId 1))
+    (setv type_ (if (and (<= (setx _jw (- self.maxTileId 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (if (is (get geographicMapCellTypeArray type_) None)
       (RaceTrackGeographicMapCellType commonStrings.START type_ 1 0)
       None)
-    (setv type_ (- self.maxTileId 2))
+    (setv type_ (if (and (<= (setx _jw (- self.maxTileId 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (if (is (get geographicMapCellTypeArray type_) None)
       (RaceTrackGeographicMapCellType commonStrings.START type_ 1 0)
       None)
     None)
   (defn getStartType [self]
-    (return (- self.maxTileId 1)))
+    (return (if (and (<= (setx _jw (- self.maxTileId 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getEndType [self]
-    (return (- self.maxTileId 2)))
+    (return (if (and (<= (setx _jw (- self.maxTileId 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getEmptyType [self]
     (return (get (self.FLOOR_CELL_TYPE.getTypes) 0)))
-  (defn isPath [self cellType]
+  (defn isPath [self #^ GeographicMapCellType cellType]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (when (self.FLOOR_CELL_TYPE.isType cellType)
       (return True))

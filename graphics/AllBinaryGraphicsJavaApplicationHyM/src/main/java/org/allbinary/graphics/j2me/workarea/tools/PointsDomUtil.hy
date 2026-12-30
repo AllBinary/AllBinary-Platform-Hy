@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.tools
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PointsDomUtil []
   (setv #^ PointsDomUtil instance None)
@@ -29,7 +31,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return PointsDomUtil.instance))
-  (defn toDom [self canvasDom pointVector]
+  (defn toDom [self #^ CanvasDom canvasDom #^ BasicArrayList pointVector]
     (import org.allbinary.graphics.j2me.workarea.tools.PointsUtil [PointsUtil])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
@@ -49,7 +51,7 @@
     (when (and (< index size) (< index size2))
       (setv rotatedFirstPoint (tempPointVector.get index))
       (setv firstPoint (pointVector.get index))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (while (and (< index size) (< index size2))
       (setv lineNode (document.createElement self.LINE))
       (setv rotatedSecondPoint (tempPointVector.get index))
@@ -65,9 +67,9 @@
       (setv firstPoint secondPoint)
       (setv rotatedFirstPoint rotatedSecondPoint)
       (linesNode.appendChild lineNode)
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return linesNode))
-  (defn getPointNode [self point pointName]
+  (defn getPointNode [self #^ GPoint point #^ str pointName]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel [WorkAreaJPanel])
     (import org.allbinary.math.PositionStrings [PositionStrings])
@@ -76,10 +78,10 @@
     (setv document (WorkAreaJPanel.getDocument))
     (setv pointNode (document.createElement pointName))
     (setv xNode (document.createElement (. (PositionStrings.getInstance) X)))
-    (setv xTextNode (document.createTextNode (str (point.getX))))
+    (setv xTextNode (document.createTextNode (java_str (point.getX))))
     (xNode.appendChild xTextNode)
     (setv yNode (document.createElement (. (PositionStrings.getInstance) Y)))
-    (setv yTextNode (document.createTextNode (str (point.getY))))
+    (setv yTextNode (document.createTextNode (java_str (point.getY))))
     (yNode.appendChild yTextNode)
     (pointNode.appendChild xNode)
     (pointNode.appendChild yNode)

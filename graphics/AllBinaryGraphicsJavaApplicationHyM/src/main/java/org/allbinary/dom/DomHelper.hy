@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.dom
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass DomHelper []
   (setv #^ DomHelper instance None)
@@ -35,7 +37,7 @@
       (except [e Exception]
         (return None)))
     None)
-  (defn createDocument_j1 [self xmlFile]
+  (defn createDocument_j1 [self #^ File xmlFile]
     (import java.io.File [File])
     (import org.w3c.dom.Document [Document])
     (try
@@ -51,7 +53,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (createDocument #* args))))
-  (defn toString [self document]
+  (defn toString [self #^ Document document]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import org.w3c.dom.Document [Document])
     (try
@@ -65,7 +67,7 @@
       (except [e Exception]
         (raise e)))
     None)
-  (defn save [self file document]
+  (defn save [self #^ File file #^ Document document]
     (import java.io.File [File])
     (import org.w3c.dom.Document [Document])
     (try
@@ -78,16 +80,16 @@
       (except [e Exception]
         (raise e)))
     None)
-  (defn getChildNodeList [self nodeName nodeList]
+  (defn getChildNodeList [self #^ str nodeName #^ NodeList nodeList]
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
     (setv numberOfNodes (nodeList.getLength))
     (for [index (range 0 numberOfNodes)]
       (setv node (nodeList.item index))
-      (when (= (. (node.getNodeName) (compareTo nodeName)) 0)
+      (when (= (java_compare_to (node.getNodeName) nodeName) 0)
         (return (node.getChildNodes))))
-    (raise (Exception (+ nodeName " Node Not Found"))))
-  (defn getChildrenWithoutTextNodes [self nodeName nodeList]
+    (raise (Exception (+ (if (is-not nodeName None) nodeName "null") " Node Not Found"))))
+  (defn getChildrenWithoutTextNodes [self #^ str nodeName #^ NodeList nodeList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.w3c.dom.Node [Node])
@@ -100,7 +102,7 @@
       (when (!= (node.getNodeType) Node.TEXT_NODE)
         (list_.add node)))
     (return list_))
-  (defn getWithoutTextNodes [self nodeList]
+  (defn getWithoutTextNodes [self #^ NodeList nodeList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.w3c.dom.Node [Node])
@@ -112,26 +114,26 @@
       (when (!= (node.getNodeType) Node.TEXT_NODE)
         (list_.add node)))
     (return list_))
-  (defn searchNodeList_j2_1 [self nodeName nodeList]
+  (defn searchNodeList_j2_1 [self #^ str nodeName #^ NodeList nodeList]
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
     (setv numberOfNodes (nodeList.getLength))
     (for [index (range 0 numberOfNodes)]
       (setv node (nodeList.item index))
-      (self.logUtil.putF (+ "NodeName: " (str (node.getNodeName))) self "searchNodeList")
-      (when (= (. (node.getNodeName) (compareTo nodeName)) 0)
+      (self.logUtil.putF (+ "NodeName: " (if (is-not (setx _js (node.getNodeName)) None) _js "null")) self "searchNodeList")
+      (when (= (java_compare_to (node.getNodeName) nodeName) 0)
         (return node)))
-    (raise (Exception (+ nodeName " Node Not Found in search"))))
-  (defn searchNodeList_j2_2 [self nodeName nodeList]
+    (raise (Exception (+ (if (is-not nodeName None) nodeName "null") " Node Not Found in search"))))
+  (defn searchNodeList_j2_2 [self #^ str nodeName #^ BasicArrayList nodeList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.w3c.dom.Node [Node])
     (setv numberOfNodes (nodeList.size))
     (for [index (range 0 numberOfNodes)]
       (setv node (nodeList.get index))
-      (self.logUtil.putF (+ "NodeName: " (str (node.getNodeName))) self "searchNodeList")
-      (when (= (. (node.getNodeName) (compareTo nodeName)) 0)
+      (self.logUtil.putF (+ "NodeName: " (if (is-not (setx _js (node.getNodeName)) None) _js "null")) self "searchNodeList")
+      (when (= (java_compare_to (node.getNodeName) nodeName) 0)
         (return node)))
-    (raise (Exception (+ nodeName " Node Not Found in search"))))
+    (raise (Exception (+ (if (is-not nodeName None) nodeName "null") " Node Not Found in search"))))
   (defn searchNodeList [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (isinstance (get args 0) str)) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "NodeList")))))
       (return ((. (get __class__.__dict__ "searchNodeList_j2_1") (__get__ self __class__)) #* args)))

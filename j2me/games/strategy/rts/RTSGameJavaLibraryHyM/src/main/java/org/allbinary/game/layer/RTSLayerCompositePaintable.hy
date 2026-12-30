@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
 (defclass [java_inherited_overloads] RTSLayerCompositePaintable [Paintable]
   (defn _java_defaults [self]
@@ -33,13 +35,13 @@
     (when (not-in "upgradableRTSLayerHudPaintable" (vars self))
       (setv self.upgradableRTSLayerHudPaintable None))
     None)
-  (defn __init__ [self upgradableRTSLayerHudPaintable]
+  (defn __init__ [self #^ UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.upgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable)
     None)
-  (defn update [self rtsLayer]
+  (defn update [self #^ RTSLayer rtsLayer]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (if (java_predicate rtsLayer "isUpgradeable")
@@ -49,17 +51,17 @@
       (self.setDownGradeCost (str (. (StringMaker) (append self.DOWNGRADE) (appendint (int (rtsLayer.getDowngradeCost))))))
       (self.setDownGradeCost (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawString (self.getDownGradeCost) self.upgradableRTSLayerHudPaintable.textX self.upgradableRTSLayerHudPaintable.costY1 0)
     (graphics.drawString (self.getUpgradeCost) self.upgradableRTSLayerHudPaintable.textX self.upgradableRTSLayerHudPaintable.costY 0)
     None)
-  (defn setUpgradeCost [self upgradeCost]
+  (defn setUpgradeCost [self #^ str upgradeCost]
     (setv self.upgradeCost upgradeCost)
     None)
   (defn getUpgradeCost [self]
     (return self.upgradeCost))
-  (defn setDownGradeCost [self downGradeCost]
+  (defn setDownGradeCost [self #^ str downGradeCost]
     (setv self.downGradeCost downGradeCost)
     None)
   (defn getDownGradeCost [self]

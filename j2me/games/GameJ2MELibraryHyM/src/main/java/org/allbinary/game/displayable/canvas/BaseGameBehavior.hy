@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.displayable.canvas.DemoGameBehavior [DemoGameBehavior])
 (defclass [java_inherited_overloads] BaseGameBehavior [DemoGameBehavior]
@@ -29,7 +30,7 @@
     (setv gameAdState (. (GameAdStateFactory.getInstance) (getCurrentInstance)))
     (gameAdState.playingAdState)
     None)
-  (defn pause [self allBinaryGameCanvas]
+  (defn pause [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.graphics.opengles.CurrentDisplayableFactory [CurrentDisplayableFactory])
     (import org.allbinary.graphics.opengles.OpenGLFeatureFactory [OpenGLFeatureFactory])
@@ -38,7 +39,7 @@
       (setv currentDisplayableFactory (CurrentDisplayableFactory.getInstance))
       (currentDisplayableFactory.setRunnable allBinaryGameCanvas.gamePauseRunnable))
     None)
-  (defn unPause [self allBinaryGameCanvas]
+  (defn unPause [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.graphics.opengles.CurrentDisplayableFactory [CurrentDisplayableFactory])
     (import org.allbinary.graphics.opengles.OpenGLFeatureFactory [OpenGLFeatureFactory])
@@ -47,28 +48,28 @@
       (currentDisplayableFactory.setRunnable allBinaryGameCanvas.gameRunnable)
       (currentDisplayableFactory.setDisplayable allBinaryGameCanvas))
     None)
-  (defn updateTouch [self allBinaryGameCanvas]
+  (defn updateTouch [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.updateTouch2)
     None)
-  (defn updateScreenButtonPaintable [self allBinaryGameCanvas]
+  (defn updateScreenButtonPaintable [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.updateScreenButtonPaintable2)
     None)
-  (defn setGameState [self allBinaryGameCanvas]
+  (defn setGameState [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.updateGameState)
     None)
-  (defn removeAllGameKeyInputListeners [self allBinaryGameCanvas]
+  (defn removeAllGameKeyInputListeners [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.removeAllGameKeyInputListeners2)
     None)
-  (defn updateEndGameProcessor [self allBinaryGameCanvas]
+  (defn updateEndGameProcessor [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.updateEndGameProcessor2)
     None)
-  (defn buildGame [self allBinaryGameCanvas]
+  (defn buildGame [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.buildGame2)
     None)
-  (defn run [self allBinaryGameCanvas]
+  (defn run [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (allBinaryGameCanvas.run2)
     None)
-  (defn setHighScore [self abeClientInformation allBinaryGameCanvas name score autoSubmit isLast]
+  (defn setHighScore [self #^ AbeClientInformationInterface abeClientInformation #^ AllBinaryGameCanvas allBinaryGameCanvas #^ str name #^ long score #^ bool autoSubmit #^ bool isLast]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (allBinaryGameCanvas.setHighScore2 abeClientInformation name score autoSubmit isLast)
     None))

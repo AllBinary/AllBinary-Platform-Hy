@@ -13,8 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.event
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import org.allbinary.logic.util.event.handler.BasicEventHandler [BasicEventHandler])
 (defclass [java_inherited_overloads] DownGameKeyEventHandlerBase [BasicEventHandler]
@@ -33,7 +36,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addListener [self playerGameInput]
+  (defn addListener [self #^ PlayerGameInput playerGameInput]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (when (not (self.list_.contains playerGameInput))
       (self.list_.add playerGameInput))
@@ -42,26 +45,23 @@
     (self.list_.clear)
     (java_super_call (super) "removeAllListeners")
     None)
-  (defn removeListenerSingleThreaded [self eventListenerInterface]
+  (defn removeListenerSingleThreaded [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (self.list_.remove eventListenerInterface)
     (java_super_call (super) "removeListenerSingleThreaded" eventListenerInterface)
     None)
-  (defn removeListener [self eventListenerInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeListener_unlocked") (__get__ self __class__)) eventListenerInterface)))
-    None)
-  (defn _removeListener_unlocked [self eventListenerInterface]
+  (defn removeListener [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
-    (self.list_.remove eventListenerInterface)
-    (java_super_call (super) "removeListener" eventListenerInterface)
+    (with [(java_monitor self.lockObject)]
+      (self.list_.remove eventListenerInterface)
+      (java_super_call (super) "removeListener" eventListenerInterface))
     None)
-  (defn fireEvent [self eventObject]
+  (defn fireEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (setv index (self.list_.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (try
         (setv playerGameInput (get self.list_.objectArray index))
         (playerGameInput.onDownGameKeyEvent eventObject)
@@ -69,7 +69,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self (. (EventStrings.getInstance) FIRE_EVENT) e))))
     (java_super_call (super) "fireEvent" eventObject)
     None)
-  (defn process [self eventObject eventListenerInterface]
+  (defn process [self #^ AllBinaryEventObject eventObject #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (setv downGameKeyEventListenerInterface eventListenerInterface)
@@ -92,7 +92,7 @@
         (stringBuffer.append (str eventListenerInterface))
         (except [e Exception]
           (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.TOSTRING e)))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return (str stringBuffer)))
   (defn __str__ [self]
     (return (self.toString))))

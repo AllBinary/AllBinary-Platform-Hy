@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.style.css
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass CssElementView [DomNodeInterface]
   (defn _init_fields [self]
@@ -50,7 +52,7 @@
     (setv self.description stringUtil.EMPTY_STRING)
     (setv self.value stringUtil.EMPTY_STRING)
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (import org.allbinary.logic.visual.dhtml.style.css.CssElementData [CssElementData])
     (import org.allbinary.logic.visual.dhtml.style.css.CssElementsValidationFactory [CssElementsValidationFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -83,9 +85,9 @@
       (setv cssElementStyleNodeVector (DomSearchHelper.getAllNodes (. (CssElementData.getInstance) NAME) (node.getChildNodes)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
         (self.logUtil.putF (+ "Child Css Elements: " (str (cssElementStyleNodeVector.size))) self "CssElementView()"))
-      (setv self.cssElementVector (CssElementsValidationFactory.getInstance cssElementStyleNodeVector))
+      (setv self.cssElementVector ((getattr CssElementsValidationFactory "getInstance_j1_1" CssElementsValidationFactory.getInstance) cssElementStyleNodeVector))
       (setv nodeList (node.getChildNodes))
-      (setv self.cssPropertyVector (CssPropertiesValidationFactory.getInstance nodeList))
+      (setv self.cssPropertyVector ((getattr CssPropertiesValidationFactory "getInstance_j1_1" CssPropertiesValidationFactory.getInstance) nodeList))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
           (self.logUtil.put (str (. (StringMaker) (append "Value: ") (append self.value) (append "\nTitle: ") (append self.title) (append "\nDescription: ") (append self.description))) self self.commonStrings.CONSTRUCTOR e))
@@ -102,7 +104,7 @@
     (hashMap.put self.TITLE self.title)
     (hashMap.put self.DESCRIPTION self.description)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.dhtml.style.css.CssElementData [CssElementData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -112,8 +114,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv hashMap (self.toHashMap))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "CssView HashMap: " (str hashMap)) self "toXmlNode"))
-    (setv node (ModDomHelper.createNodeWithValueNodes document (. (CssElementData.getInstance) NAME) hashMap))
+      (self.logUtil.putF (+ "CssView HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toXmlNode"))
+    (setv node ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document (. (CssElementData.getInstance) NAME) hashMap))
     (setv size (self.cssPropertyVector.size))
     (for [index (range 0 size)]
       (setv cssPropertyDomNodeInterface (self.cssPropertyVector.get index))

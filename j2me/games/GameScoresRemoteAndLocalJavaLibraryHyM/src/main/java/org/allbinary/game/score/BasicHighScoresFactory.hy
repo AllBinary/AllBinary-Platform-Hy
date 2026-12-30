@@ -14,6 +14,7 @@
 ; package org.allbinary.game.score
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.score.HighScoresBase [HighScoresBase])
 (defclass [java_inherited_overloads] BasicHighScoresFactory [HighScoresBase]
   (defn _java_defaults [self]
@@ -41,7 +42,7 @@
     (setv self.WORLD_TOP_SCORES "World Top Scores")
     (setv self.FETCH "fetchHighScores")
     None)
-  (defn __init__ [self abeClientInformation softwareInformation]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ SoftwareInformation softwareInformation]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.SoftwareInformation [SoftwareInformation])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
@@ -50,12 +51,12 @@
     (setv self.abeClientInformation abeClientInformation)
     (setv self.softwareInformation softwareInformation)
     None)
-  (defn fetchHighScores [self gameInfo highScoresResultsListener]
+  (defn fetchHighScores [self #^ GameInfo gameInfo #^ HighScoresResultsListener highScoresResultsListener]
     (import org.allbinary.game.GameInfo [GameInfo])
     (self.logUtil.putF "Getting Remote/Local HighScores" self self.FETCH)
     (self.fetchHighScoresPreload gameInfo highScoresResultsListener True)
     None)
-  (defn fetchHighScoresPreload [self gameInfo highScoresResultsListener preload]
+  (defn fetchHighScoresPreload [self #^ GameInfo gameInfo #^ HighScoresResultsListener highScoresResultsListener #^ bool preload]
     (import org.allbinary.game.score.RecordStoreHighScores [RecordStoreHighScores])
     (import org.allbinary.game.score.ScoreComparator [ScoreComparator])
     (import org.allbinary.game.score.LastFetchHighScoresFactory [LastFetchHighScoresFactory])
@@ -84,16 +85,16 @@
         (setv logUtil (LogUtil.getInstance))
         (try
           (logUtil.putF _java_listener_owner.commonStrings.START self _java_listener_owner.FETCH)
-          (setv (get _java_listener_owner.highScoresArray 0) (RecordStoreHighScores.getInstance _java_listener_owner.abeClientInformation gameInfo _java_listener_owner.TOP _java_listener_owner.PERSONAL_HIGH_SCORES _java_listener_owner.SCORES (ScoreComparator True)))
+          (_java_listener_owner.highScoresArray.__setitem__ 0 (RecordStoreHighScores.getInstance _java_listener_owner.abeClientInformation gameInfo _java_listener_owner.TOP _java_listener_owner.PERSONAL_HIGH_SCORES _java_listener_owner.SCORES (ScoreComparator True)))
           (setv gameType (gameInfo.getGameType))
           (setv gameTypeFactory (GameTypeFactory.getInstance))
           (setv gameInfo2 gameInfo)
           (cond
-            (or (= gameType gameTypeFactory.SINGLE_PLAYER) (= gameType gameTypeFactory.BOT))
+            (or (is gameType gameTypeFactory.SINGLE_PLAYER) (is gameType gameTypeFactory.BOT))
               (setv gameInfo2 (. (BasicHighScoresGameInfoFactory.getInstance) SINGLE_PLAYER_SERVER))
-            (= gameType gameTypeFactory.MULTI_PLAYER)
+            (is gameType gameTypeFactory.MULTI_PLAYER)
               (setv gameInfo2 (. (BasicHighScoresGameInfoFactory.getInstance) MULTI_PLAYER_SERVER)))
-          (setv (get _java_listener_owner.highScoresArray 1) (RemoteHighScores.getInstancePreload _java_listener_owner.abeClientInformation _java_listener_owner.softwareInformation gameInfo2 _java_listener_owner.WORLD_TOP_SCORES _java_listener_owner.SCORES (. (BooleanFactory.getInstance) FALSE) preload))
+          (_java_listener_owner.highScoresArray.__setitem__ 1 (RemoteHighScores.getInstancePreload _java_listener_owner.abeClientInformation _java_listener_owner.softwareInformation gameInfo2 _java_listener_owner.WORLD_TOP_SCORES _java_listener_owner.SCORES (. (BooleanFactory.getInstance) FALSE) preload))
           (logUtil.putF _java_listener_owner.commonStrings.END self _java_listener_owner.FETCH)
           (setv (. (LastFetchHighScoresFactory.getInstance) highScoresArray) _java_listener_owner.highScoresArray)
           (highScoresResultsListener.setHighScoresArray _java_listener_owner.highScoresArray)
@@ -105,7 +106,7 @@
   (defn createHighScoresHelper [self]
     (import org.allbinary.game.score.HighScoresHelper2 [HighScoresHelper2])
     (return (HighScoresHelper2)))
-  (defn [staticmethod] loaded [index2]
+  (defn [staticmethod] loaded [#^ int index2]
     (when (>= index2 0)
       (return True))
     (return False)))

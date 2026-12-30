@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
@@ -48,17 +49,17 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.AndroidUtil [AndroidUtil])
     (java_super_call (super) "updateMeasurement" graphics)
     (setv font (graphics.getFont))
     (setv self.fontHeight (font.getHeight))
-    (setv self.costY1 (+ self.y (* (+ (len self.weaponProperties) 1) self.fontHeight)))
+    (setv self.costY1 (if (and (<= (setx _jw (+ self.y (* (+ (len self.weaponProperties) 1) self.fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (if (not (java_predicate AndroidUtil "isAndroid"))
       (setv self.costY self.costY1)
-      (setv self.costY (+ self.y (* (+ (len self.weaponProperties) 2) self.fontHeight))))
+      (setv self.costY (if (and (<= (setx _jw (+ self.y (* (+ (len self.weaponProperties) 2) self.fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None)
   (defn updateSelectionInfo [self]
     (import org.allbinary.game.part.weapon.BasicWeaponPart [BasicWeaponPart])
@@ -67,14 +68,14 @@
     (setv self.weaponProperties (. (partInterface.getWeaponProperties) (toStringArray)))
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     (setv size (len self.weaponProperties))
     (for [index (range 0 size)]
-      (graphics.drawString (get self.weaponProperties index) self.textX (+ self.y (* (+ index 1) self.fontHeight)) 0))
+      (graphics.drawString (get self.weaponProperties index) self.textX (if (and (<= (setx _jw (+ self.y (* (+ index 1) self.fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0))
     None)
-  (defn setRtsLayer [self rtsLayer]
+  (defn setRtsLayer [self #^ RTSLayer rtsLayer]
     (setv self.rtsLayer rtsLayer)
     None)
   (defn getRtsLayer [self]

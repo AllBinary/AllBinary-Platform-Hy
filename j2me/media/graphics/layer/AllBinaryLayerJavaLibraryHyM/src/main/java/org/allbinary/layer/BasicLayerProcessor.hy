@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BasicLayerProcessor []
   (setv #^ BasicLayerProcessor NULL_LAYER_PROCESSOR None)
@@ -25,11 +26,11 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn add [self layerInterface]
+  (defn add [self #^ AllBinaryLayer layerInterface]
     (when (not (self.list_.contains layerInterface))
       (self.list_.add layerInterface))
     None)
-  (defn process [self allBinaryLayerManager]
+  (defn process [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (raise (Exception (. (CommonStrings.getInstance) NOT_IMPLEMENTED))))
   (defn getList [self]

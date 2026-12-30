@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.string.tokens
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (defclass Tokenizer []
   (defn _init_fields [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -20,53 +23,53 @@
       (setv self.sep None))
     (setv self.endSep (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn __init__ [self sep]
+  (defn __init__ [self #^ str sep]
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (__class__._init_fields self)
-    (when (= (. (TsUtil.getInstance) (compareTo sep (. (StringUtil.getInstance) EMPTY_STRING))) 0)
+    (when (= (- (> sep (. (StringUtil.getInstance) EMPTY_STRING)) (< sep (. (StringUtil.getInstance) EMPTY_STRING))) 0)
       (raise (Exception "Sep provided is not valid")))
     (setv self.sep sep)
     None)
-  (defn setSep [self sep]
+  (defn setSep [self #^ str sep]
     (setv self.sep sep)
     None)
-  (defn setEndSep [self endSep]
+  (defn setEndSep [self #^ str endSep]
     (setv self.endSep endSep)
     None)
-  (defn getInsideSep [self string]
+  (defn getInsideSep [self #^ str string]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv tokenList (BasicArrayListD))
     (setv index 0)
     (setv size (len string))
     (while (< index size)
-      (setv index (string.find self.sep index))
+      (setv index (java_index_of string self.sep index))
       (if (!= index (- 1))
         (do
-          (setv end (string.find self.endSep (+ index (len self.sep))))
+          (setv end (java_index_of string self.endSep (if (and (<= (setx _jw (+ index (len self.sep))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
           (if (!= end (- 1))
             (do
-              (tokenList.add (cut string (+ index (len self.sep)) (- end (- (len self.endSep) 1)) None))
-              (setv index (+ end (len self.endSep))))
+              (tokenList.add (java_substring string (if (and (<= (setx _jw (+ index (len self.sep))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- end (- (len self.endSep) 1))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+              (setv index (if (and (<= (setx _jw (+ end (len self.endSep))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
             None))
         (break)))
     (return tokenList))
-  (defn getTokensFromString [self string tokenVector]
+  (defn getTokensFromString [self #^ str string #^ BasicArrayList tokenVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv index 0)
     (setv end 0)
     (while (< index (len string))
-      (setv end (string.find self.sep index))
+      (setv end (java_index_of string self.sep index))
       (if (!= end (- 1))
         (do
-          (tokenVector.add (cut string index end None))
-          (setv index (+ end (len self.sep))))
+          (tokenVector.add (java_substring string index end))
+          (setv index (if (and (<= (setx _jw (+ end (len self.sep))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (do
-          (tokenVector.add (cut string index (len string) None))
+          (tokenVector.add (java_substring string index (len string)))
           (break))))
     (return tokenVector))
-  (defn getTokens [self stringVector]
+  (defn getTokens [self #^ BasicArrayList stringVector]
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
@@ -79,7 +82,7 @@
       (setv string (get stringVector.objectArray index))
       (setv end (string.find self.sep))
       (when (>= end 0)
-        (tokenHashtable.put (cut string 0 end None) (cut string (+ end 1) (len string) None))))
+        (tokenHashtable.put (java_substring string 0 end) (java_substring string (if (and (<= (setx _jw (+ end 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (len string)))))
     (return tokenHashtable)))
 
 ; from org.allbinary.TsUtil import TsUtil

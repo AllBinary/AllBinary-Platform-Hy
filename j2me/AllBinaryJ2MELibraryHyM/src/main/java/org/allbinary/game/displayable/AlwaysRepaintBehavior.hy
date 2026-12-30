@@ -15,16 +15,17 @@
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.displayable.RepaintBehavior [RepaintBehavior])
 (defclass [java_inherited_overloads] AlwaysRepaintBehavior [RepaintBehavior]
   (setv #^ AlwaysRepaintBehavior instanceC None)
   (defn _java_defaults [self]
-    (. (vars self) (setdefault "NAME" None))
+    (. (vars self) (setdefault "NAME_pAlwaysRepaintBehavior" None))
     None)
   (defn _init_fields [self]
-    (setv self.NAME "AlwaysRepaintBehavior")
+    (setv self.NAME_pAlwaysRepaintBehavior "AlwaysRepaintBehavior")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
@@ -33,7 +34,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return AlwaysRepaintBehavior.instanceC))
-  (defn repaint [self canvas]
+  (defn repaint [self #^ Canvas canvas]
     (import org.allbinary.game.displayable.RepaintRunnable [RepaintRunnable])
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -44,10 +45,10 @@
     (if (features.isFeature openGLFeatureFactory.OPENGL)
       (. (DisplayInfoSingleton.getInstance) (process))
       (do
-        (setv thread (JavaThread :target (. (RepaintRunnable canvas) run) :name self.NAME))
+        (setv thread (JavaThread :target (. (RepaintRunnable canvas) run) :name self.NAME_pAlwaysRepaintBehavior))
         (thread.start)))
     None)
-  (defn onChangeRepaint [self canvas]
+  (defn onChangeRepaint [self #^ Canvas canvas]
     (import javax.microedition.lcdui.Canvas [Canvas])
     None))
 

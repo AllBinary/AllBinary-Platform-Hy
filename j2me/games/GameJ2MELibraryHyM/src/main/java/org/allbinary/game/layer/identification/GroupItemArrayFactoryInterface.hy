@@ -12,10 +12,11 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.identification
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass GroupItemArrayFactoryInterface []
-  (defn getInstance [self groupInterface]
+  (defn getInstance [self #^ Group groupInterface]
     (import org.allbinary.game.identification.Group [Group])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (raise (NotImplementedError))))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.map
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass SimpleGeographicMap []
   (defn _init_fields [self]
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
@@ -30,7 +31,7 @@
     (setv self.backgroundBasicColor (. (BasicColorFactory.getInstance) NULL_COLOR))
     (setv self.geographicMapCellTypeFactory (GeographicMapCellTypeFactory.getInstance))
     None)
-  (defn __init__ [self id name cellTypeIdToGeographicMapCellType tiledLayer foregroundBasicColor backgroundBasicColor]
+  (defn __init__ [self #^ int id #^ str name #^ (get list int) cellTypeIdToGeographicMapCellType #^ AllBinaryTiledLayer tiledLayer #^ BasicColor foregroundBasicColor #^ BasicColor backgroundBasicColor]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (__class__._init_fields self)
@@ -50,26 +51,26 @@
   (defn getAllBinaryTiledLayer [self]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (return self.tiledLayer))
-  (defn getCellTypeAt [self cellPosition]
+  (defn getCellTypeAt [self #^ GeographicMapCellPosition cellPosition]
     (setv i_column (cellPosition.getColumn))
     (setv i_row (cellPosition.getRow))
     (setv cellTypeId (self.tiledLayer.getCell i_column i_row))
     (when (< cellTypeId 0)
       (setv cellTypeId (self.tiledLayer.getAnimatedTile cellTypeId)))
     (return (self.geographicMapCellTypeFactory.get (get self.cellTypeIdToGeographicMapCellType cellTypeId))))
-  (defn getCellTypeFromMapCellTypeInt [self cellTypeId]
+  (defn getCellTypeFromMapCellTypeInt [self #^ int cellTypeId]
     (return (get self.cellTypeIdToGeographicMapCellType cellTypeId)))
   (defn getForegroundBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.foregroundBasicColor))
-  (defn setForegroundBasicColor [self foregroundBasicColor]
+  (defn setForegroundBasicColor [self #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.foregroundBasicColor foregroundBasicColor)
     None)
   (defn getBackgroundBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.backgroundBasicColor))
-  (defn setBackgroundBasicColor [self backgroundBasicColor]
+  (defn setBackgroundBasicColor [self #^ BasicColor backgroundBasicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.backgroundBasicColor backgroundBasicColor)
     None))

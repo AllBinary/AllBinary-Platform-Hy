@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.building.event.BuildingEventListenerInterface [BuildingEventListenerInterface])
 (import org.allbinary.game.layer.waypoint.WaypointBase [WaypointBase])
@@ -27,7 +28,7 @@
     (when (not-in "ownerLayer" (vars self))
       (setv self.ownerLayer None))
     None)
-  (defn __init__ [self ownerLayer sound]
+  (defn __init__ [self #^ PathFindingLayerInterface ownerLayer #^ Sound sound]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.media.audio.Sound [Sound])
@@ -35,34 +36,34 @@
     (__class__._init_fields self)
     (setv self.ownerLayer ownerLayer)
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (java_super_call (super) "setAllBinaryGameLayerManager" allBinaryGameLayerManager)
     None)
   (defn releaseCachedPaths [self]
     None)
-  (defn getPathsListFromCacheOnly [self geographicMapCellPosition]
+  (defn getPathsListFromCacheOnly [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
     (return (. (BasicArrayListUtil.getInstance) (getImmutableInstance))))
-  (defn getPathsListRunnable [self geographicMapCellPosition]
+  (defn getPathsListRunnable [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return (self.createPaths geographicMapCellPosition)))
-  (defn getEndGeographicMapCellPosition [self startGeographicMapCellPosition]
+  (defn getEndGeographicMapCellPosition [self #^ GeographicMapCellPosition startGeographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
     (setv endList (self.ownerLayer.getEndGeographicMapCellPositionList))
     (setv endGeographicMapCellPosition (. (BasicArrayListUtil.getInstance) (getRandom endList)))
-    (when (= startGeographicMapCellPosition endGeographicMapCellPosition)
-      (for [index (range (- (endList.size) 1) (- 0 1) (- 1))]
+    (when (is startGeographicMapCellPosition endGeographicMapCellPosition)
+      (for [index (range (if (and (<= (setx _jw (- (endList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv endGeographicMapCellPosition (endList.get index))
-        (when (!= startGeographicMapCellPosition endGeographicMapCellPosition)
+        (when (is-not startGeographicMapCellPosition endGeographicMapCellPosition)
           (break))))
     (return endGeographicMapCellPosition))
-  (defn createPaths [self startGeographicMapCellPosition]
+  (defn createPaths [self #^ GeographicMapCellPosition startGeographicMapCellPosition]
     (import org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory [PathFindingInfoFactory])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
@@ -77,10 +78,10 @@
     (setv endGeographicMapCellPosition (self.getEndGeographicMapCellPosition startGeographicMapCellPosition))
     (when (is endGeographicMapCellPosition None)
       (return (. (BasicArrayListUtil.getInstance) (getImmutableInstance))))
-    (when (= startGeographicMapCellPosition endGeographicMapCellPosition)
+    (when (is startGeographicMapCellPosition endGeographicMapCellPosition)
       (if (self.ownerLayer.shouldHandleStartSameAsEnd)
         (return (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
-        (raise (Exception (+ "Start should not be End: " (str endGeographicMapCellPosition))))))
+        (raise (Exception (+ "Start should not be End: " (java_str endGeographicMapCellPosition))))))
     (setv geographicMapCompositeInterface self.allBinaryGameLayerManagerP)
     (setv geographicMapInterface (get (geographicMapCompositeInterface.getGeographicMapInterface) 0))
     (setv raceTrackGeographicMap geographicMapInterface)
@@ -88,26 +89,26 @@
     (setv customMapGenerator (raceTrackGeographicMap.getCustomMapGenerator))
     (customMapGenerator.copyMapIntoCustomMap)
     (setv customMapArray (customMapGenerator.getCustomMapArray))
-    (setv (get (get customMapArray (startGeographicMapCellPosition.getRow)) (startGeographicMapCellPosition.getColumn)) (raceTrackGeographicMapCellTypeFactory.getStartType))
-    (setv (get (get customMapArray (endGeographicMapCellPosition.getRow)) (endGeographicMapCellPosition.getColumn)) (raceTrackGeographicMapCellTypeFactory.getEndType))
+    (. (get customMapArray (startGeographicMapCellPosition.getRow)) (__setitem__ (startGeographicMapCellPosition.getColumn) (raceTrackGeographicMapCellTypeFactory.getStartType)))
+    (. (get customMapArray (endGeographicMapCellPosition.getRow)) (__setitem__ (endGeographicMapCellPosition.getColumn) (raceTrackGeographicMapCellTypeFactory.getEndType)))
     (setv pathFindingInfo (. (PathFindingInfoFactory.getInstance) (getInstancePathFindingInfo raceTrackGeographicMap customMapArray)))
     (setv list_ (. (PathGenerator.getInstance) (getInstanceNoCache geographicMapInterface pathFindingInfo 2)))
     (when (< (list_.size) 1)
       (raise (Exception "Path may have been cleared by clearing caching")))
     (return list_))
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onBuildingEvent [self event]
+  (defn onBuildingEvent [self #^ RTSLayerEvent event]
     (import org.allbinary.game.layer.RTSLayerEvent [RTSLayerEvent])
     None)
   (defn reset [self]
     (. (self.getConnectedWaypointList) (clear))
     None)
-  (defn visit [self unitLayer]
+  (defn visit [self #^ PathFindingLayerInterface unitLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.game.layer.unit.UnitWaypointBehavior [UnitWaypointBehavior])

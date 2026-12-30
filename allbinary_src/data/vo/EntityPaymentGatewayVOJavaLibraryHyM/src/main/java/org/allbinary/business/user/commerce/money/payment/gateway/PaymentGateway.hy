@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface [PaymentGatewayInterface])
 (defclass PaymentGateway [PaymentGatewayInterface]
   (defn _init_fields [self]
@@ -85,12 +87,12 @@
     (when (not-in "timeEntered" (vars self))
       (setv self.timeEntered None))
     None)
-  (defn __init__ [self hashMap]
+  (defn __init__ [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (__class__._init_fields self)
     (self.getFormData hashMap)
     None)
-  (defn getFormData [self hashMap]
+  (defn getFormData [self #^ HashMap hashMap]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
@@ -126,10 +128,10 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv stringUtil (StringUtil.getInstance))
     (setv empty stringUtil.EMPTY_STRING)
-    (setv self.storeName (hashMap.get (str (. (StoreFrontData.getInstance) NAME))))
+    (setv self.storeName (hashMap.get (. (StoreFrontData.getInstance) NAME)))
     (setv self.name (hashMap.get (str PaymentGatewayData.NAME)))
-    (setv self.enable (stringUtil.getNonNull (hashMap.get (str (. (EntryData.getInstance) ENABLE)))))
-    (setv self.paymentMethod (stringUtil.getNonNull (hashMap.get (str PaymentData.METHOD))))
+    (setv self.enable (stringUtil.getNonNull (hashMap.get (. (EntryData.getInstance) ENABLE))))
+    (setv self.paymentMethod (stringUtil.getNonNull (hashMap.get PaymentData.METHOD)))
     (setv self.mode (stringUtil.getNonNull (hashMap.get (str PaymentGatewayData.MODE))))
     (setv self.testProtocol (stringUtil.getNonNull (hashMap.get (str PaymentGatewayData.TESTPROTOCOL))))
     (setv self.testServer (stringUtil.getNonNull (hashMap.get (str PaymentGatewayData.TESTSERVER))))
@@ -149,10 +151,10 @@
     (setv self.serverPath (hashMap.get (str PaymentGatewayData.SERVERPATH)))
     (when (is self.serverPath None)
       (setv self.serverPath empty))
-    (setv self.userName (hashMap.get (str UserData.USERNAME)))
+    (setv self.userName (hashMap.get UserData.USERNAME))
     (when (is self.userName None)
       (setv self.userName empty))
-    (setv self.password (hashMap.get (str UserData.PASSWORD)))
+    (setv self.password (hashMap.get UserData.PASSWORD))
     (when (is self.password None)
       (setv self.password empty))
     (setv self.timeout (hashMap.get (str PaymentGatewayData.TIMEOUT)))
@@ -206,10 +208,10 @@
     (setv self.special9 (hashMap.get (str PaymentGatewayData.SPECIAL9)))
     (when (is self.special9 None)
       (setv self.special9 empty))
-    (setv self.lastModified (hashMap.get (str (. (EntryData.getInstance) LASTMODIFIED))))
+    (setv self.lastModified (hashMap.get (. (EntryData.getInstance) LASTMODIFIED)))
     (when (is self.lastModified None)
       (setv self.lastModified empty))
-    (setv self.timeEntered (hashMap.get (str (. (EntryData.getInstance) TIMECREATED))))
+    (setv self.timeEntered (hashMap.get (. (EntryData.getInstance) TIMECREATED)))
     (when (is self.timeEntered None)
       (setv self.timeEntered empty))
     None)
@@ -281,112 +283,112 @@
     (return self.lastModified))
   (defn getTimeEntered [self]
     (return self.timeEntered))
-  (defn setEnable [self value]
+  (defn setEnable [self #^ str value]
     (setv self.enable value)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
-  (defn setPaymentMethod [self value]
+  (defn setPaymentMethod [self #^ str value]
     (setv self.paymentMethod value)
     None)
-  (defn setMode [self value]
+  (defn setMode [self #^ str value]
     (setv self.mode value)
     None)
-  (defn setTestProtocol [self value]
+  (defn setTestProtocol [self #^ str value]
     (setv self.testProtocol value)
     None)
-  (defn setTestServer [self value]
+  (defn setTestServer [self #^ str value]
     (setv self.testServer value)
     None)
-  (defn setTestPort [self value]
+  (defn setTestPort [self #^ str value]
     (setv self.testPort value)
     None)
-  (defn setTestPath [self value]
+  (defn setTestPath [self #^ str value]
     (setv self.testPath value)
     None)
-  (defn setServerProtocol [self value]
+  (defn setServerProtocol [self #^ str value]
     (setv self.serverProtocol value)
     None)
-  (defn setServer [self value]
+  (defn setServer [self #^ str value]
     (setv self.server value)
     None)
-  (defn setServerPort [self value]
+  (defn setServerPort [self #^ str value]
     (setv self.serverPort value)
     None)
-  (defn setServerPath [self value]
+  (defn setServerPath [self #^ str value]
     (setv self.serverPath value)
     None)
-  (defn setTimeout [self value]
+  (defn setTimeout [self #^ str value]
     (setv self.timeout value)
     None)
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.userName value)
     None)
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (setv self.password value)
     None)
-  (defn setProxyProtocol [self value]
+  (defn setProxyProtocol [self #^ str value]
     (setv self.proxyProtocol value)
     None)
-  (defn setProxyServer [self value]
+  (defn setProxyServer [self #^ str value]
     (setv self.proxyServer value)
     None)
-  (defn setProxyPort [self value]
+  (defn setProxyPort [self #^ str value]
     (setv self.proxyPort value)
     None)
-  (defn setProxyPath [self value]
+  (defn setProxyPath [self #^ str value]
     (setv self.proxyPath value)
     None)
-  (defn setProxyUserName [self value]
+  (defn setProxyUserName [self #^ str value]
     (setv self.proxyUserName value)
     None)
-  (defn setProxyPassword [self value]
+  (defn setProxyPassword [self #^ str value]
     (setv self.proxyPassword value)
     None)
-  (defn setProxyTimeout [self value]
+  (defn setProxyTimeout [self #^ str value]
     (setv self.proxyTimeout value)
     None)
-  (defn setSpecial1 [self value]
+  (defn setSpecial1 [self #^ str value]
     (setv self.special1 value)
     None)
-  (defn setSpecial2 [self value]
+  (defn setSpecial2 [self #^ str value]
     (setv self.special2 value)
     None)
-  (defn setSpecial3 [self value]
+  (defn setSpecial3 [self #^ str value]
     (setv self.special3 value)
     None)
-  (defn setSpecial4 [self value]
+  (defn setSpecial4 [self #^ str value]
     (setv self.special4 value)
     None)
-  (defn setSpecial5 [self value]
+  (defn setSpecial5 [self #^ str value]
     (setv self.special5 value)
     None)
-  (defn setSpecial6 [self value]
+  (defn setSpecial6 [self #^ str value]
     (setv self.special6 value)
     None)
-  (defn setSpecial7 [self value]
+  (defn setSpecial7 [self #^ str value]
     (setv self.special7 value)
     None)
-  (defn setSpecial8 [self value]
+  (defn setSpecial8 [self #^ str value]
     (setv self.special8 value)
     None)
-  (defn setSpecial9 [self value]
+  (defn setSpecial9 [self #^ str value]
     (setv self.special9 value)
     None)
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (setv self.lastModified value)
     None)
-  (defn setTimeEntered [self value]
+  (defn setTimeEntered [self #^ str value]
     (setv self.timeEntered value)
     None)
   (defn toHashMap_j0 [self]
     (import java.util.HashMap [HashMap])
     (return (self.toHashMap True)))
-  (defn toHashMap_j1 [self isEncrypted]
+  (defn toHashMap_j1 [self #^ bool isEncrypted]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
@@ -433,9 +435,9 @@
     (import org.allbinary.logic.control.crypt.SuperCrypt [SuperCrypt])
     (setv paymentGatewayHashMap (. (StdUtil.getInstance) (createHashMap)))
     (paymentGatewayHashMap.put (. (EntryData.getInstance) ENABLE) self.enable)
-    (paymentGatewayHashMap.put (str (. (StoreFrontData.getInstance) NAME)) self.storeName)
+    (paymentGatewayHashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
     (paymentGatewayHashMap.put (str PaymentGatewayData.NAME) (self.getName))
-    (paymentGatewayHashMap.put (str PaymentData.METHOD) self.paymentMethod)
+    (paymentGatewayHashMap.put PaymentData.METHOD self.paymentMethod)
     (paymentGatewayHashMap.put (str PaymentGatewayData.MODE) self.mode)
     (paymentGatewayHashMap.put (str PaymentGatewayData.TESTPROTOCOL) self.testProtocol)
     (paymentGatewayHashMap.put (str PaymentGatewayData.TESTSERVER) self.testServer)
@@ -448,11 +450,11 @@
     (if isEncrypted
       (do
         (setv superCrypt (SuperCrypt PaymentGatewayData.CRYPTNUM))
-        (paymentGatewayHashMap.put (str UserData.USERNAME) (superCrypt.encrypt self.userName))
-        (paymentGatewayHashMap.put (str UserData.PASSWORD) (superCrypt.encrypt self.password)))
+        (paymentGatewayHashMap.put UserData.USERNAME (superCrypt.encrypt self.userName))
+        (paymentGatewayHashMap.put UserData.PASSWORD (superCrypt.encrypt self.password)))
       (do
-        (paymentGatewayHashMap.put (str UserData.USERNAME) self.userName)
-        (paymentGatewayHashMap.put (str UserData.PASSWORD) self.password)))
+        (paymentGatewayHashMap.put UserData.USERNAME self.userName)
+        (paymentGatewayHashMap.put UserData.PASSWORD self.password)))
     (paymentGatewayHashMap.put (str PaymentGatewayData.TIMEOUT) self.timeout)
     (paymentGatewayHashMap.put (str PaymentGatewayData.PROXYPROTOCOL) self.proxyProtocol)
     (paymentGatewayHashMap.put (str PaymentGatewayData.PROXYSERVER) self.proxyServer)
@@ -482,7 +484,7 @@
         (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL7) self.special7)
         (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL8) self.special8)
         (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL9) self.special9)))
-    (paymentGatewayHashMap.put (str (. (EntryData.getInstance) LASTMODIFIED)) self.lastModified)
+    (paymentGatewayHashMap.put (. (EntryData.getInstance) LASTMODIFIED) self.lastModified)
     (return paymentGatewayHashMap))
   (defn toHashMap [self #* args]
     (setv implementation (__class__.__dict__.get (+ "toHashMap_j" (str (len args)))))
@@ -492,7 +494,7 @@
   (defn toVector_j0 [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return (self.toVector True)))
-  (defn toVector_j1 [self isEncrypted]
+  (defn toVector_j1 [self #^ bool isEncrypted]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])

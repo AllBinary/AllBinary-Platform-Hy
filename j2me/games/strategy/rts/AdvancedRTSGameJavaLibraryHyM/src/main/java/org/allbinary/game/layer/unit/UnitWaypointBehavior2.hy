@@ -17,6 +17,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.SteeringVisitor [SteeringVisitor])
 (import org.allbinary.game.layer.unit.UnitWaypointBehavior [UnitWaypointBehavior])
@@ -37,7 +39,7 @@
       (. (super) (__init__))
       (__class__._init_fields self)
       None)
-    (defn visit [self anyType]
+    (defn visit [self #^ object anyType]
       (import org.allbinary.string.CommonStrings [CommonStrings])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
       (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -66,7 +68,7 @@
       (return self.positionList)))
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "unitWaypointStrings" None))
+    (. (vars self) (setdefault "unitWaypointStrings_pUnitWaypointBehavior2" None))
     (. (vars self) (setdefault "basicColorFactory" None))
     (. (vars self) (setdefault "layerDistanceUtil" None))
     (. (vars self) (setdefault "pathFindingThreadPool" None))
@@ -90,7 +92,7 @@
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.thread.PathFindingThreadPool [PathFindingThreadPool])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.unitWaypointStrings (UnitWaypointStrings.getInstance))
+    (setv self.unitWaypointStrings_pUnitWaypointBehavior2 (UnitWaypointStrings.getInstance))
     (setv self.basicColorFactory (BasicColorFactory.getInstance))
     (setv self.layerDistanceUtil (LayerDistanceUtil.getInstance))
     (setv self.pathFindingThreadPool (PathFindingThreadPool.getInstance))
@@ -109,9 +111,9 @@
     (when (not-in "waitingOnWaypointPath" (vars self))
       (setv self.waitingOnWaypointPath False))
     (setv self.targetWithoutCachedPathLayerInterface (CollidableDestroyableDamageableLayer.getNullInstance))
-    (setv self.buildingSteeringVisitor (java_new_inner self BuildingSteeringVisitor))
+    (setv self.buildingSteeringVisitor (java_new_inner self UnitWaypointBehavior2.BuildingSteeringVisitor))
     None)
-  (defn __init__ [self ownerAdvancedRTSGameLayer fakeWaypoint]
+  (defn __init__ [self #^ UnitLayer ownerAdvancedRTSGameLayer #^ AdvancedRTSGameLayer fakeWaypoint]
     (__class__._java_defaults self)
     (import org.allbinary.J2MEUtil [J2MEUtil])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -127,10 +129,10 @@
     (setv features (Features.getInstance))
     (setv self.waypointPathRunnable (if (java_predicate J2MEUtil "isHTML") (MultipassWaypointPathRunnable) (WaypointPathRunnable)))
     None)
-  (defn initRange [self weaponRange]
+  (defn initRange [self #^ int weaponRange]
     (java_super_call (super) "initRange" weaponRange)
     (setv self.closeRange weaponRange)
-    (setv self.sensorRange (* weaponRange 4))
+    (setv self.sensorRange (if (and (<= (setx _jw (* weaponRange 4)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange self.associatedAdvancedRTSGameLayer self.closeRange self.sensorRange)
     None)
   (defn getNextUnvisitedPathGeographicMapCellPosition [self]
@@ -141,11 +143,11 @@
       (return True)
       (return False))
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (when (java_predicate self.waypointPathRunnable "isRunning")
-      (if (!= self.waypointPathsListP UnitWaypointBehavior2.runningWaypointPathList)
+      (if (is-not self.waypointPathsListP UnitWaypointBehavior2.runningWaypointPathList)
         (do
           (self.waypointPathRunnable.setRunning False)
           (cond
@@ -167,18 +169,18 @@
       (self.teleportIfNoProgress)
       (return))
     None)
-  (defn onEnemyMovement [self layerInterface]
+  (defn onEnemyMovement [self #^ AdvancedRTSGameLayer layerInterface]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (setv anotherTargetDistance (self.layerDistanceUtil.getDistance self.associatedAdvancedRTSGameLayer layerInterface))
-    (if (= layerInterface self.currentTargetLayerInterfaceP)
+    (if (is layerInterface self.currentTargetLayerInterfaceP)
       (self.setCurrentTargetDistance anotherTargetDistance)
       (self.processPossibleTarget layerInterface anotherTargetDistance))
     None)
-  (defn processPossibleTarget [self layerInterface anotherTargetDistance]
+  (defn processPossibleTarget [self #^ AdvancedRTSGameLayer layerInterface #^ int anotherTargetDistance]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv isShorterThanCurrentTargetDistance (> (self.getCurrentTargetDistance) anotherTargetDistance))
-    (setv isCurrentTargetDestroyed (and (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (java_predicate self.currentTargetLayerInterfaceP "isDestroyed")))
+    (setv isCurrentTargetDestroyed (and (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (java_predicate self.currentTargetLayerInterfaceP "isDestroyed")))
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTarget self.associatedAdvancedRTSGameLayer self layerInterface anotherTargetDistance isShorterThanCurrentTargetDistance isCurrentTargetDestroyed)
     (cond
       (and (java_predicate self "isWaypointListEmptyOrOnlyTargets") (self.isInSensorRange layerInterface anotherTargetDistance) (or isShorterThanCurrentTargetDistance isCurrentTargetDestroyed))
@@ -194,13 +196,13 @@
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (when (or (java_predicate self "isTrackingWaypoint") (java_predicate (self.associatedAdvancedRTSGameLayer.getParentLayer) "isDestroyed"))
-      (when (and (java_predicate self.progressTimeDelayHelper "isTimeTNT") (!= self.nextUnvisitedPathGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+      (when (and (java_predicate self.progressTimeDelayHelper "isTimeTNT") (is-not self.nextUnvisitedPathGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
         (self.associatedAdvancedRTSGameLayer.teleportTo self.nextUnvisitedPathGeographicMapCellPosition))
       (when (java_predicate (self.getCompleteTimeDelayHelper) "isTimeTNT")
         (setv geographicMapCellPosition (. (self.currentGeographicMapCellHistoryP.getTracked) (get (- (self.currentGeographicMapCellHistoryP.getSize) 1))))
         (self.associatedAdvancedRTSGameLayer.teleportTo geographicMapCellPosition)))
     None)
-  (defn setTarget [self layerInterface anotherTargetDistance]
+  (defn setTarget [self #^ AdvancedRTSGameLayer layerInterface #^ int anotherTargetDistance]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
@@ -208,7 +210,7 @@
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget self.associatedAdvancedRTSGameLayer self layerInterface anotherTargetDistance)
-    (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.TARGET (. (BasicColorFactory.getInstance) GREEN)))
+    (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.TARGET (. (BasicColorFactory.getInstance) GREEN)))
     (self.associatedAdvancedRTSGameLayer.setLoad 0)
     (self.setCurrentTargetDistance anotherTargetDistance)
     (self.setCurrentTargetLayerInterface layerInterface)
@@ -228,18 +230,18 @@
     None)
   (defn setTargetPath [self]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
-    (when (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
       (when (java_predicate self.currentTargetLayerInterfaceP "isDestroyed")
         (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath self.associatedAdvancedRTSGameLayer)
-        (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.KILL self.basicColorFactory.ORANGE))
+        (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.KILL self.basicColorFactory.ORANGE))
         (self.clearTarget)
         (return))
-      (when (= self.currentTargetLayerInterfaceP (self.waypointPathRunnable.getTargetLayer))
+      (when (is self.currentTargetLayerInterfaceP (self.waypointPathRunnable.getTargetLayer))
         (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPathIgnoreNewPath self.associatedAdvancedRTSGameLayer self)
         (self.insertWaypoint 0 self.currentTargetLayerInterfaceP)
         (self.setRandomGeographicMapCellHistory self.waypointPathsListP)))
     None)
-  (defn setGeographicMapCellHistoryPath [self geographicMapCellPositionBasicArrayList]
+  (defn setGeographicMapCellHistoryPath [self #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (self.setCurrentPathGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
@@ -257,8 +259,8 @@
       (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint self.associatedAdvancedRTSGameLayer self targetLayer size)
       (if (java_predicate targetLayer "isDestroyed")
         (do
-          (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT self.basicColorFactory.YELLOW))
-          (self.removeWaypoint targetLayer self.unitWaypointStrings.WAYPOINT_DESTROYED))
+          (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED_SHORT self.basicColorFactory.YELLOW))
+          (self.removeWaypoint targetLayer self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED))
         (do
           (setv geographicMapCellPosition (self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition))
           (cond
@@ -267,18 +269,18 @@
                 (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypointTracked self.associatedAdvancedRTSGameLayer self)
                 (when (self.visitIfAtMidPoint geographicMapCellPosition)
                   (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypointTrackedVisit self.associatedAdvancedRTSGameLayer geographicMapCellPosition))
-                (when (and (java_predicate self.currentGeographicMapCellHistoryP "isAllVisited2") (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)))
+                (when (and (java_predicate self.currentGeographicMapCellHistoryP "isAllVisited2") (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)))
                   (setv oldWaypointLayer self.currentTargetLayerInterfaceP)
                   (. (oldWaypointLayer.getWaypointBehavior) (getWaypoint) (visit self.associatedAdvancedRTSGameLayer))
-                  (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.ALL_VISITED_SHORT self.basicColorFactory.GREEN))
-                  (self.removeWaypoint self.currentTargetLayerInterfaceP self.unitWaypointStrings.ALL_VISITED)))
+                  (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED_SHORT self.basicColorFactory.GREEN))
+                  (self.removeWaypoint self.currentTargetLayerInterfaceP self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED)))
             (or (is self.currentTargetLayerInterfaceP None) self.waypointOverridesAttacking)
               (do
                 (setv list_ (. (targetLayer.getWaypointBehavior) (getWaypoint) (getPathsListFromCacheOnly geographicMapCellPosition)))
                 (self.setWaypointPathsList list_)
                 (when (is self.waypointPathsListP None)
                   (setv self.waitingOnWaypointPath True)
-                  (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.THINKING self.basicColorFactory.GREEN))
+                  (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING self.basicColorFactory.GREEN))
                   (self.runWaypointPathTask targetLayer)
                   (return))
                 (self.setWaypointPath targetLayer))))))
@@ -286,20 +288,20 @@
   (defn wander [self]
     (when (java_predicate self.currentGeographicMapCellHistoryP "isAllVisited2")
       (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander self.associatedAdvancedRTSGameLayer)
-      (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.WANDERING self.basicColorFactory.RED))
+      (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.WANDERING self.basicColorFactory.RED))
       (self.wanderPathsList.clear)
       (self.wanderPathsList.add (self.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList))
       (self.setRandomGeographicMapCellHistory self.wanderPathsList))
     (self.visitIfAtMidPoint (self.getCurrentPathGeographicMapCellPosition))
     (self.updateCurrentPathGeographicMapCellPosition)
-    (self.associatedAdvancedRTSGameLayer.trackTo self.unitWaypointStrings.NEXT_PATH_NODE)
+    (self.associatedAdvancedRTSGameLayer.trackTo self.unitWaypointStrings_pUnitWaypointBehavior2.NEXT_PATH_NODE)
     None)
-  (defn visitIfAtMidPoint [self geographicMapCellPosition]
+  (defn visitIfAtMidPoint [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (setv unitLayer self.associatedAdvancedRTSGameLayer)
-    (when (and (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) (= self.nextUnvisitedPathGeographicMapCellPosition geographicMapCellPosition))
+    (when (and (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) (is self.nextUnvisitedPathGeographicMapCellPosition geographicMapCellPosition))
       (setv point (geographicMapCellPosition.getMidPoint))
       (setv afterNextPoint (self.afterNextUnvisitedPathGeographicMapCellPosition.getMidPoint))
       (setv beyondMidPoint True)
@@ -328,25 +330,25 @@
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv self.targetWithoutCachedPathLayerInterface (CollidableDestroyableDamageableLayer.getNullInstance))
-    (for [index (range (- (. (self.getPossibleTargetList) (size)) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (. (self.getPossibleTargetList) (size)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv layerInterface (. (self.getPossibleTargetList) (get index)))
       (if (java_predicate layerInterface "isDestroyed")
         (. (self.getPossibleTargetList) (remove layerInterface))
         (self.onEnemyMovement layerInterface)))
-    (when (!= self.targetWithoutCachedPathLayerInterface (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not self.targetWithoutCachedPathLayerInterface (CollidableDestroyableDamageableLayer.getNullInstance))
       (setv self.waitingOnTargetPath True)
-      (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.THINKING_ABOUT_TARGET self.basicColorFactory.GREEN))
+      (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING_ABOUT_TARGET self.basicColorFactory.GREEN))
       (self.runWaypointPathTask self.currentTargetLayerInterfaceP))
     (. (self.getPossibleTargetList) (clear))
     None)
   (defn processTargeting [self]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.graphics.GPoint [GPoint])
-    (if (and (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (or (self.isInSensorRange self.currentTargetLayerInterfaceP (self.getCurrentTargetDistance)) (java_predicate self "isTrackingWaypoint")))
+    (if (and (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (or (self.isInSensorRange self.currentTargetLayerInterfaceP (self.getCurrentTargetDistance)) (java_predicate self "isTrackingWaypoint")))
       (do
         (when (java_predicate self.currentTargetLayerInterfaceP "isDestroyed")
           (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed self.associatedAdvancedRTSGameLayer)
-          (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.KILL self.basicColorFactory.ORANGE))
+          (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.KILL self.basicColorFactory.ORANGE))
           (self.clearTarget)
           (return))
         (setv dx 0)
@@ -367,7 +369,7 @@
         (self.wander)
         (do
           (when self.associatedAdvancedRTSGameLayer.showMoreCaptionStates
-            (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.STOP self.basicColorFactory.YELLOW)))
+            (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.STOP self.basicColorFactory.YELLOW)))
           (self.associatedAdvancedRTSGameLayer.allStop))))
     None)
   (defn updateCurrentPathGeographicMapCellPosition [self]
@@ -375,10 +377,10 @@
     (self.setCurrentPathGeographicMapCellPosition self.nextUnvisitedPathGeographicMapCellPosition)
     (setv self.nextUnvisitedPathGeographicMapCellPosition (self.currentGeographicMapCellHistoryP.getFirstUnvisited))
     (setv self.afterNextUnvisitedPathGeographicMapCellPosition (self.currentGeographicMapCellHistoryP.getAfterIfNotLast self.nextUnvisitedPathGeographicMapCellPosition))
-    (when (!= (self.getCurrentPathGeographicMapCellPosition) self.nextUnvisitedPathGeographicMapCellPosition)
+    (when (is-not (self.getCurrentPathGeographicMapCellPosition) self.nextUnvisitedPathGeographicMapCellPosition)
       (self.progressTimeDelayHelper.setStartTimeTNT))
     None)
-  (defn setWaypointPath [self waypointLayer]
+  (defn setWaypointPath [self #^ AdvancedRTSGameLayer waypointLayer]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (if (!= (self.waypointPathsListP.size) 0)
       (do
@@ -388,10 +390,10 @@
         (self.setRandomGeographicMapCellHistory self.waypointPathsListP))
       (do
         (. (waypointLayer.getWaypointBehavior) (getWaypoint) (visit self.associatedAdvancedRTSGameLayer))
-        (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings.ALREADY_THERE_SHORT self.basicColorFactory.YELLOW))
-        (self.removeWaypoint waypointLayer self.unitWaypointStrings.ALREADY_THERE)))
+        (. (self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper) (update self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE_SHORT self.basicColorFactory.YELLOW))
+        (self.removeWaypoint waypointLayer self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE)))
     None)
-  (defn runWaypointPathTask [self waypointLayer]
+  (defn runWaypointPathTask [self #^ AdvancedRTSGameLayer waypointLayer]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (self.setWaypointPathsList UnitWaypointBehavior2.runningWaypointPathList)
     (when (java_predicate self.waypointPathRunnable "isRunning")
@@ -401,12 +403,12 @@
     (self.waypointPathRunnable.setTargetLayer waypointLayer)
     (self.pathFindingThreadPool.runTask self.waypointPathRunnable)
     None)
-  (defn removeWaypoint [self waypointLayer reason]
+  (defn removeWaypoint [self #^ RTSLayer waypointLayer #^ str reason]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypoint self.associatedAdvancedRTSGameLayer self waypointLayer reason)
     (self.targetList.remove waypointLayer)
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointList self.associatedAdvancedRTSGameLayer self self.targetList)
-    (when (= self.currentTargetLayerInterfaceP waypointLayer)
+    (when (is self.currentTargetLayerInterfaceP waypointLayer)
       (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointClear self.associatedAdvancedRTSGameLayer)
       (self.clearTarget))
     None)
@@ -426,22 +428,22 @@
     (setv list_ self.targetList)
     (when (= (list_.size) 0)
       (return True))
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv layerInterface (list_.get index))
       (when (java_predicate layerInterface "isWaypointListEmptyOrOnlyTargets")
         (return False)))
     (return True))
-  (defn isCloseRange [self layerInterface targetDistance]
+  (defn isCloseRange [self #^ AdvancedRTSGameLayer layerInterface #^ int targetDistance]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (return (< targetDistance (+ self.closeRange (layerInterface.getHalfHeight)))))
-  (defn isInSensorRange [self layerInterface targetDistance]
+  (defn isInSensorRange [self #^ CollidableDestroyableDamageableLayer layerInterface #^ int targetDistance]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (return (< targetDistance (+ self.sensorRange (layerInterface.getHalfHeight)))))
   (defn getCurrentTargetingStateString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv stringBuffer (StringMaker))
-    (when (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
       (stringBuffer.append UnitWaypointBehavior2.TARGET_LAYER)
       (stringBuffer.append self.commonSeps.SPACE)
       (stringBuffer.append (self.currentTargetLayerInterfaceP.getName))
@@ -450,16 +452,16 @@
       (stringBuffer.append self.commonSeps.SPACE)
       (stringBuffer.appendint (int (self.getCurrentTargetDistance))))
     (return (str stringBuffer)))
-  (defn addWaypointFromUser [self advancedRTSGameLayer]
+  (defn addWaypointFromUser [self #^ AdvancedRTSGameLayer advancedRTSGameLayer]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (when (java_predicate advancedRTSGameLayer "isDestroyed")
-      (raise (Exception (+ "Trying to add a dead: " (str advancedRTSGameLayer)))))
+      (raise (Exception (+ "Trying to add a dead: " (java_str advancedRTSGameLayer)))))
     (self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.addWaypointFromUser self.associatedAdvancedRTSGameLayer advancedRTSGameLayer)
     (self.targetList.clear)
     (self.targetList.add advancedRTSGameLayer)
     (self.clearTarget)
     None)
-  (defn addBuildingChase [self allbinaryLayer cellPosition]
+  (defn addBuildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (when (not (. (self.buildingSteeringVisitor.getList) (contains allbinaryLayer)))
@@ -468,7 +470,7 @@
     (when (not (. (self.getSteeringVisitorList) (contains self.buildingSteeringVisitor)))
       (. (self.getSteeringVisitorList) (add self.buildingSteeringVisitor)))
     None)
-  (defn buildingChase [self allbinaryLayer cellPosition]
+  (defn buildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (return (self.associatedAdvancedRTSGameLayer.buildingChase allbinaryLayer cellPosition))))

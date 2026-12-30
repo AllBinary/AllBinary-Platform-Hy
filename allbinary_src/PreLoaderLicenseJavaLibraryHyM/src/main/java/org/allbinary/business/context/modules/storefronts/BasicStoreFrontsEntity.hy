@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.business.init.InitSql [InitSql])
 (defclass [java_inherited_overloads] BasicStoreFrontsEntity [InitSql]
   (defn _java_defaults [self]
@@ -33,7 +35,7 @@
     (__class__._init_fields self)
     (self.setTable self.tableName)
     None)
-  (defn getStoreFrontInterface [self name]
+  (defn getStoreFrontInterface [self #^ str name]
     (import org.allbinary.business.context.modules.storefronts.BasicStoreFront [BasicStoreFront])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -44,9 +46,9 @@
     (keysAndValues.put (. (StoreFrontData.getInstance) NAME) name)
     (setv storeHashMap (java_super_call (super) "getRow" keysAndValues))
     (when (is storeHashMap None)
-      (raise (Exception (+ "No Such Store: " name))))
+      (raise (Exception (+ "No Such Store: " (if (is-not name None) name "null")))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) FACTORYERROR))
-      (self.logUtil.putF (+ "StoreFront: " (str storeHashMap)) self "getStore()"))
+      (self.logUtil.putF (+ "StoreFront: " (if (is-not (setx _js (str storeHashMap)) None) _js "null")) self "getStore()"))
     (return (BasicStoreFront storeHashMap))))
 
 ; from java.util.HashMap import HashMap

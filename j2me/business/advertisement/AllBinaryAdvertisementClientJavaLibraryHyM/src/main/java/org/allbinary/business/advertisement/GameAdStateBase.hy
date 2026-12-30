@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass GameAdStateBase []
   (defn _init_fields [self]
     (when (not-in "adConfigurationP" (vars self))
@@ -21,18 +22,18 @@
     (when (not-in "okayToShowAdsP" (vars self))
       (setv self.okayToShowAdsP False))
     None)
-  (defn __init__ [self adConfiguration]
+  (defn __init__ [self #^ AdConfiguration adConfiguration]
     (__class__._init_fields self)
     (setv self.adConfigurationP adConfiguration)
     None)
-  (defn initViewArray [self viewArray]
+  (defn initViewArray [self #^ (get list object) viewArray]
     None)
-  (defn onStart [self anyType]
+  (defn onStart [self #^ object anyType]
     (self.init)
     None)
   (defn init [self]
     None)
-  (defn isShowingAtLocation [self location]
+  (defn isShowingAtLocation [self #^ int location]
     (return False))
   (defn isShowingAt [self]
     (return False))
@@ -40,13 +41,13 @@
     None)
   (defn hide [self]
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn processAdState [self gameState gameType]
+  (defn processAdState [self #^ GameState gameState #^ GameType gameType]
     (import org.allbinary.game.GameType [GameType])
     (import org.allbinary.game.state.GameState [GameState])
     None)
@@ -54,11 +55,11 @@
     None)
   (defn playingAdState [self]
     None)
-  (defn playingAdStateWH [self width height]
+  (defn playingAdStateWH [self #^ int width #^ int height]
     None)
   (defn notPlayingAdState [self]
     None)
-  (defn setGameIsReady [self gameIsReady]
+  (defn setGameIsReady [self #^ bool gameIsReady]
     None)
   (defn isGameIsReady [self]
     (return False))
@@ -68,7 +69,7 @@
     (return self.adConfigurationP))
   (defn isOkayToShowPageAd [self]
     (return False))
-  (defn setOkayToShowAds [self okayToShowAds]
+  (defn setOkayToShowAds [self #^ bool okayToShowAds]
     (setv self.okayToShowAdsP okayToShowAds)
     None)
   (defn isOkayToShowAds [self]

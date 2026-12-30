@@ -6,6 +6,8 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImagePersistanceUtil []
   (setv #^ ImagePersistanceUtil instance None)
@@ -20,7 +22,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return ImagePersistanceUtil.instance))
-  (defn saveWithBatik [self file bufferedImage]
+  (defn saveWithBatik [self #^ AbFile file #^ BufferedImage bufferedImage]
     (import org.allbinary.logic.io.AbFileOutputStream [AbFileOutputStream])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
@@ -32,13 +34,13 @@
       (finally
         (fileOutputStream.flush)
         (. (StreamUtil.getInstance) (close fileOutputStream))))
-    (self.logUtil.putF (+ "Wrote Image: " (str (file.getAbsolutePath))) self self.commonStrings.SAVE)
+    (self.logUtil.putF (+ "Wrote Image: " (if (is-not (setx _js (file.getAbsolutePath)) None) _js "null")) self self.commonStrings.SAVE)
     None)
-  (defn saveWithImageIO_j2_1 [self filePath bufferedImage]
+  (defn saveWithImageIO_j2_1 [self #^ str filePath #^ BufferedImage bufferedImage]
     (import java.io.File [File])
-    (self.saveWithImageIO (File filePath) bufferedImage)
+    ((if (= (. (type self) __name__) "ImagePersistanceUtil") (getattr self "saveWithImageIO_j2_2" self.saveWithImageIO) self.saveWithImageIO) (File filePath) bufferedImage)
     None)
-  (defn saveWithImageIO_j2_2 [self file bufferedImage]
+  (defn saveWithImageIO_j2_2 [self #^ File file #^ BufferedImage bufferedImage]
     (import java.io.File [File])
     (import java.util.Iterator [Iterator])
     (setv writer None)
@@ -55,7 +57,7 @@
       (iwp.setCompressionMode ImageWriteParam.MODE_EXPLICIT)
       (iwp.setCompressionQuality 0.95)
       (writer.write None (IIOImage bufferedImage None None) iwp)
-      (self.logUtil.putF (+ "Wrote Image: " (str (file.getAbsolutePath))) self self.commonStrings.SAVE)
+      (self.logUtil.putF (+ "Wrote Image: " (if (is-not (setx _js (file.getAbsolutePath)) None) _js "null")) self self.commonStrings.SAVE)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.SAVE e))
       (finally

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryInterface [TransformInfoObjectConfigAndManipulatorFactoryInterface])
 (defclass TransformInfoObjectConfigAndManipulatorFactoryBase [TransformInfoObjectConfigAndManipulatorFactoryInterface]
   (defn _init_fields [self]
@@ -22,16 +23,16 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j3_1 [self abeClientInformation transformInfoInterface objectConfigFileAbPath]
+  (defn getInstance_j3_1 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ AbPath objectConfigFileAbPath]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (raise (RuntimeError)))
-  (defn getInstance_j2 [self abeClientInformation transformInfoInterface]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (raise (RuntimeError)))
-  (defn getInstance_j3_2 [self abeClientInformation transformInfoInterface document]
+  (defn getInstance_j3_2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.w3c.dom.Document [Document])

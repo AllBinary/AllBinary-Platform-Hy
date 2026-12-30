@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.image.sprite
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
 (defclass ImageCaptionIndexedAnimationFactory [AnimationInterfaceFactoryInterface]
   (defn _init_fields [self]
@@ -45,13 +46,13 @@
     (when (not-in "animationBehaviorFactory" (vars self))
       (setv self.animationBehaviorFactory None))
     None)
-  (defn __init__ [self captionImage spriteMovieImage soundInterface frameWidth frameHeight captionDx captionDy dx dy time animationBehaviorFactory]
+  (defn __init__ [self #^ Image captionImage #^ Image spriteMovieImage #^ Sound soundInterface #^ int frameWidth #^ int frameHeight #^ int captionDx #^ int captionDy #^ int dx #^ int dy #^ int time #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.media.audio.Sound [Sound])
     (__class__._init_fields self)
-    (when (= animationBehaviorFactory (AnimationBehaviorFactory.getInstance))
+    (when (is animationBehaviorFactory (AnimationBehaviorFactory.getInstance))
       (ForcedLogUtil.log "Using default AnimationBehaviorFactory with IndexedAnimationFactory" self))
     (setv self.captionImage captionImage)
     (setv self.spriteMovieImage spriteMovieImage)
@@ -65,7 +66,7 @@
     (setv self.soundInterface soundInterface)
     (setv self.animationBehaviorFactory animationBehaviorFactory)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.sprite.SpriteIndexedAnimation [SpriteIndexedAnimation])
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
@@ -83,7 +84,7 @@
     (when (is player None)
       (raise (Exception "Sound Was not Initialized")))
     (return (CaptionIndexedAnimation animationInterface movieIndexedAnimationInterface player self.captionDx self.captionDy self.dx self.dy self.time (self.animationBehaviorFactory.getOrCreateInstance))))
-  (defn setInitialScale [self scaleProperties]
+  (defn setInitialScale [self #^ ScaleProperties scaleProperties]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     (setv self.scaleProperties scaleProperties)
     None))

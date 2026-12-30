@@ -14,6 +14,7 @@
 ; package org.allbinary.game.input
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.util.visitor.Visitor [Visitor])
 (defclass [java_inherited_overloads] SelectAdvancedRTSLayerVisitor [Visitor]
   (defn _java_defaults [self]
@@ -23,13 +24,13 @@
     (when (not-in "selectedRTSLayersPlayerGameInput" (vars self))
       (setv self.selectedRTSLayersPlayerGameInput None))
     None)
-  (defn __init__ [self selectedRTSLayersPlayerGameInput]
+  (defn __init__ [self #^ SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.selectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput)
     None)
-  (defn visit [self anyType]
+  (defn visit [self #^ object anyType]
     (import org.allbinary.game.input.form.AssignWaypointsUtil [AssignWaypointsUtil])
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
@@ -39,13 +40,13 @@
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv selectedLayer anyType)
-    (when (and (!= selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance)) (= (selectedLayer.getType) (BuildingLayer.getStaticType)))
+    (when (and (is-not selectedLayer (CollidableDestroyableDamageableLayer.getNullInstance)) (= (selectedLayer.getType) (BuildingLayer.getStaticType)))
       (setv rtsGameLayer selectedLayer)
       (setv assignWaypointsUtil (AssignWaypointsUtil.getInstance))
       (setv list_ (self.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList))
       (setv currentRTSLayer None)
       (setv unitLayer None)
-      (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv currentRTSLayer (list_.get index))
         (when (= (currentRTSLayer.getType) (UnitLayer.getStaticType))
           (setv unitLayer currentRTSLayer)

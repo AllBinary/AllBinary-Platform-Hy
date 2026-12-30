@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.thread.ARunnable [ARunnable])
 (import org.allbinary.game.layer.WaypointPathRunnableBase [WaypointPathRunnableBase])
 (defclass [java_inherited_overloads] MultipassWaypointPathRunnable [WaypointPathRunnableBase]
@@ -26,7 +27,7 @@
       (when (not-in "multipassWaypointPathRunnable" (vars self))
         (setv self.multipassWaypointPathRunnable None))
       None)
-    (defn __init__ [self multipassWaypointPathRunnable]
+    (defn __init__ [self #^ MultipassWaypointPathRunnable multipassWaypointPathRunnable]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
@@ -43,7 +44,7 @@
       (when (not-in "multipassWaypointPathRunnable" (vars self))
         (setv self.multipassWaypointPathRunnable None))
       None)
-    (defn __init__ [self multipassWaypointPathRunnable]
+    (defn __init__ [self #^ MultipassWaypointPathRunnable multipassWaypointPathRunnable]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
@@ -60,7 +61,7 @@
       (when (not-in "multipassWaypointPathRunnable" (vars self))
         (setv self.multipassWaypointPathRunnable None))
       None)
-    (defn __init__ [self multipassWaypointPathRunnable]
+    (defn __init__ [self #^ MultipassWaypointPathRunnable multipassWaypointPathRunnable]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
@@ -93,9 +94,9 @@
     (setv self.done False)
     (setv self.list_ (self.basicArrayListUtil.getImmutableInstance))
     (setv self.pathFindingInfo (. (NullUtil.getInstance) NULL_OBJECT))
-    (setv self.FIRST_RUNNABLE (java_new_inner self FirstRunnable self))
-    (setv self.SECOND_RUNNABLE (java_new_inner self SecondRunnable self))
-    (setv self.END_RUNNABLE (java_new_inner self EndRunnable self))
+    (setv self.FIRST_RUNNABLE (java_new_inner self MultipassWaypointPathRunnable.FirstRunnable self))
+    (setv self.SECOND_RUNNABLE (java_new_inner self MultipassWaypointPathRunnable.SecondRunnable self))
+    (setv self.END_RUNNABLE (java_new_inner self MultipassWaypointPathRunnable.EndRunnable self))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66915 [ARunnable]
       (defn run [self]
@@ -108,7 +109,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setRunning [self isRunning]
+  (defn setRunning [self #^ bool isRunning]
     (setv self.runningP isRunning)
     (when self.runningP
       (self.reset)
@@ -157,7 +158,7 @@
       (setv self.pathFindingInfo (. (self.targetPathFindingLayer.getWaypointBehavior) (getWaypoint) (getPathFindingInfo geographicMapCellPosition)))
       (setv localPathFindingInfo self.pathFindingInfo)
       (setv self.list_ (. (self.targetPathFindingLayer.getWaypointBehavior) (getWaypoint) (getPathsList geographicMapCellPosition localPathFindingInfo self.multipassState)))
-      (if (!= self.list_ (self.basicArrayListUtil.getImmutableInstance))
+      (if (is-not self.list_ (self.basicArrayListUtil.getImmutableInstance))
         (self.END_RUNNABLE.run)
         (setv self.currentPassRunnable self.SECOND_RUNNABLE))
       (except [e Exception]
@@ -174,7 +175,7 @@
       (setv geographicMapCellPosition (self.pathFindingLayer.getCurrentGeographicMapCellPosition))
       (setv localPathFindingInfo self.pathFindingInfo)
       (setv self.list_ (. (self.targetPathFindingLayer.getWaypointBehavior) (getWaypoint) (getPathsList geographicMapCellPosition localPathFindingInfo self.multipassState)))
-      (when (!= self.list_ (self.basicArrayListUtil.getImmutableInstance))
+      (when (is-not self.list_ (self.basicArrayListUtil.getImmutableInstance))
         (self.END_RUNNABLE.run))
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))

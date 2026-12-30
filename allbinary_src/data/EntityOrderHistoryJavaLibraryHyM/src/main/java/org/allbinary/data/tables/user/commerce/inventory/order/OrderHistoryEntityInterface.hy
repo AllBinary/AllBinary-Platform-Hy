@@ -14,24 +14,25 @@
 ; package org.allbinary.data.tables.user.commerce.inventory.order
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.BasicDataTableInterface [BasicDataTableInterface])
 ; Java interface
 (defclass [java_inherited_overloads] OrderHistoryEntityInterface [BasicDataTableInterface]
-  (defn insert [self userName order]
+  (defn insert [self #^ str userName #^ Order order]
     (import org.allbinary.business.user.commerce.inventory.order.Order [Order])
     (raise (NotImplementedError)))
-  (defn setStatus [self orderId status]
+  (defn setStatus [self #^ str orderId #^ str status]
     (raise (NotImplementedError)))
-  (defn setPaymentMethod [self orderId status]
+  (defn setPaymentMethod [self #^ str orderId #^ str status]
     (raise (NotImplementedError)))
-  (defn getStoreOrders [self storeFrontInterface]
+  (defn getStoreOrders [self #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (raise (NotImplementedError)))
-  (defn getOrders_j1 [self userName]
+  (defn getOrders_j1 [self #^ str userName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn getOrders_j3 [self status fromDate toDate]
+  (defn getOrders_j3 [self #^ str status #^ str fromDate #^ str toDate]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
   (defn getOrders [self #* args]
@@ -39,10 +40,10 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getOrders #* args))))
-  (defn getOrder [self id]
+  (defn getOrder [self #^ str id]
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
     (raise (NotImplementedError)))
-  (defn update [self whereHashMap orderHashMap]
+  (defn update [self #^ HashMap whereHashMap #^ HashMap orderHashMap]
     (import java.util.HashMap [HashMap])
     (raise (NotImplementedError))))
 

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
@@ -40,7 +41,7 @@
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.graphics.font.UpdateMyFontProcessor [UpdateMyFontProcessor])
     (import org.allbinary.input.motion.button.CommonButtons [CommonButtons])
-    (setv self.y (+ (. (CommonButtons.getInstance) STANDARD_BUTTON_SIZE) 17))
+    (setv self.y (- (& (+ (. (CommonButtons.getInstance) STANDARD_BUTTON_SIZE) 17 0x80000000) 0xffffffff) 0x80000000))
     (when (not-in "primitiveLongUtil" (vars self))
       (setv self.primitiveLongUtil None))
     (setv self.updateMyFontProcessor (UpdateMyFontProcessor self))
@@ -70,7 +71,7 @@
     (self.update)
     (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen 10000))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -88,8 +89,8 @@
     (setv touchButtonLocationHelper (TouchButtonLocationHelper))
     (setv displayInfoSingleton (DisplayInfoSingleton.getInstance))
     (setv self.x (+ commonButtons.STANDARD_BUTTON_SIZE (touchButtonLocationHelper.getColumnsRemainderHalf)))
-    (setv self.textX (+ (self.getX) 4))
-    (setv self.width (- (displayInfoSingleton.getLastWidth) (* (self.getX) 2)))
+    (setv self.textX (if (and (<= (setx _jw (+ (self.getX) 4)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.width (- (displayInfoSingleton.getLastWidth) (if (and (<= (setx _jw (* (self.getX) 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv self.imageX (- (+ (self.getWidth) (touchButtonLocationHelper.getColumnsRemainderHalf)) 10))
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
@@ -100,19 +101,19 @@
   (defn getPrimitiveLongUtil [self]
     (import org.allbinary.logic.math.PrimitiveLongUtil [PrimitiveLongUtil])
     (return self.primitiveLongUtil))
-  (defn setAnimationInterface [self animationInterface]
+  (defn setAnimationInterface [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.animationInterface animationInterface)
     None)
   (defn getAnimationInterface [self]
     (import org.allbinary.animation.Animation [Animation])
     (return self.animationInterface))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
   (defn getName [self]
     (return self.name))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.basicColor basicColor)
     (self.setColor (int basicColor))
@@ -120,21 +121,21 @@
   (defn getBasicColorP [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.basicColor))
-  (defn setColor [self color]
+  (defn setColor [self #^ int color]
     (setv self.color color)
     None)
   (defn getColor [self]
     (return self.color))
   (defn getWidth [self]
     (return self.width))
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     (setv self.height height)
     None)
   (defn getHeight [self]
     (return self.height))
   (defn getX [self]
     (return self.x))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (graphics.setColor self.backgroundColor)

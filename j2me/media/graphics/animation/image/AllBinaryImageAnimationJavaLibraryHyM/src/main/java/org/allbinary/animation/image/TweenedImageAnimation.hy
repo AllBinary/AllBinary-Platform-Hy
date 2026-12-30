@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (defclass [java_inherited_overloads] TweenedImageAnimation [IndexedAnimation]
   (defn _java_defaults [self]
@@ -38,7 +39,7 @@
       (setv self.circularIndexUtil None))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self image dx dy totalFrames animationBehavior]
+  (defn __init__ [self #^ Image image #^ int dx #^ int dy #^ int totalFrames #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -59,24 +60,24 @@
   (defn previousFrame [self]
     (self.circularIndexUtil.previous)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.circularIndexUtil.setIndex index)
     None)
   (defn getFrame [self]
     (return (self.circularIndexUtil.getIndex)))
   (defn getSize [self]
     (return self.totalFrames))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (PrimitiveIntUtil.getArrayInstance)))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (setv frame (self.getFrame))
-    (setv currentX (* self.dx frame))
-    (setv currentY (* self.dy frame))
-    (graphics.drawImage self.image (+ x currentX) (+ y currentY) self.anchor)
+    (setv currentX (if (and (<= (setx _jw (* self.dx frame)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv currentY (if (and (<= (setx _jw (* self.dy frame)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (graphics.drawImage self.image (if (and (<= (setx _jw (+ x currentX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y currentY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor)
     None)
   (defn close [self]
     (import org.allbinary.DisposalUtil [DisposalUtil])

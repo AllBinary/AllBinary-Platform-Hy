@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass Driver []
   (setv #^ Driver NULL_DRIVER None)
@@ -23,7 +24,7 @@
     (when (not-in "aggression" (vars self))
       (setv self.aggression None))
     None)
-  (defn __init__ [self turnSpeed trackPathSelectionSkill aggression]
+  (defn __init__ [self #^ int turnSpeed #^ int trackPathSelectionSkill #^ Aggression aggression]
     (__class__._init_fields self)
     (self.setTurnSpeed turnSpeed)
     (self.setTrackPathSelectionSkill trackPathSelectionSkill)
@@ -31,17 +32,17 @@
     None)
   (defn getTurnSpeed [self]
     (return self.turnSpeed))
-  (defn setTurnSpeed [self turnSpeed]
+  (defn setTurnSpeed [self #^ int turnSpeed]
     (setv self.turnSpeed turnSpeed)
     None)
   (defn getTrackPathSelectionSkill [self]
     (return self.trackPathSelectionSkill))
-  (defn setTrackPathSelectionSkill [self trackPathSelectionSkill]
+  (defn setTrackPathSelectionSkill [self #^ int trackPathSelectionSkill]
     (setv self.trackPathSelectionSkill trackPathSelectionSkill)
     None)
   (defn getAggression [self]
     (return self.aggression))
-  (defn setAggression [self aggression]
+  (defn setAggression [self #^ Aggression aggression]
     (setv self.aggression aggression)
     None))
 

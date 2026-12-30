@@ -14,6 +14,8 @@
 ; package org.allbinary.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.layer.LayerManagerLoggingBase [LayerManagerLoggingBase])
 (defclass [java_inherited_overloads] LayerManagerLogging [LayerManagerLoggingBase]
@@ -52,17 +54,17 @@
     None)
   (defn [staticmethod] getInstance []
     (return LayerManagerLogging.instance))
-  (defn append [self layerInterface]
+  (defn append [self #^ AllBinaryLayer layerInterface]
     (import org.allbinary.TsUtil [TsUtil])
     (self.stringBuilder.delete 0 (self.stringBuilder.length))
     (self.logUtil.putF (str (. (self.stringBuilder.appendint (int (. (TsUtil.getInstance) (hashCode self)))) (append self.APPEND_) (append (layerInterface.getName)))) self self.APPEND)
     None)
-  (defn appendAt [self layerInterface index]
+  (defn appendAt [self #^ AllBinaryLayer layerInterface #^ int index]
     (import org.allbinary.TsUtil [TsUtil])
     (self.stringBuilder.delete 0 (self.stringBuilder.length))
     (self.logUtil.putF (str (. (self.stringBuilder.appendint (int (. (TsUtil.getInstance) (hashCode self)))) (append self.APPEND_) (append (layerInterface.getName)) (append self._AT_) (appendint index))) self self.APPEND)
     None)
-  (defn remove [self layerInterface]
+  (defn remove [self #^ AllBinaryLayer layerInterface]
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (if (is layerInterface None)
@@ -73,7 +75,7 @@
         (self.stringBuilder.delete 0 (self.stringBuilder.length))
         (self.logUtil.putF (str (. (self.stringBuilder.appendint (int (. (TsUtil.getInstance) (hashCode self)))) (append self.ATTEMPT_REMOVE_) (append (layerInterface.getName)))) self self.REMOVE)))
     None)
-  (defn removeResult [self layerManager layerInterface result]
+  (defn removeResult [self #^ LayerManager layerManager #^ AllBinaryLayer layerInterface #^ bool result]
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (cond
@@ -91,13 +93,13 @@
           (self.logUtil.putF (str (. (self.stringBuilder.appendint (int (. (TsUtil.getInstance) (hashCode self)))) (append self.DID_NOT_REMOVE) (append (layerInterface.getName)))) self self.REMOVE)
           (setv LayerManagerLogging.removeFailed True)))
     None)
-  (defn log [self layerManager]
+  (defn log [self #^ LayerManager layerManager]
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (self.stringBuilder.delete 0 (self.stringBuilder.length))
     (setv size (layerManager.getSize))
     (setv commonSeps (CommonSeps.getInstance))
-    (. (self.stringBuilder.append (format (. (TsUtil.getInstance) (hashCode layerManager)) "x")) (append commonSeps.COLON_SEP))
+    (. (self.stringBuilder.append (format (& (. (TsUtil.getInstance) (hashCode layerManager)) 0xffffffff) "x")) (append commonSeps.COLON_SEP))
     (. (self.stringBuilder.appendint size) (append commonSeps.COLON_SEP))
     (setv allBinaryLayer None)
     (for [index (range 0 size)]

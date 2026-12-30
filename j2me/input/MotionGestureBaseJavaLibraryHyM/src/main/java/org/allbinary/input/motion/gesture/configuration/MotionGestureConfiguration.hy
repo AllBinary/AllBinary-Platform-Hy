@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MotionGestureConfiguration []
   (defn _init_fields [self]
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
@@ -30,7 +31,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn addMotionGestureAction [self list_ commandAction]
+  (defn addMotionGestureAction [self #^ BasicArrayList list_ #^ CompleteMotionGestureInputEvent commandAction]
     (import org.allbinary.game.input.CompleteMotionGestureInputEvent [CompleteMotionGestureInputEvent])
     (import org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation [MotionGestureToMotionGestureActionAssociation])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -46,37 +47,37 @@
     (return self.diagonalMotionGestureAllowed))
   (defn isExecutingActionsAllowed [self]
     (return self.executingActions))
-  (defn setExecutingActionsAllowed [self executingActionAllowed]
+  (defn setExecutingActionsAllowed [self #^ bool executingActionAllowed]
     (setv self.executingActions executingActionAllowed)
     None)
-  (defn setDiagonalMotionGestureAllowed [self diagonalMotionGestureAllowed]
+  (defn setDiagonalMotionGestureAllowed [self #^ bool diagonalMotionGestureAllowed]
     (setv self.diagonalMotionGestureAllowed diagonalMotionGestureAllowed)
     None)
   (defn getDiagonalTolerance [self]
     (return self.diagonalTolerance))
-  (defn setDiagonalTolerance [self diagonalTolerance]
+  (defn setDiagonalTolerance [self #^ int diagonalTolerance]
     (setv self.diagonalTolerance diagonalTolerance)
     None)
   (defn getMinimumMotionGesture [self]
     (return self.minimumMotionGesture))
-  (defn setMinimumMotionGesture [self minimumMotionGesture]
+  (defn setMinimumMotionGesture [self #^ int minimumMotionGesture]
     (setv self.minimumMotionGesture minimumMotionGesture)
     None)
   (defn getButton [self]
     (return self.button))
-  (defn setButton [self button]
+  (defn setButton [self #^ str button]
     (setv self.button button)
     None)
   (defn getColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.color))
-  (defn setColor [self color]
+  (defn setColor [self #^ BasicColor color]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.color color)
     None)
   (defn getMouseButtonMask [self]
     (return self.mouseButtonMask))
-  (defn setMouseButtonMask [self mouseButtonMask]
+  (defn setMouseButtonMask [self #^ int mouseButtonMask]
     (setv self.mouseButtonMask mouseButtonMask)
     None))
 

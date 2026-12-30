@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement.area
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass AdvertisementAreaInterface []
   (defn getName [self]
     (raise (NotImplementedError)))
@@ -25,15 +26,15 @@
     (raise (NotImplementedError)))
   (defn getCampaign [self]
     (raise (NotImplementedError)))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (raise (NotImplementedError)))
-  (defn setStoreName [self storeName]
+  (defn setStoreName [self #^ str storeName]
     (raise (NotImplementedError)))
-  (defn setDescription [self description]
+  (defn setDescription [self #^ str description]
     (raise (NotImplementedError)))
-  (defn setConstraints [self advertisementConstraintsInterface]
+  (defn setConstraints [self #^ AdvertisementAreaConstraintsInterface advertisementConstraintsInterface]
     (raise (NotImplementedError)))
-  (defn setCampaign [self campaign]
+  (defn setCampaign [self #^ str campaign]
     (raise (NotImplementedError))))
 
 

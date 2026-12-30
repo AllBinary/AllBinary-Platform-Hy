@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.color
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BasicColorFactory []
   (setv #^ BasicColorFactory instance None)
@@ -54,27 +55,27 @@
   (defn [staticmethod] getInstance []
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return BasicColorFactory.instance))
-  (defn createInstance [self value]
+  (defn createInstance [self #^ int value]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.graphics.color.BasicColorUtil [BasicColorUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (BasicColor (. (BasicColorUtil.getInstance) ALPHA) value (. (StringUtil.getInstance) EMPTY_STRING))))
-  (defn createInstanceA [self alphaValue value]
+  (defn createInstanceA [self #^ int alphaValue #^ int value]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (BasicColor alphaValue value (. (StringUtil.getInstance) EMPTY_STRING))))
-  (defn createInstanceAN [self alphaValue value name]
+  (defn createInstanceAN [self #^ int alphaValue #^ int value #^ str name]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (BasicColor alphaValue value name)))
-  (defn createInstanceARGB [self alphaValue r g b name]
+  (defn createInstanceARGB [self #^ int alphaValue #^ int r #^ int g #^ int b #^ str name]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import jsinterop.annotations.JsMethod [JsMethod])
-    (setv ALPHA_MASK 0xff000000)
-    (return (BasicColor alphaValue (+ (& (- (% (+ (<< alphaValue (& 24 31)) 0x80000000) 0x100000000) 0x80000000) ALPHA_MASK) (& (- (% (+ (<< r (& 16 31)) 0x80000000) 0x100000000) 0x80000000) 0x00ff0000) (& (- (% (+ (<< g (& 8 31)) 0x80000000) 0x100000000) 0x80000000) 0x0000ff00) (& b 0x000000ff)) (. (StringUtil.getInstance) EMPTY_STRING)))))
+    (setv ALPHA_MASK (- 0xff000000 0x100000000))
+    (return (BasicColor alphaValue (if (and (<= (setx _jw (+ (& (- (% (+ (<< alphaValue (& 24 31)) 0x80000000) 0x100000000) 0x80000000) ALPHA_MASK) (& (- (% (+ (<< r (& 16 31)) 0x80000000) 0x100000000) 0x80000000) 0x00ff0000) (& (- (% (+ (<< g (& 8 31)) 0x80000000) 0x100000000) 0x80000000) 0x0000ff00) (& b 0x000000ff))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (. (StringUtil.getInstance) EMPTY_STRING)))))
 
 ; from jsinterop.annotations.JsType import JsType
 ; from org.allbinary.logic.string.StringUtil import StringUtil

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.graphics.displayable.screen.CommandForm [CommandForm])
 (defclass [java_inherited_overloads] GameOptionsForm [CommandForm]
   (defn _java_defaults [self]
@@ -24,7 +26,7 @@
     (import org.allbinary.MIDPUtil [MIDPUtil])
     (setv self.meUtil (MIDPUtil.getInstance))
     None)
-  (defn __init__ [self commandListener title backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener commandListener #^ str title #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Choice [Choice])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -43,7 +45,7 @@
     (self.setItemStateListener (GameFeatureItemStateListener self))
     (self.addTextFieldsIfSimulated)
     None)
-  (defn closeClientInformation [self abeClientInformation]
+  (defn closeClientInformation [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (java_super_call (super) "close")
     (self.save abeClientInformation)
@@ -103,7 +105,7 @@
       (gauge.setItemCommandListener (GameFeatureItemCommandListener self))
       (self.meUtil.appendItem self gauge))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (setv gameCommandsFactory (GameCommandsFactory.getInstance))
@@ -112,7 +114,7 @@
     (self.addCommand gameCommandsFactory.DEFAULT_OPTIONS)
     (self.setCommandListener cmdListener)
     None)
-  (defn save [self abeClientInformation]
+  (defn save [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.game.configuration.GameConfigurationGauge [GameConfigurationGauge])
     (import org.allbinary.game.configuration.GameConfigurationTextInput [GameConfigurationTextInput])
     (import org.allbinary.game.configuration.GameConfigurationUtil [GameConfigurationUtil])
@@ -138,7 +140,7 @@
     (. (GameConfigurationUtil.getInstance) (updateCompetitionValue))
     (setv hashtable (. (StdUtil.getInstance) (createHashtable)))
     (setv SCALE (. (GameConfigurationCentral.getInstance) SCALE))
-    (hashtable.put (SCALE.getName) (str (int (SCALE.getValue))))
+    (hashtable.put (SCALE.getName) (java_str (int (SCALE.getValue))))
     (setv keyValuePersistance (GameConfigurationPersistanceSingleton.getInstance))
     (keyValuePersistance.clear)
     (keyValuePersistance.loadAll abeClientInformation)

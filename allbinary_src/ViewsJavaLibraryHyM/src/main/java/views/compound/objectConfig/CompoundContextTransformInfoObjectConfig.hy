@@ -14,6 +14,8 @@
 ; package views.compound.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig])
 (defclass [java_inherited_overloads] CompoundContextTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig]
   (defn _java_defaults [self]
@@ -32,14 +34,14 @@
       (= (len args) 4)
         (__class__._constructor4 self #* args))
     None)
-  (defn _constructor2 [self abeClientInformation transformInfoInterface]
+  (defn _constructor2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ abeClientInformation transformInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn _constructor3 [self abeClientInformation transformInfoInterface document]
+  (defn _constructor3 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -48,7 +50,7 @@
     (__class__._init_fields self)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn _constructor4 [self abeClientInformation transformInfoInterface name type_]
+  (defn _constructor4 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -108,17 +110,17 @@
       (setv replace (Replace templateKey templateValue))
       (setv rootView (replace.all rootView)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "End: Result of a compound view: " rootView) self "get()"))
+      (self.logUtil.putF (+ "End: Result of a compound view: " (if (is-not rootView None) rootView "null")) self "get()"))
     (return rootView))
   (defn createInputStream [self]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (setv completeTemplateViewBytes (. (self.get) (getBytes)))
+    (setv completeTemplateViewBytes (java_get_bytes (self.get)))
     (setv bais (ByteArrayInputStream completeTemplateViewBytes))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Template: " (. (bytes completeTemplateViewBytes) (decode))) self "createInputStream()"))
+      (self.logUtil.putF (+ "Template: " (if (is-not (setx _js (java_new_string completeTemplateViewBytes)) None) _js "null")) self "createInputStream()"))
     (return bais)))
 
 ; from java.io.ByteArrayInputStream import ByteArrayInputStream

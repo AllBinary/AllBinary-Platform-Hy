@@ -13,13 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
 (defclass AbEmail [EmailInterface]
   (defn _init_fields [self]
     (when (not-in "email" (vars self))
       (setv self.email None))
     None)
-  (defn __init__ [self server from_ to subject textBody htmlAttachment contentBase]
+  (defn __init__ [self #^ str server #^ str from_ #^ str to #^ str subject #^ str textBody #^ str htmlAttachment #^ str contentBase]
     (import org.allbinary.logic.communication.smtp.Email [Email])
     (import org.allbinary.logic.communication.smtp.Email [Email])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -38,7 +39,7 @@
   (defn toHashMap [self]
     (import java.util.HashMap [HashMap])
     (return (self.email.toHashMap)))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return (self.email.toXmlNode document)))

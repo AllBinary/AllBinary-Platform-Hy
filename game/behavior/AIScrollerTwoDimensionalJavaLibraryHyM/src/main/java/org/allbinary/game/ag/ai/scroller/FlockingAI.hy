@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai.scroller
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] FlockingAI [BasicAI]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (when (not-in "allowedDistance" (vars self))
       (setv self.allowedDistance 0))
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.ag.ai.scroller.BasePatrolAI [BasePatrolAI])
     (import org.allbinary.game.input.GameInput [GameInput])
@@ -34,7 +35,7 @@
     (setv allowedDistance (hashtable.get BasePatrolAI.MAX_DISTANCE))
     (setv self.allowedDistance (int allowedDistance))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.identification.BasicGroupFactory [BasicGroupFactory])
     (import org.allbinary.game.layer.identification.GroupLayerManagerListener [GroupLayerManagerListener])
@@ -59,7 +60,7 @@
           (when (> distance self.allowedDistance)
             (break)))))
     (when (> maxDistance self.allowedDistance)
-      (when (!= farAllbinaryLayer AllBinaryLayer.NULL_ALLBINARY_LAYER)
+      (when (is-not farAllbinaryLayer AllBinaryLayer.NULL_ALLBINARY_LAYER)
         (setv ownerLayerInterface (self.getOwnerLayerInterface))
         (cond
           (< (farAllbinaryLayer.getXP) (ownerLayerInterface.getXP))
@@ -71,7 +72,7 @@
           (< (farAllbinaryLayer.getYP) (ownerLayerInterface.getYP))
             (self.processKeyAI Canvas.DOWN))))
     None)
-  (defn getXYDistance [self allBinaryLayer]
+  (defn getXYDistance [self #^ AllBinaryLayer allBinaryLayer]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.logic.math.MathUtil [MathUtil])
     (setv ownerLayerInterface (self.getOwnerLayerInterface))

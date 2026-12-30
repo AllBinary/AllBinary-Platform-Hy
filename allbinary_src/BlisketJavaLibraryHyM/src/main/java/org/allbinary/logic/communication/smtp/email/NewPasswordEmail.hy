@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.email
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass NewPasswordEmail []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -26,7 +27,7 @@
     (when (not-in "newPassword" (vars self))
       (setv self.newPassword None))
     None)
-  (defn __init__ [self abeClientInformation userInterface newPassword]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ UserInterface userInterface #^ str newPassword]
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (__class__._init_fields self)
@@ -50,8 +51,8 @@
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
         (self.logUtil.putF "notifyStoreAdmin" self "notifyStoreAdmin"))
-      (setv emailSubject (+ "New Password For User: " (str (self.userInterface.getUserName))))
-      (setv emailBody (+ "New Password: " self.newPassword))
+      (setv emailSubject (+ "New Password For User: " (if (is-not (setx _js (self.userInterface.getUserName)) None) _js "null")))
+      (setv emailBody (+ "New Password: " (if (is-not self.newPassword None) self.newPassword "null")))
       (setv basicEmailInfo (AdminEmailInfo emailSubject emailBody))
       (setv emailInfo (EmailInfo basicEmailInfo))
       (setv adminUserEmailEventHandler (. (AdminUserEmailEventHandlerSingletons.getInstance) (getInstance self.abeClientInformation UserEmailEventNameData.NEWPASSWORD)))
@@ -73,7 +74,7 @@
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
         (self.logUtil.putF "Email User" self "notifyUser()"))
       (setv subject "New Password")
-      (setv body (+ "New Password: " self.newPassword))
+      (setv body (+ "New Password: " (if (is-not self.newPassword None) self.newPassword "null")))
       (setv basicEmailInfo (AdminEmailInfo subject body))
       (setv emailInfo (EmailInfo basicEmailInfo))
       (setv userEmailEventHandler (. (UserEmailEventHandlerSingletons.getInstance) (getInstance self.abeClientInformation UserEmailEventNameData.NEWPASSWORD self.userInterface)))

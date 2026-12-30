@@ -16,6 +16,8 @@
 (import time)
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.image.ImageCacheBase [ImageCacheBase])
@@ -36,9 +38,9 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addListener [self renderer]
+  (defn addListener [self #^ object renderer]
     None)
-  (defn getIndex [self key]
+  (defn getIndex [self #^ object key]
     (import org.allbinary.game.gd.resource.GDResources [GDResources])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -50,27 +52,27 @@
         (return index)))
     (self.logUtil.putF (str (. (StringMaker) (append "unable to find key: ") (append (. (StringUtil.getInstance) (toString key))))) self self.commonStrings.RUN)
     (raise (RuntimeError)))
-  (defn get [self caller width height]
+  (defn get [self #^ str caller #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (setv foundIndex (self.getIndexWH width height))
     (setv image (self.getFromAvailable foundIndex width height))
-    (when (= image NullImage.NULL_IMAGE)
-      (+= self.volume (* width height))
+    (when (is image NullImage.NULL_IMAGE)
+      (setv self.volume (if (and (<= (setx _jw (+ self.volume (* width height))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (when (> self.volume 32000)
         (self.tsUtil.gc)
         (setv self.volume 0))
       (setv image (self.createImage caller width height))
       (setv widths self.widths)
-      (when (> self.nextIndex (- (len widths) 1))
+      (when (> self.nextIndex (if (and (<= (setx _jw (- (len widths) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (when (= foundIndex (- 1))
           (setv foundIndex self.nextIndex)
           (setv (get widths self.nextIndex) width)
           (setv (get self.heights self.nextIndex) height)
-          (+= self.nextIndex 1))
+          (setv self.nextIndex (if (!= self.nextIndex 2147483647) (+ self.nextIndex 1) (- 2147483648))))
         (. (get self.listOfList foundIndex) (add image))))
     (return image))
-  (defn getWithKey [self key]
+  (defn getWithKey [self #^ object key]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
@@ -80,7 +82,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.system.Memory [Memory])
     (setv image (self.getImage key))
-    (when (= image NullImage.NULL_IMAGE)
+    (when (is image NullImage.NULL_IMAGE)
       (setv resourceUtil (ResourceUtil.getInstance))
       (setv resourceInputStream (resourceUtil.getResourceAsStream key))
       (when (is resourceInputStream None)

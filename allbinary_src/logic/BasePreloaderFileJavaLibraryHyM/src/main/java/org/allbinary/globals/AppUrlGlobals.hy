@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.globals
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.globals.UrlGlobalsInterface [UrlGlobalsInterface])
@@ -22,10 +25,13 @@
   (setv #^ AppUrlGlobals NULL_APP_URL_GLOBALS None)
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "path" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.path (. (StringUtil.getInstance) EMPTY_STRING))
     None)
   (defn __init__ [self]
@@ -37,14 +43,11 @@
     (return False))
   (defn getWebappPath [self]
     (return self.path))
-  (defn setWebappPath [self path]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setWebappPath_unlocked") (__get__ self __class__)) path)))
-    None)
-  (defn _setWebappPath_unlocked [self path]
-    (setv self.path path)
-    (when (not (or (self.path.endswith "\\") (self.path.endswith "/")))
-      (setv self.path (+ self.path "\\")))
+  (defn setWebappPath [self #^ str path]
+    (with [(java_monitor self.lockObject)]
+      (setv self.path path)
+      (when (not (or (self.path.endswith "\\") (self.path.endswith "/")))
+        (setv self.path (+ (if (is-not self.path None) self.path "null") "\\"))))
     None)
   (defn getTestHtmlPath [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -53,6 +56,7 @@
     (return self.path)))
 
 ; from org.allbinary.logic.string.StringUtil import StringUtil
+; from org.allbinary.thread.SynchObject import SynchObject
 (defn _AppUrlGlobals_NULL_APP_URL_GLOBALS []
   (return (AppUrlGlobals)))
 

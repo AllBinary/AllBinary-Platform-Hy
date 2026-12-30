@@ -14,6 +14,7 @@
 ; package org.allbinary.game.input.motion.action
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.CompleteMotionGestureInputEvent [CompleteMotionGestureInputEvent])
 (import org.allbinary.game.input.GameKeyEventSourceInterface [GameKeyEventSourceInterface])
@@ -28,7 +29,7 @@
     (setv self.gameKey GameKey.NULL_GAME_KEY)
     (setv self.gameKeyEvent GameKeyEvent.NONE)
     None)
-  (defn __init__ [self name motionGestureInput inputToGameKeyMapping]
+  (defn __init__ [self #^ str name #^ MotionGestureInput motionGestureInput #^ InputToGameKeyMapping inputToGameKeyMapping]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.mapping.InputToGameKeyMapping [InputToGameKeyMapping])
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
@@ -39,14 +40,14 @@
     (return 0))
   (defn update [self]
     None)
-  (defn setGameKeyEvent [self gameKeyEvent]
+  (defn setGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (setv self.gameKeyEvent gameKeyEvent)
     None)
   (defn getGameKeyEvent [self]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (return self.gameKeyEvent))
-  (defn setGameKey [self gameKey]
+  (defn setGameKey [self #^ GameKey gameKey]
     (import org.allbinary.game.input.GameKey [GameKey])
     (setv self.gameKey gameKey)
     None)

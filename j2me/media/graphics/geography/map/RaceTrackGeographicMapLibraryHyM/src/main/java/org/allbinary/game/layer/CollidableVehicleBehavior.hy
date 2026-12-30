@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior [CollidableDestroyableDamageableBehavior])
 (defclass [java_inherited_overloads] CollidableVehicleBehavior [CollidableDestroyableDamageableBehavior]
   (defn _java_defaults [self]
@@ -29,12 +30,12 @@
     (when (not-in "halfImpactVelocityY" (vars self))
       (setv self.halfImpactVelocityY 0))
     None)
-  (defn __init__ [self collidable]
+  (defn __init__ [self #^ bool collidable]
     (__class__._java_defaults self)
     (. (super) (__init__ collidable))
     (__class__._init_fields self)
     None)
-  (defn collide [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collide [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import org.allbinary.game.layer.pickup.PickedUpLayerInterface [PickedUpLayerInterface])
     (import org.allbinary.game.collision.CollisionType [CollisionType])
     (import org.allbinary.game.collision.CollisionTypeFactory [CollisionTypeFactory])
@@ -42,21 +43,21 @@
     (setv collisionTypeFactory (CollisionTypeFactory.getInstance))
     (setv collisionType (. (collidableInterfaceCompositeInterface.getCollidableInferface) (getCollisionTypeWith ownerLayer)))
     (cond
-      (= collisionType collisionTypeFactory.PICKUP)
+      (is collisionType collisionTypeFactory.PICKUP)
         (do
           (setv collidableDestroyableDamageableLayer ownerLayer)
           (. (collidableDestroyableDamageableLayer.getPickupBehavior) (doPickupLayer collidableInterfaceCompositeInterface)))
-      (= collisionType collisionTypeFactory.COLLISION)
+      (is collisionType collisionTypeFactory.COLLISION)
         (java_super_call (super) "collide" ownerLayer collidableInterfaceCompositeInterface)
       True
         (self.collideVehicle ownerLayer collidableInterfaceCompositeInterface))
     None)
-  (defn collideInterface [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collideInterface [self #^ CollidableCompositeLayer ownerLayer #^ CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.game.collision.CollidableInterfaceCompositeInterface [CollidableInterfaceCompositeInterface])
     (ForcedLogUtil.log "Don't Use Interface Version It Is Slower" self)
     None)
-  (defn collideVehicle [self ownerLayer vehiclePropertiesCompositeInterface]
+  (defn collideVehicle [self #^ CollidableCompositeLayer ownerLayer #^ VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface]
     (setv ownerVehicleLayerInterface ownerLayer)
     (setv ownerVehicleProperties (ownerVehicleLayerInterface.getVehicleProperties))
     (setv vehicleProperties (vehiclePropertiesCompositeInterface.getVehicleProperties))
@@ -76,9 +77,9 @@
       None)
     (self.collideFriction ownerVehicleLayerInterface)
     (self.collideFriction vehiclePropertiesCompositeInterface)
-    (setv self.totalImpactVelocity (+ impactVelocityX impactVelocityY))
+    (setv self.totalImpactVelocity (if (and (<= (setx _jw (+ impactVelocityX impactVelocityY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     None)
-  (defn collideFriction [self vehiclePropertiesCompositeInterface]
+  (defn collideFriction [self #^ VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface]
     (setv vehicleFrictionProperties (. (vehiclePropertiesCompositeInterface.getVehicleProperties) (getVehicleFrictionProperties)))
     (. (vehiclePropertiesCompositeInterface.getVehicleProperties) (getVehicleFrictionProperties) (friction (. (vehiclePropertiesCompositeInterface.getVehicleProperties) (getVelocityProperties)) (vehicleFrictionProperties.getCrashFrictionNominator)))
     None))

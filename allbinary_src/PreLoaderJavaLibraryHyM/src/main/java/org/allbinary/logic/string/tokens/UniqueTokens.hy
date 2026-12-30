@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.string.tokens
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (defclass UniqueTokens []
   (defn _init_fields [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -48,7 +50,7 @@
     (self.specialCharacters.add "~")
     (self.specialCharacters.add "`")
     None)
-  (defn getWhithoutDashesAndSkipNumberOnlyTokens [self stringVector]
+  (defn getWhithoutDashesAndSkipNumberOnlyTokens [self #^ BasicArrayList stringVector]
     (import org.allbinary.logic.string.tokens.Tokenizer [Tokenizer])
     (import org.allbinary.logic.string.tokens.Tokenizer [Tokenizer])
     (import java.util.HashSet [HashSet])
@@ -64,34 +66,38 @@
         (setv keywords (stringVector.get index))
         (setv tokenizer (Tokenizer commonSeps.COMMA))
         (setv keywordVector (tokenizer.getTokensFromString keywords (BasicArrayListD)))
-        (for [forIndex (range 0 (keywordVector.size))]
+        (setv forIndex 0)
+        (while (< forIndex (keywordVector.size))
           (setv cleanString (keywordVector.get forIndex))
-          (setv cleanString (cleanString.strip))
+          (setv cleanString (java_trim cleanString))
           (when (!= (cleanString.find "-") (- 1))
             (setv cleanString (. (Replace "-" commonSeps.SPACE) (all cleanString))))
           (hashSet.add cleanString)
           (when (!= (cleanString.find " ") (- 1))
             (setv spaceTokenizer (Tokenizer commonSeps.SPACE))
             (setv subKeywordVector (spaceTokenizer.getTokensFromString cleanString (BasicArrayListD)))
-            (for [spaceIndex (range 0 (subKeywordVector.size))]
+            (setv spaceIndex 0)
+            (while (< spaceIndex (subKeywordVector.size))
               (setv subCleanString (subKeywordVector.get spaceIndex))
               (when (and (not (self.isSpecialCharacter subCleanString)) (not (self.numberOnly subCleanString)))
-                (hashSet.add subCleanString)))))
-        (+= index 1))
+                (hashSet.add subCleanString))
+              (+= spaceIndex 1)))
+          (+= forIndex 1))
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
       (return hashSet)
       (except [e Exception]
         (raise e)))
     None)
-  (defn numberOnly [self subCleaningString]
+  (defn numberOnly [self #^ str subCleaningString]
     (try
-      (int subCleaningString)
+      (java_parse_int subCleaningString 10)
       (return True)
       (except [e ValueError]
         (return False)))
     None)
-  (defn isSpecialCharacter [self subCleaningString]
+  (defn isSpecialCharacter [self #^ str subCleaningString]
     (for [index (range 0 (self.specialCharacters.size))]
-      (when (= (- (> subCleaningString (self.specialCharacters.get index)) (< subCleaningString (self.specialCharacters.get index))) 0)
+      (when (= (java_compare_to subCleaningString (self.specialCharacters.get index)) 0)
         (return True)))
     (return False)))
 

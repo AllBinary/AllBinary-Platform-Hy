@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.osgi.service
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass InputAutomationServiceConsumer []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -27,7 +28,7 @@
     (when (not-in "osgiServiceVisitorInterface" (vars self))
       (setv self.osgiServiceVisitorInterface None))
     None)
-  (defn __init__ [self registryName bundleContext osgiServiceVisitorInterface]
+  (defn __init__ [self #^ str registryName #^ BundleContext bundleContext #^ OSGIServiceVisitorInterface osgiServiceVisitorInterface]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import org.allbinary.osgi.OSGIServiceVisitorInterface [OSGIServiceVisitorInterface])
     (__class__._init_fields self)
@@ -46,7 +47,7 @@
     (for [index (range 0 size)]
       (setv osgiServiceInterface (vector.get index))
       (when (not (. (self.getOsgiServiceVisitorInterface) (visit osgiServiceInterface)))
-        (raise (Exception (+ "Unable to process service: " (str osgiServiceInterface))))))
+        (raise (Exception (+ "Unable to process service: " (java_str osgiServiceInterface))))))
     None)
   (defn getServiceReferences [self]
     (import org.osgi.framework.ServiceReference [ServiceReference])
@@ -54,19 +55,19 @@
   (defn getBundleContext [self]
     (import org.osgi.framework.BundleContext [BundleContext])
     (return self.bundleContext))
-  (defn setBundleContext [self aBundleContext]
+  (defn setBundleContext [self #^ BundleContext aBundleContext]
     (import org.osgi.framework.BundleContext [BundleContext])
     (setv self.bundleContext aBundleContext)
     None)
   (defn getRegistryName [self]
     (return self.registryName))
-  (defn setRegistryName [self registryName]
+  (defn setRegistryName [self #^ str registryName]
     (setv self.registryName registryName)
     None)
   (defn getOsgiServiceVisitorInterface [self]
     (import org.allbinary.osgi.OSGIServiceVisitorInterface [OSGIServiceVisitorInterface])
     (return self.osgiServiceVisitorInterface))
-  (defn setOsgiServiceVisitorInterface [self osgiServiceVisitorInterface]
+  (defn setOsgiServiceVisitorInterface [self #^ OSGIServiceVisitorInterface osgiServiceVisitorInterface]
     (import org.allbinary.osgi.OSGIServiceVisitorInterface [OSGIServiceVisitorInterface])
     (setv self.osgiServiceVisitorInterface osgiServiceVisitorInterface)
     None))

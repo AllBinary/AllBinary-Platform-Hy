@@ -14,25 +14,26 @@
 ; package org.allbinary.game.layer.special
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior [CollidableDestroyableDamageableBehavior])
 (defclass [java_inherited_overloads] CollidableCharacterNoDamageBehavior [CollidableDestroyableDamageableBehavior]
-  (defn __init__ [self collidable]
+  (defn __init__ [self #^ bool collidable]
     (. (super) (__init__ collidable))
     None)
-  (defn collide [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collide [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import org.allbinary.game.collision.CollisionType [CollisionType])
     (import org.allbinary.game.collision.CollisionTypeFactory [CollisionTypeFactory])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.game.layer.pickup.PickedUpLayerInterface [PickedUpLayerInterface])
     (setv collisionTypeFactory (CollisionTypeFactory.getInstance))
     (setv collisionType (. (collidableInterfaceCompositeInterface.getCollidableInferface) (getCollisionTypeWith ownerLayer)))
-    (if (= collisionType collisionTypeFactory.PICKUP)
+    (if (is collisionType collisionTypeFactory.PICKUP)
       (do
         (setv collidableDestroyableDamageableLayer ownerLayer)
         (. (collidableDestroyableDamageableLayer.getPickupBehavior) (doPickupLayer collidableInterfaceCompositeInterface)))
       None)
     None)
-  (defn collideInterface [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collideInterface [self #^ CollidableCompositeLayer ownerLayer #^ CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface]
     (import org.allbinary.game.collision.CollidableInterfaceCompositeInterface [CollidableInterfaceCompositeInterface])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])

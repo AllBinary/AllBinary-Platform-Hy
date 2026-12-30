@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.displayable.canvas.BasicMenuInputProcessor [BasicMenuInputProcessor])
 ;In general allow scrolling of the menu and selection the center item
 (defclass [java_inherited_overloads] CommandFormInputProcessor [BasicMenuInputProcessor]
@@ -47,7 +49,7 @@
     (setv self.PROCESS_COMMAND "processCommand")
     (setv self.NAME_LABEL " ScrollSelectionForm: ")
     None)
-  (defn __init__ [self gameKeyEventList playerInputId gameCanvas form]
+  (defn __init__ [self #^ BasicArrayList gameKeyEventList #^ int playerInputId #^ MyCanvas gameCanvas #^ ScrollSelectionForm form]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
@@ -56,7 +58,7 @@
     (__class__._init_fields self)
     (setv self.form form)
     None)
-  (defn processInput [self key]
+  (defn processInput [self #^ int key]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.media.audio.PrimaryPlayerQueueFactory [PrimaryPlayerQueueFactory])
     (import org.allbinary.media.audio.SelectSound [SelectSound])
@@ -86,10 +88,10 @@
     (self.logUtil.putF (str command) self self.PROCESS_COMMAND)
     (setv features (Features.getInstance))
     (setv openGLFeatureFactory (OpenGLFeatureFactory.getInstance))
-    (if (and SWTUtil.isSWT (features.isFeature openGLFeatureFactory.OPENGL) (!= command (. (GameCommandsFactory.getInstance) EXIT_COMMAND)))
+    (if (and SWTUtil.isSWT (features.isFeature openGLFeatureFactory.OPENGL) (is-not command (. (GameCommandsFactory.getInstance) EXIT_COMMAND)))
       (. (CommandRunnable self command) (run))
       (. (PrimaryThreadPool.getInstance) (runTask (CommandRunnable self command))))
-    (if (= command (. (GameCommandsFactory.getInstance) QUIT_COMMAND))
+    (if (is command (. (GameCommandsFactory.getInstance) QUIT_COMMAND))
       (return (- 1))
       (return 1))
     None)
@@ -118,13 +120,13 @@
     None)
   (defn processMotionInputs [self]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
-    (setv lastIndex (- (self.motionGestureEventList.size) 1))
+    (setv lastIndex (if (and (<= (setx _jw (- (self.motionGestureEventList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (>= lastIndex 0)
       (setv motionGestureEvent (get self.motionGestureEventList.objectArray lastIndex))
       (self.processMotionInput motionGestureEvent))
     (self.motionGestureEventList.clear)
     (return lastIndex))
-  (defn processMotionInput [self motionGestureEvent]
+  (defn processMotionInput [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
@@ -134,7 +136,7 @@
     (setv touchMotionGestureFactory (TouchMotionGestureFactory.getInstance))
     (setv motionGestureInput (motionGestureEvent.getMotionGesture))
     (cond
-      (= motionGestureInput touchMotionGestureFactory.RELEASED)
+      (is motionGestureInput touchMotionGestureFactory.RELEASED)
         (do
           (setv point (motionGestureEvent.getCurrentPoint))
           (when (self.form.isInForm point)
@@ -154,7 +156,7 @@
             (setv self.doubleClickTimeHelper.delay self.DOUBLE_CLICK_DELAY)
             (self.doubleClickTimeHelper.setStartTimeTNT))
           (setv self.hasPressed False))
-      (= motionGestureInput touchMotionGestureFactory.PRESSED)
+      (is motionGestureInput touchMotionGestureFactory.PRESSED)
         (do
           (setv self.doubleClickTimeHelper.delay 0)
           (setv self.hasPressed True)))

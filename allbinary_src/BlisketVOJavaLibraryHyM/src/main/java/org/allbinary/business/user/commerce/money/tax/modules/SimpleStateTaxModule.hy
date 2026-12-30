@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.tax.modules
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface [TaxModuleInterface])
 (defclass SimpleStateTaxModule [TaxModuleInterface]
   (defn _init_fields [self]
@@ -34,7 +37,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getTaxRate [self streetAddress storeFrontInterface]
+  (defn getTaxRate [self #^ StreetAddress streetAddress #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -55,11 +58,11 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv self.streetAddress streetAddress)
     (setv self.storeFrontInterface storeFrontInterface)
-    (setv fileAbPath (AbPath (+ (str (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH))) (self.storeFrontInterface.getName) self.STATETAXPATH) self.STATETAXFILE))
+    (setv fileAbPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null") (if (is-not (setx _js (self.storeFrontInterface.getName)) None) _js "null") (if (is-not self.STATETAXPATH None) self.STATETAXPATH "null")) self.STATETAXFILE))
     (setv data (. (CryptFileReader (. (TransformInfoObjectConfigData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoObjectConfigData.getInstance) ENCRYPTED_EXTENSION)) (get fileAbPath)))
-    (setv self.document (DomDocumentHelper.create data))
+    (setv self.document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAX))
-      (self.logUtil.putF (+ "Tax Doc: " (XmlDocumentHelper.toString self.document)) self "getTaxRate"))
+      (self.logUtil.putF (+ "Tax Doc: " (if (is-not (setx _js (XmlDocumentHelper.toString self.document)) None) _js "null")) self "getTaxRate"))
     (setv state (self.streetAddress.getState))
     (setv country (self.streetAddress.getCountry))
     (setv state (state.upper))
@@ -70,14 +73,14 @@
       (setv streetAddressNode (DomSearchHelper.getNode StreetAddressData.NAME taxNodeChildren))
       (setv taxableStreetAddress (StreetAddress streetAddressNode))
       (setv stringValidationUtil (StringValidationUtil.getInstance))
-      (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (- (> country (taxableStreetAddress.getCountry)) (< country (taxableStreetAddress.getCountry))) 0))
-        (when (and (is-not state None) (is-not (taxableStreetAddress.getState) None) (= (- (> state (taxableStreetAddress.getState)) (< state (taxableStreetAddress.getState))) 0))
+      (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (java_compare_to country (taxableStreetAddress.getCountry)) 0))
+        (when (and (is-not state None) (is-not (taxableStreetAddress.getState) None) (= (java_compare_to state (taxableStreetAddress.getState)) 0))
           (setv rateNode (DomSearchHelper.getNode TaxData.RATE taxNodeChildren))
           (setv taxRate (DomNodeHelper.getTextNodeValue rateNode))
           (setv taxRateFloat (float (* (float (float taxRate)) 0.01)))
           (return taxRateFloat))))
     (return (float 0)))
-  (defn isValid [self streetAddress storeFrontInterface]
+  (defn isValid [self #^ StreetAddress streetAddress #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -99,15 +102,16 @@
     (try
       (setv self.streetAddress streetAddress)
       (setv self.storeFrontInterface storeFrontInterface)
-      (setv fileAbPath (AbPath (+ (str (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH))) (self.storeFrontInterface.getName) self.STATETAXPATH) self.STATETAXFILE))
+      (setv fileAbPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null") (if (is-not (setx _js (self.storeFrontInterface.getName)) None) _js "null") (if (is-not self.STATETAXPATH None) self.STATETAXPATH "null")) self.STATETAXFILE))
       (setv data (. (CryptFileReader (. (TransformInfoObjectConfigData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoObjectConfigData.getInstance) ENCRYPTED_EXTENSION)) (get fileAbPath)))
-      (setv self.document (DomDocumentHelper.create data))
+      (setv self.document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAX))
-        (self.logUtil.putF (+ "Tax Doc: " (XmlDocumentHelper.toString self.document)) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "Tax Doc: " (if (is-not (setx _js (XmlDocumentHelper.toString self.document)) None) _js "null")) self self.commonStrings.IS_VALID))
       (setv country (self.streetAddress.getCountry))
       (setv rootNode (. (self.document.getElementsByTagName (. (TransformInfoObjectConfigData.getInstance) NAME)) (item 0)))
       (setv nodeList (self.document.getElementsByTagName TaxData.NAME))
-      (for [index (range 0 (nodeList.getLength))]
+      (setv index 0)
+      (while (< index (nodeList.getLength))
         (setv node (nodeList.item index))
         (setv taxNodeChildren (node.getChildNodes))
         (setv streetAddressNode (DomSearchHelper.getNode StreetAddressData.NAME taxNodeChildren))
@@ -122,12 +126,13 @@
           (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
         (setv taxableStreetAddress (StreetAddress streetAddressNode))
         (setv stringValidationUtil (StringValidationUtil.getInstance))
-        (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (. (taxableStreetAddress.getCountry) (compareTo self.ALL)) 0))
+        (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (java_compare_to (taxableStreetAddress.getCountry) self.ALL) 0))
           (return True))
-        (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (- (> country (taxableStreetAddress.getCountry)) (< country (taxableStreetAddress.getCountry))) 0))
+        (when (and (not (stringValidationUtil.isEmpty country)) (not (stringValidationUtil.isEmpty (taxableStreetAddress.getCountry))) (= (java_compare_to country (taxableStreetAddress.getCountry)) 0))
           (setv state (self.streetAddress.getState))
           (when (is-not state None)
-            (return True))))
+            (return True)))
+        (+= index 1))
       (return False)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))

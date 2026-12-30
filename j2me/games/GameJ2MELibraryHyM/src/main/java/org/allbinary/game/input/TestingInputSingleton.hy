@@ -13,7 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
@@ -23,11 +25,14 @@
   (setv #^ TestingInputSingleton instance None)
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "inputProcessorArray" None))
     (. (vars self) (setdefault "testInputPaintable" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.graphics.paint.NullPaintable [NullPaintable])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.inputProcessorArray (* [None] (. (InputFactory.getInstance) MAX)))
     (setv self.testInputPaintable (NullPaintable.getInstance))
     None)
@@ -45,7 +50,7 @@
     None)
   (defn initInputProcessors [self]
     None)
-  (defn initInputProcessorsForTestInput [self aTestInputInterface]
+  (defn initInputProcessorsForTestInput [self #^ TestInputInterface aTestInputInterface]
     (import org.allbinary.game.input.GameInputProcessor [GameInputProcessor])
     (import org.allbinary.game.input.GameInputProcessor [GameInputProcessor])
     (import org.allbinary.game.input.GameInputProcessor [GameInputProcessor])
@@ -59,81 +64,75 @@
     (setv testInputInterface aTestInputInterface)
     (setv self.testInputPaintable testInputInterface)
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN66410 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN66481 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.up)
         None))
-    (setv (get self.inputProcessorArray Canvas.UP) (_JavaListenerN66410))
+    (self.inputProcessorArray.__setitem__ Canvas.UP (_JavaListenerN66481))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN66558 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN66629 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.down)
         None))
-    (setv (get self.inputProcessorArray Canvas.DOWN) (_JavaListenerN66558))
+    (self.inputProcessorArray.__setitem__ Canvas.DOWN (_JavaListenerN66629))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN66706 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN66777 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.left)
         None))
-    (setv (get self.inputProcessorArray Canvas.LEFT) (_JavaListenerN66706))
+    (self.inputProcessorArray.__setitem__ Canvas.LEFT (_JavaListenerN66777))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN66854 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN66925 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.right)
         None))
-    (setv (get self.inputProcessorArray Canvas.RIGHT) (_JavaListenerN66854))
+    (self.inputProcessorArray.__setitem__ Canvas.RIGHT (_JavaListenerN66925))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN67002 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN67073 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.strafeLeft)
         None))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM7) (_JavaListenerN67002))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM7 (_JavaListenerN67073))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN67150 [GameInputProcessor]
-      (defn processEvent [self allbinaryLayerManager gameKeyEvent]
+    (defclass _JavaListenerN67221 [GameInputProcessor]
+      (defn processEvent [self #^ AllBinaryLayerManager allbinaryLayerManager #^ GameKeyEvent gameKeyEvent]
         (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
         (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
         (testInputInterface.strafeRight)
         None))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM9) (_JavaListenerN67150))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM9 (_JavaListenerN67221))
     (GameInputProcessorUtil.init self.inputProcessorArray)
     None)
-  (defn processInputList [self allbinaryLayerManager list_]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_processInputList_unlocked") (__get__ self __class__)) allbinaryLayerManager list_)))
-    None)
-  (defn _processInputList_unlocked [self allbinaryLayerManager list_]
+  (defn processInputList [self #^ AllBinaryLayerManager allbinaryLayerManager #^ BasicArrayList list_]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (setv key 0)
-    (setv gameKeyEvent None)
-    (setv size (list_.size))
-    (for [index (range 0 size)]
-      (setv gameKeyEvent (get list_.objectArray index))
-      (setv key (gameKeyEvent.getKey))
-      (. (get self.inputProcessorArray key) (processEvent allbinaryLayerManager GameKeyEvent.NONE)))
+    (with [(java_monitor self.lockObject)]
+      (setv key 0)
+      (setv gameKeyEvent None)
+      (setv size (list_.size))
+      (for [index (range 0 size)]
+        (setv gameKeyEvent (get list_.objectArray index))
+        (setv key (gameKeyEvent.getKey))
+        (. (get self.inputProcessorArray key) (processEvent allbinaryLayerManager GameKeyEvent.NONE))))
     None)
-  (defn processInput [self allbinaryLayerManager]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_processInput_unlocked") (__get__ self __class__)) allbinaryLayerManager)))
-    None)
-  (defn _processInput_unlocked [self allbinaryLayerManager]
+  (defn processInput [self #^ AllBinaryLayerManager allbinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
-    (self.processInputList allbinaryLayerManager (self.getGameKeyEventList))
-    (. (self.getGameKeyEventList) (clear))
+    (with [(java_monitor self.lockObject)]
+      (self.processInputList allbinaryLayerManager (self.getGameKeyEventList))
+      (. (self.getGameKeyEventList) (clear)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.testInputPaintable.paint graphics)
     None)
@@ -148,6 +147,7 @@
 ; from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
 ; from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 ; from org.allbinary.logic.string.StringUtil import StringUtil
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.view.ViewPosition import ViewPosition
 (import org.allbinary.game.input.InputFactory [InputFactory])

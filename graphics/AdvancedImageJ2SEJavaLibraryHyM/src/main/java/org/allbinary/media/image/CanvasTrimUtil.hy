@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CanvasTrimUtil []
   (setv #^ CanvasTrimUtil instance None)
@@ -27,7 +28,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return CanvasTrimUtil.instance))
-  (defn process [self imageProcessorInput cutCanvasFromLeftReduction cutCanvasFromTopReduction cutCanvasFromRightReduction cutCanvasFromBottomReduction visitor]
+  (defn process [self #^ ImageProcessorInput imageProcessorInput #^ int cutCanvasFromLeftReduction #^ int cutCanvasFromTopReduction #^ int cutCanvasFromRightReduction #^ int cutCanvasFromBottomReduction #^ ImageProcessedVisitor visitor]
     (setv bufferedImageArray (imageProcessorInput.getBufferedImageArray))
     (setv subBufferedImageArray (* [None] (len bufferedImageArray)))
     (setv size (len bufferedImageArray))

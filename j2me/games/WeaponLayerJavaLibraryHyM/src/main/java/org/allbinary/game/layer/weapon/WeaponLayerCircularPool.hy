@@ -15,12 +15,13 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.layer.AllBinaryLayerCircularPool [AllBinaryLayerCircularPool])
 (defclass [java_inherited_overloads] WeaponLayerCircularPool [AllBinaryLayerCircularPool]
   (defn __init__ [self]
     (. (super) (__init__))
     None)
-  (defn getInstanceWeaponLayer [self sourceLayerInterface x y z angle otherAngle weaponProperties scoreable]
+  (defn getInstanceWeaponLayer [self #^ AllBinaryLayer sourceLayerInterface #^ int x #^ int y #^ int z #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreable]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.user.modules.User [User])
 (defclass [java_inherited_overloads] AdjustOrderStoreAdminUser [User]
   (defn __init__ [self #* args]
@@ -27,16 +28,16 @@
   (defn _constructor0 [self]
     (. (super) (__init__))
     None)
-  (defn _constructor1 [self userHashMap]
+  (defn _constructor1 [self #^ HashMap userHashMap]
     (import java.util.HashMap [HashMap])
     (. (super) (__init__ userHashMap))
     None)
-  (defn validateSession [self weblisketSession]
+  (defn validateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (java_super_call (super) "validateSession" weblisketSession)
     (self.updateSession weblisketSession)
     None)
-  (defn updateSession [self weblisketSession]
+  (defn updateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (weblisketSession.setStoreName (self.getPermissions))
     None))

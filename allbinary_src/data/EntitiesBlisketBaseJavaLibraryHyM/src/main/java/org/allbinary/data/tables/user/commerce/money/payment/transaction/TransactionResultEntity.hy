@@ -15,28 +15,31 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityInterface [TransactionResultEntityInterface])
 (defclass [java_inherited_overloads] TransactionResultEntity [#* (java_bases AbSqlBean TransactionResultEntityInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pTransactionResultEntity" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.tableName "vresults")
+    (setv self.tableName_pTransactionResultEntity "vresults")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pTransactionResultEntity)
     None)
-  (defn remove [self userName orderNumber]
+  (defn remove [self #^ str userName #^ str orderNumber]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
@@ -54,7 +57,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "remove" e))))
     None)
-  (defn add [self userName orderNumber transactionResultInterface]
+  (defn add [self #^ str userName #^ str orderNumber #^ TransactionResultInterface transactionResultInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface [TransactionResultInterface])
@@ -65,7 +68,7 @@
       (values.add orderNumber)
       (values.add userName)
       (values.addAllList (transactionResultInterface.getValues))
-      (setv calendar (datetime.datetime.now))
+      (setv calendar (Calendar.getInstance))
       (setv time (str (int (calendar.getTimeInMillis))))
       (values.add time)
       (values.add time)
@@ -76,7 +79,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "add" e))))
     None)
-  (defn getTransactionResultInterface [self orderNumber]
+  (defn getTransactionResultInterface [self #^ str orderNumber]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult [TransactionResult])
@@ -109,7 +112,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv paymentTransactionKeysFactory (PaymentTransactionKeysFactory.getInstance))
     (setv stringBuffer (StringMaker))
-    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName) (append self.sqlStrings.START) (append OrderData.ID) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL))
+    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName_pTransactionResultEntity) (append self.sqlStrings.START) (append OrderData.ID) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL))
     (. (stringBuffer.append (str paymentTransactionKeysFactory.RESULT)) (append self.sqlTypeStrings.MAX_INT_NOT_NULL) (append (str paymentTransactionKeysFactory.PNREF)) (append self.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL))
     (. (stringBuffer.append (str paymentTransactionKeysFactory.RESPMSG)) (append self.sqlTypeStrings.BLOB_NOT_NULL) (append (str paymentTransactionKeysFactory.AUTHCODE)) (append self.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL) (append (str paymentTransactionKeysFactory.AVSADDR)) (append self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL))
     (. (stringBuffer.append (str paymentTransactionKeysFactory.AVSZIP)) (append self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL) (append (str paymentTransactionKeysFactory.ORIGRESULT)) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append (str paymentTransactionKeysFactory.STATUS)) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL))

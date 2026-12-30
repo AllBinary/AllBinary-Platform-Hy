@@ -13,7 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
@@ -32,7 +34,7 @@
       (setv self.gameCanvas None))
     (setv self.gameKeyFactory (GameKeyFactory.getInstance))
     None)
-  (defn __init__ [self gameCanvas]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (. (super) (__init__ (BasicArrayListD) (BasicArrayListD) (- 1)))
@@ -40,58 +42,55 @@
     (setv self.gameCanvas gameCanvas)
     None)
   (defn update [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_update_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _update_unlocked [self]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.game.input.event.GameKeyEventUtil [GameKeyEventUtil])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (try
-      (setv gameLayerManager (self.gameCanvas.getLayerManager))
-      (setv list_ (self.getGameKeyEventList))
-      (setv size (list_.size))
-      (for [index (range 0 size)]
-        (setv anyType (get list_.objectArray index))
-        (setv key (GameKeyEventUtil.getKey anyType))
-        (cond
-          (= key (self.gameKeyFactory.LEVEL_DOWN.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.strafeLeft)
-              (break))
-          (= key (self.gameKeyFactory.LEVEL_UP.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.strafeRight)
-              (break)))
-        (cond
-          (= key (self.gameKeyFactory.LEFT.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.left)
-              (break))
-          (= key (self.gameKeyFactory.RIGHT.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.right)
-              (break))
-          (= key (self.gameKeyFactory.UP.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.up)
-              (break))
-          (= key (self.gameKeyFactory.DOWN.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.down)
-              (break))
-          (= key (self.gameKeyFactory.KEY_NUM1.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.special1 gameLayerManager GameKeyEvent.NONE)
-              (break))
-          (= key (self.gameKeyFactory.KEY_NUM3.getId))
-            (do
-              (CheatGameInputProcessor.inputProcessor.special2 gameLayerManager GameKeyEvent.NONE)
-              (break))))
-      (list_.clear)
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (setv gameLayerManager (self.gameCanvas.getLayerManager))
+        (setv list_ (self.getGameKeyEventList))
+        (setv size (list_.size))
+        (for [index (range 0 size)]
+          (setv anyType (get list_.objectArray index))
+          (setv key (GameKeyEventUtil.getKey anyType))
+          (cond
+            (= key (self.gameKeyFactory.LEVEL_DOWN.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.strafeLeft)
+                (break))
+            (= key (self.gameKeyFactory.LEVEL_UP.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.strafeRight)
+                (break)))
+          (cond
+            (= key (self.gameKeyFactory.LEFT.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.left)
+                (break))
+            (= key (self.gameKeyFactory.RIGHT.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.right)
+                (break))
+            (= key (self.gameKeyFactory.UP.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.up)
+                (break))
+            (= key (self.gameKeyFactory.DOWN.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.down)
+                (break))
+            (= key (self.gameKeyFactory.KEY_NUM1.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.special1 gameLayerManager GameKeyEvent.NONE)
+                (break))
+            (= key (self.gameKeyFactory.KEY_NUM3.getId))
+              (do
+                (CheatGameInputProcessor.inputProcessor.special2 gameLayerManager GameKeyEvent.NONE)
+                (break))))
+        (list_.clear)
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e))))
     None))
 
 ; from org.allbinary.game.input.GameKeyFactory import GameKeyFactory

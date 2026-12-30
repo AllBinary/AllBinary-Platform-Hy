@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.Animation [Animation])
 (defclass [java_inherited_overloads] PathAnimation [Animation]
   (defn _java_defaults [self]
@@ -38,19 +39,19 @@
     (setv self.middleColor (. (BasicColorFactory.getInstance) BLUE))
     (setv self.endColor (. (BasicColorFactory.getInstance) GREEN))
     None)
-  (defn __init__ [self pathFindingLayer linePathAnimation]
+  (defn __init__ [self #^ PathFindingLayerInterface pathFindingLayer #^ LinePathAnimation linePathAnimation]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.pathFindingLayer pathFindingLayer)
     (setv self.linePathAnimation linePathAnimation)
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (setv self.allBinaryGameLayerManagerP allBinaryGameLayerManager)
     None)
   (defn nextFrame [self]
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.displayable.CanvasStrings [CanvasStrings])
@@ -73,8 +74,8 @@
           (setv geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
           (setv nextPoint None)
           (setv point None)
-          (setv start (- size 2))
-          (for [index (range 0 (- size 1))]
+          (setv start (if (and (<= (setx _jw (- size 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+          (for [index (range 0 (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))]
             (cond
               (= index start)
                 (do
@@ -90,7 +91,7 @@
                   (self.basicSetColorUtil.setBasicColorP3 graphics (self.getBasicColorP) (self.getColor))))
             (setv geographicMapCellPosition (list_.get index))
             (setv point (geographicMapCellPosition.getMidPoint))
-            (setv geographicMapCellPosition (list_.get (+ index 1)))
+            (setv geographicMapCellPosition (list_.get (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
             (setv nextPoint (geographicMapCellPosition.getMidPoint))
             (self.linePathAnimation.paint graphics point nextPoint tiledLayer))))
       (except [e Exception]

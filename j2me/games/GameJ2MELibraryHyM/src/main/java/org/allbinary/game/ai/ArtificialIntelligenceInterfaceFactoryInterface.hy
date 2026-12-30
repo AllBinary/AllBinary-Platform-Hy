@@ -12,10 +12,11 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.ai
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass ArtificialIntelligenceInterfaceFactoryInterface []
-  (defn getInstance [self hashtable ownerLayerInterface gameInput]
+  (defn getInstance [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (import org.allbinary.ai.ArtificialIntelligenceInterface [ArtificialIntelligenceInterface])
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])

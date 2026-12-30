@@ -14,17 +14,18 @@
 ; package org.allbinary.data.tree.category
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.category.CategoryModifierTreeInterface [CategoryModifierTreeInterface])
 ; Java interface
 (defclass [java_inherited_overloads] CategoryLoaderInterface [CategoryModifierTreeInterface]
-  (defn getDoc [self categoryInterface]
+  (defn getDoc [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.w3c.dom.Document [Document])
     (raise (NotImplementedError)))
-  (defn get [self categoryInterface]
+  (defn get [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (raise (NotImplementedError)))
-  (defn getAll [self categoryInterface]
+  (defn getAll [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (raise (NotImplementedError))))
 

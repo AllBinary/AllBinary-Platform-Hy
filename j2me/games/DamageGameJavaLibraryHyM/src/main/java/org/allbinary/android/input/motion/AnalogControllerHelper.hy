@@ -14,6 +14,7 @@
 ; package org.allbinary.android.input.motion
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass AnalogControllerHelper []
   (defn _init_fields [self]
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
@@ -25,31 +26,31 @@
     (setv self.downTimeElapsedHelper (TimeDelayHelper 0))
     (setv self.upTimeElapsedHelper (TimeDelayHelper 0))
     None)
-  (defn __init__ [self reduceTimeFactor]
+  (defn __init__ [self #^ int reduceTimeFactor]
     (__class__._init_fields self)
     (setv self.reduceTimeFactor reduceTimeFactor)
     None)
-  (defn right [self collidableDestroyableDamageableLayer xAnalogValue]
+  (defn right [self #^ CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer #^ int xAnalogValue]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
-    (setv self.rightTimeElapsedHelper.delay (>> (int (- self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (setv self.rightTimeElapsedHelper.delay (>> (int (if (and (<= (setx _jw (- self.SCALE_VALUE xAnalogValue)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (& (int self.reduceTimeFactor) 31)))
     (when (java_predicate self.rightTimeElapsedHelper "isTimeTNT")
       (collidableDestroyableDamageableLayer.right))
     None)
-  (defn left [self collidableDestroyableDamageableLayer xAnalogValue]
+  (defn left [self #^ CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer #^ int xAnalogValue]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
-    (setv self.leftTimeElapsedHelper.delay (>> (int (+ self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (setv self.leftTimeElapsedHelper.delay (>> (int (if (and (<= (setx _jw (+ self.SCALE_VALUE xAnalogValue)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (& (int self.reduceTimeFactor) 31)))
     (when (java_predicate self.leftTimeElapsedHelper "isTimeTNT")
       (collidableDestroyableDamageableLayer.left))
     None)
-  (defn up [self collidableDestroyableDamageableLayer xAnalogValue]
+  (defn up [self #^ CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer #^ int xAnalogValue]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
-    (setv self.upTimeElapsedHelper.delay (>> (int (- self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (setv self.upTimeElapsedHelper.delay (>> (int (if (and (<= (setx _jw (- self.SCALE_VALUE xAnalogValue)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (& (int self.reduceTimeFactor) 31)))
     (when (java_predicate self.upTimeElapsedHelper "isTimeTNT")
       (collidableDestroyableDamageableLayer.up))
     None)
-  (defn down [self collidableDestroyableDamageableLayer xAnalogValue]
+  (defn down [self #^ CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer #^ int xAnalogValue]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
-    (setv self.downTimeElapsedHelper.delay (>> (int (+ self.SCALE_VALUE xAnalogValue)) (& (int self.reduceTimeFactor) 31)))
+    (setv self.downTimeElapsedHelper.delay (>> (int (if (and (<= (setx _jw (+ self.SCALE_VALUE xAnalogValue)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (& (int self.reduceTimeFactor) 31)))
     (when (java_predicate self.downTimeElapsedHelper "isTimeTNT")
       (collidableDestroyableDamageableLayer.down))
     None))

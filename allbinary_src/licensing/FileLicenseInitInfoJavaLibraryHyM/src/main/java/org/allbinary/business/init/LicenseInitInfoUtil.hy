@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LicenseInitInfoUtil []
@@ -21,6 +24,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.stringUtil (StringUtil.getInstance))
     (setv self.INITFILENAME "licenseinitdata.dat")
@@ -33,18 +38,11 @@
     None)
   (defn [staticmethod] getInstance []
     (return LicenseInitInfoUtil.instance))
-  (defn setFilePath [self filePath]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setFilePath_unlocked") (__get__ self __class__)) filePath)))
+  (defn setFilePath [self #^ str filePath]
+    (with [(java_monitor self.lockObject)]
+      (setv self.filePath filePath))
     None)
-  (defn _setFilePath_unlocked [self filePath]
-    (setv self.filePath filePath)
-    None)
-  (defn write [self initData]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_write_unlocked") (__get__ self __class__)) initData)))
-    None)
-  (defn _write_unlocked [self initData]
+  (defn write [self #^ LicenseInitInfo initData]
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.globals.PATH_GLOBALS [PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -53,35 +51,30 @@
     (import org.allbinary.logic.io.FileStreamFactory [FileStreamFactory])
     (import org.allbinary.logic.system.security.crypt.DatabaseEncoder [DatabaseEncoder])
     (import org.allbinary.logic.system.security.crypt.WeakCrypt [WeakCrypt])
-    (when (= self.filePath self.stringUtil.EMPTY_STRING)
-      (setv self.filePath (+ (URLGLOBALS.getMainPath) (. (PATH_GLOBALS.getInstance) INIT_PATH))))
-    (try
-      (setv tsUtil (TsUtil.getInstance))
-      (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstance self.filePath self.INITFILENAME)))
-      (setv licenseIdCrypted (tsUtil.getByteArray (. (WeakCrypt 1) (encrypt (initData.getLicenseId)))))
-      (dataOutputStream.writeUTF (DatabaseEncoder.encode licenseIdCrypted))
-      (setv numberOfLicenseServers (initData.getNumberOfServers))
-      (dataOutputStream.writeInt numberOfLicenseServers)
-      (setv licenseServerCrypted None)
-      (for [index (range 0 numberOfLicenseServers)]
-        (setv licenseServerCrypted (tsUtil.getByteArray (. (WeakCrypt 3) (encrypt (initData.getServer index)))))
-        (dataOutputStream.writeUTF (DatabaseEncoder.encode licenseServerCrypted)))
-      (except [e Exception]
-        (self.logUtil.put (+ "Command Failed: " self.INITFILENAME) self "write" e)
-        (. (FileStreamFactory.getInstance) (delete self.filePath self.INITFILENAME))
-        (raise e)))
+    (with [(java_monitor self.lockObject)]
+      (when (= self.filePath self.stringUtil.EMPTY_STRING)
+        (setv self.filePath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (PATH_GLOBALS.getInstance) INIT_PATH)) None) _js "null"))))
+      (try
+        (setv tsUtil (TsUtil.getInstance))
+        (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstance self.filePath self.INITFILENAME)))
+        (setv licenseIdCrypted (tsUtil.getByteArray (. (WeakCrypt 1) (encrypt (initData.getLicenseId)))))
+        (dataOutputStream.writeUTF (DatabaseEncoder.encode licenseIdCrypted))
+        (setv numberOfLicenseServers (initData.getNumberOfServers))
+        (dataOutputStream.writeInt numberOfLicenseServers)
+        (setv licenseServerCrypted None)
+        (for [index (range 0 numberOfLicenseServers)]
+          (setv licenseServerCrypted (tsUtil.getByteArray (. (WeakCrypt 3) (encrypt (initData.getServer index)))))
+          (dataOutputStream.writeUTF (DatabaseEncoder.encode licenseServerCrypted)))
+        (except [e Exception]
+          (self.logUtil.put (+ "Command Failed: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")) self "write" e)
+          (. (FileStreamFactory.getInstance) (delete self.filePath self.INITFILENAME))
+          (raise e))))
     None)
   (defn read [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_read_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return (self.readAgain 0)))
     None)
-  (defn _read_unlocked [self]
-    (return (self.readAgain 0)))
-  (defn readAgain [self initializeCounter]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_readAgain_unlocked") (__get__ self __class__)) initializeCounter)))
-    None)
-  (defn _readAgain_unlocked [self initializeCounter]
+  (defn readAgain [self #^ int initializeCounter]
     (import org.allbinary.business.init.LicenseInitInfo [LicenseInitInfo])
     (import org.allbinary.globals.PATH_GLOBALS [PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -92,36 +85,37 @@
     (import org.allbinary.logic.system.security.crypt.DatabaseEncoder [DatabaseEncoder])
     (import org.allbinary.logic.system.security.crypt.WeakCrypt [WeakCrypt])
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (setv METHOD_NAME "readAgain")
-    (when (= self.filePath self.stringUtil.EMPTY_STRING)
-      (setv self.filePath (+ (URLGLOBALS.getMainPath) (. (PATH_GLOBALS.getInstance) INIT_PATH))))
-    (try
-      (self.logUtil.putF (+ "LicenseInitInfo File: " self.INITFILENAME) self METHOD_NAME)
-      (setv fileStreamFactory (FileStreamFactory.getInstance))
-      (setv iFile (fileStreamFactory.getFileInputStreamInstance self.filePath self.INITFILENAME))
-      (if (is-not iFile None)
-        (do
-          (setv iData (AbDataInputStream iFile))
-          (setv initInfo (LicenseInitInfo))
-          (setv decodedByteArray (DatabaseEncoder.decode (iData.readUTF)))
-          (setv licenseIdDecoded (. (bytes decodedByteArray) (decode)))
-          (initInfo.setLicenseId (. (WeakCrypt 1) (decrypt licenseIdDecoded)))
-          (setv numberOfLicenseServers (iData.readInt))
-          (setv NEXT_FILE (str (. (StringMaker) (append (. (CommonLabels.getInstance) NEXT)) (append " License Server From File: "))))
-          (setv licenseServerDecoded None)
-          (for [index (range 0 numberOfLicenseServers)]
+    (with [(java_monitor self.lockObject)]
+      (setv METHOD_NAME "readAgain")
+      (when (= self.filePath self.stringUtil.EMPTY_STRING)
+        (setv self.filePath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (PATH_GLOBALS.getInstance) INIT_PATH)) None) _js "null"))))
+      (try
+        (self.logUtil.putF (+ "LicenseInitInfo File: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")) self METHOD_NAME)
+        (setv fileStreamFactory (FileStreamFactory.getInstance))
+        (setv iFile (fileStreamFactory.getFileInputStreamInstance self.filePath self.INITFILENAME))
+        (if (is-not iFile None)
+          (do
+            (setv iData (AbDataInputStream iFile))
+            (setv initInfo (LicenseInitInfo))
             (setv decodedByteArray (DatabaseEncoder.decode (iData.readUTF)))
-            (setv licenseServerDecoded (. (bytes decodedByteArray) (decode)))
-            (initInfo.setServer (. (WeakCrypt 3) (decrypt licenseServerDecoded)) index)
-            (self.logUtil.putF (+ NEXT_FILE (str (initInfo.getServer index))) self METHOD_NAME))
-          (return initInfo))
-        (raise (Exception (+ "Could Not Load License InitInfo: " self.INITFILENAME))))
-      (except [e Exception]
-        (try
-          (self.logUtil.put (+ "Command Failed: " self.INITFILENAME) self METHOD_NAME e)
-          (except [e2 Exception]
-            (self.logUtil.put (+ "LicenseInitInfo Read Retry: " self.INITFILENAME) self "readAgain()" e2)))
-        (raise (Exception (+ "LicenseInitInfo Read Error: " self.INITFILENAME)))))
+            (setv licenseIdDecoded (java_new_string decodedByteArray))
+            (initInfo.setLicenseId (. (WeakCrypt 1) (decrypt licenseIdDecoded)))
+            (setv numberOfLicenseServers (iData.readInt))
+            (setv NEXT_FILE (str (. (StringMaker) (append (. (CommonLabels.getInstance) NEXT)) (append " License Server From File: "))))
+            (setv licenseServerDecoded None)
+            (for [index (range 0 numberOfLicenseServers)]
+              (setv decodedByteArray (DatabaseEncoder.decode (iData.readUTF)))
+              (setv licenseServerDecoded (java_new_string decodedByteArray))
+              (initInfo.setServer (. (WeakCrypt 3) (decrypt licenseServerDecoded)) index)
+              (self.logUtil.putF (+ (if (is-not NEXT_FILE None) NEXT_FILE "null") (if (is-not (setx _js (initInfo.getServer index)) None) _js "null")) self METHOD_NAME))
+            (return initInfo))
+          (raise (Exception (+ "Could Not Load License InitInfo: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")))))
+        (except [e Exception]
+          (try
+            (self.logUtil.put (+ "Command Failed: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")) self METHOD_NAME e)
+            (except [e2 Exception]
+              (self.logUtil.put (+ "LicenseInitInfo Read Retry: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")) self "readAgain()" e2)))
+          (raise (Exception (+ "LicenseInitInfo Read Error: " (if (is-not self.INITFILENAME None) self.INITFILENAME "null")))))))
     None)
   (defn getFilePath [self]
     (return self.filePath)))
@@ -140,6 +134,7 @@
 ; from org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
 ; from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
 ; from org.allbinary.string.CommonLabels import CommonLabels
+; from org.allbinary.thread.SynchObject import SynchObject
 (defn _LicenseInitInfoUtil_instance []
   (return (LicenseInitInfoUtil)))
 

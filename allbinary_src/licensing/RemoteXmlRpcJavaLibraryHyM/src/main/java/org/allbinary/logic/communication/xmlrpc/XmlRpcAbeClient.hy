@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.communication.xmlrpc
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass XmlRpcAbeClient []
   (setv #^ bool isOnline True)
   (defn _init_fields [self]
@@ -42,7 +44,7 @@
     (setv self.TRYING "Trying Server #")
     (setv self.SEP (. (CommonLabels.getInstance) COLON_SEP))
     (setv self.CLIENT_INFO "Client Info: \n")
-    (setv self.RESULT (+ (. (CommonLabels.getInstance) RESULT_) (. (CommonSeps.getInstance) NEW_LINE)))
+    (setv self.RESULT (+ (java_str (. (CommonLabels.getInstance) RESULT_)) (java_str (. (CommonSeps.getInstance) NEW_LINE))))
     (setv self.INVALID "License data is Invalid Trying Other Servers")
     (setv self.EXCEPTION_IN_CLIENT "Exception in client")
     (setv self.SERVER_REPORTED_ERROR "Server reported error")
@@ -52,7 +54,7 @@
     (setv self.HOST_NOT_RESOLVED "Host is unresolved")
     (setv self.myRandomFactory (MyRandomFactory.getInstance))
     None)
-  (defn __init__ [self clientInfo remoteMethod]
+  (defn __init__ [self #^ AbeClientInformationInterface clientInfo #^ str remoteMethod]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (__class__._init_fields self)
@@ -76,14 +78,14 @@
     (stringBuffer.append (clientInfo.getLicenseServer (self.getServer)))
     (self.logUtil.putF (str stringBuffer) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn get [self anyType]
+  (defn get [self #^ object anyType]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (ForcedLogUtil.log self.commonStrings.NOT_IMPLEMENTED self)
     (return (. (NullUtil.getInstance) NULL_OBJECT)))
-  (defn tryAnother [self anyType]
+  (defn tryAnother [self #^ object anyType]
     (if (< (self.getServer) (self.getMaxServers))
-      (self.setServer (+ (self.getServer) 1))
+      (self.setServer (if (and (<= (setx _jw (+ (self.getServer) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.setServer 0))
     (if (and (!= (self.getServer) (self.getStart)) (not (self.isIsDone)))
       (return (self.get anyType))
@@ -95,28 +97,28 @@
   (defn getClient [self]
     (import org.apache.xmlrpc.XmlRpcHandler [XmlRpcHandler])
     (return self.client))
-  (defn setClient [self client]
+  (defn setClient [self #^ XmlRpcClient client]
     (import org.apache.xmlrpc.XmlRpcClient [XmlRpcClient])
     (setv self.client client)
     None)
   (defn getServer [self]
     (return self.server))
-  (defn setServer [self server]
+  (defn setServer [self #^ int server]
     (setv self.server server)
     None)
   (defn getStart [self]
     (return self.start))
-  (defn setStart [self start]
+  (defn setStart [self #^ int start]
     (setv self.start start)
     None)
   (defn getMaxServers [self]
     (return self.maxServers))
-  (defn setMaxServers [self maxServers]
+  (defn setMaxServers [self #^ int maxServers]
     (setv self.maxServers maxServers)
     None)
   (defn isIsDone [self]
     (return self.isDone))
-  (defn setIsDone [self isDone]
+  (defn setIsDone [self #^ bool isDone]
     (setv self.isDone isDone)
     None)
   (defn getRemoteMethod [self]

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.osgi
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.osgi.framework.BundleActivator [BundleActivator])
 (defclass InputAutomationModuleBundleActivator [BundleActivator]
   (defn _init_fields [self]
@@ -31,7 +32,7 @@
     None)
   (defn init [self]
     (raise (RuntimeError)))
-  (defn getInputAutomationConfigurationModuleChangeListener [self context]
+  (defn getInputAutomationConfigurationModuleChangeListener [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import org.osgi.framework.ServiceReference [ServiceReference])
     (import bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener [InputAutomationConfigurationModuleChangeListener])
@@ -43,10 +44,10 @@
           (raise (Exception "No Service For ServiceReference")))
         (return inputAutomationConfigurationModuleChangeListener))
       (do
-        (self.logUtil.putF (+ "No ServiceReference: " (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationConfigurationModuleChangeListener))) self "addModules")
+        (self.logUtil.putF (+ "No ServiceReference: " (if (is-not (setx _js (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationConfigurationModuleChangeListener))) None) _js "null")) self "addModules")
         (return None)))
     None)
-  (defn addModules [self context]
+  (defn addModules [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener [InputAutomationConfigurationModuleChangeListener])
     (import org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent [InputAutomationConfigurationModuleChangeEvent])
@@ -61,13 +62,13 @@
       (except [e Exception]
         (self.logUtil.putF self.commonStrings.EXCEPTION self "addModules")))
     None)
-  (defn registerAsService [self bundleContext]
+  (defn registerAsService [self #^ BundleContext bundleContext]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.module.InputAutomationModuleServiceInterface [InputAutomationModuleServiceInterface])
     (import org.allbinary.osgi.OSGIActivatorUtil [OSGIActivatorUtil])
     (OSGIActivatorUtil.registerAsService bundleContext (self.getServiceFactory) (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationModuleServiceInterface)))
     None)
-  (defn removeModules [self context]
+  (defn removeModules [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener [InputAutomationConfigurationModuleChangeListener])
     (import org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent [InputAutomationConfigurationModuleChangeEvent])
@@ -82,13 +83,13 @@
       (except [e Exception]
         (self.logUtil.putF self.commonStrings.EXCEPTION self "removeModules")))
     None)
-  (defn start [self context]
+  (defn start [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.START)
     (self.addModules context)
     (self.registerAsService context)
     None)
-  (defn stop [self context]
+  (defn stop [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (self.logUtil.putF self.commonStrings.START self "stop")
     (self.removeModules context)
@@ -96,13 +97,13 @@
   (defn getInputAutomationModuleInterface [self]
     (import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface [InputAutomationModuleFactoryInterface])
     (return self.inputAutomationModuleInterface))
-  (defn setInputAutomationModuleInterface [self inputAutomationModuleInterface]
+  (defn setInputAutomationModuleInterface [self #^ (get list InputAutomationModuleFactoryInterface) inputAutomationModuleInterface]
     (import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface [InputAutomationModuleFactoryInterface])
     (setv self.inputAutomationModuleInterface inputAutomationModuleInterface)
     None)
   (defn getServiceFactory [self]
     (return self.serviceFactory))
-  (defn setServiceFactory [self serviceObject]
+  (defn setServiceFactory [self #^ ServiceFactory serviceObject]
     (import org.osgi.framework.ServiceFactory [ServiceFactory])
     (setv self.serviceFactory serviceObject)
     None))

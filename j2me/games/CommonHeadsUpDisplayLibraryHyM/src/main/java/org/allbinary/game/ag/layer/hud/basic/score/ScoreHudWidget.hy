@@ -15,17 +15,18 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ag.layer.hud.basic.NumberStringHud [NumberStringHud])
 (defclass [java_inherited_overloads] ScoreHudWidget [NumberStringHud]
-  (defn [staticmethod] getInstance [maxscore location direction]
+  (defn [staticmethod] getInstance [#^ int maxscore #^ int location #^ int direction]
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (return (ScoreHudWidget maxscore location direction 2 (. (BasicColorFactory.getInstance) GREY))))
-  (defn __init__ [self maxscore location direction bufferZone basicColor]
+  (defn __init__ [self #^ int maxscore #^ int location #^ int direction #^ int bufferZone #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ "Pts " maxscore location direction bufferZone basicColor))
     (setv self.updateMaxHeight 14)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (setv font (graphics.getFont))

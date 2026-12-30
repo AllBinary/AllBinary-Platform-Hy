@@ -14,20 +14,21 @@
 ; package org.allbinary.data.tree.dom.document
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass DomDocumentFileHelper []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] createDocument [xmlFile]
+  (defn [staticmethod] createDocument [#^ AbFile xmlFile]
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.w3c.dom.Document [Document])
     (try
-      (return (DomDocumentHelper.create (AbFileInputStream.createFromAbFile xmlFile)))
+      (return ((getattr DomDocumentHelper "create_j1_1" DomDocumentHelper.create) (AbFileInputStream.createFromAbFile xmlFile)))
       (except [e Exception]
         (raise e)))
     None)
-  (defn [staticmethod] save [file document]
+  (defn [staticmethod] save [#^ AbFile file #^ Document document]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.DataOutputStreamFactory [DataOutputStreamFactory])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])

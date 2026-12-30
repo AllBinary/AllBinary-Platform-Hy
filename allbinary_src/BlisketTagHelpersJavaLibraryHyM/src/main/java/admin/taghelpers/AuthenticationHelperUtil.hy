@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AuthenticationHelperUtil []
   (setv #^ AuthenticationHelperUtil instance None)
@@ -25,7 +27,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return AuthenticationHelperUtil.instance))
-  (defn isAuthorized [self authenticationHelper filePath]
+  (defn isAuthorized [self #^ AuthenticationHelper authenticationHelper #^ str filePath]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.role.BasicUserRole [BasicUserRole])
     (import org.allbinary.business.user.role.UserRole [UserRole])
@@ -38,9 +40,9 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-      (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START)) filePath) self "isAuthorized()"))
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (if (is-not filePath None) filePath "null")) self "isAuthorized()"))
     (setv endIndex (. (HttpRequestUtil.getInstance) (getLastSeparatorIndex filePath)))
-    (setv fullPath (AbPath (+ (str (URLGLOBALS.getWebappPath)) (cut filePath 0 endIndex None)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv fullPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not (setx _js (java_substring filePath 0 endIndex)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
     (setv downloadFilePermissions (HttpFilePermissions fullPath))
     (setv userRoles (downloadFilePermissions.getUserRoles))
     (setv userRole (authenticationHelper.getRole))
@@ -52,7 +54,7 @@
         (return True))
       (do
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF (+ "Not Authorized: " (str basicUserRole)) self "isAuthorized()"))
+          (self.logUtil.putF (+ "Not Authorized: " (if (is-not (setx _js (str basicUserRole)) None) _js "null")) self "isAuthorized()"))
         (return False)))
     None))
 

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttp [TransformInfoHttp])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface [TransformInfoHttpStoreInterface])
@@ -34,11 +36,11 @@
         (__class__.__jconstructor3 self #* args))
     None)
   (defn __jconstructor3 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))) (not (isinstance (get args 1) #(str list int float))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "PageContext")))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "PageContext")))))
       (__class__._constructor3_1 self #* args)
       (__class__._constructor3_2 self #* args))
     None)
-  (defn _constructor2 [self propertiesHashMap pageContext]
+  (defn _constructor2 [self #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -46,9 +48,9 @@
     (. (super) (__init__ propertiesHashMap pageContext True))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn _constructor3_1 [self databaseHashMap propertiesHashMap pageContext]
+  (defn _constructor3_1 [self #^ HashMap databaseHashMap #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -66,7 +68,7 @@
       (self.logUtil.putF (str stringBuffer) self "Constructor(HashMap, HashMap , PageContext)"))
     (self.setStoreName (databaseHashMap.get (. (StoreFrontData.getInstance) NAME)))
     None)
-  (defn _constructor3_2 [self storeFrontInterface propertiesHashMap pageContext]
+  (defn _constructor3_2 [self #^ StoreFrontInterface storeFrontInterface #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
@@ -75,7 +77,7 @@
     (. (super) (__init__ propertiesHashMap pageContext))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (self.setStoreName (storeFrontInterface.getName))
     None)
   (defn getPath [self]
@@ -98,7 +100,7 @@
   (defn getDataFilePath [self]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (return (AbPath (self.getPath) (self.getDataFile))))
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (java_super_call (super) "setStoreName" value)
     None)
   (defn getStoreName [self]

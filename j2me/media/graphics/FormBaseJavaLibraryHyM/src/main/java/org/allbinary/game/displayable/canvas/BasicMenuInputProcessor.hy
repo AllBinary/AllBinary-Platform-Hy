@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
 (import org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener [BaseMotionGestureEventListener])
@@ -28,7 +29,7 @@
     (setv self.motionGestureEventList (BasicArrayListD))
     (setv self.canvas NullCanvas.NULL_CANVAS)
     None)
-  (defn __init__ [self gameKeyEventList playerInputId gameCanvas]
+  (defn __init__ [self #^ BasicArrayList gameKeyEventList #^ int playerInputId #^ Canvas gameCanvas]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -37,14 +38,14 @@
     (__class__._init_fields self)
     (setv self.canvas gameCanvas)
     None)
-  (defn onMotionGestureEvent [self motionGestureEvent]
+  (defn onMotionGestureEvent [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     (self.motionGestureEventList.add motionGestureEvent)
     None)
-  (defn onScrolledMotionGestureEvent [self motionGestureEvent]
+  (defn onScrolledMotionGestureEvent [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     None)
-  (defn setCanvas [self canvas]
+  (defn setCanvas [self #^ MyCanvas canvas]
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
     (setv self.canvas canvas)
     None)

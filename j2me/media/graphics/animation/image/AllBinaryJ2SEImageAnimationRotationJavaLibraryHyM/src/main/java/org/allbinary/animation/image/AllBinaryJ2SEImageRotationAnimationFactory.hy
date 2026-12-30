@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
 (defclass [java_inherited_overloads] AllBinaryJ2SEImageRotationAnimationFactory [BaseImageAnimationFactory]
   (defn _java_defaults [self]
@@ -26,7 +27,7 @@
     (when (not-in "resizeCanvasForRotation" (vars self))
       (setv self.resizeCanvasForRotation False))
     None)
-  (defn [staticmethod] createDXY [image width height dx dy angleIncrement animationBehaviorFactory resizeCanvasForRotation]
+  (defn [staticmethod] createDXY [#^ Image image #^ int width #^ int height #^ int dx #^ int dy #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory #^ bool resizeCanvasForRotation]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (setv imageRotationAnimationFactory (AllBinaryJ2SEImageRotationAnimationFactory image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation))
@@ -35,7 +36,7 @@
     (setv imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDx dx)
     (setv imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDy dy)
     (return imageRotationAnimationFactory))
-  (defn __init__ [self image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation]
+  (defn __init__ [self #^ Image image #^ int width #^ int height #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory #^ bool resizeCanvasForRotation]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
@@ -55,7 +56,7 @@
       (return (. (ImageCopyUtil.getInstance) (createImageScale (self.getImage) 1.44 False)))
       (return (self.getImage)))
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation [AllBinaryJ2SEImageRotationAnimation])
     (import org.allbinary.animation.image.AllBinaryAdjustedJ2SEImageRotationAnimation [AllBinaryAdjustedJ2SEImageRotationAnimation])
     (import javax.microedition.lcdui.Image [Image])

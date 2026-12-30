@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.mapping
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass InputMapping []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -38,7 +40,7 @@
     (self.hashtable.clear)
     (self.mappedList.clear)
     None)
-  (defn remove [self input mappedToInput]
+  (defn remove [self #^ Input input #^ Input mappedToInput]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -70,9 +72,9 @@
         (stringBuffer.append (stringUtil.toString mappedToInput))
         (self.logUtil.putF (str stringBuffer) self "InputMapping::remove")))
     None)
-  (defn addMapping [self inputToGameKeyMapping]
+  (defn addMapping [self #^ InputToGameKeyMapping inputToGameKeyMapping]
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn add [self input mappedToInput]
+  (defn add [self #^ Input input #^ Input mappedToInput]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv list_ (self.getMappedInput input))
@@ -80,10 +82,10 @@
       (list_.add mappedToInput)
       (self.mappedList.add mappedToInput))
     None)
-  (defn isMapped [self input]
+  (defn isMapped [self #^ Input input]
     (import org.allbinary.game.input.Input [Input])
     (return (self.mappedList.contains input)))
-  (defn getMappedInput [self id]
+  (defn getMappedInput [self #^ Input id]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
 (defclass TransformInfoObjectConfig [TransformInfoObjectConfigInterface]
   (defn _init_fields [self]
@@ -36,7 +38,7 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -54,7 +56,7 @@
       (stringBuffer.append (str self))
       (self.logUtil.putF (str stringBuffer) self "Constructor(TransformInfoInterface)"))
     None)
-  (defn _constructor2 [self transformInfoInterface document]
+  (defn _constructor2 [self #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
     (import org.allbinary.logic.io.OutputTypeData [OutputTypeData])
@@ -80,7 +82,7 @@
       (stringBuffer.append (str self))
       (self.logUtil.putF (str stringBuffer) self "Constructor(TransformInfoInterface, Document)"))
     None)
-  (defn _constructor3 [self transformInfoInterface name type_]
+  (defn _constructor3 [self #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -120,11 +122,11 @@
   (defn toXmlDoc [self]
     (import org.w3c.dom.Document [Document])
     (return self.document))
-  (defn setDocument [self document]
+  (defn setDocument [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (setv self.document document)
     None)
-  (defn containsView [self transformInfoInterface]
+  (defn containsView [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -139,7 +141,7 @@
       (setv viewNode (viewNodeList.item index))
       (setv viewAttributes (viewNode.getAttributes))
       (setv attrNode (viewAttributes.getNamedItem (. (TransformInfoData.getInstance) NAME)))
-      (when (= (. (transformInfoInterface.getName) (compareTo (attrNode.getValue))) 0)
+      (when (= (java_compare_to (transformInfoInterface.getName) (attrNode.getValue)) 0)
         (return True)))
     (return False))
   (defn getTemplateAttributes [self]
@@ -153,13 +155,13 @@
     (import org.w3c.dom.Attr [Attr])
     (setv attrNode (. (self.getTemplateAttributes) (getNamedItem (. (TransformInfoObjectConfigData.getInstance) NAME))))
     (return (attrNode.getValue)))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.w3c.dom.Attr [Attr])
     (setv attrNode (. (self.getTemplateAttributes) (getNamedItem (. (TransformInfoObjectConfigData.getInstance) NAME))))
     (attrNode.setValue name)
     None)
-  (defn getNodeVector [self nodeName]
+  (defn getNodeVector [self #^ str nodeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -181,7 +183,7 @@
         (self.logUtil.putF (str stringBuffer) self "getNodeVector(nodename)"))
       (return viewNodeVector))
     (return (BasicArrayListD)))
-  (defn getTransformDomNodes_j1 [self nodeName]
+  (defn getTransformDomNodes_j1 [self #^ str nodeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.visual.transform.info.TransformInfoDomNode [TransformInfoDomNode])
@@ -193,7 +195,7 @@
       (setv viewNode (viewNodeVector.get index))
       (viewVector.add (TransformInfoDomNode viewNode)))
     (return viewVector))
-  (defn getTransforms_j1 [self nodeName]
+  (defn getTransforms_j1 [self #^ str nodeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.visual.transform.info.TransformInfoDomNode [TransformInfoDomNode])
@@ -205,7 +207,7 @@
       (setv viewNode (viewNodeVector.get index))
       (viewVector.add (. (TransformInfoDomNode viewNode) (getTransformInfoInterface))))
     (return viewVector))
-  (defn getTransformsGroup [self group]
+  (defn getTransformsGroup [self #^ str group]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -219,7 +221,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Started: " group) self "getTransformsGroup()"))
+      (self.logUtil.putF (+ "Started: " (if (is-not group None) group "null")) self "getTransformsGroup()"))
     (setv viewVector (BasicArrayListD))
     (setv GROUP (. (TransformInfosData.getInstance) GROUP))
     (setv componentsNodeList (self.document.getElementsByTagName GROUP))
@@ -232,7 +234,7 @@
           (setv attributes (node.getAttributes))
           (setv attrNode (attributes.getNamedItem GROUP))
           (setv value (attrNode.getValue))
-          (when (= (- (> value group) (< value group)) 0)
+          (when (= (java_compare_to value group) 0)
             (setv componentsNode node)
             (break)))
         (setv viewNodeVector (DomSearchHelper.getAllNodes (. (TransformInfoData.getInstance) NAME) (componentsNode.getChildNodes)))
@@ -278,7 +280,7 @@
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.w3c.dom.Node [Node])
     (return (. (self.document.getElementsByTagName (. (TransformInfoObjectConfigData.getInstance) NAME)) (item 0))))
-  (defn setOutputTypeName [self outputTypeName]
+  (defn setOutputTypeName [self #^ str outputTypeName]
     (setv self.outputTypeName outputTypeName)
     None)
   (defn getOutputTypeName [self]

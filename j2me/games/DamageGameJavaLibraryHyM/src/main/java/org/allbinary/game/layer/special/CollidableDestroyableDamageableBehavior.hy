@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.collision.CollidableBaseBehavior [CollidableBaseBehavior])
 (defclass [java_inherited_overloads] CollidableDestroyableDamageableBehavior [CollidableBaseBehavior]
   (defn _java_defaults [self]
@@ -24,29 +25,29 @@
     (import org.allbinary.game.combat.damage.DamageUtil [DamageUtil])
     (setv self.damageUtil (DamageUtil.getInstance))
     None)
-  (defn __init__ [self collidable]
+  (defn __init__ [self #^ bool collidable]
     (__class__._java_defaults self)
     (. (super) (__init__ collidable))
     (__class__._init_fields self)
     None)
-  (defn isCollision [self ownerLayer collisionLayer]
+  (defn isCollision [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collisionLayer]
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (when (!= (get (ownerLayer.getGroupInterface) 0) (get (collisionLayer.getGroupInterface) 0))
       (return (java_super_call (super) "isCollision" ownerLayer collisionLayer)))
     (return False))
-  (defn collide [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collide [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (setv ownerCollidableDestroyableDamageableLayer ownerLayer)
     (setv collidableDestroyableDamageableLayer collidableInterfaceCompositeInterface)
     (ownerCollidableDestroyableDamageableLayer.damage (collidableDestroyableDamageableLayer.getDamage 0) 0)
     None)
-  (defn isCollisionInterface [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn isCollisionInterface [self #^ CollidableCompositeLayer ownerLayer #^ CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface]
     (import org.allbinary.game.collision.CollidableInterfaceCompositeInterface [CollidableInterfaceCompositeInterface])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (ForcedLogUtil.log "No Longer Used" self)
     (return False))
-  (defn collideInterface [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collideInterface [self #^ CollidableCompositeLayer ownerLayer #^ CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface]
     (import org.allbinary.game.collision.CollidableInterfaceCompositeInterface [CollidableInterfaceCompositeInterface])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])

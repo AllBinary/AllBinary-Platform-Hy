@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformInfoPropertiesFactory []
   (setv #^ TransformInfoPropertiesFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j1 [self node]
+  (defn getInstance_j1 [self #^ Node node]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import org.allbinary.logic.visual.transform.info.TransformInfoProperties [TransformInfoProperties])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
@@ -43,7 +44,7 @@
     (setv attrNode (attributes.getNamedItem transformInfoData.NAME))
     (setv name (attrNode.getValue))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) NEXT)) " View Name: " name) self "toTransformInfoPropertiesHashMap()"))
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) NEXT)) None) _js "null") " View Name: " (if (is-not name None) name "null")) self "toTransformInfoPropertiesHashMap()"))
     (setv labelNode (DomSearchHelper.getNodeNoThrow transformInfoData.LABEL transformInfoChildNodeList))
     (setv label (DomNodeHelper.getTextNodesValue labelNode))
     (when (is label None)

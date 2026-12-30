@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PlatformFormInputMappingFactory []
   (setv #^ object instance None)
@@ -27,7 +28,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= PlatformFormInputMappingFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is PlatformFormInputMappingFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv PlatformFormInputMappingFactory.instance (PlatformFormInputMappingFactory)))
     (return PlatformFormInputMappingFactory.instance))
   (defn getOrCreate [self]
@@ -36,7 +37,7 @@
     (import org.allbinary.game.input.mapping.InputToGameKeyMapping [InputToGameKeyMapping])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (try
-      (when (= self.inputToGameKeyMapping (InputToGameKeyMapping.getNullInstance))
+      (when (is self.inputToGameKeyMapping (InputToGameKeyMapping.getNullInstance))
         (setv pcKeyFactory (PCKeyFactory.getInstance))
         (setv inputToGameKeyMapping (InputToGameKeyMapping))
         (setv gameKeyFactory (GameKeyFactory.getInstance))

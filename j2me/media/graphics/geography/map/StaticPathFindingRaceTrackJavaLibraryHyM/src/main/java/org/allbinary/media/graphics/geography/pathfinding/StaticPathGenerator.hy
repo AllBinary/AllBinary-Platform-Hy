@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface [PathGeneratorInterface])
 (defclass StaticPathGenerator [PathGeneratorInterface]
   (defn _init_fields [self]
@@ -27,9 +29,9 @@
     (__class__._init_fields self)
     (PreLogUtil.put "Using Static Path Finding" self (. (CommonStrings.getInstance) CONSTRUCTOR))
     None)
-  (defn init [self geographicMapInterface totalPaths]
+  (defn init [self #^ object geographicMapInterface #^ int totalPaths]
     None)
-  (defn getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList [self geographicMapCellPositionFactory pathList]
+  (defn getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList [self #^ BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory #^ BasicArrayList pathList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.graphics.CellPosition [CellPosition])
@@ -44,7 +46,7 @@
       (setv geographicMapCellPosition (geographicMapCellPositionFactory.getAt (basicGeographicMapCellPosition.getColumn) (basicGeographicMapCellPosition.getRow)))
       (list_.add geographicMapCellPosition))
     (return list_))
-  (defn createList [self geographicMapInterface geographicMapCellHistory pathFindingInfo totalPaths]
+  (defn createList [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellHistory geographicMapCellHistory #^ PathFindingInfo pathFindingInfo #^ int totalPaths]
     (import org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory [PathCacheFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -61,11 +63,11 @@
       (setv pathCacheFactory (PathCacheFactory.getInstance))
       (setv mapIdInteger (. (geographicMapInterface.getAllBinaryTiledLayer) (getDataId)))
       (setv list_ (pathCacheFactory.getOrCreate mapIdInteger))
-      (when (= list_ (self.basicArrayListUtil.getImmutableInstance))
+      (when (is list_ (self.basicArrayListUtil.getImmutableInstance))
         (setv list_ (BasicArrayListD))
         (setv smallIntegerSingletonFactory (SmallIntegerSingletonFactory.getInstance))
         (setv geographicMapCellPositionFactory (geographicMapInterface.getGeographicMapCellPositionFactory))
-        (setv id (+ (. (PathData.getInstance) OFFSET) (int mapIdInteger)))
+        (setv id (if (and (<= (setx _jw (+ (. (PathData.getInstance) OFFSET) (int mapIdInteger))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (setv basicList (pathCacheFactory.getOrCreate (smallIntegerSingletonFactory.getAt id)))
         (setv size (basicList.size))
         (setv pathList None)

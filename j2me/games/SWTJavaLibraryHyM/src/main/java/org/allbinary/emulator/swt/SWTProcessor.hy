@@ -14,6 +14,7 @@
 ; package org.allbinary.emulator.swt
 (import __future__ [annotations])
 (import time)
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass SWTProcessor []
   (setv #^ SWTProcessor instance None)
@@ -26,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn process [self display]
+  (defn process [self #^ Display display]
     (import org.eclipse.swt.widgets.Display [Display])
     (display.sleep)
     None))

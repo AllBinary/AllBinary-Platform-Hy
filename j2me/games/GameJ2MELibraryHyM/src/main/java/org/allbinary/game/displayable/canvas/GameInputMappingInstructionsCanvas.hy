@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.displayable.canvas.GameCommandCanvas [GameCommandCanvas])
 (defclass [java_inherited_overloads] GameInputMappingInstructionsCanvas [GameCommandCanvas]
@@ -39,7 +40,7 @@
       (setv self.colorFillPaintable None))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self commandListener allBinaryGameLayerManager]
+  (defn __init__ [self #^ CommandListener commandListener #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
@@ -49,21 +50,21 @@
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR)
     (setv self.colorFillPaintable (. (ColorFillPaintableFactory.getInstance) (getInstance (allBinaryGameLayerManager.getBackgroundBasicColor) False)))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (self.removeAllCommands)
     (self.addCommand GameInputMappingInstructionsCanvas.CLOSE)
     (self.setCommandListener cmdListener)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (self.colorFillPaintable.paint graphics)
     (setv halfWidth (self.displayInfo.getLastHalfWidth))
     (setv beginWidth (>> (. (graphics.getFont) (stringWidth self.TITLE)) 1))
     (graphics.setColor self.foregroundColor)
-    (graphics.drawString self.TITLE (- halfWidth beginWidth) self.fontHeight self.anchor)
-    (self.drawStringUtil.drawCenterStrings graphics self.instructions (self.displayInfo.getLastWidth) self.fontHeight halfWidth (* 3 self.fontHeight))
+    (graphics.drawString self.TITLE (if (and (<= (setx _jw (- halfWidth beginWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.fontHeight self.anchor)
+    (self.drawStringUtil.drawCenterStrings graphics self.instructions (self.displayInfo.getLastWidth) self.fontHeight halfWidth (if (and (<= (setx _jw (* 3 self.fontHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (java_super_call (super) "paint" graphics)
     None))
 

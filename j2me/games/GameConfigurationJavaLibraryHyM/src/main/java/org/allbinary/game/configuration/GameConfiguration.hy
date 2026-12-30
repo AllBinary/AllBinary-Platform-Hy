@@ -14,6 +14,8 @@
 ; package org.allbinary.game.configuration
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameConfiguration []
   (setv #^ int MIN_VALUE None)
@@ -28,7 +30,7 @@
     (setv self.maxValue self.defaultValue)
     (setv self.modifiable (. (BooleanFactory.getInstance) TRUE))
     None)
-  (defn __init__ [self name defaultValue minValue maxValue]
+  (defn __init__ [self #^ str name #^ int defaultValue #^ int minValue #^ int maxValue]
     (import org.allbinary.game.configuration.GameConfigurationSingleton [GameConfigurationSingleton])
     (__class__._init_fields self)
     (self.setName name)
@@ -38,33 +40,33 @@
     (self.setMaxValue maxValue)
     (. (GameConfigurationSingleton.getInstance) (getHashtable) (put (self.getName) self))
     None)
-  (defn setValue [self value]
+  (defn setValue [self #^ int value]
     (import org.allbinary.game.configuration.event.GameFeatureEvent [GameFeatureEvent])
     (import org.allbinary.game.configuration.event.GameFeatureEventHandler [GameFeatureEventHandler])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (when (!= self.value value)
+    (when (not (java_box_same self.value value))
       (setv oldValue self.value)
       (setv self.value value)
-      (. (GameFeatureEventHandler.getInstance) (fireEvent (GameFeatureEvent self (str (. (StringMaker) (append self.name) (append " value: from: ") (appendint (int (int oldValue))) (append " to ") (appendint (int (int self.value)))))))))
+      (. (GameFeatureEventHandler.getInstance) (fireEvent (GameFeatureEvent self (str (. (StringMaker) (append self.name) (append " value: from: ") (appendint (int oldValue)) (append " to ") (appendint (int self.value))))))))
     None)
   (defn getValue [self]
     (return self.value))
-  (defn setMaxValue [self maxValue]
+  (defn setMaxValue [self #^ int maxValue]
     (setv self.maxValue maxValue)
     None)
   (defn getMaxValue [self]
     (return self.maxValue))
-  (defn setMinValue [self minValue]
+  (defn setMinValue [self #^ int minValue]
     (setv self.minValue minValue)
     None)
   (defn getMinValue [self]
     (return self.minValue))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
   (defn getName [self]
     (return self.name))
-  (defn setDefaultValue [self defaultValue]
+  (defn setDefaultValue [self #^ int defaultValue]
     (setv self.defaultValue defaultValue)
     None)
   (defn getDefaultValue [self]
@@ -78,19 +80,19 @@
     (stringBuffer.append "Name: ")
     (stringBuffer.append self.name)
     (stringBuffer.append " Min: ")
-    (stringBuffer.appendint (int (int (self.getMinValue))))
+    (stringBuffer.appendint (int (self.getMinValue)))
     (stringBuffer.append " Max: ")
-    (stringBuffer.appendint (int (int (self.getMaxValue))))
+    (stringBuffer.appendint (int (self.getMaxValue)))
     (stringBuffer.append " Value: ")
-    (stringBuffer.appendint (int (int (self.getValue))))
+    (stringBuffer.appendint (int (self.getValue)))
     (stringBuffer.append " Default: ")
-    (stringBuffer.appendint (int (int (self.getDefaultValue))))
+    (stringBuffer.appendint (int (self.getDefaultValue)))
     (stringBuffer.append " Modifiable: ")
     (stringBuffer.appendboolean (java_predicate self "isModifiable"))
     (return (str stringBuffer)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn setModifiable [self modifiable]
+  (defn setModifiable [self #^ bool modifiable]
     (setv self.modifiable modifiable)
     None)
   (defn isModifiable [self]

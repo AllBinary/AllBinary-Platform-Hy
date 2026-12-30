@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ActualPlatform
 (defclass LogUtil []
@@ -21,13 +22,13 @@
     (return LogUtil.instance))
   (defn __init__ [self]
     None)
-  (defn putP [self log]
+  (defn putP [self #^ Log log]
     None)
-  (defn putF [self specialMessage anyType functionName]
+  (defn putF [self #^ str specialMessage #^ object anyType #^ str functionName]
     None)
-  (defn putFS [self specialMessage className functionName]
+  (defn putFS [self #^ str specialMessage #^ str className #^ str functionName]
     None)
-  (defn put [self specialMessage anyType functionName exception]
+  (defn put [self #^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     None))
 
 (defn _LogUtil_instance []

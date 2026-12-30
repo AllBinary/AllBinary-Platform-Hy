@@ -14,6 +14,9 @@
 ; package views.business.context
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
 (defclass [java_inherited_overloads] OverrideObjectConfigRootContextView [HttpStoreComponentView]
   (defn _java_defaults [self]
@@ -23,7 +26,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -31,7 +34,7 @@
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "OverrideObjectRootContextView()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "OverrideObjectRootContextView()"))
     None)
   (defn view [self]
     (import org.allbinary.data.tree.dom.document.XmlDocumentHelper [XmlDocumentHelper])
@@ -51,30 +54,30 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "View Name: " (. (self.getTransformInfoInterface) (getName))) self "view()"))
+        (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (. (self.getTransformInfoInterface) (getName))) None) _js "null")) self "view()"))
       (setv rootTransformInfoInterface (TransformInfoHttp (self.getTransformInfoInterface)))
       (setv stringBuffer (StringMaker))
       (stringBuffer.append (. (self.getTransformInfoInterface) (getStoreName)))
       (stringBuffer.append (. (CommonSeps.getInstance) SPACE))
       (setv nameStart (str stringBuffer))
       (cond
-        (> (. (self.getTransformInfoInterface) (getName) (indexOf GeneratorTransformInfoData.NAME)) 0)
-          (rootTransformInfoInterface.setName (+ nameStart (str GeneratorTransformInfoData.NAME)))
-        (> (. (self.getTransformInfoInterface) (getName) (indexOf RootTransformInfoData.NAME)) 0)
-          (rootTransformInfoInterface.setName (+ nameStart (str RootTransformInfoData.NAME)))
+        (> (. (self.getTransformInfoInterface) (getName) (find GeneratorTransformInfoData.NAME)) 0)
+          (rootTransformInfoInterface.setName (+ (if (is-not nameStart None) nameStart "null") (if (is-not GeneratorTransformInfoData.NAME None) GeneratorTransformInfoData.NAME "null")))
+        (> (. (self.getTransformInfoInterface) (getName) (find RootTransformInfoData.NAME)) 0)
+          (rootTransformInfoInterface.setName (+ (if (is-not nameStart None) nameStart "null") (if (is-not RootTransformInfoData.NAME None) RootTransformInfoData.NAME "null")))
         True
           (raise (Exception "Override Currently Not Supported")))
       (setv overrideObjectConfigDocument (. (self.getTransformInfoInterface) (getObjectConfigInterface) (toXmlDoc)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Retrieved OverrideObjectConfig: " (XmlDocumentHelper.toString overrideObjectConfigDocument)) self "view()"))
+        (self.logUtil.putF (+ "Retrieved OverrideObjectConfig: " (if (is-not (setx _js (XmlDocumentHelper.toString overrideObjectConfigDocument)) None) _js "null")) self "view()"))
       (setv transformFactory (TransformFactory.getInstance))
-      (setv rootComponentInterface (transformFactory.getInstance self.abeClientInformation (rootTransformInfoInterface.getName) rootTransformInfoInterface))
+      (setv rootComponentInterface ((if (= (. (type transformFactory) __name__) "TransformFactory") (getattr transformFactory "getInstance_j3_1" transformFactory.getInstance) transformFactory.getInstance) self.abeClientInformation (rootTransformInfoInterface.getName) rootTransformInfoInterface))
       (setv transformTemplateInterface rootComponentInterface)
-      (setv componentInterface (transformFactory.getInstance self.abeClientInformation (transformTemplateInterface.getName) (rootComponentInterface.getTransformInfoInterface)))
+      (setv componentInterface ((if (= (. (type transformFactory) __name__) "TransformFactory") (getattr transformFactory "getInstance_j3_1" transformFactory.getInstance) transformFactory.getInstance) self.abeClientInformation (transformTemplateInterface.getName) (rootComponentInterface.getTransformInfoInterface)))
       (setv transformInfoObjectConfigInterface (. (TransformInfoObjectConfigAndManipulatorFactory.getInstance) (getInstance self.abeClientInformation (componentInterface.getTransformInfoInterface) overrideObjectConfigDocument)))
       (. (componentInterface.getTransformInfoInterface) (setObjectConfigInterface transformInfoObjectConfigInterface))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Set OverrideObjectConfig: " (str (. (componentInterface.getTransformInfoInterface) (getObjectConfigInterface)))) self "view()"))
+        (self.logUtil.putF (+ "Set OverrideObjectConfig: " (if (is-not (setx _js (str (. (componentInterface.getTransformInfoInterface) (getObjectConfigInterface)))) None) _js "null")) self "view()"))
       (return (componentInterface.view))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))

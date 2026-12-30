@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration.feature
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameFeatureFormUtil []
   (setv #^ GameFeatureFormUtil instance None)
@@ -27,7 +29,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return GameFeatureFormUtil.instance))
-  (defn getChoiceGroup [self hashtable name option]
+  (defn getChoiceGroup [self #^ (get ABHashtable #(object object)) hashtable #^ str name #^ int option]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import javax.microedition.lcdui.NullImage [NullImage])
@@ -50,7 +52,7 @@
       (when (features.isFeature gameFeature)
         (choiceGroup.setSelectedIndex index True)))
     (return choiceGroup))
-  (defn addChoiceGroup [self form hashtable option]
+  (defn addChoiceGroup [self #^ CommandForm form #^ (get ABHashtable #(object object)) hashtable #^ int option]
     (import org.allbinary.graphics.displayable.screen.CommandForm [CommandForm])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.util.ABHashtable [ABHashtable])
@@ -67,7 +69,7 @@
       (self.logUtil.putF (str (. (stringMaker.append ADDING_CHOICE_GROUP) (append name))) self ADD_CHOICE_GROUP)
       (self.meUtil.appendItem form (self.getChoiceGroup hashtable name option)))
     None)
-  (defn setDefault [self form]
+  (defn setDefault [self #^ CommandForm form]
     (import org.allbinary.game.configuration.feature.GameFeatureUtil [GameFeatureUtil])
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import javax.microedition.lcdui.Item [Item])

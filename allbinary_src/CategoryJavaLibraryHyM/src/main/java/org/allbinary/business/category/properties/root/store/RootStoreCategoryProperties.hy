@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category.properties.root.store
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
 (import org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface [RootCategoryPropertiesInterface])
@@ -51,7 +53,7 @@
       True
         (__class__._constructor2_3 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -63,7 +65,7 @@
     (self.initPath)
     (self.log)
     None)
-  (defn _constructor2_1 [self transformInfoInterface categoryAbPath]
+  (defn _constructor2_1 [self #^ TransformInfoInterface transformInfoInterface #^ AbPath categoryAbPath]
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -78,7 +80,7 @@
     (self.initPath)
     (self.log)
     None)
-  (defn _constructor2_2 [self transformInfoInterface node]
+  (defn _constructor2_2 [self #^ TransformInfoInterface transformInfoInterface #^ Node node]
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.business.category.CategoryUtil [CategoryUtil])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
@@ -97,7 +99,7 @@
     (self.initPath)
     (self.log)
     None)
-  (defn _constructor2_3 [self transformInfoInterface categoryPropertiesHashMap]
+  (defn _constructor2_3 [self #^ TransformInfoInterface transformInfoInterface #^ HashMap categoryPropertiesHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
@@ -106,7 +108,7 @@
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (__class__._init_fields self)
     (setv self.transformInfoInterface transformInfoInterface)
-    (setv categoryPath (str (categoryPropertiesHashMap.get (. (CategoryData.getInstance) NAME))))
+    (setv categoryPath (java_new_string (categoryPropertiesHashMap.get (. (CategoryData.getInstance) NAME))))
     (setv self.abPath (AbPath categoryPath (. (StringUtil.getInstance) EMPTY_STRING)))
     (setv self.category (self.pathData.getNameFromPath categoryPath))
     (when (. (StringValidationUtil.getInstance) (isEmpty self.category))
@@ -124,10 +126,10 @@
     (import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface [TransformInfoHttpInterface])
     (setv transformInfoHttpStoreInterface self.transformInfoInterface)
     (setv storeFrontInterface (StoreFrontFactory.getInstance (transformInfoHttpStoreInterface.getStoreName)))
-    (setv postPath (+ (storeFrontInterface.getCurrentHostNamePath) (storeFrontInterface.getCategoryPath)))
+    (setv postPath (+ (if (is-not (setx _js (storeFrontInterface.getCurrentHostNamePath)) None) _js "null") (if (is-not (setx _js (storeFrontInterface.getCategoryPath)) None) _js "null")))
     (setv httpServletRequest (. (transformInfoHttpStoreInterface.getPageContext) (getRequest)))
-    (setv self.webAppAbPath (AbPath (+ (str (httpServletRequest.getContextPath)) postPath) (. (StringUtil.getInstance) EMPTY_STRING)))
-    (self.setRootFilePath (AbPath (+ (str (URLGLOBALS.getMainPath)) postPath) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv self.webAppAbPath (AbPath (+ (java_str (httpServletRequest.getContextPath)) (if (is-not postPath None) postPath "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (self.setRootFilePath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not postPath None) postPath "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
   (defn isRealRoot [self]
     (return self.isRealRoot_field))
@@ -135,11 +137,11 @@
     (return True))
   (defn getKey [self]
     (return (self.getValue)))
-  (defn setPath [self path]
+  (defn setPath [self #^ AbPath path]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (setv self.abPath path)
     None)
-  (defn setRootFilePath [self value]
+  (defn setRootFilePath [self #^ AbPath value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (setv self.fileAbPath value)
     None)
@@ -151,15 +153,15 @@
   (defn getWebAppPath [self]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (return self.webAppAbPath))
-  (defn getPath [self categoryHierarchyInterface]
+  (defn getPath [self #^ CategoryHierarchyInterface categoryHierarchyInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (return self.abPath))
   (defn getFileName [self]
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
-    (return (+ (self.getValue) (. (AbPathData.getInstance) EXTENSION_SEP) (. (CategoryData.getInstance) UNCRYPTED_EXTENSION))))
-  (defn setValue [self value]
+    (return (+ (if (is-not (setx _js (self.getValue)) None) _js "null") (if (is-not (setx _js (. (AbPathData.getInstance) EXTENSION_SEP)) None) _js "null") (if (is-not (setx _js (. (CategoryData.getInstance) UNCRYPTED_EXTENSION)) None) _js "null"))))
+  (defn setValue [self #^ str value]
     (setv self.category value)
     None)
   (defn isValid [self]
@@ -180,7 +182,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

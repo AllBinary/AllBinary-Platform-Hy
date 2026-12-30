@@ -14,6 +14,8 @@
 ; package org.allbinary.game.physics.velocity
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.physics.velocity.BasicVelocityInterface [BasicVelocityInterface])
 (defclass BasicVelocityProperties [BasicVelocityInterface]
   (defn _init_fields [self]
@@ -51,7 +53,7 @@
   (defn getVelocityZBasicDecimalP [self]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (return self.velocityZBasicDecimal))
-  (defn setVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+  (defn setVelocityWithBigDecimalAndDirection [self #^ BasicDecimal magnitudeBasicDecimal #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
@@ -59,14 +61,14 @@
     (setv otherAngle (self.directionUtil.getAngle otherDirection))
     (self.setVelocityWithBigDecimal magnitudeBasicDecimal angle otherAngle)
     None)
-  (defn setVelocityWithDirection [self magnitude direction otherDirection]
+  (defn setVelocityWithDirection [self #^ long magnitude #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.math.Angle [Angle])
     (setv angle (self.directionUtil.getAngle direction))
     (setv otherAngle (self.directionUtil.getAngle otherDirection))
     (self.setVelocity magnitude angle otherAngle)
     None)
-  (defn addVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+  (defn addVelocityWithBigDecimalAndDirection [self #^ BasicDecimal magnitudeBasicDecimal #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
@@ -74,34 +76,34 @@
     (setv otherAngle (self.directionUtil.getAngle otherDirection))
     (self.addVelocityWithBigDecimal magnitudeBasicDecimal angle otherAngle)
     None)
-  (defn addVelocityWithDirection [self magnitude direction otherDirection]
+  (defn addVelocityWithDirection [self #^ long magnitude #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.math.Angle [Angle])
     (setv angle (self.directionUtil.getAngle direction))
     (setv otherAngle (self.directionUtil.getAngle otherDirection))
     (self.addVelocity magnitude angle otherAngle)
     None)
-  (defn setVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+  (defn setVelocityWithBigDecimal [self #^ BasicDecimal magnitudeBasicDecimal #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
     (setv magnitude (magnitudeBasicDecimal.getUnscaled))
     (self.setVelocity magnitude angle otherAngle)
     None)
-  (defn addVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+  (defn addVelocityWithBigDecimal [self #^ BasicDecimal magnitudeBasicDecimal #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
     (setv magnitude (magnitudeBasicDecimal.getUnscaled))
     (self.addVelocity magnitude angle otherAngle)
     None)
-  (defn setVelocity [self magnitude angle otherAngle]
+  (defn setVelocity [self #^ long magnitude #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.math.Angle [Angle])
     (self.setVelocityi magnitude (int (angle.getValue)) (int (otherAngle.getValue)))
     None)
-  (defn addVelocity [self magnitude angle otherAngle]
+  (defn addVelocity [self #^ long magnitude #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.math.Angle [Angle])
     (self.addVelocityi magnitude (int (angle.getValue)) (int (otherAngle.getValue)))
     None)
-  (defn setVelocityi [self magnitude angle otherAngle]
+  (defn setVelocityi [self #^ long magnitude #^ int angle #^ int otherAngle]
     (setv xVector (java_divide (self.axisMathVectorUtil.calculateX magnitude angle) (self.velocityXBasicDecimal.getScaledFactorValue)))
     (setv yVector (java_divide (self.axisMathVectorUtil.calculateY magnitude angle) (self.velocityYBasicDecimal.getScaledFactorValue)))
     (setv zVector (java_divide (self.axisMathVectorUtil.calculateZ magnitude otherAngle) (self.velocityZBasicDecimal.getScaledFactorValue)))
@@ -109,7 +111,7 @@
     (self.velocityYBasicDecimal.setlong yVector)
     (self.velocityZBasicDecimal.setlong zVector)
     None)
-  (defn addVelocityi [self magnitude angle otherAngle]
+  (defn addVelocityi [self #^ long magnitude #^ int angle #^ int otherAngle]
     (setv xVector (java_divide (self.axisMathVectorUtil.calculateX magnitude angle) (self.velocityXBasicDecimal.getScaledFactorValue)))
     (setv yVector (java_divide (self.axisMathVectorUtil.calculateY magnitude angle) (self.velocityYBasicDecimal.getScaledFactorValue)))
     (setv zVector (java_divide (self.axisMathVectorUtil.calculateZ magnitude otherAngle) (self.velocityZBasicDecimal.getScaledFactorValue)))

@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
 (defclass [java_inherited_overloads] AllBinaryHTMLImageRotationAnimationFactory [BaseImageAnimationFactory]
   (defn _java_defaults [self]
@@ -23,13 +24,13 @@
     (when (not-in "angleIncrement" (vars self))
       (setv self.angleIncrement 0))
     None)
-  (defn [staticmethod] createFactoryADXY [image width height dx dy angleIncrement animationBehaviorFactory]
+  (defn [staticmethod] createFactoryADXY [#^ Image image #^ int width #^ int height #^ int dx #^ int dy #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (setv htmlImageRotationAnimationFactory (AllBinaryHTMLImageRotationAnimationFactory image width height angleIncrement animationBehaviorFactory))
     (htmlImageRotationAnimationFactory.init dx dy)
     (return htmlImageRotationAnimationFactory))
-  (defn __init__ [self image width height angleIncrement animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ int width #^ int height #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
@@ -38,13 +39,13 @@
     (__class__._init_fields self)
     (setv self.angleIncrement angleIncrement)
     None)
-  (defn init [self dx dy]
+  (defn init [self #^ int dx #^ int dy]
     (setv self.animationFactoryInitializationVisitor.dx dx)
     (setv self.animationFactoryInitializationVisitor.dy dy)
     (setv self.animationFactoryInitializationVisitor.originalDx dx)
     (setv self.animationFactoryInitializationVisitor.originalDy dy)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation [AllBinaryHTMLImageRotationAnimation])
     (import org.allbinary.animation.image.AllBinaryAdjustedHTMLImageRotationAnimation [AllBinaryAdjustedHTMLImageRotationAnimation])
     (import javax.microedition.lcdui.Image [Image])

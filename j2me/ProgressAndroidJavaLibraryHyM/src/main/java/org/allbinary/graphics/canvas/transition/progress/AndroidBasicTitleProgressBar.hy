@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.displayable.event.DisplayChangeEventListener [DisplayChangeEventListener])
 (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
@@ -49,7 +50,7 @@
     (setv self.image NullImage.NULL_IMAGE)
     (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))
     None)
-  (defn __init__ [self title backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -74,14 +75,14 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.INIT e)))
     None)
-  (defn initActivity [self activity]
+  (defn initActivity [self #^ Activity activity]
     (import org.allbinary.graphics.canvas.transition.progress.ShowTitleProgressBarRunnable [ShowTitleProgressBarRunnable])
     (import org.allbinary.graphics.canvas.transition.progress.DismissTitleProgressBarRunnable [DismissTitleProgressBarRunnable])
     (import org.allbinary.graphics.canvas.transition.progress.TitleProgressBarSetProgressRunnable [TitleProgressBarSetProgressRunnable])
     (import org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable [TitleProgressBarPortionSetProgressRunnable])
     (import android.app.Activity [Activity])
     (try
-      (when (!= self.midletActivity activity)
+      (when (is-not self.midletActivity activity)
         (setv self.midletActivity activity)
         (setv self.showTitleProgressBarRunnable (ShowTitleProgressBarRunnable self.midletActivity self))
         (setv self.dismissTitleProgressBarRunnable (DismissTitleProgressBarRunnable self.midletActivity self))
@@ -115,13 +116,13 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e)))
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onDisplayChangeEvent [self displayChangeEvent]
+  (defn onDisplayChangeEvent [self #^ DisplayChangeEvent displayChangeEvent]
     (import org.allbinary.logic.java.exception.ExceptionUtil [ExceptionUtil])
     (import org.allbinary.animation.NullAnimationFactory [NullAnimationFactory])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEvent [DisplayChangeEvent])
@@ -129,7 +130,7 @@
       (self.loadProgressImages)
       (self.updateCurrent)
       (except [e Exception]
-        (self.logUtil.putF (+ self.commonStrings.EXCEPTION_LABEL (. (ExceptionUtil.getInstance) (getStackTrace e))) self self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
+        (self.logUtil.putF (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not (setx _js (. (ExceptionUtil.getInstance) (getStackTrace e))) None) _js "null")) self self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
         (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))))
     None)
   (defn loadProgressImages [self]
@@ -144,10 +145,10 @@
         (self.setImages 0 lastWidth lastHeight)
         (self.setImages 2 lastWidth lastHeight))
       (except [e ValueError]
-        (self.logUtil.putF (+ "IllegalArgumentException " (str (. (ExceptionUtil.getInstance) (getStackTrace e)))) self "loadProgressImages")
+        (self.logUtil.putF (+ "IllegalArgumentException " (if (is-not (setx _js (. (ExceptionUtil.getInstance) (getStackTrace e))) None) _js "null")) self "loadProgressImages")
         (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0))))
       (except [e Exception]
-        (self.logUtil.putF (+ self.commonStrings.EXCEPTION_LABEL (. (ExceptionUtil.getInstance) (getStackTrace e))) self "loadProgressImages")
+        (self.logUtil.putF (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not (setx _js (. (ExceptionUtil.getInstance) (getStackTrace e))) None) _js "null")) self "loadProgressImages")
         (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))))
     None)
   (defn isInitialized [self]
@@ -172,7 +173,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.END_METHOD_NAME e)))
     None)
-  (defn addEarlyPortion [self value text index]
+  (defn addEarlyPortion [self #^ int value #^ str text #^ int index]
     (import org.allbinary.AndroidUtil [AndroidUtil])
     (try
       (setv self.portion value)
@@ -182,7 +183,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.ADD_PORTION e)))
     None)
-  (defn addPortion [self value text index]
+  (defn addPortion [self #^ int value #^ str text #^ int index]
     (try
       (setv self.portion value)
       (java_super_call (super) "addPortion" value text index)
@@ -190,7 +191,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.ADD_PORTION e)))
     None)
-  (defn addNormalPortion [self value text]
+  (defn addNormalPortion [self #^ int value #^ str text]
     (try
       (setv self.portion value)
       (java_super_call (super) "addNormalPortion" value text)
@@ -198,7 +199,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.ADD_PORTION e)))
     None)
-  (defn setValue [self value]
+  (defn setValue [self #^ int value]
     (try
       (java_super_call (super) "setValue" value)
       (self.midletActivity.runOnUiThread self.titleProgressDialogSetProgressRunnable)
@@ -207,7 +208,7 @@
     None)
   (defn waitUntilDisplayed [self]
     None)
-  (defn setImages [self index lastWidth lastHeight]
+  (defn setImages [self #^ int index #^ int lastWidth #^ int lastHeight]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -215,16 +216,16 @@
     (import org.allbinary.image.ImageCacheFactory [ImageCacheFactory])
     (import org.allbinary.media.image.ImageScaleUtil [ImageScaleUtil])
     (setv image self.image)
-    (when (!= image NullImage.NULL_IMAGE)
+    (when (is-not image NullImage.NULL_IMAGE)
       (if (. (Features.getInstance) (isFeature (. (MainFeatureFactory.getInstance) FULL_SCREEN)))
-        (when (= (get self.IMAGE index) NullImage.NULL_IMAGE)
-          (setv (get self.IMAGE index) (. (ImageScaleUtil.getInstance) (createImage2 (ImageCacheFactory.getInstance) image (float lastWidth) (float (image.getWidth)) (- (float lastHeight) 20.0) (float (image.getHeight)) False))))
+        (when (is (get self.IMAGE index) NullImage.NULL_IMAGE)
+          (self.IMAGE.__setitem__ index (. (ImageScaleUtil.getInstance) (createImage2 (ImageCacheFactory.getInstance) image (float lastWidth) (float (image.getWidth)) (- (float lastHeight) 20.0) (float (image.getHeight)) False))))
         (do
-          (setv nextIndex (+ index 1))
-          (when (= (get self.IMAGE nextIndex) NullImage.NULL_IMAGE)
-            (setv (get self.IMAGE nextIndex) (. (ImageScaleUtil.getInstance) (createImage2 (ImageCacheFactory.getInstance) image (float lastWidth) (float (image.getWidth)) (- (float lastHeight) 28.0) (float (image.getHeight)) False)))))))
+          (setv nextIndex (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+          (when (is (get self.IMAGE nextIndex) NullImage.NULL_IMAGE)
+            (self.IMAGE.__setitem__ nextIndex (. (ImageScaleUtil.getInstance) (createImage2 (ImageCacheFactory.getInstance) image (float lastWidth) (float (image.getWidth)) (- (float lastHeight) 28.0) (float (image.getHeight)) False)))))))
     None)
-  (defn initOpenGL [self graphics]
+  (defn initOpenGL [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.image.GameFeatureImageCacheFactory [GameFeatureImageCacheFactory])
@@ -234,11 +235,11 @@
     (setv preResourceImageUtil (PreResourceImageUtil.getInstance))
     (setv size (len self.IMAGE))
     (for [index (range 0 size)]
-      (when (!= (get self.IMAGE index) NullImage.NULL_IMAGE)
-        (setv (get self.IMAGE index) (preResourceImageUtil.encapsulate (get self.IMAGE index)))))
+      (when (is-not (get self.IMAGE index) NullImage.NULL_IMAGE)
+        (self.IMAGE.__setitem__ index (preResourceImageUtil.encapsulate (get self.IMAGE index)))))
     (self.updateCurrent)
     None)
-  (defn update [self graphics]
+  (defn update [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.image.GameFeatureImageCacheFactory [GameFeatureImageCacheFactory])
@@ -249,10 +250,10 @@
     (setv preResourceImageUtil (PreResourceImageUtil.getInstance))
     (setv size (len self.IMAGE))
     (for [index (range 0 size)]
-      (when (!= (get self.IMAGE index) NullImage.NULL_IMAGE)
+      (when (is-not (get self.IMAGE index) NullImage.NULL_IMAGE)
         (preResourceImageUtil.update graphics (get self.IMAGE index))))
     None)
-  (defn getImage [self index]
+  (defn getImage [self #^ int index]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -262,7 +263,7 @@
       (setv image (get self.IMAGE index))
       (setv image (get self.IMAGE (+ index 1))))
     (return image))
-  (defn paint2 [self graphics]
+  (defn paint2 [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (try
       (self.animation.paintXY graphics 0 20)
@@ -270,14 +271,14 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.canvasStrings.PAINT e)))
     None)
-  (defn [staticmethod] setBackgroundResource [background]
+  (defn [staticmethod] setBackgroundResource [#^ int background]
     (setv AndroidBasicTitleProgressBar.background background)
     None)
-  (defn setBackground [self background]
+  (defn setBackground [self #^ bool background]
     (java_super_call (super) "setBackground" background)
     (self.updateCurrent)
     None)
-  (defn setPortion [self portion]
+  (defn setPortion [self #^ int portion]
     (setv self.portion portion)
     None)
   (defn getPortion [self]

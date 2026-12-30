@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.midlet
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass ExitRunnable [object]
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -26,7 +27,7 @@
     (when (not-in "isProgress" (vars self))
       (setv self.isProgress False))
     None)
-  (defn __init__ [self midlet processor isProgress]
+  (defn __init__ [self #^ AllBinaryMidlet midlet #^ Processor processor #^ bool isProgress]
     (import org.allbinary.canvas.Processor [Processor])
     (__class__._init_fields self)
     (setv self.midlet midlet)

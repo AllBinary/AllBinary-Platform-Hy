@@ -14,6 +14,7 @@
 ; package tags.generic
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.TransformTag [TransformTag])
 (defclass [java_inherited_overloads] GenericViewTag [TransformTag]
   (defn _java_defaults [self]
@@ -38,12 +39,12 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
       (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn setOutput [self value]
+  (defn setOutput [self #^ str value]
     (import org.allbinary.logic.io.InputOutputTypeData [InputOutputTypeData])
     (setv self.output value)
     (. (self.getPropertiesHashMap) (put (. (InputOutputTypeData.getInstance) NAME) self.output))
     None)
-  (defn setFile [self value]
+  (defn setFile [self #^ str value]
     (import org.allbinary.logic.io.InputOutputTypeData [InputOutputTypeData])
     (setv self.file value)
     (. (self.getPropertiesHashMap) (put (. (InputOutputTypeData.getInstance) FILE) self.file))

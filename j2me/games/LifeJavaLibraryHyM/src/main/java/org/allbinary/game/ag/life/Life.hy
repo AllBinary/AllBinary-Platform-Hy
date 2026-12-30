@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.ag.life
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.ag.life.LifeInterface [LifeInterface])
 (defclass Life [LifeInterface]
@@ -31,7 +32,7 @@
       (except [e Exception]
         (raise (RuntimeError))))
     None)
-  (defn __init__ [self lives maxlives]
+  (defn __init__ [self #^ int lives #^ int maxlives]
     (__class__._init_fields self)
     (setv self.maxlives maxlives)
     (when (> lives self.maxlives)
@@ -41,13 +42,13 @@
     None)
   (defn get [self]
     (return self.lives))
-  (defn set [self lives]
+  (defn set [self #^ int lives]
     (setv self.lives lives)
     None)
   (defn reset [self]
     (setv self.lives self.startLives)
     None)
-  (defn add [self lives]
+  (defn add [self #^ int lives]
     (when (not (self.reachedLimit))
       (if (<= (+ self.lives lives) (self.getMaxlives))
         (setv self.lives (- (% (+ (int (+ self.lives lives)) 32768) 65536) 32768))
@@ -65,7 +66,7 @@
       (return True)
       (return False))
     None)
-  (defn deaths [self lives]
+  (defn deaths [self #^ int lives]
     (when (not (self.reachedLimit))
       (if (>= (- self.lives lives) 0)
         (setv self.lives (- (% (+ (int (- self.lives lives)) 32768) 65536) 32768))
@@ -73,7 +74,7 @@
     None)
   (defn getStartLives [self]
     (return self.startLives))
-  (defn setStartLives [self startLives]
+  (defn setStartLives [self #^ int startLives]
     (setv self.startLives startLives)
     None))
 

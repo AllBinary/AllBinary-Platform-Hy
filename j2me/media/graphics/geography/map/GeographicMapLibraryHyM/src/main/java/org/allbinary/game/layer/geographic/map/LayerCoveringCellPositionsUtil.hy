@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.geographic.map
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LayerCoveringCellPositionsUtil []
   (setv #^ LayerCoveringCellPositionsUtil instance None)
@@ -26,14 +27,14 @@
     None)
   (defn [staticmethod] getInstance []
     (return LayerCoveringCellPositionsUtil.instance))
-  (defn getAllXY [self geographicMapInterface layerInterface x y reusableList]
+  (defn getAllXY [self #^ BasicGeographicMap geographicMapInterface #^ AllBinaryLayer layerInterface #^ int x #^ int y #^ BasicArrayList reusableList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv topLeftGeographicMapCellPosition (geographicMapInterface.getCellPositionAtXY x y))
     (return (self.getAll geographicMapInterface topLeftGeographicMapCellPosition layerInterface reusableList)))
-  (defn getAll [self geographicMapInterface topLeftGeographicMapCellPosition layerInterface reusableList]
+  (defn getAll [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellPosition topLeftGeographicMapCellPosition #^ AllBinaryLayer layerInterface #^ BasicArrayList reusableList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])

@@ -16,32 +16,35 @@
 (import random)
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface [PaymentEntityInterface])
 (defclass [java_inherited_overloads] PaymentEntity [#* (java_bases AbSqlBean PaymentEntityInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pPaymentEntity" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.tableName "payment")
+    (setv self.tableName_pPaymentEntity "payment")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pPaymentEntity)
     None)
-  (defn getLastId [self userName]
+  (defn getLastId [self #^ str userName]
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (return (java_super_call (super) "getLargestIntegerInColumnWhere" PaymentData.ID UserData.USERNAME userName)))
-  (defn setDefault [self userName index]
+  (defn setDefault [self #^ str userName #^ int index]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -69,7 +72,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "setDefault" e))))
     None)
-  (defn get [self userName]
+  (defn get [self #^ str userName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -95,7 +98,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.GET e))
         (return None)))
     None)
-  (defn getDefault [self userName]
+  (defn getDefault [self #^ str userName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -122,7 +125,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self "getDefault" e))
         (return None)))
     None)
-  (defn remove [self userName index]
+  (defn remove [self #^ str userName #^ int index]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
@@ -140,7 +143,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "remove" e))))
     None)
-  (defn add [self userName paymentInterface]
+  (defn add [self #^ str userName #^ PaymentInterface paymentInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.user.commerce.money.payment.PaymentInterface [PaymentInterface])
@@ -157,11 +160,11 @@
       (vector.add (paymentInterface.getName))
       (vector.add (paymentInterface.getType))
       (vector.add (paymentInterface.getExpiration))
-      (setv random (. (random.Random) (nextInt SuperCrypt.KEYMAX)))
+      (setv random (. (random.Random) (randrange SuperCrypt.KEYMAX)))
       (vector.add (. (SuperCrypt random) (encrypt (paymentInterface.getNumber))))
       (vector.add (str (int random)))
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (vector.add time)
       (java_super_call (super) "insert" vector)
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
@@ -177,13 +180,13 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv entryData (EntryData.getInstance))
     (setv stringBuffer (StringMaker))
-    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName) (append self.sqlStrings.START) (append PaymentData.ID) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.DEFAULT) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.NAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.TYPE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.EXPIRATION) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.NUMBER) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.ENCRYPTION) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append entryData.TIMECREATED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append self.sqlStrings.PRIMARY_KEY) (append PaymentData.ID) (append self.sqlStrings.END))
+    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName_pPaymentEntity) (append self.sqlStrings.START) (append PaymentData.ID) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.DEFAULT) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.NAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.TYPE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.EXPIRATION) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append PaymentData.NUMBER) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.ENCRYPTION) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append entryData.TIMECREATED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append self.sqlStrings.PRIMARY_KEY) (append PaymentData.ID) (append self.sqlStrings.END))
     (return (str stringBuffer)))
   (defn createTable [self]
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
   (defn drop [self]
     (return (java_super_call (super) "dropTable")))
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (java_super_call (super) "insert" values)
     None)

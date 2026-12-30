@@ -14,6 +14,8 @@
 ; package org.allbinary.input.motion.gesture.observer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
 (defclass [java_inherited_overloads] MotionGestureEvent [AllBinaryEventObject]
   (setv #^ str PREVIOUS " Previous: ")
@@ -36,7 +38,7 @@
     (setv self.currentPoint (. (PointFactory.getInstance) ZERO_ZERO))
     (setv self.commonLabels (CommonLabels.getInstance))
     None)
-  (defn __init__ [self source id motionGesture]
+  (defn __init__ [self #^ object source #^ int id #^ MotionGestureInput motionGesture]
     (__class__._java_defaults self)
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (. (super) (__init__ source))
@@ -47,21 +49,21 @@
   (defn getMotionGesture [self]
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (return self.motionGesture))
-  (defn setMotionGesture [self motionGesture]
+  (defn setMotionGesture [self #^ MotionGestureInput motionGesture]
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (setv self.motionGesture motionGesture)
     None)
   (defn getPreviousPoint [self]
     (import org.allbinary.graphics.GPoint [GPoint])
     (return self.previousPoint))
-  (defn setPreviousPoint [self previousPoint]
+  (defn setPreviousPoint [self #^ GPoint previousPoint]
     (import org.allbinary.graphics.GPoint [GPoint])
     (setv self.previousPoint previousPoint)
     None)
   (defn getCurrentPoint [self]
     (import org.allbinary.graphics.GPoint [GPoint])
     (return self.currentPoint))
-  (defn setCurrentPoint [self currentPoint]
+  (defn setCurrentPoint [self #^ GPoint currentPoint]
     (import org.allbinary.graphics.GPoint [GPoint])
     (setv self.currentPoint currentPoint)
     None)

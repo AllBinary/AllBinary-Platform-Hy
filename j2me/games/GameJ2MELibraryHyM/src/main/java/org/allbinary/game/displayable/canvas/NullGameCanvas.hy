@@ -13,8 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas [AllBinaryGameCanvas])
@@ -41,16 +43,16 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= NullGameCanvas.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is NullGameCanvas.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv NullGameCanvas.instance (NullGameCanvas.createNull)))
     (return NullGameCanvas.instance))
-  (defn [staticmethod] createCanvas [gameLayerManager]
+  (defn [staticmethod] createCanvas [#^ AllBinaryGameLayerManager gameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (setv nullGameCanvas (NullGameCanvas gameLayerManager))
     (nullGameCanvas.setInitialized True)
     (nullGameCanvas.setTitle NullGameCanvas.NO_GAME)
     (return nullGameCanvas))
-  (defn __init__ [self gameLayerManager]
+  (defn __init__ [self #^ AllBinaryGameLayerManager gameLayerManager]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.NullCommandListener [NullCommandListener])
     (import org.allbinary.game.init.BasicBuildGameInitializerFactory [BasicBuildGameInitializerFactory])
@@ -61,42 +63,32 @@
     (java_super_call (super) "setWait" 1200)
     None)
   (defn isGameOver [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isGameOver_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return False))
     None)
-  (defn _isGameOver_unlocked [self]
-    (return False))
-  (defn setRunning [self running]
+  (defn setRunning [self #^ bool running]
     (setv self.runningNull running)
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.runningNull))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.runningNull))
   (defn pause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_pause_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _pause_unlocked [self]
-    (self.setPaused True)
+    (with [(java_monitor self.lockObject)]
+      (self.setPaused True))
     None)
   (defn unPause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_unPause_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (self.setPaused False))
     None)
-  (defn _unPause_unlocked [self]
-    (self.setPaused False)
-    None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (self.removeAllCommands)
     (self.setCommandListener cmdListener)
     None)
-  (defn buildGameInit [self isProgress]
+  (defn buildGameInit [self #^ bool isProgress]
     None)
-  (defn draw [self graphics]
+  (defn draw [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn run [self]

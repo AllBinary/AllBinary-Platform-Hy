@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.context.modules.storefront.statistics
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass RealTimeStoreFrontStatisticsView [DomNodeInterface]
   (defn _init_fields [self]
@@ -21,13 +22,13 @@
     (when (not-in "userRole" (vars self))
       (setv self.userRole None))
     None)
-  (defn __init__ [self storeFrontStatisticsInterface userRole]
+  (defn __init__ [self #^ StoreFrontStatisticsInterface storeFrontStatisticsInterface #^ UserRole userRole]
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (__class__._init_fields self)
     (setv self.storeFrontStatisticsInterface storeFrontStatisticsInterface)
     (setv self.userRole userRole)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsData [StoreFrontStatisticsData])
     (import org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface [StoreFrontAdvertisementsStatisticsInterface])
     (import org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsView [StoreFrontAdvertisementsStatisticsView])
@@ -50,7 +51,7 @@
     (setv storeFrontOrdersHistoryStatisticsInterface (self.storeFrontStatisticsInterface.getOrders))
     (setv storeFrontOrdersHistoryStatisticsDomNodeInterface (StoreFrontOrdersHistoryStatisticsView storeFrontOrdersHistoryStatisticsInterface))
     (node.appendChild (storeFrontOrdersHistoryStatisticsDomNodeInterface.toXmlNode document))
-    (when (= self.userRole (. (UserRoleFactory.getInstance) ADMINISTRATOR))
+    (when (is self.userRole (. (UserRoleFactory.getInstance) ADMINISTRATOR))
       (setv storeFrontUsersStatisticsInterface (self.storeFrontStatisticsInterface.getUsers))
       (setv storeFrontUsersStatisticsDomNodeInterface (StoreFrontUsersStatisticsView storeFrontUsersStatisticsInterface))
       (node.appendChild (storeFrontUsersStatisticsDomNodeInterface.toXmlNode document)))

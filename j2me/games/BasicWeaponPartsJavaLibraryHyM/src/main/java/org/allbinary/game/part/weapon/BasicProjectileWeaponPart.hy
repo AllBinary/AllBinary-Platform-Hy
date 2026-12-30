@@ -14,6 +14,7 @@
 ; package org.allbinary.game.part.weapon
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.part.weapon.BasicWeaponPart [BasicWeaponPart])
 (defclass [java_inherited_overloads] BasicProjectileWeaponPart [BasicWeaponPart]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (when (not-in "weaponLayerCircularStaticPool" (vars self))
       (setv self.weaponLayerCircularStaticPool None))
     None)
-  (defn [staticmethod] createBasicProjectileWeaponPart [animationInterface weaponLayerCircularStaticPool]
+  (defn [staticmethod] createBasicProjectileWeaponPart [#^ Animation animationInterface #^ WeaponLayerCircularPool weaponLayerCircularStaticPool]
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.layer.weapon.WeaponLayerCircularPool [WeaponLayerCircularPool])
@@ -31,7 +32,7 @@
     (import org.allbinary.graphics.RelativeRelationship [RelativeRelationship])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return (BasicProjectileWeaponPart animationInterface AllBinaryLayer.NULL_ALLBINARY_LAYER weaponLayerCircularStaticPool WeaponProperties.NULL_WEAPON_PROPERTIES (NoScoreable.getInstance) RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)))
-  (defn __init__ [self animationInterface sourceLayerInterface weaponLayerCircularStaticPool weaponProperties scoreableInterface relativeRelationship]
+  (defn __init__ [self #^ Animation animationInterface #^ AllBinaryLayer sourceLayerInterface #^ WeaponLayerCircularPool weaponLayerCircularStaticPool #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface #^ RelativeRelationship relativeRelationship]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
@@ -43,7 +44,7 @@
     (__class__._init_fields self)
     (setv self.weaponLayerCircularStaticPool weaponLayerCircularStaticPool)
     None)
-  (defn processScore [self allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface]
+  (defn processScore [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.layer.weapon.WeaponLayer [WeaponLayer])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])

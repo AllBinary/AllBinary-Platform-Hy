@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.file.upload
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass HttpFileUploadUtil []
   (setv #^ HttpFileUploadUtil instance None)
@@ -25,16 +27,16 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn isValid [self anyType]
+  (defn isValid [self #^ object anyType]
     (import org.allbinary.logic.java.anyType.clazz.ClassUtil [ClassUtil])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (import org.apache.commons.fileupload.FileItem [FileItem])
     (when (and (is-not anyType None) (not (isinstance anyType str)))
       (if (isinstance anyType FileItem)
         (return True)
-        (raise (Exception (+ "Object Not Instance Of FileItem but is: " (str (ClassUtil.viewAll anyType (. (CommonSeps.getInstance) NEW_LINE))))))))
+        (raise (Exception (+ "Object Not Instance Of FileItem but is: " (java_str (ClassUtil.viewAll anyType (. (CommonSeps.getInstance) NEW_LINE))))))))
     (return False))
-  (defn [staticmethod] log_j1_1 [fileItem]
+  (defn [staticmethod] log_j1_1 [#^ FileItemStream fileItem]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -60,7 +62,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTP))
       (logUtil.putF (str stringBuffer) (HttpFileUploadUtil.getInstance) "log()"))
     None)
-  (defn [staticmethod] log_j1_2 [fileItem]
+  (defn [staticmethod] log_j1_2 [#^ FileItem fileItem]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])

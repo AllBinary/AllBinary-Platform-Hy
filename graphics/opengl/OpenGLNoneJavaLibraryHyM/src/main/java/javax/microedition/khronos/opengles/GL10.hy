@@ -2,6 +2,7 @@
 ; package javax.microedition.khronos.opengles
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import javax.microedition.khronos.opengles.GL [GL])
 ; Java interface
 (defclass [java_inherited_overloads] GL10 [GL]
@@ -242,89 +243,96 @@
   (setv #^ int GL_VERTEX_ARRAY 32884)
   (setv #^ int GL_XOR 5382)
   (setv #^ int GL_ZERO 0)
-  (defn glActiveTexture [self texture]
+  (defn glActiveTexture [self #^ int texture]
     (raise (NotImplementedError)))
-  (defn glAlphaFunc [self func ref]
+  (defn glAlphaFunc [self #^ int func #^ float ref]
     (raise (NotImplementedError)))
-  (defn glBindTexture [self target texture]
+  (defn glBindTexture [self #^ int target #^ int texture]
     (raise (NotImplementedError)))
-  (defn glBlendFunc [self sfactor dfactor]
+  (defn glBlendFunc [self #^ int sfactor #^ int dfactor]
     (raise (NotImplementedError)))
-  (defn glClear [self mask]
+  (defn glClear [self #^ int mask]
     (raise (NotImplementedError)))
-  (defn glClearColor [self red green blue alpha]
+  (defn glClearColor [self #^ float red #^ float green #^ float blue #^ float alpha]
     (raise (NotImplementedError)))
-  (defn glClearDepthf [self depth]
+  (defn glClearDepthf [self #^ float depth]
     (raise (NotImplementedError)))
-  (defn glClearStencil [self s]
+  (defn glClearStencil [self #^ int s]
     (raise (NotImplementedError)))
-  (defn glClientActiveTexture [self texture]
+  (defn glClientActiveTexture [self #^ int texture]
     (raise (NotImplementedError)))
-  (defn glColor4f [self red green blue alpha]
+  (defn glColor4f [self #^ float red #^ float green #^ float blue #^ float alpha]
     (raise (NotImplementedError)))
-  (defn glColorMask [self red green blue alpha]
+  (defn glColorMask [self #^ bool red #^ bool green #^ bool blue #^ bool alpha]
     (raise (NotImplementedError)))
-  (defn glColorPointer [self size type_ stride pointer]
+  (defn glColorPointer [self #^ int size #^ int type_ #^ int stride #^ Buffer pointer]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glCompressedTexImage2D [self target level internalformat width height border imageSize data]
+  (defn glCompressedTexImage2D [self #^ int target #^ int level #^ int internalformat #^ int width #^ int height #^ int border #^ int imageSize #^ Buffer data]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glCompressedTexSubImage2D [self target level xoffset yoffset width height format imageSize data]
+  (defn glCompressedTexSubImage2D [self #^ int target #^ int level #^ int xoffset #^ int yoffset #^ int width #^ int height #^ int format #^ int imageSize #^ Buffer data]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glCopyTexImage2D [self target level internalformat x y width height border]
+  (defn glCopyTexImage2D [self #^ int target #^ int level #^ int internalformat #^ int x #^ int y #^ int width #^ int height #^ int border]
     (raise (NotImplementedError)))
-  (defn glCopyTexSubImage2D [self target level xoffset yoffset x y width height]
+  (defn glCopyTexSubImage2D [self #^ int target #^ int level #^ int xoffset #^ int yoffset #^ int x #^ int y #^ int width #^ int height]
     (raise (NotImplementedError)))
-  (defn glCullFace [self mode]
+  (defn glCullFace [self #^ int mode]
     (raise (NotImplementedError)))
-  (defn glDeleteTextures_j3 [self n textures offset]
+  (defn glDeleteTextures_j3 [self #^ int n #^ (get list int) textures #^ int offset]
     (raise (NotImplementedError)))
-  (defn glDeleteTextures_j2 [self n textures]
+  (defn glDeleteTextures_j2 [self #^ int n #^ IntBuffer textures]
+    (import java.nio.IntBuffer [IntBuffer])
     (raise (NotImplementedError)))
   (defn glDeleteTextures [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glDeleteTextures_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glDeleteTextures #* args))))
-  (defn glDepthFunc [self func]
+  (defn glDepthFunc [self #^ int func]
     (raise (NotImplementedError)))
-  (defn glDepthMask [self flag]
+  (defn glDepthMask [self #^ bool flag]
     (raise (NotImplementedError)))
-  (defn glDepthRangef [self zNear zFar]
+  (defn glDepthRangef [self #^ float zNear #^ float zFar]
     (raise (NotImplementedError)))
-  (defn glDisable [self cap]
+  (defn glDisable [self #^ int cap]
     (raise (NotImplementedError)))
-  (defn glDisableClientState [self array]
+  (defn glDisableClientState [self #^ int array]
     (raise (NotImplementedError)))
-  (defn glDrawArrays [self mode first count]
+  (defn glDrawArrays [self #^ int mode #^ int first #^ int count]
     (raise (NotImplementedError)))
-  (defn glDrawElements [self mode count type_ indices]
+  (defn glDrawElements [self #^ int mode #^ int count #^ int type_ #^ Buffer indices]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glEnable [self cap]
+  (defn glEnable [self #^ int cap]
     (raise (NotImplementedError)))
-  (defn glEnableClientState [self array]
+  (defn glEnableClientState [self #^ int array]
     (raise (NotImplementedError)))
   (defn glFinish [self]
     (raise (NotImplementedError)))
   (defn glFlush [self]
     (raise (NotImplementedError)))
-  (defn glFogf [self pname param]
+  (defn glFogf [self #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glFogfv_j3 [self pname params offset]
+  (defn glFogfv_j3 [self #^ int pname #^ (get list float) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glFogfv_j2 [self pname params]
+  (defn glFogfv_j2 [self #^ int pname #^ FloatBuffer params]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glFogfv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glFogfv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glFogfv #* args))))
-  (defn glFrontFace [self mode]
+  (defn glFrontFace [self #^ int mode]
     (raise (NotImplementedError)))
-  (defn glFrustumf [self left right bottom top zNear zFar]
+  (defn glFrustumf [self #^ float left #^ float right #^ float bottom #^ float top #^ float zNear #^ float zFar]
     (raise (NotImplementedError)))
-  (defn glGenTextures_j3 [self n textures offset]
+  (defn glGenTextures_j3 [self #^ int n #^ (get list int) textures #^ int offset]
     (raise (NotImplementedError)))
-  (defn glGenTextures_j2 [self n textures]
+  (defn glGenTextures_j2 [self #^ int n #^ IntBuffer textures]
+    (import java.nio.IntBuffer [IntBuffer])
     (raise (NotImplementedError)))
   (defn glGenTextures [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glGenTextures_j" (str (len args)))))
@@ -333,152 +341,165 @@
     (return (. (super) (glGenTextures #* args))))
   (defn glGetError [self]
     (raise (NotImplementedError)))
-  (defn glGetIntegerv_j3 [self pname params offset]
+  (defn glGetIntegerv_j3 [self #^ int pname #^ (get list int) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glGetIntegerv_j2 [self pname params]
+  (defn glGetIntegerv_j2 [self #^ int pname #^ IntBuffer params]
+    (import java.nio.IntBuffer [IntBuffer])
     (raise (NotImplementedError)))
   (defn glGetIntegerv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glGetIntegerv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glGetIntegerv #* args))))
-  (defn glGetString [self name]
+  (defn glGetString [self #^ int name]
     (raise (NotImplementedError)))
-  (defn glHint [self target mode]
+  (defn glHint [self #^ int target #^ int mode]
     (raise (NotImplementedError)))
-  (defn glLightModelf [self pname param]
+  (defn glLightModelf [self #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glLightModelfv_j3 [self pname params offset]
+  (defn glLightModelfv_j3 [self #^ int pname #^ (get list float) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glLightModelfv_j2 [self pname params]
+  (defn glLightModelfv_j2 [self #^ int pname #^ FloatBuffer params]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glLightModelfv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glLightModelfv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glLightModelfv #* args))))
-  (defn glLightf [self light pname param]
+  (defn glLightf [self #^ int light #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glLightfv_j4 [self light pname params offset]
+  (defn glLightfv_j4 [self #^ int light #^ int pname #^ (get list float) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glLightfv_j3 [self light pname params]
+  (defn glLightfv_j3 [self #^ int light #^ int pname #^ FloatBuffer params]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glLightfv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glLightfv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glLightfv #* args))))
-  (defn glLineWidth [self width]
+  (defn glLineWidth [self #^ float width]
     (raise (NotImplementedError)))
   (defn glLoadIdentity [self]
     (raise (NotImplementedError)))
-  (defn glLoadMatrixf_j2 [self m offset]
+  (defn glLoadMatrixf_j2 [self #^ (get list float) m #^ int offset]
     (raise (NotImplementedError)))
-  (defn glLoadMatrixf_j1 [self m]
+  (defn glLoadMatrixf_j1 [self #^ FloatBuffer m]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glLoadMatrixf [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glLoadMatrixf_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glLoadMatrixf #* args))))
-  (defn glLogicOp [self opcode]
+  (defn glLogicOp [self #^ int opcode]
     (raise (NotImplementedError)))
-  (defn glMaterialf [self face pname param]
+  (defn glMaterialf [self #^ int face #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glMaterialfv_j4 [self face pname params offset]
+  (defn glMaterialfv_j4 [self #^ int face #^ int pname #^ (get list float) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glMaterialfv_j3 [self face pname params]
+  (defn glMaterialfv_j3 [self #^ int face #^ int pname #^ FloatBuffer params]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glMaterialfv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glMaterialfv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glMaterialfv #* args))))
-  (defn glMatrixMode [self mode]
+  (defn glMatrixMode [self #^ int mode]
     (raise (NotImplementedError)))
-  (defn glMultMatrixf_j2 [self m offset]
+  (defn glMultMatrixf_j2 [self #^ (get list float) m #^ int offset]
     (raise (NotImplementedError)))
-  (defn glMultMatrixf_j1 [self m]
+  (defn glMultMatrixf_j1 [self #^ FloatBuffer m]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glMultMatrixf [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glMultMatrixf_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glMultMatrixf #* args))))
-  (defn glMultiTexCoord4f [self target s t r q]
+  (defn glMultiTexCoord4f [self #^ int target #^ float s #^ float t #^ float r #^ float q]
     (raise (NotImplementedError)))
-  (defn glNormal3f [self nx ny nz]
+  (defn glNormal3f [self #^ float nx #^ float ny #^ float nz]
     (raise (NotImplementedError)))
-  (defn glNormalPointer [self type_ stride pointer]
+  (defn glNormalPointer [self #^ int type_ #^ int stride #^ Buffer pointer]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glOrthof [self left right bottom top zNear zFar]
+  (defn glOrthof [self #^ float left #^ float right #^ float bottom #^ float top #^ float zNear #^ float zFar]
     (raise (NotImplementedError)))
-  (defn glPixelStorei [self pname param]
+  (defn glPixelStorei [self #^ int pname #^ int param]
     (raise (NotImplementedError)))
-  (defn glPointSize [self size]
+  (defn glPointSize [self #^ float size]
     (raise (NotImplementedError)))
-  (defn glPolygonOffset [self factor units]
+  (defn glPolygonOffset [self #^ float factor #^ float units]
     (raise (NotImplementedError)))
   (defn glPopMatrix [self]
     (raise (NotImplementedError)))
   (defn glPushMatrix [self]
     (raise (NotImplementedError)))
-  (defn glReadPixels [self x y width height format type_ pixels]
+  (defn glReadPixels [self #^ int x #^ int y #^ int width #^ int height #^ int format #^ int type_ #^ Buffer pixels]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glRotatef [self angle x y z]
+  (defn glRotatef [self #^ float angle #^ float x #^ float y #^ float z]
     (raise (NotImplementedError)))
-  (defn glRotatex [self angle x y z]
+  (defn glRotatex [self #^ int angle #^ int x #^ int y #^ int z]
     (raise (NotImplementedError)))
-  (defn glSampleCoverage [self value invert]
+  (defn glSampleCoverage [self #^ float value #^ bool invert]
     (raise (NotImplementedError)))
-  (defn glScalef [self x y z]
+  (defn glScalef [self #^ float x #^ float y #^ float z]
     (raise (NotImplementedError)))
-  (defn glScalex [self x y z]
+  (defn glScalex [self #^ int x #^ int y #^ int z]
     (raise (NotImplementedError)))
-  (defn glScissor [self x y width height]
+  (defn glScissor [self #^ int x #^ int y #^ int width #^ int height]
     (raise (NotImplementedError)))
-  (defn glShadeModel [self mode]
+  (defn glShadeModel [self #^ int mode]
     (raise (NotImplementedError)))
-  (defn glStencilFunc [self func ref mask]
+  (defn glStencilFunc [self #^ int func #^ int ref #^ int mask]
     (raise (NotImplementedError)))
-  (defn glStencilMask [self mask]
+  (defn glStencilMask [self #^ int mask]
     (raise (NotImplementedError)))
-  (defn glStencilOp [self fail zfail zpass]
+  (defn glStencilOp [self #^ int fail #^ int zfail #^ int zpass]
     (raise (NotImplementedError)))
-  (defn glTexCoordPointer [self size type_ stride pointer]
+  (defn glTexCoordPointer [self #^ int size #^ int type_ #^ int stride #^ Buffer pointer]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glTexEnvf [self target pname param]
+  (defn glTexEnvf [self #^ int target #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glTexEnvfv_j4 [self target pname params offset]
+  (defn glTexEnvfv_j4 [self #^ int target #^ int pname #^ (get list float) params #^ int offset]
     (raise (NotImplementedError)))
-  (defn glTexEnvfv_j3 [self target pname params]
+  (defn glTexEnvfv_j3 [self #^ int target #^ int pname #^ FloatBuffer params]
+    (import java.nio.FloatBuffer [FloatBuffer])
     (raise (NotImplementedError)))
   (defn glTexEnvfv [self #* args]
     (setv implementation (__class__.__dict__.get (+ "glTexEnvfv_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (glTexEnvfv #* args))))
-  (defn glTexImage2D [self target level internalformat width height border format type_ pixels]
+  (defn glTexImage2D [self #^ int target #^ int level #^ int internalformat #^ int width #^ int height #^ int border #^ int format #^ int type_ #^ Buffer pixels]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glTexParameterf [self target pname param]
+  (defn glTexParameterf [self #^ int target #^ int pname #^ float param]
     (raise (NotImplementedError)))
-  (defn glTexParameteri [self target pname param]
+  (defn glTexParameteri [self #^ int target #^ int pname #^ int param]
     (raise (NotImplementedError)))
-  (defn glTexSubImage2D [self target level xoffset yoffset width height format type_ pixels]
+  (defn glTexSubImage2D [self #^ int target #^ int level #^ int xoffset #^ int yoffset #^ int width #^ int height #^ int format #^ int type_ #^ Buffer pixels]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glTranslatef [self x y z]
+  (defn glTranslatef [self #^ float x #^ float y #^ float z]
     (raise (NotImplementedError)))
-  (defn glVertexPointer [self size type_ stride pointer]
+  (defn glVertexPointer [self #^ int size #^ int type_ #^ int stride #^ Buffer pointer]
+    (import java.nio.Buffer [Buffer])
     (raise (NotImplementedError)))
-  (defn glViewport [self x y width height]
+  (defn glViewport [self #^ int x #^ int y #^ int width #^ int height]
     (raise (NotImplementedError)))
-  (defn glBegin [self i]
+  (defn glBegin [self #^ int i]
     (raise (NotImplementedError)))
   (defn glEnd [self]
     (raise (NotImplementedError)))
-  (defn glVertex3f [self f f2 f3]
+  (defn glVertex3f [self #^ float f #^ float f2 #^ float f3]
     (raise (NotImplementedError)))
-  (defn glPolygonMode [self i i1]
+  (defn glPolygonMode [self #^ int i #^ int i1]
     (raise (NotImplementedError))))
 
 ; from java.nio.Buffer import Buffer

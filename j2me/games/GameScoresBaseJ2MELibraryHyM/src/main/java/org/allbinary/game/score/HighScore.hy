@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass HighScore []
   (defn _init_fields [self]
     (when (not-in "id" (vars self))
@@ -26,7 +28,7 @@
     (when (not-in "scoreString" (vars self))
       (setv self.scoreString None))
     None)
-  (defn __init__ [self id name gameInfo score]
+  (defn __init__ [self #^ int id #^ str name #^ GameInfo gameInfo #^ long score]
     (import org.allbinary.game.GameInfo [GameInfo])
     (__class__._init_fields self)
     (setv self.id id)
@@ -54,7 +56,7 @@
     (return self.gameInfo))
   (defn getScoreString [self]
     (return self.scoreString))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
   (defn toString [self]

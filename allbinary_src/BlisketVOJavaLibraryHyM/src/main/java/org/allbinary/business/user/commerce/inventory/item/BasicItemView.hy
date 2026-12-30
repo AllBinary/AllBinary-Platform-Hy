@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass BasicItemView [DomNodeInterface]
   (defn _init_fields [self]
@@ -26,13 +28,13 @@
     (when (not-in "vector" (vars self))
       (setv self.vector None))
     None)
-  (defn __init__ [self itemInterface vector]
+  (defn __init__ [self #^ ItemInterface itemInterface #^ BasicArrayList vector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
     (setv self.itemInterface itemInterface)
     (setv self.vector vector)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -55,8 +57,8 @@
       (setv name (get nameArray index))
       (setv value (hashMap.get name))
       (setv value (stringUtil.getNonNull value))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
-    (setv totalNode (ModDomHelper.createNameValueNodes document self.basicItemData.TOTAL (str (self.itemInterface.getTotal))))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
+    (setv totalNode ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document self.basicItemData.TOTAL (str (self.itemInterface.getTotal))))
     (node.appendChild totalNode)
     (setv size (self.vector.size))
     (for [index (range 0 size)]

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.layer.hud.basic.time
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass HudTimer []
   (defn _init_fields [self]
     (import org.allbinary.logic.math.PrimitiveLongSingleton [PrimitiveLongSingleton])
@@ -32,7 +33,7 @@
     (setv self.MAX ["L" "O" "L"])
     (setv self.gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory.getInstance))
     None)
-  (defn __init__ [self maxTime]
+  (defn __init__ [self #^ int maxTime]
     (import org.allbinary.logic.math.PrimitiveLongUtil [PrimitiveLongUtil])
     (__class__._init_fields self)
     (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen maxTime))
@@ -46,24 +47,24 @@
     (return self.hundredthTime))
   (defn update [self]
     (setv lastLowerTime self.hundredthTime)
-    (setv currentTime (- (+ self.modifier self.gameTickTimeDelayHelper.startTime) self.startTime))
+    (setv currentTime (if (and (<= (setx _jw (- (+ self.modifier self.gameTickTimeDelayHelper.startTime) self.startTime)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (when (< currentTime 0)
       (setv currentTime 0))
-    (setv self.hundredthTime (int (/ currentTime 100)))
+    (setv self.hundredthTime (java_ldiv currentTime 100))
     (cond
       (>= self.hundredthTime self.maxTime)
         (when (> self.startTime 0)
           (setv self.hundrethsString self.MAX))
       (!= lastLowerTime self.hundredthTime)
         (do
-          (setv self.hundrethsString (self.primitiveLongUtil.getCharArray self.hundredthTime))
+          (setv self.hundrethsString (self.primitiveLongUtil.getCharArray (if (and (<= (setx _jw self.hundredthTime) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
           (setv self.totalDigits (self.primitiveLongUtil.getCurrentTotalDigits))))
     None)
-  (defn reduce [self value]
-    (-= self.modifier value)
+  (defn reduce [self #^ int value]
+    (setv self.modifier (if (and (<= (setx _jw (- self.modifier value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     None)
-  (defn add [self value]
-    (+= self.modifier value)
+  (defn add [self #^ int value]
+    (setv self.modifier (if (and (<= (setx _jw (+ self.modifier value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     None)
   (defn getTimeChars [self]
     (return self.hundrethsString))

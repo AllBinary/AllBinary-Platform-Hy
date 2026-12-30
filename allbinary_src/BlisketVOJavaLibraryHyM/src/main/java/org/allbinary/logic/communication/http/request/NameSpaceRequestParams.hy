@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.communication.http.request
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
 ;containing string values and other hashmaps of the like
 (defclass [java_inherited_overloads] NameSpaceRequestParams [RequestParams]
@@ -45,7 +48,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
       (self.logUtil.putF "Constructing empty" self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn _constructor1_1 [self httpServletRequest]
+  (defn _constructor1_1 [self #^ HttpServletRequest httpServletRequest]
     (__class__._java_defaults self)
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -54,7 +57,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
       (self.logUtil.putF "Constructing from HttpServletRequest" self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn _constructor1_2 [self pageContext]
+  (defn _constructor1_2 [self #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -63,7 +66,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
       (self.logUtil.putF "Constructing from PageContext" self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn createPackageNode [self document packageName packagePropertiesHashMap]
+  (defn createPackageNode [self #^ Document document #^ str packageName #^ HashMap packagePropertiesHashMap]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -79,7 +82,7 @@
       (setv propertyNode (ModDomHelper.createTextNode document propertyName propertyValue))
       (node.appendChild propertyNode))
     (return node))
-  (defn createPackageMultiNode [self document nameSpaceRequestParam packageName packagePropertiesHashMap]
+  (defn createPackageMultiNode [self #^ Document document #^ NameSpaceRequestParam nameSpaceRequestParam #^ str packageName #^ HashMap packagePropertiesHashMap]
     (import org.allbinary.logic.communication.http.request.NameSpaceRequestParamData [NameSpaceRequestParamData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.DomData [DomData])
@@ -89,19 +92,19 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv beginIndex (packageName.find "["))
-    (setv indexValue (cut packageName (+ beginIndex 1) (- (len packageName) 1) None))
-    (setv multiElementPackage (cut packageName 0 beginIndex None))
+    (setv indexValue (java_substring packageName (if (and (<= (setx _jw (+ beginIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- (len packageName) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (setv multiElementPackage (java_substring packageName 0 beginIndex))
     (setv selectedValue (nameSpaceRequestParam.getValue))
     (setv propertyValue (packagePropertiesHashMap.get DomData.VALUE))
-    (when (!= (- (> propertyValue NameSpaceRequestParamData.VALUE) (< propertyValue NameSpaceRequestParamData.VALUE)) 0)
+    (when (!= (java_compare_to propertyValue NameSpaceRequestParamData.VALUE) 0)
       (setv selectedValue propertyValue))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-      (self.logUtil.putF (+ "\nAppending Multinode Element: " multiElementPackage "[" indexValue "] " selectedValue) self "createPackageMultiNode"))
-    (setv nextNode (ModDomHelper.createNameValueNodes document multiElementPackage selectedValue))
+      (self.logUtil.putF (+ "\nAppending Multinode Element: " (if (is-not multiElementPackage None) multiElementPackage "null") "[" (if (is-not indexValue None) indexValue "null") "] " (if (is-not selectedValue None) selectedValue "null")) self "createPackageMultiNode"))
+    (setv nextNode ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document multiElementPackage selectedValue))
     (setv indexNode (ModDomHelper.createTextNode document DomData.INDEX indexValue))
     (nextNode.appendChild indexNode)
     (return nextNode))
-  (defn getRootNode [self rootElementPackage packagePropertiesHashMap document]
+  (defn getRootNode [self #^ str rootElementPackage #^ HashMap packagePropertiesHashMap #^ Document document]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
     (import org.allbinary.data.tree.dom.document.XmlDocumentHelper [XmlDocumentHelper])
@@ -113,18 +116,18 @@
     (if (is rootNode None)
       (do
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-          (self.logUtil.putF (+ "\nAppending Document Root: " "\nElementName: " rootElementPackage "\nProperties: " (str packagePropertiesHashMap)) self "getRootNode"))
+          (self.logUtil.putF (+ "\nAppending Document Root: " "\nElementName: " (if (is-not rootElementPackage None) rootElementPackage "null") "\nProperties: " (if (is-not (setx _js (str packagePropertiesHashMap)) None) _js "null")) self "getRootNode"))
         (setv node (self.createPackageNode document rootElementPackage packagePropertiesHashMap))
         (document.appendChild node)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-          (self.logUtil.putF (+ "\nAppended Document Created: " (XmlDocumentHelper.toString document)) self "getRootNode"))
+          (self.logUtil.putF (+ "\nAppended Document Created: " (if (is-not (setx _js (XmlDocumentHelper.toString document)) None) _js "null")) self "getRootNode"))
         (return node))
       (do
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
           (self.logUtil.putF "\nUsing Existing Root Node" self "getRootNode"))
         (return rootNode)))
     None)
-  (defn addNewProperties [self document node nextPackagePropertiesHashMap]
+  (defn addNewProperties [self #^ Document document #^ Node node #^ HashMap nextPackagePropertiesHashMap]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
@@ -149,18 +152,18 @@
         (do
           (setv existingElementNodeTextNodeValue (DomNodeHelper.getTextNodeValue valueNode))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-            (self.logUtil.putF (+ "\nIf property: \"" nextPropertyName " is the same as:\n" "Node: " (str (node.getNodeName)) " then: " propertyValue "==" existingElementNodeTextNodeValue) self "addNewProperties"))
-          (when (!= (- (> propertyValue existingElementNodeTextNodeValue) (< propertyValue existingElementNodeTextNodeValue)) 0)
+            (self.logUtil.putF (+ "\nIf property: \"" (if (is-not nextPropertyName None) nextPropertyName "null") " is the same as:\n" "Node: " (if (is-not (setx _js (node.getNodeName)) None) _js "null") " then: " (if (is-not propertyValue None) propertyValue "null") "==" (if (is-not existingElementNodeTextNodeValue None) existingElementNodeTextNodeValue "null")) self "addNewProperties"))
+          (when (!= (java_compare_to propertyValue existingElementNodeTextNodeValue) 0)
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
               (self.logUtil.putF "At least one Property from NameSpaceRequest Package was different from Node" self "addNewProperties"))
             (raise (Exception "Property Modifications Should Not Occur"))))
         (do
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-            (self.logUtil.putF (+ "Adding a new Property: " nextPropertyName "=" propertyValue) self "addNewProperties"))
+            (self.logUtil.putF (+ "Adding a new Property: " (if (is-not nextPropertyName None) nextPropertyName "null") "=" (if (is-not propertyValue None) propertyValue "null")) self "addNewProperties"))
           (setv newPropertyNode (ModDomHelper.createTextNode document nextPropertyName propertyValue))
           (node.appendChild newPropertyNode))))
     (return node))
-  (defn isElementValueTextNodeEqual [self nextPackagePropertiesHashMap node]
+  (defn isElementValueTextNodeEqual [self #^ HashMap nextPackagePropertiesHashMap #^ Node node]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.DomData [DomData])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
@@ -169,19 +172,19 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-      (self.logUtil.putF (+ "\nComparing the value property in: " (str nextPackagePropertiesHashMap) "\nto node child leaves of node: " (str (node.getNodeName))) self "isElementValueTextNodeEqual"))
+      (self.logUtil.putF (+ "\nComparing the value property in: " (if (is-not (setx _js (str nextPackagePropertiesHashMap)) None) _js "null") "\nto node child leaves of node: " (if (is-not (setx _js (node.getNodeName)) None) _js "null")) self "isElementValueTextNodeEqual"))
     (setv propertyValue (nextPackagePropertiesHashMap.get DomData.VALUE))
     (setv valueNode (DomSearchHelper.getNodeNoThrow DomData.VALUE (node.getChildNodes)))
     (if (is-not valueNode None)
       (do
         (setv existingElementNodeTextNodeValue (DomNodeHelper.getTextNodeValue valueNode))
-        (when (= (- (> propertyValue existingElementNodeTextNodeValue) (< propertyValue existingElementNodeTextNodeValue)) 0)
+        (when (= (java_compare_to propertyValue existingElementNodeTextNodeValue) 0)
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
             (self.logUtil.putF "Value Node is the same" self "isElementValueTextNodeEqual"))
           (return True)))
       (return True))
     (return False))
-  (defn isElementValueTextNodeUnique [self nextPackagePropertiesHashMap elementNodeVector]
+  (defn isElementValueTextNodeUnique [self #^ HashMap nextPackagePropertiesHashMap #^ BasicArrayList elementNodeVector]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.w3c.dom.Node [Node])
@@ -195,7 +198,7 @@
       (when (self.isElementValueTextNodeEqual nextPackagePropertiesHashMap existingElementNode)
         (return index)))
     (return (- 1)))
-  (defn addChildren [self document rootNode nameSpaceRequestParam]
+  (defn addChildren [self #^ Document document #^ Node rootNode #^ NameSpaceRequestParam nameSpaceRequestParam]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -225,8 +228,8 @@
             (node.appendChild nextNode)
             (setv node nextNode)
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-              (self.logUtil.putF (+ "\nAppended Package: " (str (node.getNodeName))) self "addChildren")
-              (self.logUtil.putF (+ "\nAppended Document Created: " (XmlDocumentHelper.toString document)) self "addChildren")))
+              (self.logUtil.putF (+ "\nAppended Package: " (if (is-not (setx _js (node.getNodeName)) None) _js "null")) self "addChildren")
+              (self.logUtil.putF (+ "\nAppended Document Created: " (if (is-not (setx _js (XmlDocumentHelper.toString document)) None) _js "null")) self "addChildren")))
         (nextPackageName.endswith (. (CommonSeps.getInstance) BRACKET_CLOSE))
           (do
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
@@ -235,7 +238,7 @@
             (node.appendChild nextNode)
             (setv node nextNode)
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-              (self.logUtil.putF (+ "\nAppended Multinode Element: " (XmlDocumentHelper.toString document)) self "addChildren")))
+              (self.logUtil.putF (+ "\nAppended Multinode Element: " (if (is-not (setx _js (XmlDocumentHelper.toString document)) None) _js "null")) self "addChildren")))
         True
           (do
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
@@ -245,7 +248,7 @@
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
               (self.logUtil.putF "\nDuplicate Node Found: Moving to next child ^" self "addChildre")))))
     (return document))
-  (defn addNameSpace [self key value document]
+  (defn addNameSpace [self #^ str key #^ str value #^ Document document]
     (import org.allbinary.logic.communication.http.request.NameSpaceRequestParam [NameSpaceRequestParam])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -263,7 +266,7 @@
       (setv packageName (packageVector.get index))
       (setv packagePropertiesHashMap (nameSpaceRequestParam.getPackageProperties (packageVector.indexOf packageName)))
       (setv rootNode (self.getRootNode packageName packagePropertiesHashMap document))
-      (when (< index (- size 1))
+      (when (< index (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (return (self.addChildren document rootNode nameSpaceRequestParam))))
     (return document))
   (defn toHashMap [self]
@@ -290,7 +293,7 @@
       (setv anyType (. (self.getMap) (get key)))
       (setv className (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-        (self.logUtil.putF (+ "Request Param Class: " className) self "toHashMap"))
+        (self.logUtil.putF (+ "Request Param Class: " (if (is-not className None) className "null")) self "toHashMap"))
       (cond
         (isinstance (. (self.getMap) (get key)) str)
           (do
@@ -298,20 +301,20 @@
             (if (< (key.find NameSpaceRequestParamData.NAME) 0)
               (do
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-                  (self.logUtil.putF (+ "Not NameSpace key: " key " Value: " value) self "toHashMap()"))
-                (hashMap.put (str key) (str value)))
-              (setv document (self.addNameSpace (str key) (str value) document))))
-        (isinstance (. (self.getMap) (get key)) list)
+                  (self.logUtil.putF (+ "Not NameSpace key: " (if (is-not key None) key "null") " Value: " (if (is-not value None) value "null")) self "toHashMap()"))
+                (hashMap.put (java_new_string key) (java_new_string value)))
+              (setv document (self.addNameSpace (java_new_string key) (java_new_string value) document))))
+        (is (type (. (self.getMap) (get key))) list)
           (do
             (setv values (. (self.getMap) (get key)))
             (if (< (key.find NameSpaceRequestParamData.NAME) 0)
               (do
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-                  (self.logUtil.putF (+ "Not NameSpace key: " key " Value: " (str (get values 0))) self "toHashMap()"))
-                (hashMap.put (str key) (str (get values 0))))
-              (setv document (self.addNameSpace (str key) (str (get values 0)) document))))))
+                  (self.logUtil.putF (+ "Not NameSpace key: " (if (is-not key None) key "null") " Value: " (if (is-not (get values 0) None) (get values 0) "null")) self "toHashMap()"))
+                (hashMap.put (java_new_string key) (java_new_string (get values 0))))
+              (setv document (self.addNameSpace (java_new_string key) (java_new_string (get values 0)) document))))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-      (self.logUtil.putF (+ "NameSpaceRequestParams: " (str (self.getMap)) "\ntoHashMap(): " (str hashMap) "\nDocument Created: " (XmlDocumentHelper.toString document)) self "toHashMap()"))
+      (self.logUtil.putF (+ "NameSpaceRequestParams: " (if (is-not (setx _js (str (self.getMap))) None) _js "null") "\ntoHashMap(): " (if (is-not (setx _js (str hashMap)) None) _js "null") "\nDocument Created: " (if (is-not (setx _js (XmlDocumentHelper.toString document)) None) _js "null")) self "toHashMap()"))
     (hashMap.put NameSpaceRequestParamData.DOCUMENT document)
     (return hashMap)))
 

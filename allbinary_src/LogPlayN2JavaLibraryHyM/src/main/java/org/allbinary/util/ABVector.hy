@@ -17,12 +17,15 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.util.Vector [Vector])
 (defclass [java_inherited_overloads] ABVector [Vector]
   (defn __init__ [self]
     (. (super) (__init__))
     None)
-  (defn ensureCapacity [self minCapacity]
+  (defn ensureCapacity [self #^ int minCapacity]
     (java_super_call (super) "ensureCapacity" minCapacity)
     None)
   (defn capacity [self]
@@ -31,31 +34,31 @@
     (return (java_super_call (super) "size")))
   (defn isEmpty [self]
     (return (java_super_call (super) "isEmpty")))
-  (defn contains [self obj]
+  (defn contains [self #^ object obj]
     (return (java_super_call (super) "contains" obj)))
-  (defn indexOf [self obj]
+  (defn indexOf [self #^ object obj]
     (return (java_super_call (super) "indexOf" obj)))
-  (defn lastIndexOf [self obj]
+  (defn lastIndexOf [self #^ object obj]
     (return (java_super_call (super) "lastIndexOf" obj)))
-  (defn elementAt [self index]
+  (defn elementAt [self #^ int index]
     (return (java_super_call (super) "elementAt" index)))
   (defn firstElement [self]
     (return (java_super_call (super) "firstElement")))
   (defn lastElement [self]
     (return (java_super_call (super) "lastElement")))
-  (defn setElementAt [self obj index]
+  (defn setElementAt [self #^ E obj #^ int index]
     (java_super_call (super) "setElementAt" obj index)
     None)
-  (defn removeElementAt [self index]
+  (defn removeElementAt [self #^ int index]
     (java_super_call (super) "removeElementAt" index)
     None)
-  (defn addElement [self obj]
+  (defn addElement [self #^ E obj]
     (java_super_call (super) "addElement" obj)
     None)
-  (defn insertElementAt [self obj index]
+  (defn insertElementAt [self #^ E obj #^ int index]
     (java_super_call (super) "insertElementAt" obj index)
     None)
-  (defn removeElement [self obj]
+  (defn removeElement [self #^ object obj]
     (return (java_super_call (super) "removeElement" obj)))
   (defn removeAllElements [self]
     (java_super_call (super) "removeAllElements")
@@ -64,13 +67,13 @@
     (return (java_super_call (super) "clone")))
   (defn toArray [self]
     (return (java_super_call (super) "toArray")))
-  (defn set [self index element]
+  (defn set [self #^ int index #^ E element]
     (return (java_super_call (super) "set" index element)))
-  (defn add_j1 [self element]
+  (defn add_j1 [self #^ E element]
     (return (java_super_call (super) "add" element)))
-  (defn remove_j1_1 [self obj]
+  (defn remove_j1_1 [self #^ object obj]
     (return (java_super_call (super) "remove" obj)))
-  (defn add_j2 [self index element]
+  (defn add_j2 [self #^ int index #^ E element]
     (java_super_call (super) "add" index element)
     None)
   (defn add [self #* args]
@@ -78,7 +81,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (add #* args))))
-  (defn remove_j1_2 [self index]
+  (defn remove_j1_2 [self #^ int index]
     (return (java_super_call (super) "remove" index)))
   (defn remove [self #* args]
     (when (and (= (len args) 1) True)
@@ -92,9 +95,9 @@
   (defn clear [self]
     (java_super_call (super) "clear")
     None)
-  (defn equals [self obj]
+  (defn equals [self #^ object obj]
     (return (java_super_call (super) "equals" obj)))
-  (defn __eq__ [self other]
+  (defn __eq__ [self #^ object other]
     (return (self.equals other)))
   (defn hashCode [self]
     (return (java_super_call (super) "hashCode")))
@@ -104,7 +107,7 @@
     (return (java_super_call (super) "toString")))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn removeRange [self fromIndex toIndex]
+  (defn removeRange [self #^ int fromIndex #^ int toIndex]
     (java_super_call (super) "removeRange" fromIndex toIndex)
     None))
 

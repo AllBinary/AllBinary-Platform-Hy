@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface [InventoryEntityInterface])
@@ -22,23 +25,23 @@
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "basicItemData" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pInventoryEntity" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.business.user.commerce.inventory.item.BasicItemData [BasicItemData])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.basicItemData (BasicItemData.getInstance))
-    (setv self.tableName "basicinventory")
+    (setv self.tableName_pInventoryEntity "basicinventory")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.InventoryDbInitInfo [InventoryDbInitInfo])
     (. (super) (__init__ (InventoryDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pInventoryEntity)
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -50,7 +53,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.INSERT e))))
     None)
-  (defn delete [self value]
+  (defn delete [self #^ str value]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
@@ -61,7 +64,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.delete e))))
     None)
-  (defn getItems [self storeFrontInterface]
+  (defn getItems [self #^ StoreFrontInterface storeFrontInterface]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -72,7 +75,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-      (self.logUtil.putF (+ "Getting Items For: " (storeFrontInterface.getName)) self "getItems"))
+      (self.logUtil.putF (+ "Getting Items For: " (if (is-not (setx _js (storeFrontInterface.getName)) None) _js "null")) self "getItems"))
     (setv itemVector (BasicArrayListD))
     (setv keysAndValues (. (StdUtil.getInstance) (createHashMap)))
     (setv itemHashMapVector (java_super_call (super) "getRows" keysAndValues))
@@ -84,7 +87,7 @@
         (when (and (not (. (StringValidationUtil.getInstance) (isEmpty category))) (category.startswith (storeFrontInterface.getCategoryPath)))
           (itemVector.add (BasicItem itemHashMap)))))
     (return itemVector))
-  (defn getItem [self id]
+  (defn getItem [self #^ str id]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.item.BasicItem [BasicItem])
     (import org.allbinary.business.user.commerce.inventory.item.ItemInterface [ItemInterface])
@@ -97,14 +100,14 @@
       (return (BasicItem itemHashMap))
       (return None))
     None)
-  (defn getWeight [self id]
+  (defn getWeight [self #^ str id]
     (return (java_super_call (super) "getField" self.basicItemData.ID id self.basicItemData.WEIGHT)))
   (defn createTableStatement [self]
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
     (stringBuffer.append self.sqlStrings.CREATE_TABLE)
-    (stringBuffer.append self.tableName)
+    (stringBuffer.append self.tableName_pInventoryEntity)
     (stringBuffer.append self.sqlStrings.START)
     (stringBuffer.append self.basicItemData.ID)
     (stringBuffer.append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
@@ -170,13 +173,13 @@
     (return (str stringBuffer)))
   (defn createTable [self]
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
-  (defn update [self updatedValues]
+  (defn update [self #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (java_super_call (super) "updateWhere" self.basicItemData.ID (updatedValues.get self.basicItemData.ID) updatedValues)
     None)
   (defn dropTable [self]
     (return (java_super_call (super) "dropTable")))
-  (defn deleteWhere [self key value]
+  (defn deleteWhere [self #^ str key #^ str value]
     (java_super_call (super) "deleteWhere" key value)
     None))
 

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ActualPlatform
 (defclass LogUtil []
@@ -28,7 +29,7 @@
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
     None)
-  (defn putL [self log]
+  (defn putL [self #^ Log log]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (when (is log None)
       (return))
@@ -38,7 +39,7 @@
     (setv exception (log.getThrowable))
     (self.put specialMessage anyType functionName exception)
     None)
-  (defn putF [self specialMessage anyType functionName]
+  (defn putF [self #^ str specialMessage #^ object anyType #^ str functionName]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import playn.core.PlayN [PlayN])
@@ -48,16 +49,16 @@
       (setv className (. (CommonStrings.getInstance) EMPTY)))
     (setv message (self.logFormatUtil.getS className functionName specialMessage))
     (setv playN (PlayN.getInstance))
-    (. (playN.log) (debug (+ self.LOG_SUCCESS message)))
+    (. (playN.log) (debug (+ (if (is-not self.LOG_SUCCESS None) self.LOG_SUCCESS "null") (if (is-not message None) message "null"))))
     None)
-  (defn putFS [self specialMessage className functionName]
+  (defn putFS [self #^ str specialMessage #^ str className #^ str functionName]
     (import playn.core.PlayN [PlayN])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv message (self.logFormatUtil.getS className functionName specialMessage))
     (setv playN (PlayN.getInstance))
-    (. (playN.log) (debug (+ self.LOG_SUCCESS message)))
+    (. (playN.log) (debug (+ (if (is-not self.LOG_SUCCESS None) self.LOG_SUCCESS "null") (if (is-not message None) message "null"))))
     None)
-  (defn put [self specialMessage anyType functionName exception]
+  (defn put [self #^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import playn.core.PlayN [PlayN])
@@ -68,8 +69,8 @@
     (setv message (self.logFormatUtil.get className functionName specialMessage exception))
     (setv playN (PlayN.getInstance))
     (if (is-not exception None)
-      (. (playN.log) (error (+ self.LOG_SUCCESS message) exception))
-      (. (playN.log) (debug (+ self.LOG_SUCCESS message))))
+      (. (playN.log) (error (+ (if (is-not self.LOG_SUCCESS None) self.LOG_SUCCESS "null") (if (is-not message None) message "null")) exception))
+      (. (playN.log) (debug (+ (if (is-not self.LOG_SUCCESS None) self.LOG_SUCCESS "null") (if (is-not message None) message "null")))))
     None))
 
 ; from jsinterop.annotations.JsType import JsType

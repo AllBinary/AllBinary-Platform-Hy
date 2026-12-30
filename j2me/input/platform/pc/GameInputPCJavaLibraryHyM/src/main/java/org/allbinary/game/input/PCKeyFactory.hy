@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PCKeyFactory []
   (setv #^ PCKeyFactory SINGLETON None)
@@ -22,7 +23,7 @@
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv self.keyEventWrapper (ABKeyEventWrapper.getInstance))
     (setv self.UNKNOWN (PCGameKey self.keyEventWrapper.VK_UNDEFINED "UNKNOWN"))
-    (setv self.ENTER (PCGameKey 5 "Enter"))
+    (setv self.ENTER (PCGameKey self.keyEventWrapper.VK_ENTER "Enter"))
     (setv self._A (PCGameKey self.keyEventWrapper.VK_A "A"))
     (setv self._B (PCGameKey self.keyEventWrapper.VK_B "B"))
     (setv self._C (PCGameKey self.keyEventWrapper.VK_C "C"))
@@ -107,36 +108,36 @@
     None)
   (defn [staticmethod] getInstance []
     (return PCKeyFactory.SINGLETON))
-  (defn isSubmission [self input]
-    (when (= input self.ENTER)
+  (defn isSubmission [self #^ Input input]
+    (when (is input self.ENTER)
       (return True))
     (return False))
-  (defn isDelete [self input]
-    (when (= input self.DEL)
+  (defn isDelete [self #^ Input input]
+    (when (is input self.DEL)
       (return True))
     (return False))
-  (defn isBackSpace [self input]
-    (when (= input self.BACK_SPACE)
+  (defn isBackSpace [self #^ Input input]
+    (when (is input self.BACK_SPACE)
       (return True))
     (return False))
-  (defn isUp [self input]
-    (when (or (= input self.DPAD_UP) (= input self.DPAD_UP2))
+  (defn isUp [self #^ Input input]
+    (when (or (is input self.DPAD_UP) (is input self.DPAD_UP2))
       (return True))
     (return False))
-  (defn isDown [self input]
-    (when (or (= input self.DPAD_DOWN) (= input self.DPAD_DOWN2))
+  (defn isDown [self #^ Input input]
+    (when (or (is input self.DPAD_DOWN) (is input self.DPAD_DOWN2))
       (return True))
     (return False))
-  (defn isLeft [self input]
-    (when (or (= input self.DPAD_LEFT) (= input self.DPAD_LEFT2))
+  (defn isLeft [self #^ Input input]
+    (when (or (is input self.DPAD_LEFT) (is input self.DPAD_LEFT2))
       (return True))
     (return False))
-  (defn isRight [self input]
-    (when (or (= input self.DPAD_RIGHT) (= input self.DPAD_RIGHT2))
+  (defn isRight [self #^ Input input]
+    (when (or (is input self.DPAD_RIGHT) (is input self.DPAD_RIGHT2))
       (return True))
     (return False))
-  (defn isEnter [self input]
-    (when (= input self.ENTER)
+  (defn isEnter [self #^ Input input]
+    (when (is input self.ENTER)
       (return True))
     (return False)))
 

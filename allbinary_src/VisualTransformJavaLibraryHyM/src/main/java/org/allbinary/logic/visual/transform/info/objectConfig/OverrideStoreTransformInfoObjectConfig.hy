@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig])
 (defclass [java_inherited_overloads] OverrideStoreTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig]
   (defn __init__ [self #* args]
@@ -26,25 +27,25 @@
       (= (len args) 4)
         (__class__._constructor4 self #* args))
     None)
-  (defn _constructor2 [self abeClientInformation transformInfoInterface]
+  (defn _constructor2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ abeClientInformation transformInfoInterface))
     None)
-  (defn _constructor3 [self abeClientInformation transformInfoInterface document]
+  (defn _constructor3 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.w3c.dom.Document [Document])
     (. (super) (__init__ abeClientInformation transformInfoInterface document))
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn _constructor4 [self abeClientInformation transformInfoInterface name type_]
+  (defn _constructor4 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ abeClientInformation transformInfoInterface name type_))
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn generate [self objectConfigDocument]
+  (defn generate [self #^ Document objectConfigDocument]
     (import org.w3c.dom.Document [Document])
     (setv newObjectConfigDocument (java_super_call (super) "generate" objectConfigDocument))
     (return newObjectConfigDocument)))

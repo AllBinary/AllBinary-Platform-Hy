@@ -16,7 +16,10 @@
 (import math)
 (import java.lang.System [System])
 (import java.lang.JavaRuntimeStatic [java_equals])
+(import java.lang.Number [Number])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import traceback)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass SVGAsJSONSimpleLoader []
@@ -50,7 +53,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return SVGAsJSONSimpleLoader.instance))
-  (defn load [self svgAsJson]
+  (defn load [self #^ str svgAsJson]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.json.me.JSONException [JSONException])
@@ -78,7 +81,7 @@
       (except [e JSONException]
         (raise (ValueError self.ERROR_PARSE_SVG_JSON e))))
     None)
-  (defn addShapes [self pointVector value shapeType]
+  (defn addShapes [self #^ BasicArrayList pointVector #^ object value #^ ShapeType shapeType]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.json.me.JSONArray [JSONArray])
     (if (isinstance value JSONArray)
@@ -89,26 +92,26 @@
           (self.addShape pointVector (array.opt index) shapeType)))
       (self.addShape pointVector value shapeType))
     None)
-  (defn addShape [self pointVector value shapeType]
+  (defn addShape [self #^ BasicArrayList pointVector #^ object value #^ ShapeType shapeType]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.json.me.JSONObject [JSONObject])
     (setv shape (self.asObject value (shapeType.getName)))
     (cond
-      (= shapeType self.shapeTypeFactory.LINE)
+      (is shapeType self.shapeTypeFactory.LINE)
         (self.addLine pointVector shape)
-      (= shapeType self.shapeTypeFactory.CIRCLE)
+      (is shapeType self.shapeTypeFactory.CIRCLE)
         (self.addCircle pointVector shape)
       True
         (self.addRectangle pointVector shape))
     None)
-  (defn addLine [self pointVector line]
+  (defn addLine [self #^ BasicArrayList pointVector #^ JSONObject line]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.json.me.JSONObject [JSONObject])
     (self.addPoint pointVector (self.readInt line self.KEY_X1) (self.readInt line self.KEY_Y1))
     (self.addPoint pointVector (self.readInt line self.KEY_X2) (self.readInt line self.KEY_Y2))
     (self.addSeparator pointVector)
     None)
-  (defn addCircle [self pointVector circle]
+  (defn addCircle [self #^ BasicArrayList pointVector #^ JSONObject circle]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.json.me.JSONObject [JSONObject])
     (setv cx (self.readInt circle self.KEY_CX))
@@ -116,12 +119,12 @@
     (setv radius (self.readInt circle self.KEY_R))
     (for [index (range 0 (+ self.CIRCLE_SEGMENTS 1))]
       (setv angle (java_divide (* math.pi 2.0 index) self.CIRCLE_SEGMENTS))
-      (setv x (int (int (math.floor (+ cx (* (math.cos angle) radius) 0.5)))))
-      (setv y (int (int (math.floor (+ cy (* (math.sin angle) radius) 0.5)))))
+      (setv x (if (and (<= (setx _jw (java_round (+ (float cx) (* (math.cos angle) (float radius))))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv y (if (and (<= (setx _jw (java_round (+ (float cy) (* (math.sin angle) (float radius))))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.addPoint pointVector x y))
     (self.addSeparator pointVector)
     None)
-  (defn addRectangle [self pointVector rectangle]
+  (defn addRectangle [self #^ BasicArrayList pointVector #^ JSONObject rectangle]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.json.me.JSONObject [JSONObject])
     (setv x (self.readInt rectangle self.KEY_X 0))
@@ -129,27 +132,27 @@
     (setv width (self.readInt rectangle self.graphicsStrings.WIDTH))
     (setv height (self.readInt rectangle self.graphicsStrings.HEIGHT))
     (self.addPoint pointVector x y)
-    (self.addPoint pointVector (+ x width) y)
-    (self.addPoint pointVector (+ x width) (+ y height))
-    (self.addPoint pointVector x (+ y height))
+    (self.addPoint pointVector (if (and (<= (setx _jw (+ x width)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) y)
+    (self.addPoint pointVector (if (and (<= (setx _jw (+ x width)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y height)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.addPoint pointVector x (if (and (<= (setx _jw (+ y height)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (self.addPoint pointVector x y)
     (self.addSeparator pointVector)
     None)
-  (defn addPoint [self pointVector x y]
+  (defn addPoint [self #^ BasicArrayList pointVector #^ int x #^ int y]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (pointVector.add [x y])
     None)
-  (defn addSeparator [self pointVector]
+  (defn addSeparator [self #^ BasicArrayList pointVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (pointVector.add [(get self.SHAPE_SEPARATOR 0) (get self.SHAPE_SEPARATOR 1)])
     None)
-  (defn readInt_j2 [self anyType key]
+  (defn readInt_j2 [self #^ JSONObject anyType #^ str key]
     (import org.json.me.JSONObject [JSONObject])
     (setv value (anyType.get key))
     (when (is value None)
-      (raise (ValueError (+ self.ERROR_MISSING_KEY_PREFIX key))))
+      (raise (ValueError (+ (if (is-not self.ERROR_MISSING_KEY_PREFIX None) self.ERROR_MISSING_KEY_PREFIX "null") (if (is-not key None) key "null")))))
     (return (self.toInt value key)))
-  (defn readInt_j3 [self anyType key defaultValue]
+  (defn readInt_j3 [self #^ JSONObject anyType #^ str key #^ int defaultValue]
     (import org.json.me.JSONObject [JSONObject])
     (try
       (when (anyType.has key)
@@ -163,27 +166,27 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (readInt #* args))))
-  (defn toInt [self value key]
+  (defn toInt [self #^ object value #^ str key]
     (when (isinstance value Number)
-      (return (int (int (math.floor (+ (float value) 0.5))))))
+      (return (if (and (<= (setx _jw (java_round (float value))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (when (isinstance value str)
-      (return (int (int (math.floor (+ (float value) 0.5))))))
-    (raise (ValueError (+ self.ERROR_INVALID_NUMBER_PREFIX key))))
-  (defn asObject [self value name]
+      (return (if (and (<= (setx _jw (java_round (float value))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (raise (ValueError (+ (if (is-not self.ERROR_INVALID_NUMBER_PREFIX None) self.ERROR_INVALID_NUMBER_PREFIX "null") (if (is-not key None) key "null")))))
+  (defn asObject [self #^ object value #^ str name]
     (import org.json.me.JSONObject [JSONObject])
     (when (isinstance value JSONObject)
       (return value))
-    (raise (ValueError (+ self.ERROR_EXPECTED_OBJECT_PREFIX name))))
-  (defn toPoints [self pointVector]
+    (raise (ValueError (+ (if (is-not self.ERROR_EXPECTED_OBJECT_PREFIX None) self.ERROR_EXPECTED_OBJECT_PREFIX "null") (if (is-not name None) name "null")))))
+  (defn toPoints [self #^ BasicArrayList pointVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (when (= (pointVector.size) 0)
       (return self.EMPTY_POINTS))
-    (setv points (lfor _ (range (pointVector.size)) (* [0] 2)))
+    (setv points ((fn [_jd1 _jd2] (lfor _ (range _jd1) (* [0] _jd2))) (pointVector.size) 2))
     (for [index (range 0 (pointVector.size))]
       (setv point (pointVector.get index))
       (setv (get points index) point))
     (return points))
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv svgAsJson (+ "{\"svg\": {\n" "    \"rect\": {\n" "        \"width\": 20,\n" "        \"fill\": \"#008c00\",\n" "        \"height\": 20\n" "    },\n" "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" "    \"width\": 20,\n" "    \"height\": 20\n" "}}\n"))
@@ -193,9 +196,9 @@
     (for [index (range 0 size)]
       (setv size2 (len (get points index)))
       (for [index2 (range 0 size2)]
-        (stringBuilder.appendint (int (get (get points index) index2)))
+        (stringBuilder.appendint (get (get points index) index2))
         (stringBuilder.append (. (CommonSeps.getInstance) COMMA))))
-    (print (str stringBuilder))
+    (print (if (is-not (setx _js (str stringBuilder)) None) _js "null"))
     None))
 
 ; from org.allbinary.graphics.GraphicsStrings import GraphicsStrings

@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.ag.layer.hud.basic.NumberStringHud [NumberStringHud])
 (import org.allbinary.game.layer.SelectionHudPaintable [SelectionHudPaintable])
@@ -41,7 +42,7 @@
       (when (not-in "positionBeforeMeasurement" (vars self))
         (setv self.positionBeforeMeasurement False))
       None)
-    (defn __init__ [self label maximum basicHudFactory basicColor baseTextX baseY row prefixLength positionBeforeMeasurement]
+    (defn __init__ [self #^ str label #^ int maximum #^ BasicHudFactory basicHudFactory #^ BasicColor basicColor #^ int baseTextX #^ int baseY #^ int row #^ int prefixLength #^ bool positionBeforeMeasurement]
       (__class__._java_defaults self)
       (import org.allbinary.game.graphics.hud.BasicHudFactory [BasicHudFactory])
       (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -53,7 +54,7 @@
       (setv self.prefixLength prefixLength)
       (setv self.positionBeforeMeasurement positionBeforeMeasurement)
       None)
-    (defn updateMeasurement [self graphics]
+    (defn updateMeasurement [self #^ Graphics graphics]
       (import javax.microedition.lcdui.Font [Font])
       (import javax.microedition.lcdui.Graphics [Graphics])
       (when (not self.positionBeforeMeasurement)
@@ -113,7 +114,7 @@
       (setv productivityHud (BuildingInfoHudPaintable.BuildingNumberHud "Productivity:" 999 basicHudFactory basicColor textX y 1 0 True))
       (setv efficiencyHud (BuildingInfoHudPaintable.BuildingNumberHud "Efficiency:" 999 basicHudFactory basicColor textX y 2 0 False))
       (setv healthHud (BuildingInfoHudPaintable.BuildingNumberHud self.HEALTH 99999 basicHudFactory basicColor textX y 3 0 True))
-      (setv maxHealthHud (BuildingInfoHudPaintable.BuildingNumberHud "/ " 99999 basicHudFactory basicColor textX y 3 (+ (len self.HEALTH) 1) False))
+      (setv maxHealthHud (BuildingInfoHudPaintable.BuildingNumberHud "/ " 99999 basicHudFactory basicColor textX y 3 (if (and (<= (setx _jw (+ (len self.HEALTH) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) False))
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))
         (self.logUtil.put commonStrings.EXCEPTION self commonStrings.CONSTRUCTOR e)))
@@ -122,7 +123,7 @@
     (setv self.healthHud healthHud)
     (setv self.maxHealthHud maxHealthHud)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -132,7 +133,7 @@
     (self.maxHealthHud.setX (+ self.textX (MyFontProcessor.defaultStringWidth font totalLength)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (java_super_call (super) "setBasicColorP" basicColor)
     (self.productivityHud.setBasicColorP basicColor)
@@ -140,7 +141,7 @@
     (self.healthHud.setBasicColorP basicColor)
     (self.maxHealthHud.setBasicColorP basicColor)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     (self.myFontProcessor.process graphics)
@@ -161,7 +162,7 @@
     (setv self.myFontProcessor self.updateMyFontProcessor)
     (self.maxHealthHud.set (. (buildingLayer.getHealthInterface) (getMaxHealth)))
     None)
-  (defn setRtsLayer [self rtsLayer]
+  (defn setRtsLayer [self #^ PathFindingLayerInterface rtsLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (setv self.rtsLayer rtsLayer)
     None))

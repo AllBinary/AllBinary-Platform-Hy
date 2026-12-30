@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface [PathFindingInfoInterface])
 (defclass PathFindingInfo [PathFindingInfoInterface]
@@ -26,7 +27,7 @@
     (when (not-in "pathFindingNodeCostInfoFactoryInterface" (vars self))
       (setv self.pathFindingNodeCostInfoFactoryInterface None))
     None)
-  (defn __init__ [self pathFindingNodeCostInfoFactoryInterface startPathFindingNodeList endPathFindingNodeList]
+  (defn __init__ [self #^ PathFindingNodeCostInfoFactoryBase pathFindingNodeCostInfoFactoryInterface #^ BasicArrayList startPathFindingNodeList #^ BasicArrayList endPathFindingNodeList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
     (setv self.pathFindingNodeCostInfoFactoryInterface pathFindingNodeCostInfoFactoryInterface)
@@ -41,13 +42,13 @@
     (return self.endPathFindingNodeList))
   (defn getPathFinder [self]
     (return self.pathFinder))
-  (defn addStartPathFindingNode [self startPathFindingNode]
+  (defn addStartPathFindingNode [self #^ PathFindingNode startPathFindingNode]
     (self.startPathFindingNodeList.add startPathFindingNode)
     None)
-  (defn addEndPathFindingNode [self endPathFindingNode]
+  (defn addEndPathFindingNode [self #^ PathFindingNode endPathFindingNode]
     (self.endPathFindingNodeList.add endPathFindingNode)
     None)
-  (defn setPathFinder [self pathFinder]
+  (defn setPathFinder [self #^ GeographicPathFinderBase pathFinder]
     (setv self.pathFinder pathFinder)
     None)
   (defn getPathFindingNodeCostInfoFactoryInterface [self]

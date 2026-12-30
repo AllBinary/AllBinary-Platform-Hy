@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 ; from java.awt.event.ActionListener import ActionListener
 ; from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
@@ -51,20 +52,20 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor2 [self label node]
+  (defn _constructor2 [self #^ str label #^ Node node]
     (__class__._java_defaults self)
     (import org.w3c.dom.Node [Node])
     (. (super) (__init__ label))
     (__class__._init_fields self)
     (self.init)
-    (self.logUtil.putF (+ "Label: " label) self self.commonStrings.CONSTRUCTOR)
+    (self.logUtil.putF (+ "Label: " (if (is-not label None) label "null")) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn _constructor1 [self label]
+  (defn _constructor1 [self #^ str label]
     (__class__._java_defaults self)
     (. (super) (__init__ label))
     (__class__._init_fields self)
     (self.init)
-    (self.logUtil.putF (+ "Label: " label) self self.commonStrings.CONSTRUCTOR)
+    (self.logUtil.putF (+ "Label: " (if (is-not label None) label "null")) self self.commonStrings.CONSTRUCTOR)
     None)
   (defn init [self]
     (self.setJPopupMenu (JPopupMenu))
@@ -75,17 +76,17 @@
     (. (self.getJPopupMenu) (add jMenuItemEdit))
     (. (self.getJPopupMenu) (add jMenuItemDelete))
     None)
-  (defn process [self frame]
+  (defn process [self #^ int frame]
     (raise (RuntimeError)))
   (defn getJPopupMenu [self]
     (return self.jPopupMenu))
   (defn showDialog [self]
     (raise (RuntimeError)))
-  (defn actionPerformed [self actionEvent]
-    (when (= (. (actionEvent.getActionCommand) (compareTo ProfileActionScriptItem.EDIT)) 0)
+  (defn actionPerformed [self #^ ActionEvent actionEvent]
+    (when (= (java_compare_to (actionEvent.getActionCommand) ProfileActionScriptItem.EDIT) 0)
       (self.showDialog))
     None)
-  (defn setJPopupMenu [self jPopupMenu]
+  (defn setJPopupMenu [self #^ JPopupMenu jPopupMenu]
     (setv self.jPopupMenu jPopupMenu)
     None))
 

@@ -14,6 +14,8 @@
 ; package org.allbinary.media.image.comparison.motion
 (import __future__ [annotations])
 (import time)
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener [MotionRectanglesResultsListener])
 (defclass TestInputForMotionRectanglesResultsWorker [MotionRectanglesResultsListener]
@@ -21,6 +23,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "index" (vars self))
@@ -38,26 +42,21 @@
   (defn getMotionRectanglesVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.motionRectanglesVector))
-  (defn onMotionRectanglesImageComparisonResultsEvent [self motionRectanglesImageComparisonResultsEvent]
+  (defn onMotionRectanglesImageComparisonResultsEvent [self #^ MotionRectanglesResultsEvent motionRectanglesImageComparisonResultsEvent]
     (. (self.getMotionRectanglesVector) (add (motionRectanglesImageComparisonResultsEvent.getMotionRectangles)))
     (self.run)
     None)
-  (defn onEvent [self allBinaryEventObject]
+  (defn onEvent [self #^ AllBinaryEventObject allBinaryEventObject]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (self.onMotionRectanglesImageComparisonResultsEvent allBinaryEventObject)
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn run [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -83,7 +82,7 @@
           (setv inputTypeNameString (get inputTypeNameArray index))
           (setv inputRobotInterface (robotHashtable.get inputTypeNameString))
           (inputRobotInterface.mouseMoveToTarget rectangle)
-          (when (= (. (inputRobotInterface.getName) (compareTo TempInputRobotNames.DX_NAME)) 0)
+          (when (= (java_compare_to (inputRobotInterface.getName) TempInputRobotNames.DX_NAME) 0)
             (inputRobotInterface.mousePress InputEvent.BUTTON1_MASK)
             (time.sleep (/ 300 1000))
             (inputRobotInterface.mouseRelease InputEvent.BUTTON1_MASK)
@@ -108,9 +107,9 @@
             (inputRobotInterface.keyPress 112)
             (time.sleep (/ 300 1000))
             (inputRobotInterface.keyRelease 112))))
-      (+= self.index 1)
+      (setv self.index (if (!= self.index 9223372036854775807) (+ self.index 1) (- 9223372036854775808)))
       (. (self.getMotionRectanglesVector) (remove motionRectangles))
-      (self.logUtil.putF (+ (. (CommonLabels.getInstance) ELAPSED) (timeHelper.getElapsedTNT)) self self.commonStrings.RUN)
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) ELAPSED)) None) _js "null") (java_str (timeHelper.getElapsedTNT))) self self.commonStrings.RUN)
       (self.logUtil.putF self.commonStrings.END self self.commonStrings.RUN)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.RUN e)))
@@ -128,6 +127,7 @@
 ; from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
 ; from org.allbinary.string.CommonLabels import CommonLabels
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 ; from org.allbinary.util.ABHashtable import ABHashtable
 

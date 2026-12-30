@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.ImageBaseRotationAnimation [ImageBaseRotationAnimation])
 (defclass [java_inherited_overloads] AllBinaryHTMLImageRotationAnimation [ImageBaseRotationAnimation]
   (defn _java_defaults [self]
@@ -45,7 +46,7 @@
       (setv self.bufferedImageIndex 0))
     (setv self.alphaProcessor (AlphaBaseProcessor.getInstance))
     None)
-  (defn __init__ [self originalImage image angleInfo totalAngle animationBehavior]
+  (defn __init__ [self #^ Image originalImage #^ Image image #^ AngleInfo angleInfo #^ int totalAngle #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -56,11 +57,11 @@
     (setv self.originalImage originalImage)
     (setv self.imageToShow image)
     (setv (get self.twoImages 0) image)
-    (setv (get self.twoImages 1) (. (ImageCopyUtil.getInstance) (createImage image)))
-    (setv (get self.canvasSurfaceArray 0) (self.getCanvasSurface (get self.twoImages 0)))
-    (setv (get self.canvasSurfaceArray 1) (self.getCanvasSurface (get self.twoImages 1)))
+    (self.twoImages.__setitem__ 1 (. (ImageCopyUtil.getInstance) (createImage image)))
+    (self.canvasSurfaceArray.__setitem__ 0 (self.getCanvasSurface (get self.twoImages 0)))
+    (self.canvasSurfaceArray.__setitem__ 1 (self.getCanvasSurface (get self.twoImages 1)))
     None)
-  (defn getCanvasSurface [self image]
+  (defn getCanvasSurface [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (import org.microemu.device.playn.PlaynMutableImage [PlaynMutableImage])
     (import playn.core.CanvasImage [CanvasImage])
@@ -70,7 +71,7 @@
     (setv canvasSurface (htmlImage.getCanvasSurface canvasImage))
     (canvasSurface.translate (java_divide (self.originalImage.getWidth) 2) (java_divide (self.originalImage.getHeight) 2))
     (return canvasSurface))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
     (when (or (is (self.getBasicColorP) None) (!= (int (self.getBasicColorP)) (int basicColor)))
@@ -79,7 +80,7 @@
     (when changed
       (self.updateImage))
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (import org.allbinary.animation.image.AlphaProcessor [AlphaProcessor])
     (setv changed False)
     (when (!= self.alphaP alpha)
@@ -107,7 +108,7 @@
     (canvasSurface.restore)
     (self.swap)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (java_super_call (super) "setFrame" index)
     (self.updateImage)
     None)
@@ -117,7 +118,7 @@
       (setv self.bufferedImageIndex 1)
       (setv self.bufferedImageIndex 0))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawImage self.imageToShow x y self.anchor)
     None))

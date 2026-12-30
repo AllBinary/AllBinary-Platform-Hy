@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.ag.game.vector
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass HealthVectorData []
   (setv #^ (get list (get list (get list int))) points [[[2 1] [3 2] [3 2] [4 1] [4 1] [5 1] [5 1] [6 2] [6 2] [6 3] [6 3] [3 6] [3 6] [0 3] [0 3] [0 2] [0 2] [1 1] [1 1] [2 1] [1000 1000]]]))
 

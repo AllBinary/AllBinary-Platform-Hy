@@ -13,17 +13,21 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.globals
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.globals.UrlGlobalsInterface [UrlGlobalsInterface])
 (defclass [java_inherited_overloads] WebAppUrlGlobals [UrlGlobalsInterface]
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "path" None))
     (. (vars self) (setdefault "isWebappPathSet" False))
     None)
   (defn _init_fields [self]
+    (setv self.lockObject (object))
     (when (not-in "path" (vars self))
       (setv self.path None))
     (setv self.isWebappPathSet False)
@@ -38,13 +42,10 @@
     (return (java_predicate (InitInfo.getInstance) "isTesting")))
   (defn getWebappPath [self]
     (return self.path))
-  (defn setWebappPath [self path]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setWebappPath_unlocked") (__get__ self __class__)) path)))
-    None)
-  (defn _setWebappPath_unlocked [self path]
-    (setv path path)
-    (setv self.isWebappPathSet True)
+  (defn setWebappPath [self #^ str path]
+    (with [(java_monitor self.lockObject)]
+      (setv path path)
+      (setv self.isWebappPathSet True))
     None)
   (defn getTestHtmlPath [self]
     (import org.allbinary.business.init.InitInfo [InitInfo])

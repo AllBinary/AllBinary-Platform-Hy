@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass VectorExplosionGenerator []
   (setv #^ VectorExplosionGenerator instance None)
@@ -28,7 +29,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn createList [self list_ howMuch type_]
+  (defn createList [self #^ BasicArrayList list_ #^ int howMuch #^ VectorExplosionType type_]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv point None)
@@ -36,10 +37,10 @@
     (setv points (lfor _ (range size) (* [0] 2)))
     (for [index (range 0 size)]
       (setv point (get list_.objectArray index))
-      (setv (get (get points index) 0) (point.getX))
-      (setv (get (get points index) 1) (point.getY)))
+      (. (get points index) (__setitem__ 0 (point.getX)))
+      (. (get points index) (__setitem__ 1 (point.getY))))
     (return (self.createListFromPoints list_ points howMuch type_)))
-  (defn getInstance_j3 [self points howMuch type_]
+  (defn getInstance_j3 [self #^ (get list (get list int)) points #^ int howMuch #^ VectorExplosionType type_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv pointsBasicArrayList (self.getInstanceStartFrame points howMuch type_ True))
     (setv tempBasicArrayList (get pointsBasicArrayList.objectArray 0))
@@ -52,7 +53,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getInstance #* args))))
-  (defn getInstanceStartFrame [self points howMuch type_ startFrame]
+  (defn getInstanceStartFrame [self #^ (get list (get list int)) points #^ int howMuch #^ VectorExplosionType type_ #^ bool startFrame]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListS [BasicArrayListS])
     (try
@@ -65,14 +66,14 @@
         (setv tempBasicArrayList (get pointsBasicArrayList.objectArray frameIndex))
         (setv pointBasicArrayList (self.createListFromPoints tempBasicArrayList points howMuch type_))
         (pointsBasicArrayList.add pointBasicArrayList)
-        (+= frameIndex 1))
+        (setv frameIndex (if (!= frameIndex 2147483647) (+ frameIndex 1) (- 2147483648))))
       (when (not startFrame)
         (pointsBasicArrayList.removeAt 0))
       (return pointsBasicArrayList)
       (except [e Exception]
         (raise e)))
     None)
-  (defn createListFromPoints [self tempBasicArrayList points howMuch type_]
+  (defn createListFromPoints [self #^ BasicArrayList tempBasicArrayList #^ (get list (get list int)) points #^ int howMuch #^ VectorExplosionType type_]
     (import org.allbinary.graphics.pipeline.RandomTranslation [RandomTranslation])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -83,11 +84,11 @@
       (setv sectionBasicArrayList (BasicArrayListD))
       (while (!= (get (get points index) 0) 1000)
         (sectionBasicArrayList.add (get tempBasicArrayList.objectArray index))
-        (+= index 1)
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))
         (when (>= index (len points))
           (break)))
       (setv sectionBasicArrayList (RandomTranslation.getInstance sectionBasicArrayList howMuch))
-      (when (= type_ self.ROTATION)
+      (when (is type_ self.ROTATION)
         (setv sectionBasicArrayList (self.randomRotationFactory.getInstanceList sectionBasicArrayList howMuch)))
       (setv size (sectionBasicArrayList.size))
       (for [index2 (range 0 size)]
@@ -98,9 +99,9 @@
         (= (get (get points index) 0) 1000)
           (do
             (pointBasicArrayList.add (get tempBasicArrayList.objectArray index))
-            (+= index 1))))
+            (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))))
     (return pointBasicArrayList))
-  (defn createPointsBasicArrayList [self points]
+  (defn createPointsBasicArrayList [self #^ (get list (get list int)) points]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListS [BasicArrayListS])

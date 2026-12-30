@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.combat.weapon.SimpleWeaponProperties [SimpleWeaponProperties])
 (defclass [java_inherited_overloads] WeaponProperties [SimpleWeaponProperties]
@@ -40,7 +42,7 @@
     (setv self.MAX 10240)
     (setv self.ZERO 0)
     None)
-  (defn __init__ [self reloadTime targetingTime speed damage dissipation]
+  (defn __init__ [self #^ long reloadTime #^ long targetingTime #^ long speed #^ int damage #^ int dissipation]
     (__class__._java_defaults self)
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
@@ -61,15 +63,15 @@
     (when (!= dissipation self.ZERO)
       (setv unscaledDamage (* (self.speed.getUnscaled) damage))
       (setv scaledDissipation (* dissipation (self.speed.getScaledFactorValue)))
-      (setv value (int (/ unscaledDamage scaledDissipation)))
-      (self.setRange (int (/ (* value 9) 10))))
+      (setv value (java_ldiv unscaledDamage scaledDissipation))
+      (self.setRange (java_idiv (if (and (<= (setx _jw (if (and (<= (setx _jw (* value 9)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 10)))
     None)
-  (defn setReloadTime [self reloadTime]
+  (defn setReloadTime [self #^ long reloadTime]
     (setv self.reloadTime reloadTime)
     None)
   (defn getReloadTime [self]
     (return self.reloadTime))
-  (defn setTargetingTime [self targetingTime]
+  (defn setTargetingTime [self #^ long targetingTime]
     (setv self.targetingTime targetingTime)
     None)
   (defn getTargetingTime [self]
@@ -77,22 +79,22 @@
   (defn getSpeed [self]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (return self.speed))
-  (defn setSpeed [self speed]
+  (defn setSpeed [self #^ BasicDecimal speed]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (setv self.speed speed)
     None)
-  (defn getDamageI [self range]
+  (defn getDamageI [self #^ int range]
     (return (- (self.getDamage) (java_divide (* (self.getDissipation) range) (self.speed.getScaled)))))
   (defn toStringArray [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv index 0)
     (setv stringArray (* [None] 3))
     (setv stringBuffer (StringMaker))
-    (setv (get stringArray (- (setx index (+ index 1)) 1)) (str (. (stringBuffer.append WeaponProperties.DAMAGE) (appendint (int (self.getDamage))))))
+    (setv (get stringArray (if (< index 1073741823) (- (setx index (+ index 1)) 1) (if (!= index 2147483647) (- (setx index (+ index 1)) 1) (+ (setx index (- 2147483648)) 4294967295)))) (str (. (stringBuffer.append WeaponProperties.DAMAGE) (appendint (int (self.getDamage))))))
     (stringBuffer.delete 0 (stringBuffer.length))
-    (setv (get stringArray (- (setx index (+ index 1)) 1)) (str (. (stringBuffer.append WeaponProperties.RANGE) (appendint (int (self.getRange))))))
+    (setv (get stringArray (if (< index 1073741823) (- (setx index (+ index 1)) 1) (if (!= index 2147483647) (- (setx index (+ index 1)) 1) (+ (setx index (- 2147483648)) 4294967295)))) (str (. (stringBuffer.append WeaponProperties.RANGE) (appendint (int (self.getRange))))))
     (stringBuffer.delete 0 (stringBuffer.length))
-    (setv (get stringArray (- (setx index (+ index 1)) 1)) (str (. (stringBuffer.append WeaponProperties.RELOAD) (appendlong (self.getReloadTime)))))
+    (setv (get stringArray (if (< index 1073741823) (- (setx index (+ index 1)) 1) (if (!= index 2147483647) (- (setx index (+ index 1)) 1) (+ (setx index (- 2147483648)) 4294967295)))) (str (. (stringBuffer.append WeaponProperties.RELOAD) (appendlong (self.getReloadTime)))))
     (return stringArray))
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])

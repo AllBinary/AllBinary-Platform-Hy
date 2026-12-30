@@ -14,6 +14,7 @@
 ; package tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.HelperTag [HelperTag])
 ;and hidden field removal
 (defclass [java_inherited_overloads] StoreWorkFlowTag [HelperTag]
@@ -40,7 +41,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
       (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (setv self.viewName value)
     (. (self.getPropertiesHashMap) (put (. (TransformInfoData.getInstance) NAME) self.viewName))

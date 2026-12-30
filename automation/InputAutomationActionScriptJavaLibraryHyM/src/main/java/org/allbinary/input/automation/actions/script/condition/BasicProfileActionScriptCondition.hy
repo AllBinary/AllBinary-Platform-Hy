@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.ProfileActionScriptItem [ProfileActionScriptItem])
 (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
@@ -39,7 +41,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor2 [self label node]
+  (defn _constructor2 [self #^ str label #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData [GenericProfileActionScriptConditionData])
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory [ProfileActionScriptConditionFactory])
@@ -53,18 +55,20 @@
     (__class__._init_fields self)
     (self.init)
     (setv nodeList (node.getChildNodes))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv actionItemNode (nodeList.item index))
       (when (= (actionItemNode.getNodeType) Node.ELEMENT_NODE)
         (cond
-          (= (. (actionItemNode.getNodeName) (compareTo GenericProfileActionScriptConditionData.NAME)) 0)
+          (= (java_compare_to (actionItemNode.getNodeName) GenericProfileActionScriptConditionData.NAME) 0)
             (self.addCondition (ProfileActionScriptConditionFactory.getInstance actionItemNode))
-          (= (. (actionItemNode.getNodeName) (compareTo GenericProfileActionScriptInputData.NAME)) 0)
+          (= (java_compare_to (actionItemNode.getNodeName) GenericProfileActionScriptInputData.NAME) 0)
             (self.addProcessor (ProfileActionScriptInputFactory.getInstance actionItemNode))
-          (= (. (actionItemNode.getNodeName) (compareTo GenericProfileActionScriptOutputData.NAME)) 0)
-            (self.addProcessor (ProfileActionScriptOutputFactory.getInstance actionItemNode)))))
+          (= (java_compare_to (actionItemNode.getNodeName) GenericProfileActionScriptOutputData.NAME) 0)
+            (self.addProcessor (ProfileActionScriptOutputFactory.getInstance actionItemNode))))
+      (+= index 1))
     None)
-  (defn addProcessorNodes [self node]
+  (defn addProcessorNodes [self #^ Node node]
     (import org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData [GenericProfileActionScriptInputData])
     (import org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory [ProfileActionScriptInputFactory])
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData [GenericProfileActionScriptOutputData])
@@ -72,15 +76,17 @@
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
     (setv nodeList (node.getChildNodes))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv processorActionItemNode (nodeList.item index))
       (cond
-        (= (. (processorActionItemNode.getNodeName) (compareTo GenericProfileActionScriptInputData.NAME)) 0)
+        (= (java_compare_to (processorActionItemNode.getNodeName) GenericProfileActionScriptInputData.NAME) 0)
           (self.addProcessor (ProfileActionScriptInputFactory.getInstance processorActionItemNode))
-        (= (. (processorActionItemNode.getNodeName) (compareTo GenericProfileActionScriptOutputData.NAME)) 0)
-          (self.addProcessor (ProfileActionScriptOutputFactory.getInstance processorActionItemNode))))
+        (= (java_compare_to (processorActionItemNode.getNodeName) GenericProfileActionScriptOutputData.NAME) 0)
+          (self.addProcessor (ProfileActionScriptOutputFactory.getInstance processorActionItemNode)))
+      (+= index 1))
     None)
-  (defn _constructor1 [self label]
+  (defn _constructor1 [self #^ str label]
     (__class__._java_defaults self)
     (. (super) (__init__ label))
     (__class__._init_fields self)
@@ -124,31 +130,31 @@
     (jMenuItemImage.addActionListener self)
     (jMenu.add jMenuItemImage)
     (return jMenu))
-  (defn addProcessor [self profileActionProcessorInterface]
+  (defn addProcessor [self #^ ProfileActionScriptProcessorInterface profileActionProcessorInterface]
     (import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface [ProfileActionScriptProcessorInterface])
     (self.logUtil.putF self.commonStrings.START self "addInput")
     (. (self.getProfileActionProcessorInterfaceVector) (add profileActionProcessorInterface))
     (self.add profileActionProcessorInterface)
     None)
-  (defn removeProcessor [self profileActionProcessorInterface]
+  (defn removeProcessor [self #^ ProfileActionScriptProcessorInterface profileActionProcessorInterface]
     (import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface [ProfileActionScriptProcessorInterface])
     (self.logUtil.putF self.commonStrings.START self "removeInput")
     (. (self.getProfileActionProcessorInterfaceVector) (remove profileActionProcessorInterface))
     (self.remove profileActionProcessorInterface)
     None)
-  (defn removeCondition [self profileActionScriptNodeInterface]
+  (defn removeCondition [self #^ ProfileActionScriptNodeInterface profileActionScriptNodeInterface]
     (import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface [ProfileActionScriptNodeInterface])
     (self.logUtil.putF self.commonStrings.START self "removeCondition")
     (. (self.getProfileActionConditionInterfaceVector) (remove profileActionScriptNodeInterface))
     (self.remove profileActionScriptNodeInterface)
     None)
-  (defn addCondition [self profileActionScriptNodeInterface]
+  (defn addCondition [self #^ ProfileActionScriptNodeInterface profileActionScriptNodeInterface]
     (import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface [ProfileActionScriptNodeInterface])
     (self.logUtil.putF self.commonStrings.START self "addCondition")
     (. (self.getProfileActionConditionInterfaceVector) (add profileActionScriptNodeInterface))
     (self.add profileActionScriptNodeInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData [GenericProfileActionScriptConditionData])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface [ProfileActionScriptProcessorInterface])
@@ -169,11 +175,11 @@
   (defn getProfileActionConditionInterfaceVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.profileActionConditionInterfaceVector))
-  (defn setProfileActionConditionInterfaceVector [self profileActionConditionInterfaceVector]
+  (defn setProfileActionConditionInterfaceVector [self #^ BasicArrayList profileActionConditionInterfaceVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.profileActionConditionInterfaceVector profileActionConditionInterfaceVector)
     None)
-  (defn actionPerformed [self actionEvent]
+  (defn actionPerformed [self #^ ActionEvent actionEvent]
     (import org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition [TimeIntervalActionScriptCondition])
     (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition [AlwaysActionScriptCondition])
     (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition [ColorAtActionScriptCondition])
@@ -185,32 +191,32 @@
     (try
       (java_super_call (super) "actionPerformed" actionEvent)
       (cond
-        (= (. (actionEvent.getActionCommand) (compareTo self.DELETE)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.DELETE) 0)
           (when (isinstance (self.getParent) ProfileActionScriptNodeInterface)
             (setv profileActionScriptNodeInterface (self.getParent))
             (profileActionScriptNodeInterface.removeCondition self)
             (. (JTreeInterfaceFactory.getInstance) (getJTreeInterface) (updateJTree)))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_COLOR_AT)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_COLOR_AT) 0)
           (do
             (self.addCondition (ColorAtActionScriptCondition))
             (self.updateTree))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_ALWAYS)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_ALWAYS) 0)
           (do
             (self.addCondition (AlwaysActionScriptCondition))
             (self.updateTree))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_TIME_INTERVAL)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_TIME_INTERVAL) 0)
           (do
             (self.addCondition (TimeIntervalActionScriptCondition))
             (self.updateTree))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_KEY_INPUT)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_KEY_INPUT) 0)
           (do
             (self.addProcessor (KeyboardActionScriptInput))
             (self.updateTree))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_MOUSE_INPUT)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_MOUSE_INPUT) 0)
           (do
             (self.addProcessor (MouseActionScriptInput))
             (self.updateTree))
-        (= (. (actionEvent.getActionCommand) (compareTo self.NEW_IMAGE_OUTPUT)) 0)
+        (= (java_compare_to (actionEvent.getActionCommand) self.NEW_IMAGE_OUTPUT) 0)
           (do
             (self.addProcessor (ImageActionScriptOutput))
             (self.updateTree)))
@@ -220,7 +226,7 @@
   (defn getProfileActionProcessorInterfaceVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.profileActionProcessorInterfaceVector))
-  (defn setProfileActionProcessorInterfaceVector [self profileActionProcessorInterfaceVector]
+  (defn setProfileActionProcessorInterfaceVector [self #^ BasicArrayList profileActionProcessorInterfaceVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.profileActionProcessorInterfaceVector profileActionProcessorInterfaceVector)
     None)
@@ -230,7 +236,7 @@
     (setv treePath (TreePath self))
     (. (JTreeInterfaceFactory.getInstance) (getJTreeInterface) (getActionScriptJTree) (expandPath treePath))
     None)
-  (defn shouldProcess [self frame]
+  (defn shouldProcess [self #^ int frame]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv profileActionConditionInterfaceVector (self.getProfileActionConditionInterfaceVector))
     (setv size (profileActionConditionInterfaceVector.size))
@@ -239,7 +245,7 @@
       (when (not (profileActionScriptConditionInterface.shouldProcess frame))
         (return False)))
     (return True))
-  (defn process [self frame]
+  (defn process [self #^ int frame]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface [ProfileActionScriptProcessorInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])

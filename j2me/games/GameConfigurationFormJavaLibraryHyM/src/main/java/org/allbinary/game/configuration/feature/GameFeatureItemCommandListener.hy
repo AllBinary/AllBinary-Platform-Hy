@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration.feature
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import javax.microedition.lcdui.ItemCommandListener [ItemCommandListener])
 (defclass GameFeatureItemCommandListener [ItemCommandListener]
   (defn _init_fields [self]
@@ -21,12 +23,12 @@
     (when (not-in "gameOptionsForm" (vars self))
       (setv self.gameOptionsForm None))
     None)
-  (defn __init__ [self gameOptionsForm]
+  (defn __init__ [self #^ GameOptionsForm gameOptionsForm]
     (import org.allbinary.game.configuration.GameOptionsForm [GameOptionsForm])
     (__class__._init_fields self)
     (setv self.gameOptionsForm gameOptionsForm)
     None)
-  (defn commandAction [self command item]
+  (defn commandAction [self #^ Command command #^ Item item]
     (import javax.microedition.lcdui.Command [Command])
     (import javax.microedition.lcdui.Item [Item])
     (import org.allbinary.game.configuration.GameConfigurationGauge [GameConfigurationGauge])

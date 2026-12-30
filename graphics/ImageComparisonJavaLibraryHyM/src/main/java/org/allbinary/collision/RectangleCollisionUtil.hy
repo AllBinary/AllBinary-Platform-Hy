@@ -13,18 +13,19 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.collision
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass RectangleCollisionUtil []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] isCollision_j2_1 [rectangle point]
+  (defn [staticmethod] isCollision_j2_1 [#^ Rectangle rectangle #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (if (or (> (point.getX) (+ (int rectangle.x) (rectangle.getWidth))) (> (point.getY) (+ (int rectangle.y) (rectangle.getHeight))) (< (point.getX) rectangle.x) (< (point.getY) rectangle.y))
       (return False)
       (return True))
     None)
-  (defn [staticmethod] isCollision_j2_2 [rectangle1 rectangle2]
+  (defn [staticmethod] isCollision_j2_2 [#^ Rectangle rectangle1 #^ Rectangle rectangle2]
     (return (RectangleCollisionUtil.isCollision rectangle1.x rectangle1.y (+ rectangle1.x rectangle1.width) (+ rectangle1.y rectangle1.height) rectangle2.x rectangle2.y (+ rectangle2.x rectangle2.width) (+ rectangle2.y rectangle2.height))))
-  (defn [staticmethod] isCollision_j8 [rectX1 rectY1 rectX2 rectY2 rect2X1 rect2Y1 rect2X2 rect2Y2]
+  (defn [staticmethod] isCollision_j8 [#^ int rectX1 #^ int rectY1 #^ int rectX2 #^ int rectY2 #^ int rect2X1 #^ int rect2Y1 #^ int rect2X2 #^ int rect2Y2]
     (if (or (>= rect2X1 rectX2) (>= rect2Y1 rectY2) (<= rect2X2 rectX1) (<= rect2Y2 rectY1))
       (return False)
       (return True))

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ag.ai.scroller.BasePatrolAI [BasePatrolAI])
 (defclass [java_inherited_overloads] RandomPatrolAI [BasePatrolAI]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
   (defn _init_fields [self]
     (setv self.changedDirection True)
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -36,7 +37,7 @@
     (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
     (setv self.currentDistance (. (MyRandomFactory.getInstance) (getAbsoluteNextInt (int self.maxDistance))))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (java_super_call (super) "update")

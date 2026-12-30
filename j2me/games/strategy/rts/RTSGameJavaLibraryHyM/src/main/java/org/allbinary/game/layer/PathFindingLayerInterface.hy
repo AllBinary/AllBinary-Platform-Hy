@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.combat.destroy.DestroyableInterface [DestroyableInterface])
 (import org.allbinary.game.identification.GroupInterfaceCompositeInterface [GroupInterfaceCompositeInterface])
@@ -30,13 +31,13 @@
     (raise (NotImplementedError)))
   (defn getHudPaintable [self]
     (raise (NotImplementedError)))
-  (defn handleCost [self ownerLayer]
+  (defn handleCost [self #^ PathFindingLayerInterface ownerLayer]
     (raise (NotImplementedError)))
   (defn getParentLayer [self]
     (raise (NotImplementedError)))
   (defn getRTSLayer2LogHelper [self]
     (raise (NotImplementedError)))
-  (defn setTarget [self targetGameLayer]
+  (defn setTarget [self #^ PathFindingLayerInterface targetGameLayer]
     (raise (NotImplementedError))))
 
 ; from org.allbinary.util.BasicArrayList import BasicArrayList

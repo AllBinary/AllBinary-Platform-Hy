@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass MirrorMotionGestureEventUtil []
   (setv #^ MirrorMotionGestureEventUtil instance None)
@@ -25,7 +26,7 @@
     (__class__._init_fields self)
     (setv self.motionEventCircularPool (MotionEventCircularPool.createPool 2147483647))
     None)
-  (defn mirrorVerticle [self motionGestureEvent halfWidth]
+  (defn mirrorVerticle [self #^ MotionGestureEvent motionGestureEvent #^ int halfWidth]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
@@ -38,11 +39,11 @@
     (event.setPreviousPoint mirroredPreviousPoint)
     (event.setCurrentPoint mirroredCurrentPoint)
     (return event))
-  (defn getNewX [self x halfWidth]
+  (defn getNewX [self #^ int x #^ int halfWidth]
     (setv newX 0)
     (if (> x halfWidth)
-      (setv newX (- halfWidth (- x halfWidth)))
-      (setv newX (+ halfWidth (- halfWidth x))))
+      (setv newX (if (and (<= (setx _jw (- halfWidth (- x halfWidth))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv newX (if (and (<= (setx _jw (+ halfWidth (- halfWidth x))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (return newX))
   (defn [staticmethod] getInstance []
     (return MirrorMotionGestureEventUtil.instance)))

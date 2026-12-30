@@ -13,11 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass LogFactory []
-  (defn [staticmethod] getInstance [specialMessage anyType functionName exception]
+  (defn [staticmethod] getInstance [#^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.Log [Log])
     (return (Log specialMessage anyType functionName exception)))
-  (defn [staticmethod] getInstanceF [specialMessage anyType functionName]
+  (defn [staticmethod] getInstanceF [#^ str specialMessage #^ object anyType #^ str functionName]
     (import org.allbinary.logic.communication.log.Log [Log])
     (import org.allbinary.logic.NullUtil [NullUtil])
     (return (Log specialMessage anyType functionName (. (NullUtil.getInstance) NULL_OBJECT)))))

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] OrderHistoryTag [StoreValidationTransformTag]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setStatus [self value]
+  (defn setStatus [self #^ str value]
     (setv self.status value)
     None)
   (defn setOrderStatus [self]
@@ -64,14 +65,14 @@
       (self.setObjectFile "views.generic.order.history.ValidationView")
       (when (is-not (self.getCommand) None)
         (cond
-          (= (. (self.getCommand) (compareTo OrderHistoryData.SETSTATUS)) 0)
+          (= (java_compare_to (self.getCommand) OrderHistoryData.SETSTATUS) 0)
             (do
               (. (self.getPropertiesHashMap) (put OrderHistoryData.STATUS self.status))
               (. (self.pageContext.getOut) (print_ (self.setOrderStatus))))
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEW) 0)
             None
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null")))))
         (return (java_super_call (super) "doStartTag")))
       (raise (Exception "Command Null"))
       (except [e LicensingException]

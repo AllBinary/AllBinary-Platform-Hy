@@ -13,16 +13,17 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.displayable.screen
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass DisplayPointScalar []
   (setv #^ DisplayPointScalar instance None)
   (defn [staticmethod] getInstance []
     (return DisplayPointScalar.instance))
-  (defn processX [self value]
+  (defn processX [self #^ int value]
     (return value))
-  (defn processY [self value]
+  (defn processY [self #^ int value]
     (return value))
-  (defn process [self point]
+  (defn process [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (return point)))
 

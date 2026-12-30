@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.ImageAnimation [ImageAnimation])
 (defclass [java_inherited_overloads] ImageSegmentAnimation [ImageAnimation]
   (defn _java_defaults [self]
@@ -38,7 +39,7 @@
     (when (not-in "sequenceArray" (vars self))
       (setv self.sequenceArray None))
     None)
-  (defn __init__ [self image sequenceArray animationBehavior]
+  (defn __init__ [self #^ Image image #^ (get list int) sequenceArray #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -58,39 +59,39 @@
   (defn previousFrame [self]
     (self.circularIndexUtil.previous)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.circularIndexUtil.setIndex index)
     None)
   (defn getFrame [self]
     (return (self.circularIndexUtil.getIndex)))
   (defn getSize [self]
     (return (self.circularIndexUtil.getSize)))
-  (defn setSequence [self sequenceArray]
+  (defn setSequence [self #^ (get list int) sequenceArray]
     (setv self.sequenceArray sequenceArray)
     None)
   (defn getSequence [self]
     (return self.sequenceArray))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getStartX [self]
     (return self.startX))
-  (defn setStartX [self startX]
+  (defn setStartX [self #^ int startX]
     (setv self.startX startX)
     None)
   (defn getStartY [self]
     (return self.startY))
-  (defn setStartY [self startY]
+  (defn setStartY [self #^ int startY]
     (setv self.startY startY)
     None)
   (defn getDrawWidth [self]
     (return self.drawWidth))
-  (defn setDrawWidth [self drawWidth]
+  (defn setDrawWidth [self #^ int drawWidth]
     (setv self.drawWidth drawWidth)
     None)
   (defn getDrawHeight [self]
     (return self.drawHeight))
-  (defn setDrawHeight [self drawHeight]
+  (defn setDrawHeight [self #^ int drawHeight]
     (setv self.drawHeight drawHeight)
     None))
 

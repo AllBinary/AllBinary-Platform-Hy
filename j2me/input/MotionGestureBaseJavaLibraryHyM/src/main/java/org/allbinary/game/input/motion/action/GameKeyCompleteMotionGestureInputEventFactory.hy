@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.motion.action
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameKeyCompleteMotionGestureInputEventFactory []
   (setv #^ GameKeyCompleteMotionGestureInputEventFactory SINGLETON None)
@@ -27,14 +29,14 @@
     None)
   (defn [staticmethod] getInstance []
     (return GameKeyCompleteMotionGestureInputEventFactory.SINGLETON))
-  (defn add [self gameKeyCompleteMotionGestureInputEvent]
+  (defn add [self #^ GameKeyCompleteMotionGestureInputEvent gameKeyCompleteMotionGestureInputEvent]
     (self.eventList.add gameKeyCompleteMotionGestureInputEvent)
     None)
   (defn updateAll [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (self.logUtil.putF (str (. (StringMaker) (append (. (CommonLabels.getInstance) START_LABEL)) (appendint (self.eventList.size)))) self "updateAll")
-    (for [index (range (- (self.eventList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.eventList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv gameKeyCompleteMotionGestureInputEvent (get self.eventList.objectArray index))
       (gameKeyCompleteMotionGestureInputEvent.update))
     None))

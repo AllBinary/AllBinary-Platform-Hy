@@ -17,6 +17,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor [IncludeFileExtensionsBooleanFileVisitor])
 (defclass [java_inherited_overloads] DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor [IncludeFileExtensionsBooleanFileVisitor]
   (defn _java_defaults [self]
@@ -38,29 +40,29 @@
       (= (len args) 2)
         (__class__._constructor2 self #* args))
     None)
-  (defn _constructor1 [self filterStringBasicArrayList]
+  (defn _constructor1 [self #^ BasicArrayList filterStringBasicArrayList]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (. (super) (__init__ filterStringBasicArrayList))
     (__class__._init_fields self)
     (setv self.includesString None)
     None)
-  (defn _constructor2 [self filterStringBasicArrayList includesString]
+  (defn _constructor2 [self #^ BasicArrayList filterStringBasicArrayList #^ str includesString]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (. (super) (__init__ filterStringBasicArrayList))
     (__class__._init_fields self)
     (setv self.includesString includesString)
     None)
-  (defn visit_j1 [self file]
+  (defn visit_j1 [self #^ AbFile file]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (when (java_predicate file "isDirectory")
       (return True))
-    (if (or (is self.includesString None) (>= (. (file.getAbsolutePath) (indexOf self.includesString)) 0))
+    (if (or (is self.includesString None) (>= (. (file.getAbsolutePath) (find self.includesString)) 0))
       (return (java_super_call (super) "visit" file))
       (return False))
     None)
-  (defn visit_j2 [self file fileNameString]
+  (defn visit_j2 [self #^ AbFile file #^ str fileNameString]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (setv filePath (file.getPath))
     (when (java_super_call (super) "visit" file fileNameString)
@@ -77,7 +79,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (visit #* args))))
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.CommonDataFileStrings [CommonDataFileStrings])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -86,8 +88,8 @@
     (setv list_ (BasicArrayListD))
     (list_.add commonFileStrings.JAVA)
     (setv filePath "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java")
-    (setv result (. (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor list_) (visit (AbFile.createAbFileFromRawPath filePath))))
-    (print (+ filePath " is Tracked: " (str result)))
+    (setv result (java_unbox (. (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor list_) (visit (AbFile.createAbFileFromRawPath filePath)))))
+    (print (+ (if (is-not filePath None) filePath "null") " is Tracked: " (java_str result)))
     None))
 
 ; from org.allbinary.java.runtime.process.git.GitProcessHelper import GitProcessHelper

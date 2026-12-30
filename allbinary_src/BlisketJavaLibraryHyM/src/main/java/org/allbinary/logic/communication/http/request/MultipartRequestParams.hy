@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
 (defclass [java_inherited_overloads] MultipartRequestParams [RequestParams]
   (defn _java_defaults [self]
@@ -35,13 +37,13 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self request]
+  (defn _constructor1_1 [self #^ HttpServletRequest request]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (self.processMultipartRequest request)
     None)
-  (defn _constructor1_2 [self pageContext]
+  (defn _constructor1_2 [self #^ PageContext pageContext]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -50,14 +52,15 @@
   (defn setSpecial [self]
     (setv self.special True)
     None)
-  (defn processMultipartRequest [self request]
+  (defn processMultipartRequest [self #^ HttpServletRequest request]
     (import java.util.HashMap [HashMap])
     (import java.util.List [List])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory [AbFileUploadFactory])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (import org.apache.commons.fileupload.FileItem [FileItem])
-    (import org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException [InvalidContentTypeException])
+    (import org.apache.commons.fileupload.FileUploadBase [FileUploadBase])
+    (setv InvalidContentTypeException FileUploadBase.InvalidContentTypeException)
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
@@ -75,7 +78,7 @@
             (specialRequest.put (fileItem.getFieldName) (fileItem.getString))
             (specialRequest.put (fileItem.getFieldName) fileItem)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
-          (self.logUtil.putF (+ "Special Request Data: " (str specialRequest)) self "processMultipartRequest()"))
+          (self.logUtil.putF (+ "Special Request Data: " (if (is-not (setx _js (str specialRequest)) None) _js "null")) self "processMultipartRequest()"))
         (self.setSpecial)
         (self.setMap specialRequest))
       (except [e InvalidContentTypeException]

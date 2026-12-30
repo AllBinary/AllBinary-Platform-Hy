@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.j2me.dialog
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JDialog import JDialog
 (defclass [java_inherited_overloads] NewWorkAreaJDialog [JDialog]
   (defn _java_defaults [self]
@@ -35,7 +36,7 @@
     (when (not-in "nameJTextField" (vars self))
       (setv self.nameJTextField None))
     None)
-  (defn __init__ [self parent modal dimension newName]
+  (defn __init__ [self #^ MyFrame parent #^ bool modal #^ Dimension dimension #^ str newName]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.j2me.MyFrame [MyFrame])
     (. (super) (__init__ parent modal))
@@ -50,7 +51,7 @@
       (setv submitButton (JButton "Ok"))
       (setv _java_listener_owner self)
       (defclass _JavaListenerN66406 [ActionListener]
-        (defn actionPerformed [self evt]
+        (defn actionPerformed [self #^ ActionEvent evt]
           (try
             (. (if (hasattr self "disposeNewDialog") self _java_listener_owner) (disposeNewDialog))
             (except [e Exception]
@@ -92,17 +93,17 @@
   (defn initComponents [self]
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67645 [WindowAdapter]
-      (defn windowClosing [self evt]
+      (defn windowClosing [self #^ WindowEvent evt]
         (. (if (hasattr self "closeDialog") self _java_listener_owner) (closeDialog evt))
         None))
     (self.addWindowListener (_JavaListenerN67645))
     (self.pack)
     None)
-  (defn closeDialog [self evt]
+  (defn closeDialog [self #^ WindowEvent evt]
     (self.setVisible False)
     (self.dispose)
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.graphics.j2me.MyFrame [MyFrame])
     (try
       (. (NewWorkAreaJDialog (MyFrame) True (Dimension 100 100) "testing") (show))

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.paint
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
@@ -55,9 +56,9 @@
       (setv self.developersBeginWidth None))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn [staticmethod] getInstance [info developers]
+  (defn [staticmethod] getInstance [#^ (get list str) info #^ (get list str) developers]
     (return (AboutPaintable info developers)))
-  (defn __init__ [self info developers]
+  (defn __init__ [self #^ (get list str) info #^ (get list str) developers]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -66,7 +67,7 @@
     (setv self.developers developers)
     (setv self.developersBeginWidth (* [0] (len self.developers)))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -75,25 +76,25 @@
     (setv self.aboutBeginWidth (>> (font.stringWidth self.ABOUT) 1))
     (setv infoSize (len self.info))
     (for [index (range 0 infoSize)]
-      (setv (get self.infoBeginWidth index) (>> (font.stringWidth (get self.info index)) 1)))
+      (self.infoBeginWidth.__setitem__ index (>> (font.stringWidth (get self.info index)) 1)))
     (setv size (len self.developers))
     (for [index (range 0 size)]
-      (setv (get self.developersBeginWidth index) (>> (font.stringWidth (get self.developers index)) 1)))
+      (self.developersBeginWidth.__setitem__ index (>> (font.stringWidth (get self.developers index)) 1)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
   (defn getPaintableArrayInstance [self]
     (return self.paintableArray))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (setv halfWidth (self.displayInfoSingleton.getLastHalfWidth))
-    (graphics.drawString self.ABOUT (- halfWidth self.aboutBeginWidth) (* 2 self.charHeight) self.anchor)
+    (graphics.drawString self.ABOUT (if (and (<= (setx _jw (- halfWidth self.aboutBeginWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (* 2 self.charHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor)
     (setv infoSize (len self.info))
     (for [index (range 0 infoSize)]
-      (graphics.drawString (get self.info index) (- halfWidth (get self.infoBeginWidth index)) (* (+ 4 index) self.charHeight) self.anchor))
+      (graphics.drawString (get self.info index) (if (and (<= (setx _jw (- halfWidth (get self.infoBeginWidth index))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (* (+ 4 index) self.charHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor))
     (setv size (len self.developers))
     (for [index (range 0 size)]
-      (graphics.drawString (get self.developers index) (- halfWidth (get self.developersBeginWidth index)) (* (+ 5 infoSize index) self.charHeight) self.anchor))
+      (graphics.drawString (get self.developers index) (if (and (<= (setx _jw (- halfWidth (get self.developersBeginWidth index))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (* (+ 5 infoSize index) self.charHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor))
     None))
 
 ; from javax.microedition.lcdui.Font import Font

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.generic.configuration.profile
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass GenericProfile []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -33,7 +35,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData [GenericProfileDataWorkerData])
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType [GenericProfileDataWorkerType])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -44,15 +46,17 @@
     (self.setName (DomNodeHelper.getTextNodeValue node))
     (setv self.vector (BasicArrayListD))
     (setv nodeList (node.getChildNodes))
-    (self.logUtil.putF (+ "Name: " (self.getName) " Child Nodes: " (str (nodeList.getLength))) self "Contructor")
-    (for [index (range 0 (nodeList.getLength))]
+    (self.logUtil.putF (+ "Name: " (if (is-not (setx _js (self.getName)) None) _js "null") " Child Nodes: " (java_str (nodeList.getLength))) self "Contructor")
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv profileNode (nodeList.item index))
-      (when (= (. (profileNode.getNodeName) (compareTo GenericProfileDataWorkerData.NAME)) 0)
+      (when (= (java_compare_to (profileNode.getNodeName) GenericProfileDataWorkerData.NAME) 0)
         (setv genericProfileDataWorkerType (GenericProfileDataWorkerType.getInstance profileNode))
-        (self.logUtil.putF (+ "Adding GenericProfileDataWorkerType: " (str genericProfileDataWorkerType)) self "Contructor")
-        (self.vector.add genericProfileDataWorkerType)))
+        (self.logUtil.putF (+ "Adding GenericProfileDataWorkerType: " (if (is-not (setx _js (str genericProfileDataWorkerType)) None) _js "null")) self "Contructor")
+        (self.vector.add genericProfileDataWorkerType))
+      (+= index 1))
     None)
-  (defn _constructor1_2 [self name]
+  (defn _constructor1_2 [self #^ str name]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (__class__._init_fields self)
     (self.setName name)
@@ -61,14 +65,14 @@
   (defn getGenericProfileDataWorkerTypeVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.vector))
-  (defn add [self genericProfileDataWorkerType]
+  (defn add [self #^ GenericProfileDataWorkerType genericProfileDataWorkerType]
     (when (not (self.vector.contains genericProfileDataWorkerType))
       (self.vector.add genericProfileDataWorkerType))
     None)
-  (defn remove [self genericProfileDataWorkerType]
+  (defn remove [self #^ GenericProfileDataWorkerType genericProfileDataWorkerType]
     (self.vector.remove genericProfileDataWorkerType)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileData [GenericProfileData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
@@ -81,13 +85,13 @@
     (return node))
   (defn getName [self]
     (return self.name))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
   (defn getGenericProfileActions [self]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions [GenericProfileActions])
     (return self.genericProfileActions))
-  (defn setGenericProfileActions [self genericProfileActions]
+  (defn setGenericProfileActions [self #^ GenericProfileActions genericProfileActions]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions [GenericProfileActions])
     (setv self.genericProfileActions genericProfileActions)
     None))

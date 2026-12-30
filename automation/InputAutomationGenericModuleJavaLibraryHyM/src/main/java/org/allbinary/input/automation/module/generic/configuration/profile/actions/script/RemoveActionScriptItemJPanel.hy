@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from java.awt.Panel import Panel
 (defclass [java_inherited_overloads] RemoveActionScriptItemJPanel [Panel]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
     (when (not-in "removeJButton" (vars self))
       (setv self.removeJButton None))
     None)
-  (defn __init__ [self genericProfileActionJPanel profileActionScriptConditionInterface]
+  (defn __init__ [self #^ GenericProfileActionJPanel genericProfileActionJPanel #^ ProfileActionScriptConditionInterface profileActionScriptConditionInterface]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel [GenericProfileActionJPanel])
@@ -48,13 +49,13 @@
     (self.removeJButton.setText "Remove")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66292 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "removeJButtonActionPerformed") self _java_listener_owner) (removeJButtonActionPerformed evt))
         None))
     (self.removeJButton.addActionListener (_JavaListenerN66292))
     (self.add self.removeJButton)
     None)
-  (defn removeJButtonActionPerformed [self evt]
+  (defn removeJButtonActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction [GenericProfileAction])
     (setv genericProfileAction (self.genericProfileActionJPanel.getGenericProfileAction))
     (when (is genericProfileAction None)

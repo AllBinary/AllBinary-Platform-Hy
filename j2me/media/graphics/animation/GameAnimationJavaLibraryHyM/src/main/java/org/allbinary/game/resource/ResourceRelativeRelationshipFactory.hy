@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.resource
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.resource.ResourceRelativeRelationshipFactoryInterface [ResourceRelativeRelationshipFactoryInterface])
 (defclass ResourceRelativeRelationshipFactory [ResourceRelativeRelationshipFactoryInterface]
   (defn _init_fields [self]
@@ -26,30 +27,30 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn init [self level]
+  (defn init [self #^ int level]
     (self.setInitialized True)
     None)
-  (defn getResourceRelativeRelationshipList [self resource]
+  (defn getResourceRelativeRelationshipList [self #^ str resource]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv listCanBeNull (self.hashtable.get resource))
     (when (is listCanBeNull None)
       (return (self.basicArrayListUtil.getImmutableInstance)))
     (return listCanBeNull))
-  (defn addResourceRelativeRelationship [self resource hardPoint]
+  (defn addResourceRelativeRelationship [self #^ str resource #^ RelativeRelationship hardPoint]
     (import org.allbinary.graphics.RelativeRelationship [RelativeRelationship])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv list_ (self.getResourceRelativeRelationshipList resource))
-    (when (= list_ (self.basicArrayListUtil.getImmutableInstance))
+    (when (is list_ (self.basicArrayListUtil.getImmutableInstance))
       (setv list_ (BasicArrayListD)))
     (list_.add hardPoint)
     (self.hashtable.put resource list_)
     None)
-  (defn isLoadingLevel [self level]
+  (defn isLoadingLevel [self #^ int level]
     (return False))
   (defn isFeature [self]
     (return False))
-  (defn setInitialized [self initialized]
+  (defn setInitialized [self #^ bool initialized]
     (setv self.initialized initialized)
     None)
   (defn isInitialized [self]

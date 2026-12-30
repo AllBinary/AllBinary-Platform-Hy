@@ -14,6 +14,8 @@
 ; package org.allbinary.game.configuration.feature
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass Features []
   (setv #^ object SINGLETON None)
@@ -29,7 +31,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= Features.SINGLETON (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is Features.SINGLETON (. (NullUtil.getInstance) NULL_OBJECT))
       (setv Features.SINGLETON (Features)))
     (return Features.SINGLETON))
   (defn __init__ [self]
@@ -39,12 +41,12 @@
     (setv self.defaultList (BasicArrayListD))
     (self.init)
     None)
-  (defn addDefault [self gameFeature]
+  (defn addDefault [self #^ Feature gameFeature]
     (self.add gameFeature)
     (when (not (self.defaultList.contains gameFeature))
       (self.defaultList.add gameFeature))
     None)
-  (defn add [self gameFeature]
+  (defn add [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.event.GameFeatureEvent [GameFeatureEvent])
     (import org.allbinary.game.configuration.event.GameFeatureEventHandler [GameFeatureEventHandler])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -54,14 +56,14 @@
       (self.list_.add gameFeature)
       (. (GameFeatureEventHandler.getInstance) (fireEvent (GameFeatureEvent gameFeature (str gameFeature)))))
     None)
-  (defn removeDefault [self gameFeature]
+  (defn removeDefault [self #^ Feature gameFeature]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (self.logUtil.putF (str (. (StringMaker) (append (. (CommonLabels.getInstance) START_LABEL)) (append (str gameFeature)))) self "removeDefault")
     (self.remove gameFeature)
     (self.defaultList.remove gameFeature)
     None)
-  (defn remove [self gameFeature]
+  (defn remove [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.event.GameFeatureEvent [GameFeatureEvent])
     (import org.allbinary.game.configuration.event.GameFeatureEventHandler [GameFeatureEventHandler])
     (when (self.list_.contains gameFeature)
@@ -106,11 +108,11 @@
       (except [e Exception]
         (PreLogUtil.putOE self.commonStrings.EXCEPTION self self.commonStrings.INIT e)))
     None)
-  (defn isDefault [self gameFeature]
+  (defn isDefault [self #^ Feature gameFeature]
     (return (self.defaultList.contains gameFeature)))
-  (defn isFeature [self gameFeature]
+  (defn isFeature [self #^ Feature gameFeature]
     (return (self.list_.contains gameFeature)))
-  (defn toggle [self gameFeature]
+  (defn toggle [self #^ Feature gameFeature]
     (if (self.isFeature gameFeature)
       (self.remove gameFeature)
       (self.add gameFeature))

@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
@@ -33,7 +35,7 @@
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.basicItemData (BasicItemData.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -55,7 +57,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv command (. (self.getRequestHashMap) (get GLOBALS2.ADMINCOMMAND)))
-      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (and (!= (- (> command AddFileValidationView.ADDPRODUCT) (< command AddFileValidationView.ADDPRODUCT)) 0) (!= (- (> command AddFileValidationView.NEXTSTEP) (< command AddFileValidationView.NEXTSTEP)) 0)))
+      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (and (!= (java_compare_to command AddFileValidationView.ADDPRODUCT) 0) (!= (java_compare_to command AddFileValidationView.NEXTSTEP) 0)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
           (setv stringBuffer (StringMaker))
           (stringBuffer.append "Invalid AdminCommand: ")
@@ -72,12 +74,12 @@
           (self.logUtil.putF (basicItemValidation.validationInfo) self self.commonStrings.IS_VALID))
         (return False))
       (setv storeFrontInterface (StoreFrontFactory.getInstance (. (self.getWeblisketSession) (getStoreName))))
-      (self.itemInterface.setCategory (+ (storeFrontInterface.getCategoryPath) (self.itemInterface.getCategory)))
+      (self.itemInterface.setCategory (+ (if (is-not (setx _js (storeFrontInterface.getCategoryPath)) None) _js "null") (if (is-not (setx _js (self.itemInterface.getCategory)) None) _js "null")))
       (setv fullCategory (str (. (StringMaker) (append (URLGLOBALS.getWebappPath)) (append (storeFrontInterface.getCurrentHostNamePath)) (append (self.itemInterface.getCategory)))))
       (setv categoryFile (AbFile.createAbFile fullCategory))
       (when (not (java_predicate categoryFile "isDirectory"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF (+ "Category Does Not Exist: " fullCategory) self self.commonStrings.IS_VALID))
+          (self.logUtil.putF (+ "Category Does Not Exist: " (if (is-not fullCategory None) fullCategory "null")) self self.commonStrings.IS_VALID))
         (return False))
       (when (is-not (. (InventoryEntityFactory.getInstance) (getInventoryEntityInstance) (getItem (self.itemInterface.getId))) None)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
@@ -88,7 +90,7 @@
         (setv fileItem imageFileItemObject)
         (setv fileName (fileItem.getName))
         (setv size (fileItem.getSize))
-        (HttpFileUploadUtil.log fileItem)
+        ((getattr HttpFileUploadUtil "log_j1_2" HttpFileUploadUtil.log) fileItem)
         (when (= (self.isValid fileName size) False)
           (return False)))
       (return True)
@@ -100,7 +102,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -123,7 +125,7 @@
     (try
       (setv stringBuffer (StringMaker))
       (setv command (. (self.getRequestHashMap) (get GLOBALS2.ADMINCOMMAND)))
-      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (and (!= (- (> command AddFileValidationView.ADDPRODUCT) (< command AddFileValidationView.ADDPRODUCT)) 0) (!= (- (> command AddFileValidationView.NEXTSTEP) (< command AddFileValidationView.NEXTSTEP)) 0)))
+      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (and (!= (java_compare_to command AddFileValidationView.ADDPRODUCT) 0) (!= (java_compare_to command AddFileValidationView.NEXTSTEP) 0)))
         (return (. (StringUtil.getInstance) EMPTY_STRING)))
       (setv basicItemValidation (BasicItemValidation self.itemInterface))
       (when (= (java_predicate basicItemValidation "isValid") False)
@@ -132,7 +134,7 @@
       (setv storeFrontInterface (StoreFrontFactory.getInstance (. (self.getWeblisketSession) (getStoreName))))
       (setv fullCategory (str (. (StringMaker) (append (URLGLOBALS.getWebappPath)) (append (storeFrontInterface.getCurrentHostNamePath)) (append (self.itemInterface.getCategory)))))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Category: " fullCategory) self "validationInfo()"))
+        (self.logUtil.putF (+ "Category: " (if (is-not fullCategory None) fullCategory "null")) self "validationInfo()"))
       (setv categoryFile (AbFile.createAbFile fullCategory))
       (when (not (java_predicate categoryFile "isDirectory"))
         (stringBuffer.append "Category ")
@@ -157,7 +159,7 @@
           (self.logUtil.put "Failed to generate validation error info" self "validationInfo()" e))
         (return "Error Getting Validation Info")))
     None)
-  (defn isValid_j2 [self fileName size]
+  (defn isValid_j2 [self #^ str fileName #^ long size]
     (import org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton [UploadMediaSingleton])
     (import org.allbinary.logic.io.file.FileData [FileData])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
@@ -183,7 +185,7 @@
               (stringBuffer.append "File Size To Large: ")
               (stringBuffer.appendlong size)
               (stringBuffer.append ">")
-              (stringBuffer.appendint (int fileData.MAXIMAGEFILESIZE))
+              (stringBuffer.appendint fileData.MAXIMAGEFILESIZE)
               (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
             (return False)))
         (self.processImageFiles))
@@ -193,7 +195,7 @@
           (stringBuffer.append "File Size To Small: ")
           (stringBuffer.appendlong size)
           (stringBuffer.append ">")
-          (stringBuffer.appendint (int fileData.MINIMAGEFILESIZE))
+          (stringBuffer.appendint fileData.MINIMAGEFILESIZE)
           (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
         (return False)))
     (return True))
@@ -202,7 +204,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (isValid #* args))))
-  (defn validationInfo_j4 [self stringBuffer fileName fileItemFieldName size]
+  (defn validationInfo_j4 [self #^ StringMaker stringBuffer #^ str fileName #^ str fileItemFieldName #^ long size]
     (import org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton [UploadMediaSingleton])
     (import org.allbinary.logic.io.file.FileData [FileData])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
@@ -210,14 +212,14 @@
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (setv fileData (FileData.getInstance))
     (if (> size fileData.MINIMAGEFILESIZE)
-      (when (= (- (> fileItemFieldName self.basicItemData.IMAGE) (< fileItemFieldName self.basicItemData.IMAGE)) 0)
+      (when (= (java_compare_to fileItemFieldName self.basicItemData.IMAGE) 0)
         (if (< size fileData.MAXIMAGEFILESIZE)
           (if (not (. (StringValidationUtil.getInstance) (isValidRequired fileName fileData.MINLEN fileData.MAXLEN)))
             (do
               (stringBuffer.append "FileName must be >")
-              (stringBuffer.appendint (int fileData.MINLEN))
+              (stringBuffer.appendint fileData.MINLEN)
               (stringBuffer.append " and <")
-              (stringBuffer.appendint (int fileData.MAXLEN))
+              (stringBuffer.appendint fileData.MAXLEN)
               (stringBuffer.append "<br/>"))
             (do
               (setv pathData (AbPathData.getInstance))
@@ -229,15 +231,15 @@
                 (stringBuffer.append " not supported.<br />"))))
           (do
             (stringBuffer.append "Image File Is To Large. ")
-            (stringBuffer.appendint (int fileData.MINIMAGEFILESIZE))
+            (stringBuffer.appendint fileData.MINIMAGEFILESIZE)
             (stringBuffer.append " < > ")
-            (stringBuffer.appendint (int fileData.MAXIMAGEFILESIZE))
+            (stringBuffer.appendint fileData.MAXIMAGEFILESIZE)
             (stringBuffer.append "<br/>"))))
       (do
         (stringBuffer.append "Image File Is To Small. ")
-        (stringBuffer.appendint (int fileData.MINIMAGEFILESIZE))
+        (stringBuffer.appendint fileData.MINIMAGEFILESIZE)
         (stringBuffer.append " < > ")
-        (stringBuffer.appendint (int fileData.MAXIMAGEFILESIZE))
+        (stringBuffer.appendint fileData.MAXIMAGEFILESIZE)
         (stringBuffer.append "<br/>")))
     None)
   (defn validationInfo [self #* args]
@@ -275,7 +277,7 @@
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
 (defn _AddFileValidationView_NEXTSTEP []
   (import org.allbinary.string.CommonLabels [CommonLabels])
-  (return (+ (str (. (CommonLabels.getInstance) NEXT)) " Step")))
+  (return (+ (java_str (. (CommonLabels.getInstance) NEXT)) " Step")))
 
 (lazy_static AddFileValidationView "NEXTSTEP" _AddFileValidationView_NEXTSTEP)
 

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.CustomTagSupport [CustomTagSupport])
 (defclass [java_inherited_overloads] BasketTag [CustomTagSupport]
   (defn _java_defaults [self]
@@ -38,10 +39,10 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setCommand [self command]
+  (defn setCommand [self #^ str command]
     (setv self.command command)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
   (defn isBasketEmpty [self]
@@ -126,14 +127,14 @@
         (setv self.propertiesHashMap (. (StdUtil.getInstance) (createHashMap)))
         (self.propertiesHashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
         (cond
-          (= (- (> self.command BasketData.INSERT) (< self.command BasketData.INSERT)) 0)
+          (= (java_compare_to self.command BasketData.INSERT) 0)
             (when (not (self.addItemToBasket))
               (. (self.pageContext.getOut) (println "Item is not currently being sold.<p/>")))
-          (= (- (> self.command BasketData.DELETE) (< self.command BasketData.DELETE)) 0)
+          (= (java_compare_to self.command BasketData.DELETE) 0)
             (self.removeItemFromBasket)
-          (= (- (> self.command BasketData.ADJUST) (< self.command BasketData.ADJUST)) 0)
+          (= (java_compare_to self.command BasketData.ADJUST) 0)
             (self.adjustBasket)
-          (= (- (> self.command BasketData.ISEMPTY) (< self.command BasketData.ISEMPTY)) 0)
+          (= (java_compare_to self.command BasketData.ISEMPTY) 0)
             (if (java_predicate self "isBasketEmpty")
               (return self.EVAL_BODY_INCLUDE)
               (return self.SKIP_BODY))))

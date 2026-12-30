@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.physics.movement.BasicConstantVelocityMovement [BasicConstantVelocityMovement])
 (defclass [java_inherited_overloads] OscillateVelocityMovement [BasicConstantVelocityMovement]
   (defn _java_defaults [self]
@@ -33,7 +34,7 @@
     (when (not-in "oscillatePositive" (vars self))
       (setv self.oscillatePositive False))
     None)
-  (defn __init__ [self speedBasicDecimal oscillateMin oscillateMax]
+  (defn __init__ [self #^ BasicDecimal speedBasicDecimal #^ int oscillateMin #^ int oscillateMax]
     (__class__._java_defaults self)
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
@@ -42,7 +43,7 @@
     (setv self.oscillateMin oscillateMin)
     (setv self.oscillateMax oscillateMax)
     None)
-  (defn process [self layer]
+  (defn process [self #^ AllBinaryGameLayer layer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (java_super_call (super) "process" layer)
     (cond
@@ -52,10 +53,10 @@
         (setv self.oscillatePositive False))
     (if self.oscillatePositive
       (do
-        (+= self.oscillate 1)
+        (setv self.oscillate (if (!= self.oscillate 2147483647) (+ self.oscillate 1) (- 2147483648)))
         (. (self.getVelocityProperties) (getVelocityXBasicDecimalP) (addint 2000)))
       (do
-        (-= self.oscillate 1)
+        (setv self.oscillate (if (!= self.oscillate (- 2147483648)) (- self.oscillate 1) 2147483647))
         (. (self.getVelocityProperties) (getVelocityXBasicDecimalP) (subtractint 2000))))
     None))
 

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.globals
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.ClassLoader [ClassLoader])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass Globals []
@@ -26,7 +28,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn init [self classLoader pathString]
+  (defn init [self #^ ClassLoader classLoader #^ str pathString]
     (import org.allbinary.globals.AppUrlGlobals [AppUrlGlobals])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])

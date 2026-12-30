@@ -1,19 +1,21 @@
 ; Generated Code Do Not Modify
 ; package org.platform.opengl
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OpenGLGLUUtils []
   (setv #^ OpenGLGLUUtils instance None)
   (defn [staticmethod] getInstance []
     (return OpenGLGLUUtils.instance))
-  (defn makeByteBuffer [self bmp flip]
+  (defn makeByteBuffer [self #^ OpenGLBitmap bmp #^ bool flip]
+    (import java.nio.ByteBuffer [ByteBuffer])
     (import org.allbinary.graphics.OpenGLBitmap [OpenGLBitmap])
     (raise (RuntimeError)))
-  (defn texImage2D_j8_1 [self gl glVersion target level generateMipMap openGLESImage border flip]
+  (defn texImage2D_j8_1 [self #^ GL10 gl #^ str glVersion #^ int target #^ int level #^ bool generateMipMap #^ OpenGLESImage openGLESImage #^ int border #^ bool flip]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.image.opengles.OpenGLESImage [OpenGLESImage])
     (raise (RuntimeError)))
-  (defn texImage2D_j8_2 [self gl glVersion target level generateMipMap bitmap border flip]
+  (defn texImage2D_j8_2 [self #^ GL10 gl #^ str glVersion #^ int target #^ int level #^ bool generateMipMap #^ OpenGLBitmap bitmap #^ int border #^ bool flip]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.graphics.OpenGLBitmap [OpenGLBitmap])
     (raise (RuntimeError)))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.licensing
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass LicenseServerInitFileUtil []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -60,8 +61,8 @@
         (setv b (inputStream.read))
         (when (= b (- 1))
           (break))
-        (fileOutputStream.write b)
-        (+= index 1))
+        ((if (= (. (type fileOutputStream) __name__) "OutputStream") (getattr fileOutputStream "write_j1_1" fileOutputStream.write) fileOutputStream.write) b)
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
       (self.logUtil.putF (+ "Wrote Bytes: " (str index)) self self.commonStrings.INIT)
       (fileOutputStream.flush)
       (except [e Exception]

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.loader
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import gc)
 (import java.lang.ClassLoader [ClassLoader])
 (defclass NativeLibraryHelperWrapper []
@@ -24,7 +25,7 @@
     (when (not-in "anyType" (vars self))
       (setv self.anyType None))
     None)
-  (defn __init__ [self libraryName]
+  (defn __init__ [self #^ str libraryName]
     (__class__._init_fields self)
     (self.setLibraryName libraryName)
     None)
@@ -46,16 +47,16 @@
   (defn unload [self]
     (setv self.anyType None)
     (setv self.loader None)
-    (gc.collect)
-    (gc.collect)
+    (. (__import__ "java.lang.System" :fromlist ["System"]) System (gc))
+    (. (__import__ "java.lang.System" :fromlist ["System"]) System (gc))
     None)
   (defn toString [self]
-    (return (+ "Library: " (str (self.getLibraryName)))))
+    (return (+ "Library: " (if (is-not (setx _js (self.getLibraryName)) None) _js "null"))))
   (defn __str__ [self]
     (return (self.toString)))
   (defn getLibraryName [self]
     (return self.libraryName))
-  (defn setLibraryName [self libraryName]
+  (defn setLibraryName [self #^ str libraryName]
     (setv self.libraryName libraryName)
     None))
 

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.control.workflow
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass NewWorkFlowFactory []
   (setv #^ NewWorkFlowFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j3 [self abeClientInformation hashMap pageContext]
+  (defn getInstance_j3 [self #^ AbeClientInformationInterface abeClientInformation #^ HashMap hashMap #^ PageContext pageContext]
     (import org.allbinary.logic.control.workflow.WorkFlowWrapper [WorkFlowWrapper])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.DynamicObjectData [DynamicObjectData])
@@ -56,7 +57,7 @@
           (self.logUtil.put commonStrings.EXCEPTION self "getInstance(HashMap)" e))
         (raise e)))
     None)
-  (defn getInstance_j2 [self abeClientInformation className]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ str className]
     (import org.allbinary.logic.control.workflow.WorkFlowWrapper [WorkFlowWrapper])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.system.loader.AbeFactory [AbeFactory])
@@ -67,7 +68,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv stringUtil (StringUtil.getInstance))
-      (if (and (is-not className None) (!= (- (> className stringUtil.EMPTY_STRING) (< className stringUtil.EMPTY_STRING)) 0))
+      (if (and (is-not className None) (!= (java_compare_to className stringUtil.EMPTY_STRING) 0))
         (do
           (setv anyType (. (AbeFactory.getInstance) (getInstance abeClientInformation className None None)))
           (return (WorkFlowWrapper anyType)))

@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.hardware.linux
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PCComponentFactory []
   (setv #^ PCComponentFactory instance None)
@@ -27,7 +30,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2 [self component componentData]
+  (defn getInstance_j2 [self #^ str component #^ str componentData]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
@@ -43,21 +46,21 @@
     (try
       (when (is-not component None)
         (cond
-          (= (- (> component (str self.componentFactory.ETHERNET)) (< component (str self.componentFactory.ETHERNET))) 0)
+          (= (java_compare_to component (str self.componentFactory.ETHERNET)) 0)
             (return (Ethernet componentData))
-          (= (- (> component (str self.componentFactory.BRIDGE)) (< component (str self.componentFactory.BRIDGE))) 0)
+          (= (java_compare_to component (str self.componentFactory.BRIDGE)) 0)
             (return (Bridge componentData))
-          (= (- (> component (str self.componentFactory.IDE)) (< component (str self.componentFactory.IDE))) 0)
+          (= (java_compare_to component (str self.componentFactory.IDE)) 0)
             (return (HardDriveController componentData))
-          (= (- (> component (str self.componentFactory.MULTIMEDIA)) (< component (str self.componentFactory.MULTIMEDIA))) 0)
+          (= (java_compare_to component (str self.componentFactory.MULTIMEDIA)) 0)
             (return (Media componentData))
-          (= (- (> component (str self.componentFactory.SCSI)) (< component (str self.componentFactory.SCSI))) 0)
+          (= (java_compare_to component (str self.componentFactory.SCSI)) 0)
             (return (HardDriveController componentData))
-          (= (- (> component (str self.componentFactory.USB)) (< component (str self.componentFactory.USB))) 0)
+          (= (java_compare_to component (str self.componentFactory.USB)) 0)
             (return (Usb componentData))
-          (= (- (> component (str self.componentFactory.VGA)) (< component (str self.componentFactory.VGA))) 0)
+          (= (java_compare_to component (str self.componentFactory.VGA)) 0)
             (return (Video componentData))
-          (= (- (> component (str self.componentFactory.PCI)) (< component (str self.componentFactory.PCI))) 0)
+          (= (java_compare_to component (str self.componentFactory.PCI)) 0)
             (return (PCI componentData))))
       (return (Unknown componentData))
       (except [e Exception]
@@ -73,7 +76,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getInstance #* args))))
-  (defn getComponentType [self component]
+  (defn getComponentType [self #^ str component]
     (import org.allbinary.logic.system.hardware.components.linux.PCI [PCI])
     (cond
       (>= (component.find (str self.componentFactory.ETHERNET)) 0)
@@ -90,7 +93,7 @@
         (return (str self.componentFactory.USB))
       (>= (component.find (str self.componentFactory.VGA)) 0)
         (return (str self.componentFactory.VGA))
-      (= (- (> component (str self.componentFactory.PCI)) (< component (str self.componentFactory.PCI))) 0)
+      (= (java_compare_to component (str self.componentFactory.PCI)) 0)
         (return (str self.componentFactory.PCI)))
     (return (str self.componentFactory.UNKNOWN))))
 

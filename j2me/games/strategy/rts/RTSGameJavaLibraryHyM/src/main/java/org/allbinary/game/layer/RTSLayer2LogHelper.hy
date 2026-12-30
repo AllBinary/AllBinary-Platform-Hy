@@ -13,26 +13,27 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass RTSLayer2LogHelper []
   (setv #^ RTSLayer2LogHelper instance None)
   (defn [staticmethod] getInstance []
     (return RTSLayer2LogHelper.instance))
-  (defn steeringUp [self pathFindingLayerInterface]
+  (defn steeringUp [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     None)
-  (defn steeringFireOrStop [self pathFindingLayerInterface]
+  (defn steeringFireOrStop [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     None)
-  (defn buildingAbove [self pathFindingLayerInterface]
+  (defn buildingAbove [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     None)
-  (defn buildingChaseLeft [self pathFindingLayerInterface angle]
+  (defn buildingChaseLeft [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     None)
-  (defn buildingChaseRight [self pathFindingLayerInterface angle]
+  (defn buildingChaseRight [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     None)
-  (defn buildingDown [self pathFindingLayerInterface]
+  (defn buildingDown [self #^ PathFindingLayerInterface pathFindingLayerInterface]
     None)
-  (defn buildingChaseDown [self pathFindingLayerInterface angle]
+  (defn buildingChaseDown [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     None)
-  (defn buildingChaseUp [self pathFindingLayerInterface angle]
+  (defn buildingChaseUp [self #^ PathFindingLayerInterface pathFindingLayerInterface #^ int angle]
     None)
   (defn buildingLeft [self]
     None)

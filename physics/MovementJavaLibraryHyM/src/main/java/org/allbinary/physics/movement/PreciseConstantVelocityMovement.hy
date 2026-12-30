@@ -3,6 +3,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.physics.movement.BasicConstantVelocityMovement [BasicConstantVelocityMovement])
 (defclass [java_inherited_overloads] PreciseConstantVelocityMovement [BasicConstantVelocityMovement]
   (defn _java_defaults [self]
@@ -21,17 +22,17 @@
       (setv self.accumulatedZ 0))
     (setv self.factorValue (. (ScaleFactorFactory.getInstance) DEFAULT_SCALE_VALUE))
     None)
-  (defn __init__ [self basicDecimal velocityProperties]
+  (defn __init__ [self #^ BasicDecimal basicDecimal #^ BasicVelocityProperties velocityProperties]
     (__class__._java_defaults self)
     (import org.allbinary.game.physics.velocity.BasicVelocityProperties [BasicVelocityProperties])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (. (super) (__init__ basicDecimal velocityProperties))
     (__class__._init_fields self)
     None)
-  (defn init [self speedBasicDecimal angle otherAngle]
+  (defn init [self #^ BasicDecimal speedBasicDecimal #^ int angle #^ int otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     None)
-  (defn process [self layer]
+  (defn process [self #^ AllBinaryGameLayer layer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (import org.allbinary.game.physics.velocity.BasicVelocityProperties [BasicVelocityProperties])
     (import org.allbinary.logic.math.MathUtil [MathUtil])
@@ -40,7 +41,7 @@
     (setv self.accumulatedX (int (+ self.accumulatedX (. (velocityProperties.getVelocityXBasicDecimalP) (getUnscaled)))))
     (setv self.accumulatedY (int (+ self.accumulatedY (. (velocityProperties.getVelocityYBasicDecimalP) (getUnscaled)))))
     (setv self.accumulatedZ (int (+ self.accumulatedZ (. (velocityProperties.getVelocityZBasicDecimalP) (getUnscaled)))))
-    (layer.moveDXYZ (int (/ self.accumulatedX self.factorValue)) (int (/ self.accumulatedY self.factorValue)) (int (/ self.accumulatedZ self.factorValue)))
+    (layer.moveDXYZ (java_idiv self.accumulatedX self.factorValue) (java_idiv self.accumulatedY self.factorValue) (java_idiv self.accumulatedZ self.factorValue))
     (when (> (mathUtil.abs self.accumulatedX) self.factorValue)
       (setv self.accumulatedX 0))
     (when (> (mathUtil.abs self.accumulatedY) self.factorValue)

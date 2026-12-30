@@ -18,6 +18,8 @@
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
@@ -80,7 +82,7 @@
     (setv self.pauseWait 0)
     (setv self.notified False)
     None)
-  (defn __init__ [self commandListener childNameList hasParam]
+  (defn __init__ [self #^ CommandListener commandListener #^ BasicArrayList childNameList #^ bool hasParam]
     (__class__._java_defaults self)
     (import org.allbinary.canvas.RunnableCanvasRefreshHelper [RunnableCanvasRefreshHelper])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -89,7 +91,7 @@
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (. (super) (__init__ (. (CommonStrings.getInstance) UNKNOWN) childNameList))
     (__class__._init_fields self)
-    (self.logUtil.putF (str (. (StringMaker) (append "RunnableCanvas delay: ") (appendint (int self.loopTimeHelper.delay)))) self self.commonStrings.CONSTRUCTOR)
+    (self.logUtil.putF (str (. (StringMaker) (append "RunnableCanvas delay: ") (appendint self.loopTimeHelper.delay))) self self.commonStrings.CONSTRUCTOR)
     (setv self.runnableCanvasRefreshHelper (RunnableCanvasRefreshHelper self))
     (cond
       (is-not commandListener None)
@@ -97,7 +99,7 @@
       hasParam
         (self.logUtil.putF "commandListener was null" self "initCommands"))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (self.logUtil.putF self.commonStrings.NOT_IMPLEMENTED self "initCommands")
     None)
@@ -106,47 +108,44 @@
       (return True)
       (return False))
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     (setv self.thread thread)
     None)
-  (defn setRunning [self running]
+  (defn setRunning [self #^ bool running]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.thread.NullThread [NullThread])
     (setv self.running running)
     (when (not self.running)
       (setv self.thread NullThread.NULL_THREAD)
-      (with [(java_monitor self)]
-        (self.threadObjectUtil.notifyObject self)))
+      (with [(java_monitor self.lockObject)]
+        (self.threadObjectUtil.notifyObject self.lockObject)))
     (self.logUtil.putF (str (. (StringMaker) (append self.IS_RUNNING) (appendboolean self.running))) self self.SET_RUNNING)
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _isRunning_unlocked [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
-    (if (= self.thread self.currentThread)
-      (return self.running)
-      (do
-        (setv stringBuffer (StringMaker))
-        (stringBuffer.append self.THREAD)
-        (when (is-not self.thread None)
-          (stringBuffer.append (str self.thread)))
-        (stringBuffer.append self.NOT_EQUAL)
-        (when (is-not self.currentThread None)
-          (stringBuffer.append (. (StringUtil.getInstance) (toString self.currentThread))))
-        (self.logUtil.putF (str stringBuffer) self self.IS_RUNNING)
-        (return False)))
+    (with [(java_monitor self.lockObject)]
+      (if (is self.thread self.currentThread)
+        (return self.running)
+        (do
+          (setv stringBuffer (StringMaker))
+          (stringBuffer.append self.THREAD)
+          (when (is-not self.thread None)
+            (stringBuffer.append (str self.thread)))
+          (stringBuffer.append self.NOT_EQUAL)
+          (when (is-not self.currentThread None)
+            (stringBuffer.append (. (StringUtil.getInstance) (toString self.currentThread))))
+          (self.logUtil.putF (str stringBuffer) self self.IS_RUNNING)
+          (return False))))
     None)
   (defn getLoopTimeHelperP [self]
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
     (return self.loopTimeHelper))
-  (defn setWait [self wait]
+  (defn setWait [self #^ int wait]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv self.loopTimeHelper.delay wait)
-    (setv self.pauseWait (* wait 3))
-    (self.logUtil.putF (str (. (StringMaker) (append "setWait - delay: ") (appendint (int self.loopTimeHelper.delay)))) self self.commonStrings.CONSTRUCTOR)
+    (setv self.pauseWait (if (and (<= (setx _jw (* wait 3)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
+    (self.logUtil.putF (str (. (StringMaker) (append "setWait - delay: ") (appendint self.loopTimeHelper.delay))) self self.commonStrings.CONSTRUCTOR)
     None)
   (defn getWait [self]
     (return self.loopTimeHelper.delay))
@@ -169,26 +168,23 @@
     (return (. (super) (showNotify #* args #** kwargs))))
   (defn stopWaiting [self]
     (setv self.notified True)
-    (with [(java_monitor self)]
-      (self.threadObjectUtil.notifyObject self))
+    (with [(java_monitor self.lockObject)]
+      (self.threadObjectUtil.notifyObject self.lockObject))
     (self.repaint)
     None)
-  (defn waitOnNotify [self wait]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_waitOnNotify_unlocked") (__get__ self __class__)) wait)))
-    None)
-  (defn _waitOnNotify_unlocked [self wait]
-    (when (not self.notified)
-      (if (> wait 0)
-        (self.threadObjectUtil.waitObjectFor self wait)
-        (self.threadObjectUtil.waitObject self)))
+  (defn waitOnNotify [self #^ long wait]
+    (with [(java_monitor self.lockObject)]
+      (when (not self.notified)
+        (if (> wait 0)
+          (self.threadObjectUtil.waitObjectFor self.lockObject wait)
+          (self.threadObjectUtil.waitObject self.lockObject))))
     None)
   (defn processSleep [self]
     (time.sleep (/ self.pauseWait 1000))
     None)
   (defn isPausable [self]
     (return False))
-  (defn processGameSleep [self sleep]
+  (defn processGameSleep [self #^ long sleep]
     (time.sleep (/ sleep 1000))
     None)
   (defn processLoopSleep [self]
@@ -207,10 +203,10 @@
             (self.logUtil.putF (str (. (stringMaker.append self.END_PAUSE) (appendlong currentTimeMillis))) self self.PROCESS_LOOP_SLEEP)
             (return)))))
     (setv elapsedTime (self.loopTimeHelper.getElapsedTNT))
-    (setv wait (int self.loopTimeHelper.delay))
+    (setv wait self.loopTimeHelper.delay)
     (if (> elapsedTime wait)
       (setv elapsedTime wait)
-      (self.processGameSleep (- wait elapsedTime)))
+      (self.processGameSleep (if (and (<= (setx _jw (- wait elapsedTime)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000))))
     None)
   (defn isSingleThread [self]
     (return False))

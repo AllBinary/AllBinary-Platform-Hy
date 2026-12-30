@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AcceptableResponseGenerator []
   (setv #^ AcceptableResponseGenerator instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn get [self httpServletRequest]
+  (defn get [self #^ HttpServletRequest httpServletRequest]
     (import org.allbinary.logic.communication.http.AcceptableResponseUtil [AcceptableResponseUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -36,14 +37,14 @@
       (setv acceptable (httpServletRequest.getHeader "accept"))
       (setv result (acceptableResponseUtil.getTagName 0))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTP))
-        (self.logUtil.putF (+ "Request Type: " acceptable) self commonStrings.GET))
+        (self.logUtil.putF (+ "Request Type: " (if (is-not acceptable None) acceptable "null")) self commonStrings.GET))
       (when (is-not acceptable None)
         (setv size (acceptableResponseUtil.size))
         (for [index (range 0 size)]
-          (when (= (- (> acceptable (acceptableResponseUtil.get index)) (< acceptable (acceptableResponseUtil.get index))) 0)
+          (when (= (java_compare_to acceptable (acceptableResponseUtil.get index)) 0)
             (setv result (acceptableResponseUtil.getTagName index)))))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTP))
-        (self.logUtil.putF (+ "Response Type: " result) self commonStrings.GET))
+        (self.logUtil.putF (+ "Response Type: " (if (is-not result None) result "null")) self commonStrings.GET))
       (return result)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPERROR))

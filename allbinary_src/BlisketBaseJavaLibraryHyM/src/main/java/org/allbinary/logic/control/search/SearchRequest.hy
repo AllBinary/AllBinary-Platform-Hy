@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.control.search
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.context.AbContext [AbContext])
 (defclass [java_inherited_overloads] SearchRequest [AbContext]
   (defn _java_defaults [self]
@@ -35,7 +36,7 @@
     (when (not-in "storeFront" (vars self))
       (setv self.storeFront None))
     None)
-  (defn __init__ [self storeFront searchParams xslFile contentType propertiesHashMap pageContext]
+  (defn __init__ [self #^ StoreFrontInterface storeFront #^ SearchParams searchParams #^ str xslFile #^ str contentType #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
@@ -47,20 +48,20 @@
     (setv self.pageName self.pageName)
     (setv self.contentType contentType)
     None)
-  (defn setStoreFront [self storeFront]
+  (defn setStoreFront [self #^ StoreFrontInterface storeFront]
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (setv self.storeFront storeFront)
     None)
-  (defn setParams [self searchParams]
+  (defn setParams [self #^ SearchParams searchParams]
     (setv self.searchParams searchParams)
     None)
-  (defn setXslFile [self value]
+  (defn setXslFile [self #^ str value]
     (setv self.xslFile value)
     None)
-  (defn setFileBaseName [self value]
+  (defn setFileBaseName [self #^ str value]
     (setv self.pageName value)
     None)
-  (defn setContentType [self value]
+  (defn setContentType [self #^ str value]
     (setv self.contentType value)
     None)
   (defn getStoreFront [self]
@@ -74,12 +75,12 @@
     (return self.pageName))
   (defn getContentType [self]
     (return self.contentType))
-  (defn getFileBaseNameNode [self document]
+  (defn getFileBaseNameNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (return (ModDomHelper.createNameValueNodes document SearchData.FILENAME (self.getFileBaseName)))))
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.FILENAME (self.getFileBaseName)))))
 
 ; from java.util.HashMap import HashMap
 ; from javax.servlet.jsp.PageContext import PageContext

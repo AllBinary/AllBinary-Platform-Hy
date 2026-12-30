@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityInterface [OrderItemsEntityInterface])
@@ -38,7 +40,7 @@
     (__class__._init_fields self)
     (self.setTableName self.tableName)
     None)
-  (defn insert_j2 [self userName order]
+  (defn insert_j2 [self #^ str userName #^ OrderInterface order]
     (import java.util.Set [Set])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -113,9 +115,9 @@
         (self.logUtil.putF (+ "Command Success Added: " (str (items.size))) self self.INSERT))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (self.logUtil.put (+ "Command Failed: " (str vector)) self self.INSERT e))))
+          (self.logUtil.put (+ "Command Failed: " (if (is-not (setx _js (str vector)) None) _js "null")) self self.INSERT e))))
     None)
-  (defn setStatus [self orderId groupId status]
+  (defn setStatus [self #^ str orderId #^ str groupId #^ str status]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
@@ -134,7 +136,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "setStatus" e))))
     None)
-  (defn isEverythingShipped [self orderId]
+  (defn isEverythingShipped [self #^ str orderId]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
@@ -145,7 +147,7 @@
       (setv size (itemStatusVector.size))
       (for [index (range 0 size)]
         (setv status (itemStatusVector.get index))
-        (when (!= (- (> status OrderHistoryData.SHIPPED) (< status OrderHistoryData.SHIPPED)) 0)
+        (when (!= (java_compare_to status OrderHistoryData.SHIPPED) 0)
           (return False)))
       (return True)
       (except [e Exception]
@@ -153,7 +155,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self "isEverythingShipped" e))
         (return False)))
     None)
-  (defn getBasketReview [self orderId]
+  (defn getBasketReview [self #^ str orderId]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.entry.EntryData [EntryData])
@@ -302,7 +304,7 @@
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
   (defn dropTable [self]
     (return (java_super_call (super) "dropTable")))
-  (defn insert_j1 [self values]
+  (defn insert_j1 [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (java_super_call (super) "insert" values)
     None)

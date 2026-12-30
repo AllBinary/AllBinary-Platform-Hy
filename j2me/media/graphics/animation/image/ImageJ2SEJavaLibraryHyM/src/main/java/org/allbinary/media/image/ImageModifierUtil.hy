@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageModifierUtil []
   (setv #^ ImageModifierUtil instance None)
@@ -26,10 +27,10 @@
     None)
   (defn [staticmethod] getInstanceOrCreate []
     (return ImageModifierUtil.instance))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     None)
-  (defn setColor [self unusedOriginalImage image imageIndex basicColor]
+  (defn setColor [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ BasicColor basicColor]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv newBufferedImage (self.imageUtil.getBufferedImage image))
@@ -55,14 +56,14 @@
         (when (or (!= rx 0) (!= gx 0) (!= bx 0))
           (newBufferedImage.setRGB index index2 (| (- (% (+ (<< ax (& 24 31)) 0x80000000) 0x100000000) 0x80000000) (- (% (+ (<< r (& 16 31)) 0x80000000) 0x100000000) 0x80000000) (- (% (+ (<< g (& 8 31)) 0x80000000) 0x100000000) 0x80000000) b)))))
     None)
-  (defn changeColor [self unusedOriginalImage image imageIndex basicColor]
+  (defn changeColor [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ BasicColor basicColor]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv newBufferedImage (self.imageUtil.getBufferedImage image))
     (setv MAX 255.0)
-    (setv r (/ (float basicColor.red) MAX))
-    (setv g (/ (float basicColor.green) MAX))
-    (setv b (/ (float basicColor.blue) MAX))
+    (setv r (if MAX (/ (float basicColor.red) MAX) (java_fdiv (float basicColor.red) MAX)))
+    (setv g (if MAX (/ (float basicColor.green) MAX) (java_fdiv (float basicColor.green) MAX)))
+    (setv b (if MAX (/ (float basicColor.blue) MAX) (java_fdiv (float basicColor.blue) MAX)))
     (setv width (image.getWidth))
     (setv height (image.getHeight))
     (setv colorModel None)
@@ -79,12 +80,12 @@
         (setv rx (colorModel.getRed dataElements))
         (setv gx (colorModel.getGreen dataElements))
         (setv bx (colorModel.getBlue dataElements))
-        (setv rx (int (* rx r)))
-        (setv gx (int (* gx g)))
-        (setv bx (int (* bx b)))
+        (setv rx (java_d2i (* rx r)))
+        (setv gx (java_d2i (* gx g)))
+        (setv bx (java_d2i (* bx b)))
         (newBufferedImage.setRGB index index2 (| (- (% (+ (<< ax (& 24 31)) 0x80000000) 0x100000000) 0x80000000) (- (% (+ (<< rx (& 16 31)) 0x80000000) 0x100000000) 0x80000000) (- (% (+ (<< gx (& 8 31)) 0x80000000) 0x100000000) 0x80000000) bx))))
     None)
-  (defn setAlpha [self unusedOriginalImage image imageIndex alphaInt]
+  (defn setAlpha [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ int alphaInt]
     (import javax.microedition.lcdui.Image [Image])
     (setv alpha (- (% (+ (int alphaInt) 128) 256) 128))
     (setv newBufferedImage (self.imageUtil.getBufferedImage image))
@@ -97,7 +98,7 @@
         (setv (get self.colorArray 0) (& alpha (get self.colorArray 0)))
         (raster.setPixel index index2 self.colorArray)))
     None)
-  (defn getImageArray [self originalImageArray]
+  (defn getImageArray [self #^ (get list Image) originalImageArray]
     (import org.allbinary.media.image.ImageCreationUtil [ImageCreationUtil])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.Anchor [Anchor])
@@ -118,7 +119,7 @@
         (PreLogUtil.putOE commonStrings.EXCEPTION self "getImageArray" e)
         (return originalImageArray)))
     None)
-  (defn handleImage [self imageArray index image]
+  (defn handleImage [self #^ (get list Image) imageArray #^ int index #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     None)
   (defn reset [self]

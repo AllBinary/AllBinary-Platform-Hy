@@ -14,6 +14,9 @@
 ; package org.allbinary.input.automation.actions.script.condition
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] TimeIntervalActionScriptConditionJPanel [JPanel]
   (defn _java_defaults [self]
@@ -50,7 +53,7 @@
     (when (not-in "titleJLabel" (vars self))
       (setv self.titleJLabel None))
     None)
-  (defn __init__ [self timeIntervalActionScriptConditionInterface]
+  (defn __init__ [self #^ TimeIntervalActionScriptConditionInterface timeIntervalActionScriptConditionInterface]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -60,21 +63,21 @@
     (self.set)
     None)
   (defn set [self]
-    (. (self.getTimeIntervalJTextField) (setText (str (. (self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper) delay))))
+    (. (self.getTimeIntervalJTextField) (setText (java_str (. (self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper) delay))))
     (self.timeIntervalActionScriptConditionInterface.log)
     None)
   (defn update [self]
-    (setv (. (self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper) delay) (str (. (self.getTimeIntervalJTextField) (getText))))
+    (setattr (setx _jt0 (self.timeIntervalActionScriptConditionInterface.getTimeDelayHelper)) "delay" (int (. (self.getTimeIntervalJTextField) (getText))))
     (self.timeIntervalActionScriptConditionInterface.log)
     None)
   (defn getTimeIntervalJTextField [self]
     (return self.timeIntervalJTextField))
-  (defn setTimeIntervalJTextField [self timeIntervalJTextField]
+  (defn setTimeIntervalJTextField [self #^ JTextField timeIntervalJTextField]
     (setv self.timeIntervalJTextField timeIntervalJTextField)
     None)
   (defn getTimeIntervalActionJDialog [self]
     (return self.timeIntervalActionJDialog))
-  (defn setTimeIntervalActionJDialog [self timeIntervalActionJDialog]
+  (defn setTimeIntervalActionJDialog [self #^ JDialog timeIntervalActionJDialog]
     (setv self.timeIntervalActionJDialog timeIntervalActionJDialog)
     None)
   (defn initComponents [self]
@@ -90,34 +93,34 @@
     (self.okJButton.setText "OK")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67026 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "okJButtonActionPerformed") self _java_listener_owner) (okJButtonActionPerformed evt))
         None))
     (self.okJButton.addActionListener (_JavaListenerN67026))
     (self.jLabel2.setText "Time (ms):")
     (setv timeIntervalActionJDialogLayout (GroupLayout (self.timeIntervalActionJDialog.getContentPane)))
     (. (self.timeIntervalActionJDialog.getContentPane) (setLayout timeIntervalActionJDialogLayout))
-    (timeIntervalActionJDialogLayout.setHorizontalGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.TRAILING) (addGroup GroupLayout.Alignment.LEADING (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGap 82 82 82) (addComponent self.okJButton))) (addGroup GroupLayout.Alignment.LEADING (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGap 32 32 32) (addGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addComponent self.jLabel2) (addGap 16 16 16) (addComponent self.timeIntervalJTextField GroupLayout.DEFAULT_SIZE 85 Short.MAX_VALUE))) (addComponent self.titleJLabel))))))) (addContainerGap 36 Short.MAX_VALUE)))))
+    (timeIntervalActionJDialogLayout.setHorizontalGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.TRAILING) (addGroup GroupLayout.Alignment.LEADING (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGap 82 82 82) (addComponent self.okJButton))) (addGroup GroupLayout.Alignment.LEADING (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addGap 32 32 32) (addGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addComponent self.jLabel2) (addGap 16 16 16) (addComponent self.timeIntervalJTextField GroupLayout.DEFAULT_SIZE 85 32767))) (addComponent self.titleJLabel))))))) (addContainerGap 36 32767)))))
     (timeIntervalActionJDialogLayout.setVerticalGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (timeIntervalActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.titleJLabel) (addGap 20 20 20) (addGroup (. (timeIntervalActionJDialogLayout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel2) (addComponent self.timeIntervalJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addGap 15 15 15) (addComponent self.okJButton) (addContainerGap)))))
     (self.setMinimumSize (Dimension 100 0))
     (self.timeIntervalActionJButton.setText "Edit")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68211 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "timeIntervalActionJButtonActionPerformed") self _java_listener_owner) (timeIntervalActionJButtonActionPerformed evt))
         None))
     (self.timeIntervalActionJButton.addActionListener (_JavaListenerN68211))
     (self.jLabel1.setText "Time Interval:")
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE Short.MAX_VALUE) (addComponent self.timeIntervalActionJButton)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE 32767) (addComponent self.timeIntervalActionJButton)))))
     (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel1) (addComponent self.timeIntervalActionJButton)))))
     None)
-  (defn okJButtonActionPerformed [self evt]
+  (defn okJButtonActionPerformed [self #^ ActionEvent evt]
     (self.update)
     (. (self.getTimeIntervalActionJDialog) (setVisible False))
     None)
-  (defn timeIntervalActionJButtonActionPerformed [self evt]
+  (defn timeIntervalActionJButtonActionPerformed [self #^ ActionEvent evt]
     (. (self.getTimeIntervalActionJDialog) (setVisible True))
     None))
 

@@ -12,14 +12,15 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass ImageComparatorConstraintsInterface []
   (defn getMaxNonMatchingPixelDeltas [self]
     (raise (NotImplementedError)))
-  (defn isCollisionWithAvoidRectangles_j1_1 [self rectangle]
+  (defn isCollisionWithAvoidRectangles_j1_1 [self #^ Rectangle rectangle]
     (raise (NotImplementedError)))
-  (defn isCollisionWithAvoidRectangles_j1_2 [self point]
+  (defn isCollisionWithAvoidRectangles_j1_2 [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (raise (NotImplementedError)))
   (defn isCollisionWithAvoidRectangles [self #* args]
@@ -31,12 +32,12 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (isCollisionWithAvoidRectangles #* args))))
-  (defn isColorAllowed [self frame point color]
+  (defn isColorAllowed [self #^ int frame #^ GPoint point #^ Color color]
     (import org.allbinary.graphics.GPoint [GPoint])
     (raise (NotImplementedError)))
-  (defn isImageValid [self bufferedImage]
+  (defn isImageValid [self #^ BufferedImage bufferedImage]
     (raise (NotImplementedError)))
-  (defn isFrameAllowed [self frame]
+  (defn isFrameAllowed [self #^ int frame]
     (raise (NotImplementedError))))
 
 ; from java.awt.Rectangle import Rectangle

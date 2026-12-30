@@ -14,6 +14,7 @@
 ; package org.allbinary.media.graphics.geography.map.racetrack
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase [CustomMapGeneratorBase])
 (defclass [java_inherited_overloads] CustomMapGenerator [CustomMapGeneratorBase]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
       (setv self.geographicMapCellTypeFactory None))
     (setv self.dropCellPositionHistory (DropCellPositionHistory.getInstance))
     None)
-  (defn __init__ [self raceTrackGeographicMap]
+  (defn __init__ [self #^ RaceTrackGeographicMap raceTrackGeographicMap]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -46,12 +47,12 @@
     None)
   (defn copyMapIntoCustomMap [self]
     (setv mapArray (. (self.raceTrackGeographicMap.getRaceTrackData) (getMapArray)))
-    (setv startIndex2 (- (len (get mapArray 0)) 1))
-    (for [index (range (- (len mapArray) 1) (- 0 1) (- 1))]
+    (setv startIndex2 (if (and (<= (setx _jw (- (len (get mapArray 0)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (for [index (range (if (and (<= (setx _jw (- (len mapArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (for [index2 (range startIndex2 (- 0 1) (- 1))]
-        (setv (get (get self.customMapArray index) index2) (self.getCustomType index2 index (get (get mapArray index) index2)))))
+        (. (get self.customMapArray index) (__setitem__ index2 (self.getCustomType index2 index (get (get mapArray index) index2))))))
     None)
-  (defn getCustomType [self column row currentType]
+  (defn getCustomType [self #^ int column #^ int row #^ int currentType]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.waypoint.WaypointLayer [WaypointLayer])
     (import org.allbinary.graphics.CellPosition [CellPosition])
@@ -62,7 +63,7 @@
     (setv cellPosition (geographicMapCellPositionFactory.getAt column row))
     (when (self.dropCellPositionHistory.isCellPositionWithDrop cellPosition)
       (setv layer (self.dropCellPositionHistory.getLayerInterface cellPosition))
-      (when (= layer AllBinaryLayer.NULL_ALLBINARY_LAYER)
+      (when (is layer AllBinaryLayer.NULL_ALLBINARY_LAYER)
         (return emptyType))
       (setv rtsLayer layer)
       (when (not (= (rtsLayer.getType) (WaypointLayer.getStaticType)))

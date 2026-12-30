@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.mapping.InputMappingInterface [InputMappingInterface])
@@ -52,7 +54,7 @@
     (setv self.selectedInput self.NONE)
     (setv self.inputFactory (InputFactory.getInstance))
     None)
-  (defn __init__ [self abeClientInformation commandListener allBinaryGameLayerManager helpPaintable]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ CommandListener commandListener #^ AllBinaryGameLayerManager allBinaryGameLayerManager #^ HelpPaintable helpPaintable]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.input.PlatformInputMappingFactory [PlatformInputMappingFactory])
@@ -80,7 +82,7 @@
     (setv self.selectedInput self.NONE)
     (self.update)
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas [GameInputMappingInstructionsCanvas])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
@@ -90,32 +92,32 @@
     (self.addCommand GameInputMappingInstructionsCanvas.DISPLAY)
     (self.setCommandListener cmdListener)
     None)
-  (defn keyPressed [self keyCode]
+  (defn keyPressed [self #^ int keyCode]
     (self.keyPressedByDevice keyCode 0)
     None)
-  (defn keyReleased [self keyCode]
+  (defn keyReleased [self #^ int keyCode]
     (self.keyReleasedByDevice keyCode 0)
     None)
-  (defn keyRepeated [self keyCode]
+  (defn keyRepeated [self #^ int keyCode]
     (self.keyRepeatedByDevice keyCode 0)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (self.addGameKey keyCode False)
     (java_super_call (super) "keyPressedByDevice" keyCode 0)
     None)
-  (defn addGameKey [self keyCode repeated]
+  (defn addGameKey [self #^ int keyCode #^ bool repeated]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
-      (self.logUtil.putF (str (. (StringMaker) (append "Raw Device Key Code: ") (append (format keyCode "x")))) self self.gameInputStrings.ADD_KEY_EVENT)
+      (self.logUtil.putF (str (. (StringMaker) (append "Raw Device Key Code: ") (append (format (& keyCode 0xffffffff) "x")))) self self.gameInputStrings.ADD_KEY_EVENT)
       (setv gameKey (self.inputToGameKeyMapping.getInstanceForCanvas self keyCode))
       (setv input (self.inputFactory.getInstanceById keyCode))
       (self.processInputMapping gameKey input)
       (except [e Exception]
         (self.logUtil.put "Key Event Error" self self.gameInputStrings.ADD_KEY_EVENT e)))
     None)
-  (defn processInputMapping [self gameKey input]
+  (defn processInputMapping [self #^ GameKey gameKey #^ Input input]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -125,11 +127,11 @@
     (stringBuffer.append " Input: ")
     (stringBuffer.append (self.stringUtil.toString input))
     (self.logUtil.putF (str stringBuffer) self self.commonStrings.PROCESS)
-    (if (!= self.selectedGameKey self.NONE)
+    (if (is-not self.selectedGameKey self.NONE)
       (self.gameActionCrud gameKey input)
       (self.setSelectedAction gameKey))
     None)
-  (defn setSelectedAction [self gameKey]
+  (defn setSelectedAction [self #^ GameKey gameKey]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append "Selected GameKey: ") (append (self.stringUtil.toString gameKey)))) self "setSelectedAction")
@@ -138,7 +140,7 @@
     (self.helpPaintable.update self.selectedGameKey self.selectedInput)
     (self.repaintBehavior.onChangeRepaint self)
     None)
-  (defn gameActionCrud [self gameKey input]
+  (defn gameActionCrud [self #^ GameKey gameKey #^ Input input]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -150,7 +152,7 @@
     (stringBuffer.append (self.stringUtil.toString self.selectedInput))
     (self.logUtil.putF (str stringBuffer) self "gameActionCrud")
     (cond
-      (= self.selectedInput self.NONE)
+      (is self.selectedInput self.NONE)
         (do
           (setv list_ (. (self.inputMapping.getInputMapping) (getMappedInput self.selectedGameKey)))
           (setv isInputAlreadyMappedToSelectedAction (list_.contains input))
@@ -166,7 +168,7 @@
       True
         (self.setSelectedAction gameKey))
     None)
-  (defn addNewMapping [self gameKey input]
+  (defn addNewMapping [self #^ GameKey gameKey #^ Input input]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -217,7 +219,7 @@
     (self.helpPaintable.update self.selectedGameKey self.selectedInput)
     (self.repaintBehavior.onChangeRepaint self)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.colorFillPaintable.paint graphics)
     (self.helpPaintable.paint graphics)

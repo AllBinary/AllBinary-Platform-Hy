@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import time)
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass MediaPlayerUtil []
@@ -28,7 +29,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return MediaPlayerUtil.instance))
-  (defn waitForMediaPlayer [self mediaPlayer]
+  (defn waitForMediaPlayer [self #^ MediaPlayer mediaPlayer]
     (import android.media.MediaPlayer [MediaPlayer])
     (setv MESSAGE "Not Stopped Waiting")
     (setv METHOD_NAME "wait")
@@ -36,7 +37,7 @@
     (while (and (java_predicate mediaPlayer "isPlaying") (< index 50))
       (self.logUtil.putF MESSAGE self METHOD_NAME)
       (time.sleep (/ 100 1000))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     None))
 
 ; from android.media.MediaPlayer import MediaPlayer

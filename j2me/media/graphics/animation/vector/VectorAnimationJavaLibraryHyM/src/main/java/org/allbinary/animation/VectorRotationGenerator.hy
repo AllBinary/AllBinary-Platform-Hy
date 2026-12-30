@@ -14,6 +14,7 @@
 ; package org.allbinary.animation
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass VectorRotationGenerator []
   (setv #^ VectorRotationGenerator instance None)
@@ -29,7 +30,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j1 [self vectorRotationInfo]
+  (defn getInstance_j1 [self #^ VectorInfo vectorRotationInfo]
     (import org.allbinary.vector.VectorInfo [VectorInfo])
     (return (self.getInstanceFrames (vectorRotationInfo.getWidth) (vectorRotationInfo.getHeight) (vectorRotationInfo.getPoints) (vectorRotationInfo.getTotalFrames))))
   (defn getInstance [[self None] #* args]
@@ -39,7 +40,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getInstance #* args))))
-  (defn getInstanceFrames [self width height points frames]
+  (defn getInstanceFrames [self #^ int width #^ int height #^ (get list (get list int)) points #^ int frames]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -47,8 +48,8 @@
     (import org.allbinary.util.BasicArrayListS [BasicArrayListS])
     (try
       (setv totalAngle self.angleFactory.TOTAL_ANGLE)
-      (setv angleIncrement (int (/ totalAngle frames)))
-      (setv pointsBasicArrayList (BasicArrayListS (int (/ totalAngle angleIncrement))))
+      (setv angleIncrement (java_idiv totalAngle frames))
+      (setv pointsBasicArrayList (BasicArrayListS (java_idiv totalAngle angleIncrement)))
       (setv pointBasicArrayList (BasicArrayListS (len points)))
       (setv pointFactory (PointFactory.getInstance))
       (setv size (len points))
@@ -57,7 +58,7 @@
       (setv index 0)
       (while (< index totalAngle)
         (pointsBasicArrayList.add (self.getListAtAngle width height pointBasicArrayList (self.angleFactory.getAt index)))
-        (+= index angleIncrement))
+        (setv index (if (and (<= (setx _jw (+ index angleIncrement)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (setv newPoints (self.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame pointsBasicArrayList (pointBasicArrayList.size)))
       (return newPoints)
       (except [e Exception]
@@ -65,13 +66,13 @@
         (self.logUtil.put commonStrings.EXCEPTION self commonStrings.GET_INSTANCE e)
         (return (. (NullUtil.getInstance) NULL_INT_ARRAY_ARRAY_ARRAY))))
     None)
-  (defn getListAtAngle [self width height pointBasicArrayList angle]
+  (defn getListAtAngle [self #^ int width #^ int height #^ BasicArrayList pointBasicArrayList #^ Angle angle]
     (import org.allbinary.graphics.pipeline.BasicGraphicsPipeline [BasicGraphicsPipeline])
     (import org.allbinary.math.Angle [Angle])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv graphicsPipe (BasicGraphicsPipeline pointBasicArrayList))
     (graphicsPipe.createMatrix)
-    (graphicsPipe.translate (>> (- (int width)) (& (int 1) 31)) (>> (- (int height)) (& (int 1) 31)))
+    (graphicsPipe.translate (if (and (<= (setx _jw (>> (- (int width)) (& (int 1) 31))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (>> (- (int height)) (& (int 1) 31))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (graphicsPipe.rotateToAngle angle)
     (graphicsPipe.translate (>> (int width) (& (int 1) 31)) (>> (int height) (& (int 1) 31)))
     (return (graphicsPipe.getMatrix))))

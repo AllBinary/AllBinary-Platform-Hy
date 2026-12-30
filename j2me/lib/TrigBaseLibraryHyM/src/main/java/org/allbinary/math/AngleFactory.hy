@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.math
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AngleFactory []
   (setv #^ AngleFactory instance None)
@@ -55,25 +57,25 @@
     (setv self.UP (NamedAngle (- (% (+ (int 0) 32768) 65536) 32768) commonPhoneStrings.UP))
     (setv (get self.angleArray 0) self.UP)
     (for [index (range 1 90)]
-      (setv (get self.angleArray index) (Angle (- (% (+ (int index) 32768) 65536) 32768))))
+      (self.angleArray.__setitem__ index (Angle (- (% (+ (int index) 32768) 65536) 32768))))
     (setv self.RIGHT (NamedAngle (- (% (+ (int 90) 32768) 65536) 32768) commonPhoneStrings.RIGHT))
     (setv (get self.angleArray 90) self.RIGHT)
     (for [index (range 91 180)]
-      (setv (get self.angleArray index) (Angle (- (% (+ (int index) 32768) 65536) 32768))))
+      (self.angleArray.__setitem__ index (Angle (- (% (+ (int index) 32768) 65536) 32768))))
     (setv self.DOWN (NamedAngle (- (% (+ (int 180) 32768) 65536) 32768) commonPhoneStrings.DOWN))
     (setv (get self.angleArray 180) self.DOWN)
     (for [index (range 181 270)]
-      (setv (get self.angleArray index) (Angle (- (% (+ (int index) 32768) 65536) 32768))))
+      (self.angleArray.__setitem__ index (Angle (- (% (+ (int index) 32768) 65536) 32768))))
     (setv self.LEFT (NamedAngle (- (% (+ (int 270) 32768) 65536) 32768) commonPhoneStrings.LEFT))
     (setv (get self.angleArray 270) self.LEFT)
     (for [index (range 271 total)]
-      (setv (get self.angleArray index) (Angle (- (% (+ (int index) 32768) 65536) 32768))))
+      (self.angleArray.__setitem__ index (Angle (- (% (+ (int index) 32768) 65536) 32768))))
     None)
-  (defn getAt [self index]
+  (defn getAt [self #^ int index]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv adjustedIndex (int (self.frameUtil.adjustAngleToFrameAngle index)))
     (return (get self.angleArray adjustedIndex)))
-  (defn getClosestDirection [self angle]
+  (defn getClosestDirection [self #^ int angle]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (cond
       (or (and (>= angle 315) (< angle 360)) (and (>= angle 0) (< angle 45)))
@@ -88,7 +90,7 @@
   (defn getGeneralDirection [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return self.NOT_ANGLE))
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])

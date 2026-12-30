@@ -14,6 +14,8 @@
 ; package org.allbinary.game.input.event
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
 (defclass [java_inherited_overloads] GameKeyEvent [AllBinaryEventObject]
@@ -37,9 +39,9 @@
     (when (not-in "originalKey" (vars self))
       (setv self.originalKey 0))
     None)
-  (defn [staticmethod] createEvent [anyType sourceId key]
+  (defn [staticmethod] createEvent [#^ object anyType #^ int sourceId #^ int key]
     (return (GameKeyEvent anyType sourceId 0 0 key False)))
-  (defn __init__ [self anyType sourceId originalKey gameActionKey key repeated]
+  (defn __init__ [self #^ object anyType #^ int sourceId #^ int originalKey #^ int gameActionKey #^ int key #^ bool repeated]
     (__class__._java_defaults self)
     (. (super) (__init__ anyType))
     (__class__._init_fields self)
@@ -49,10 +51,10 @@
     (self.setGameActionKey gameActionKey)
     (self.setRepeatEvents repeated)
     None)
-  (defn init [self anyType]
+  (defn init [self #^ object anyType]
     (self.setSource anyType)
     None)
-  (defn setRepeatEvents [self repeated]
+  (defn setRepeatEvents [self #^ bool repeated]
     (setv self.repeated repeated)
     None)
   (defn hasRepeatEvents [self]
@@ -69,12 +71,12 @@
     (return (self.toString)))
   (defn getOriginalKey [self]
     (return self.originalKey))
-  (defn setOriginalKey [self originalKey]
+  (defn setOriginalKey [self #^ int originalKey]
     (setv self.originalKey originalKey)
     None)
   (defn getGameActionKey [self]
     (return self.gameActionKey))
-  (defn setGameActionKey [self gameActionKey]
+  (defn setGameActionKey [self #^ int gameActionKey]
     (setv self.gameActionKey gameActionKey)
     None)
   (defn getSourceId [self]

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.canvas.RunnableCanvas [RunnableCanvas])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
@@ -67,7 +69,16 @@
     (setv self.background True)
     (setv self.paintable self.GAUGE_PAINTABLE)
     (setv self.inProgress False)
-    (setv self.IN_GAME_PROCESSOR (Processor))
+    (setv _java_listener_owner self)
+    (defclass _JavaListenerN66866 [Processor]
+      (defn __init__ [self #* _java_args]
+        (. (super) (__init__ #* _java_args))
+        (setv self.pathFindingThreadPool (PathFindingThreadPool.getInstance))
+        None)
+      (defn process [self]
+        (self.pathFindingThreadPool.runAPriorityTask)
+        None))
+    (setv self.IN_GAME_PROCESSOR (_JavaListenerN66866))
     (setv self.inGameProcessor (Processor.getInstance))
     (setv self.progressEndListener ProgressEndListener.instance)
     (setv self.backgroundLabel "Background AI Game Loading...")
@@ -75,7 +86,7 @@
     (setv self.ADD_PORTION "addPortion")
     (setv self.ADD_EARLY_PORTION "addEarlyPortion")
     None)
-  (defn __init__ [self title backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.NullCommandListener [NullCommandListener])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -85,9 +96,9 @@
     (. (super) (__init__ NullCommandListener.NULL_COMMAND_LISTENER (. (CanvasStrings.getInstance) EMPTY_CHILD_NAME_LIST) False))
     (__class__._init_fields self)
     (setv self.backgroundBasicColor backgroundBasicColor)
-    (setv self.gauge (ABCustomGaugeItem (. (StringUtil.getInstance) EMPTY_STRING) (int self.maxValue) 0 backgroundBasicColor foregroundBasicColor))
+    (setv self.gauge (ABCustomGaugeItem (. (StringUtil.getInstance) EMPTY_STRING) (java_d2i self.maxValue) 0 backgroundBasicColor foregroundBasicColor))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -95,14 +106,14 @@
     (self.gauge.setHeight (+ (font.getHeight) 2))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn init [self gameMidlet]
+  (defn init [self #^ AllBinaryMidlet gameMidlet]
     (import org.allbinary.midlet.AllBinaryMidlet [AllBinaryMidlet])
     (setv self.allbinaryMidlet gameMidlet)
     None)
-  (defn update [self graphics]
+  (defn update [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     None)
   (defn getMaxValue [self]
@@ -119,7 +130,7 @@
     (setv self.paintable self.GAUGE_PAINTABLE)
     (setv self.inProgress True)
     None)
-  (defn startBackground [self background]
+  (defn startBackground [self #^ bool background]
     (import org.allbinary.canvas.Processor [Processor])
     (self.logUtil.putF self.commonStrings.START self self.START_BACKGROUND)
     (self.setBackground background)
@@ -154,41 +165,41 @@
     (setv self.inGameProcessor self.IN_GAME_PROCESSOR)
     None)
   (defn isInGame [self]
-    (when (= self.inGameProcessor self.IN_GAME_PROCESSOR)
+    (when (is self.inGameProcessor self.IN_GAME_PROCESSOR)
       (return True))
     (return False))
   (defn endIfPaintedSinceStart [self]
     None)
-  (defn addEarlyPortion [self value text index]
+  (defn addEarlyPortion [self #^ int value #^ str text #^ int index]
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.setText (str (. (StringMaker) (append text) (append (str (. (SmallIntegerSingletonFactory.getInstance) (getAt index)))))))
-    (self.gauge.setValue (+ (self.gauge.getValue) (/ (self.getMaxValue) (float value))))
+    (self.gauge.setValue (+ (self.gauge.getValue) (if (float value) (/ (self.getMaxValue) (float value)) (java_fdiv (self.getMaxValue) (float value)))))
     None)
-  (defn addPortion [self value text index]
+  (defn addPortion [self #^ int value #^ str text #^ int index]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.setText (str (. (StringMaker) (append text) (append (str (. (SmallIntegerSingletonFactory.getInstance) (getAt index)))))))
     (PreLogUtil.put self.text self self.ADD_PORTION)
-    (self.gauge.setValue (+ (self.gauge.getValue) (/ (self.getMaxValue) (float value))))
+    (self.gauge.setValue (+ (self.gauge.getValue) (if (float value) (/ (self.getMaxValue) (float value)) (java_fdiv (self.getMaxValue) (float value)))))
     None)
-  (defn addNormalPortion [self value text]
+  (defn addNormalPortion [self #^ int value #^ str text]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (when (!= self.text text)
       (PreLogUtil.put text self self.ADD_PORTION))
     (self.setText text)
-    (self.gauge.setValue (+ (self.gauge.getValue) (/ (self.getMaxValue) (float value))))
+    (self.gauge.setValue (+ (self.gauge.getValue) (if (float value) (/ (self.getMaxValue) (float value)) (java_fdiv (self.getMaxValue) (float value)))))
     None)
-  (defn setValue [self value]
+  (defn setValue [self #^ int value]
     (setv self.value (float value))
     (self.gauge.setValue (float value))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.paintable.paint graphics)
     None)
-  (defn paint2 [self graphics]
+  (defn paint2 [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (graphics.setColor (int self.backgroundBasicColor))
@@ -196,17 +207,17 @@
     (self.gauge.paintXY graphics 0 0)
     (setv self.hasPainted True)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getValue [self]
     (return self.value))
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (setv self.text text)
     None)
   (defn getText [self]
     (return self.text))
-  (defn setBackground [self background]
+  (defn setBackground [self #^ bool background]
     (setv self.background background)
     None)
   (defn isBackground [self]

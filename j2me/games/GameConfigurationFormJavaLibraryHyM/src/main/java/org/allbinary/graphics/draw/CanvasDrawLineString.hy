@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.draw
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (defclass CanvasDrawLineString [UpdateMyFontInterface]
@@ -27,12 +28,12 @@
       (setv self.y 0))
     (setv self.fontHeight 0)
     None)
-  (defn __init__ [self x y]
+  (defn __init__ [self #^ int x #^ int y]
     (__class__._init_fields self)
     (setv self.x x)
     (setv self.y y)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -40,10 +41,10 @@
     (setv self.fontHeight (font.getHeight))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn paint [self graphics string line]
+  (defn paint [self #^ Graphics graphics #^ str string #^ int line]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
-    (self.drawStringUtil.drawCenterString graphics string 0 (len string) self.x (+ self.y (* line self.fontHeight)))
+    (self.drawStringUtil.drawCenterString graphics string 0 (len string) self.x (if (and (<= (setx _jw (+ self.y (* line self.fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None))
 
 ; from javax.microedition.lcdui.Font import Font

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.capital
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass Capital []
   (defn _init_fields [self]
     (when (not-in "value" (vars self))
@@ -23,11 +24,11 @@
     None)
   (defn getTotalMoney [self]
     (return self.value))
-  (defn removeMoney [self points]
-    (-= self.value points)
+  (defn removeMoney [self #^ int points]
+    (setv self.value (if (and (<= (setx _jw (- self.value points)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn addMoney [self points]
-    (+= self.value points)
+  (defn addMoney [self #^ int points]
+    (setv self.value (if (and (<= (setx _jw (+ self.value points)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None))
 
 

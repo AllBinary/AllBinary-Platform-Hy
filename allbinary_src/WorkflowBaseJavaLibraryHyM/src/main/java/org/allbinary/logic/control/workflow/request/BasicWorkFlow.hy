@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.control.workflow.request
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (defclass BasicWorkFlow []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -47,7 +50,7 @@
     (setv workFlowNode (self.workFlowDoc.createElement (. (WorkFlowData.getInstance) WORKFLOW)))
     (self.workFlowDoc.appendChild workFlowNode)
     None)
-  (defn _constructor2 [self hashMap pageContext]
+  (defn _constructor2 [self #^ HashMap hashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
@@ -58,9 +61,9 @@
     (setv self.storeName (weblisketSession.getStoreName))
     (setv requestHashMap (. (RequestParams pageContext) (toHashMap)))
     (setv self.workFlowName (requestHashMap.get (. (WorkFlowData.getInstance) NAME)))
-    (setv self.workFlowDoc (DomDocumentHelper.create (requestHashMap.get (. (WorkFlowData.getInstance) DATA))))
+    (setv self.workFlowDoc ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (requestHashMap.get (. (WorkFlowData.getInstance) DATA))))
     None)
-  (defn _constructor1 [self hashMap]
+  (defn _constructor1 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -68,7 +71,7 @@
     (__class__._init_fields self)
     (setv self.workFlowName (hashMap.get (. (WorkFlowData.getInstance) NAME)))
     (setv self.storeName (hashMap.get (. (StoreFrontData.getInstance) NAME)))
-    (setv self.workFlowDoc (DomDocumentHelper.create (hashMap.get (. (WorkFlowData.getInstance) DATA))))
+    (setv self.workFlowDoc ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (hashMap.get (. (WorkFlowData.getInstance) DATA))))
     None)
   (defn getName [self]
     (return self.workFlowName))
@@ -84,8 +87,8 @@
     (values.add self.workFlowName)
     (values.add self.storeName)
     (values.add (XmlDocumentHelper.toString self.workFlowDoc))
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.add time)
     (values.add time)
     (return values))
@@ -100,11 +103,11 @@
     (hashMap.put (. (WorkFlowData.getInstance) NAME) self.workFlowName)
     (hashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
     (hashMap.put (. (WorkFlowData.getInstance) DATA) (XmlDocumentHelper.toString self.workFlowDoc))
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (hashMap.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -122,7 +125,7 @@
       (for [index (range 0 size)]
         (setv name (get nameArray index))
         (setv value (hashMap.get name))
-        (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+        (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
       (return node)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -170,7 +173,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None)))

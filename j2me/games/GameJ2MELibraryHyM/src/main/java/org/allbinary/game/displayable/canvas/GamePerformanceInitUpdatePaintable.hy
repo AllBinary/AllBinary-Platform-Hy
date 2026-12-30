@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
@@ -31,7 +32,7 @@
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.graphics.font.UpdateMyFontProcessor [UpdateMyFontProcessor])
     (setv self.halfHeight (. (DisplayInfoSingleton.getInstance) (getLastHalfHeight)))
-    (setv self.yArray [(+ self.halfHeight 30) (+ self.halfHeight 30) (+ self.halfHeight 30 15) (+ self.halfHeight 30 15) (+ self.halfHeight 30 30) (+ self.halfHeight 30 30) (+ self.halfHeight 30 45) (+ self.halfHeight 30 45)])
+    (setv self.yArray [(- (& (+ self.halfHeight 30 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 15 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 15 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 30 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 30 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 45 0x80000000) 0xffffffff) 0x80000000) (- (& (+ self.halfHeight 30 45 0x80000000) 0xffffffff) 0x80000000)])
     (setv self.myFontProcessor (UpdateMyFontProcessor self))
     (setv self.baseRefreshHelperCharArray (lfor _ (range 0) (* ["\x00"] 0)))
     (when (not-in "defaultStringWidth" (vars self))
@@ -43,7 +44,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -57,7 +58,7 @@
     (import org.allbinary.canvas.GameStatisticsFactory [GameStatisticsFactory])
     (setv self.baseRefreshHelperCharArray (. (GameStatisticsFactory.getInstance) (to2DCharArray)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (graphics.setColor self.RED)
@@ -65,14 +66,14 @@
     (setv charArray2 None)
     (setv size2 0)
     (setv size3 0)
-    (setv size (- (len self.baseRefreshHelperCharArray) 2))
+    (setv size (if (and (<= (setx _jw (- (len self.baseRefreshHelperCharArray) 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (for [index (range size (- 0 1) (- 2))]
       (setv charArray (get self.baseRefreshHelperCharArray index))
       (setv charArray2 (get self.baseRefreshHelperCharArray (+ index 1)))
       (setv size2 (len charArray))
       (setv size3 (len charArray2))
       (graphics.drawChars charArray 0 size2 0 (get self.yArray index) 0)
-      (graphics.drawChars charArray2 0 size3 (* size2 self.defaultStringWidth) (get self.yArray (+ index 1)) 0))
+      (graphics.drawChars charArray2 0 size3 (if (and (<= (setx _jw (* size2 self.defaultStringWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (get self.yArray (+ index 1)) 0))
     None))
 
 ; from javax.microedition.lcdui.Font import Font

@@ -17,6 +17,8 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.layer.Layer [Layer])
@@ -43,7 +45,7 @@
       (setv self.name None))
     (setv self.viewPosition ViewPositionBase.NULL_VIEW_POSITION)
     None)
-  (defn __init__ [self name rectangle viewPosition]
+  (defn __init__ [self #^ str name #^ Rectangle rectangle #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.Rectangle [Rectangle])
@@ -54,7 +56,7 @@
     (. (super) (__init__ (rectangle.getWidth) (rectangle.getHeight)))
     (__class__._init_fields self)
     (setv localName None)
-    (setv localName (str (. (StringMaker) (append name) (append (. (CommonSeps.getInstance) COLON)) (append (format (. (TsUtil.getInstance) (hashCode self)) "x")))))
+    (setv localName (str (. (StringMaker) (append name) (append (. (CommonSeps.getInstance) COLON)) (append (format (& (. (TsUtil.getInstance) (hashCode self)) 0xffffffff) "x")))))
     (setv self.name localName)
     (setv point (rectangle.getPoint))
     (self.setPosition (point.getX) (point.getY) (point.getZ))
@@ -63,10 +65,10 @@
     (setv self.viewPosition viewPosition)
     (self.viewPosition.setAllbinaryLayer self)
     None)
-  (defn setPosition [self x y z]
+  (defn setPosition [self #^ int x #^ int y #^ int z]
     (java_super_call (super) "setPosition" x y z)
     None)
-  (defn moveDXYZ [self dx dy dz]
+  (defn moveDXYZ [self #^ int dx #^ int dy #^ int dz]
     (java_super_call (super) "moveDXYZ" dx dy dz)
     None)
   (defn getXP [self]
@@ -79,45 +81,47 @@
     (return (java_super_call (super) "getWidth")))
   (defn getHeight [self]
     (return (java_super_call (super) "getHeight")))
-  (defn setVisible [self visible]
+  (defn setVisible [self #^ bool visible]
     (java_super_call (super) "setVisible" visible)
     None)
   (defn isVisible [self]
     (return (java_super_call (super) "isVisible")))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     None)
-  (defn onChangeEvent [self layerManagerEvent]
+  (defn onChangeEvent [self #^ ViewPositionEvent layerManagerEvent]
     (import org.allbinary.view.event.ViewPositionEvent [ViewPositionEvent])
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
+  (defn release [self]
+    None)
   (defn getX2 [self]
-    (return (+ (self.getXP) (self.getWidth))))
+    (return (if (and (<= (setx _jw (+ (self.getXP) (self.getWidth))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getY2 [self]
-    (return (+ (self.getYP) (self.getHeight))))
+    (return (if (and (<= (setx _jw (+ (self.getYP) (self.getHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getZ2 [self]
     (return (int (+ (self.getZP) (self.getDepth)))))
   (defn getName [self]
     (return self.name))
-  (defn setHalfWidth [self halfWidth]
+  (defn setHalfWidth [self #^ int halfWidth]
     (setv self.halfWidth halfWidth)
     None)
   (defn getHalfWidth [self]
     (return self.halfWidth))
-  (defn setHalfHeight [self halfHeight]
+  (defn setHalfHeight [self #^ int halfHeight]
     (setv self.halfHeight halfHeight)
     None)
   (defn getHalfHeight [self]
     (return self.halfHeight))
   (defn getHalfDepth [self]
-    (return (int (/ (int (self.getDepth)) 2))))
+    (return (java_idiv (int (self.getDepth)) 2)))
   (defn getViewPosition [self]
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (return self.viewPosition))
-  (defn setViewPosition [self viewPosition]
+  (defn setViewPosition [self #^ ViewPositionBase viewPosition]
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv self.viewPosition viewPosition)
     None)
@@ -140,7 +144,7 @@
     (return (- 1)))
   (defn getMultiPlayerType [self]
     (return (- 1)))
-  (defn toStringAppend [self stringBuffer]
+  (defn toStringAppend [self #^ StringMaker stringBuffer]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.math.PositionStrings [PositionStrings])
     (import org.allbinary.string.CommonLabels [CommonLabels])

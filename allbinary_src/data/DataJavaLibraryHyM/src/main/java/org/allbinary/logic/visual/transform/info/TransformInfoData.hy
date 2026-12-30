@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformInfoData []
   (setv #^ TransformInfoData instance None)
@@ -31,8 +32,8 @@
     (setv self.DATAFILENAME "TRANSFORM_INFO_DATAFILENAME")
     (setv self.DATA "TRANSFORM_INFO_DATA")
     (setv self.LABEL "TRANSFORM_INFO_LABEL")
-    (setv self.OWNER (+ "OWNER_" self.NAME))
-    (setv self.PARTIAL (+ "PARTIAL_" self.NAME))
+    (setv self.OWNER (+ "OWNER_" (if (is-not self.NAME None) self.NAME "null")))
+    (setv self.PARTIAL (+ "PARTIAL_" (if (is-not self.NAME None) self.NAME "null")))
     None)
   (defn [staticmethod] getInstance []
     (return TransformInfoData.instance))

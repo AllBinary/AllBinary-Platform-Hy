@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai.scroller
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] BasePatrolAI [BasicAI]
@@ -39,7 +40,7 @@
     (setv self.lastKeyDirection Canvas.RIGHT)
     (setv self.keyDirection Canvas.RIGHT)
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])

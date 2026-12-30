@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass LicenseInitInfo []
   (defn _init_fields [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -25,31 +26,31 @@
     None)
   (defn getLicenseId [self]
     (return self.id))
-  (defn getServer [self index]
+  (defn getServer [self #^ int index]
     (return (get self.serverVector.objectArray index)))
   (defn getNumberOfServers [self]
     (return (self.serverVector.size)))
-  (defn setLicenseId [self value]
+  (defn setLicenseId [self #^ str value]
     (setv self.id value)
     None)
   (defn clearServers [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv self.serverVector (BasicArrayListD))
     None)
-  (defn setServer [self value index]
+  (defn setServer [self #^ str value #^ int index]
     (self.serverVector.addAt index value)
     None)
-  (defn addServer [self value]
+  (defn addServer [self #^ str value]
     (self.serverVector.add value)
     None)
   (defn getServerList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.serverVector))
-  (defn setServerList [self servers]
+  (defn setServerList [self #^ BasicArrayList servers]
     (import org.allbinary.debug.DebugFactory [DebugFactory])
     (import org.allbinary.debug.NoDebug [NoDebug])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (when (= (DebugFactory.getInstance) (NoDebug.getInstance))
+    (when (is (DebugFactory.getInstance) (NoDebug.getInstance))
       (setv self.serverVector servers))
     None))
 

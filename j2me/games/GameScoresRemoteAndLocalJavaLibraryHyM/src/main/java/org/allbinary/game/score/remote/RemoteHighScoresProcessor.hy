@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score.remote
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import org.allbinary.game.score.remote.RemoteHighScoresProcessorInterface [RemoteHighScoresProcessorInterface])
 (defclass RemoteHighScoresProcessor [RemoteHighScoresProcessorInterface]
@@ -22,6 +25,8 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt [NoCrypt])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.noCrypt (NoCrypt))
@@ -29,11 +34,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn process [self remoteHighScores abeClientInformation gameInfo]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_process_unlocked") (__get__ self __class__)) remoteHighScores abeClientInformation gameInfo)))
-    None)
-  (defn _process_unlocked [self remoteHighScores abeClientInformation gameInfo]
+  (defn process [self #^ RemoteHighScores remoteHighScores #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo]
     (import org.allbinary.game.score.remote.RemoteHighScoresData [RemoteHighScoresData])
     (import org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient [XmlRpcRemoteHighScoresClient])
     (import org.allbinary.game.GameInfo [GameInfo])
@@ -45,18 +46,19 @@
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (import org.allbinary.util.HashtableUtil [HashtableUtil])
-    (self.logUtil.putF "Begin Remote HighScores Retrieval" self self.commonStrings.PROCESS)
-    (setv gameInfoData (GameInfoData.getInstance))
-    (setv hashtable (abeClientInformation.toHashtable))
-    (. (HashtableUtil.getInstance) (putAll (gameInfo.toHashtable) hashtable))
-    (hashtable.put gameInfoData.SOFTWARE_INFORMATION (str (remoteHighScores.getSoftwareInformation)))
-    (hashtable.put remoteHighScores.ASCENDING (str (remoteHighScores.getAscending)))
-    (setv displayInfoSingleton (DisplayInfoSingleton.getInstance))
-    (hashtable.put displayInfoSingleton.ORIENTATION (. (BooleanFactory.getInstance) (toStringb (java_predicate displayInfoSingleton "isPortrait"))))
-    (hashtable.put (. (RemoteHighScoresData.getInstance) GAME_CONFIGURATION) (str (GameConfigurationCentral.getInstance)))
-    (when XmlRpcAbeClient.isOnline
-      (setv resultHashtable (. (XmlRpcRemoteHighScoresClient abeClientInformation "highscoresservicessl.php" "HighScoresService.process") (get hashtable self.noCrypt)))
-      (remoteHighScores.update resultHashtable))
+    (with [(java_monitor self.lockObject)]
+      (self.logUtil.putF "Begin Remote HighScores Retrieval" self self.commonStrings.PROCESS)
+      (setv gameInfoData (GameInfoData.getInstance))
+      (setv hashtable (abeClientInformation.toHashtable))
+      (. (HashtableUtil.getInstance) (putAll (gameInfo.toHashtable) hashtable))
+      (hashtable.put gameInfoData.SOFTWARE_INFORMATION (str (remoteHighScores.getSoftwareInformation)))
+      (hashtable.put remoteHighScores.ASCENDING (str (remoteHighScores.getAscending)))
+      (setv displayInfoSingleton (DisplayInfoSingleton.getInstance))
+      (hashtable.put displayInfoSingleton.ORIENTATION (. (BooleanFactory.getInstance) (toStringb (java_predicate displayInfoSingleton "isPortrait"))))
+      (hashtable.put (. (RemoteHighScoresData.getInstance) GAME_CONFIGURATION) (str (GameConfigurationCentral.getInstance)))
+      (when XmlRpcAbeClient.isOnline
+        (setv resultHashtable (. (XmlRpcRemoteHighScoresClient abeClientInformation "highscoresservicessl.php" "HighScoresService.process") (get hashtable self.noCrypt)))
+        (remoteHighScores.update resultHashtable)))
     None))
 
 ; from org.allbinary.game.GameInfo import GameInfo
@@ -69,6 +71,7 @@
 ; from org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt import NoCrypt
 ; from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.ABHashtable import ABHashtable
 ; from org.allbinary.util.HashtableUtil import HashtableUtil
 

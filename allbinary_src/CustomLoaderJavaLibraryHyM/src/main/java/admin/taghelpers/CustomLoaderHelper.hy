@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CustomLoaderHelper []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -27,7 +28,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor2 [self hashMap pageContext]
+  (defn _constructor2 [self #^ HashMap hashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (__class__._init_fields self)
     None)
@@ -41,7 +42,7 @@
       (except [e Exception]
         (return None)))
     None)
-  (defn setWebappPath [self path]
+  (defn setWebappPath [self #^ str path]
     (import org.allbinary.globals.AppUrlGlobals [AppUrlGlobals])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])

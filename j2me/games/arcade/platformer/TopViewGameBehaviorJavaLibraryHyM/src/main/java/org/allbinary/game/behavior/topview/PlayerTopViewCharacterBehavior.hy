@@ -14,6 +14,7 @@
 ; package org.allbinary.game.behavior.topview
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.behavior.topview.TopViewCharacterBehavior [TopViewCharacterBehavior])
 (defclass [java_inherited_overloads] PlayerTopViewCharacterBehavior [TopViewCharacterBehavior]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn terrainEvent [self layer direction x y geographicMapInterfaceArray geographicMapCellPosition]
+  (defn terrainEvent [self #^ AllBinaryLayer layer #^ Direction direction #^ int x #^ int y #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.game.tracking.TrackingEventCircularStaticPool [TrackingEventCircularStaticPool])
     (import org.allbinary.game.tracking.TrackingEventHandler [TrackingEventHandler])
@@ -37,17 +38,17 @@
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (. (TrackingEventHandler.getInstance) (fireEvent (. (TrackingEventCircularStaticPool.getInstance) (getNextInstance layer))))
     None)
-  (defn terrainMove [self layer geographicMapInterfaceArray x y]
+  (defn terrainMove [self #^ AllBinaryLayer layer #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ int x #^ int y]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil [BasicGeographicMapUtil])
     (setv basicGeographicMapUtil (BasicGeographicMapUtil.getInstance))
     (basicGeographicMapUtil.setPosition geographicMapInterfaceArray x y)
     None)
-  (defn moveIfOnScreen [self layer ax ay]
+  (defn moveIfOnScreen [self #^ AllBinaryLayer layer #^ int ax #^ int ay]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     None)
-  (defn isTiledLayerMoveable [self terrainTiledLayer x y]
+  (defn isTiledLayerMoveable [self #^ AllBinaryTiledLayer terrainTiledLayer #^ int x #^ int y]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (return (and (or (< (+ (terrainTiledLayer.getXP) (. (DisplayInfoSingleton.getInstance) (getLastWidth))) (terrainTiledLayer.getWidth)) (< x 0)) (or (> (terrainTiledLayer.getXP) 0) (> x 0))))))

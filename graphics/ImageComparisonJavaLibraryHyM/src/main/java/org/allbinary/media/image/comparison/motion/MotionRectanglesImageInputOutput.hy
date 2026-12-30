@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison.motion
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.image.io.ImageIOInterface [ImageIOInterface])
 (defclass MotionRectanglesImageInputOutput [ImageIOInterface]
   (defn _init_fields [self]
@@ -23,7 +25,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn save_j1 [self frame]
+  (defn save_j1 [self #^ int frame]
     (import org.allbinary.media.image.comparison.motion.AllMotionRectanglesResultsCacheSingleton [AllMotionRectanglesResultsCacheSingleton])
     (import org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton [ConsolidatedMotionRectanglesResultsCacheSingleton])
     (import org.allbinary.media.image.comparison.motion.ConstrainedMotionRectanglesResultsCacheSingleton [ConstrainedMotionRectanglesResultsCacheSingleton])
@@ -41,9 +43,9 @@
         (setv motionRectanglesResultsFrameCacheable (. (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance) (get frame)))
         (setv motionRectangles (motionRectanglesResultsFrameCacheable.getMotionRectangles))
         (self.save motionRectangles frame))
-      (self.logUtil.putF (+ "No Motion Rectangle Results for Frame: " (str frame)) self commonStrings.SAVE))
+      (self.logUtil.putF (+ "No Motion Rectangle Results for Frame: " (java_str frame)) self commonStrings.SAVE))
     None)
-  (defn save_j2 [self motionRectangles frame]
+  (defn save_j2 [self #^ MotionRectangles motionRectangles #^ int frame]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.automation.ImageOutputData [ImageOutputData])
     (import org.allbinary.logic.java.number.LongUtil [LongUtil])
@@ -74,9 +76,9 @@
     (setv filePathStringBuffer3 (StringMaker))
     (filePathStringBuffer3.append (str filePathStringBuffer))
     (filePathStringBuffer3.append (. (MediaDataFactory.getInstance) JPG (getExtension)))
-    (self.logUtil.putF (+ "Motion Image File Path 1: " (str filePathStringBuffer1)) self commonStrings.SAVE)
-    (self.logUtil.putF (+ "Motion Image File Path 2: " (str filePathStringBuffer2)) self commonStrings.SAVE)
-    (self.logUtil.putF (+ "Motion Image File Path 2: " (str filePathStringBuffer3)) self commonStrings.SAVE)
+    (self.logUtil.putF (+ "Motion Image File Path 1: " (if (is-not (setx _js (str filePathStringBuffer1)) None) _js "null")) self commonStrings.SAVE)
+    (self.logUtil.putF (+ "Motion Image File Path 2: " (if (is-not (setx _js (str filePathStringBuffer2)) None) _js "null")) self commonStrings.SAVE)
+    (self.logUtil.putF (+ "Motion Image File Path 2: " (if (is-not (setx _js (str filePathStringBuffer3)) None) _js "null")) self commonStrings.SAVE)
     (setv bufferedImageCacheables (* [None] self.NUMBER_OF_IMAGES))
     (setv imageComparisonInfo (motionRectangles.getImageComparisonResult))
     (setv originalBufferedImage (get (imageComparisonInfo.getBufferedImages) 0))
@@ -101,10 +103,10 @@
         (. (get bufferedImageGraphicsArray index) (drawRect rectangle.x rectangle.y rectangle.width rectangle.height))))
     (setv imagePersistanceUtil (ImagePersistanceUtil.getInstance))
     (when (> self.NUMBER_OF_IMAGES 1)
-      (imagePersistanceUtil.saveWithImageIO (str filePathStringBuffer1) (. (get bufferedImageCacheables 1) (getBufferedImage))))
-    (imagePersistanceUtil.saveWithImageIO (str filePathStringBuffer2) (. (get bufferedImageCacheables 0) (getBufferedImage)))
+      ((if (= (. (type imagePersistanceUtil) __name__) "ImagePersistanceUtil") (getattr imagePersistanceUtil "saveWithImageIO_j2_1" imagePersistanceUtil.saveWithImageIO) imagePersistanceUtil.saveWithImageIO) (str filePathStringBuffer1) (. (get bufferedImageCacheables 1) (getBufferedImage))))
+    ((if (= (. (type imagePersistanceUtil) __name__) "ImagePersistanceUtil") (getattr imagePersistanceUtil "saveWithImageIO_j2_1" imagePersistanceUtil.saveWithImageIO) imagePersistanceUtil.saveWithImageIO) (str filePathStringBuffer2) (. (get bufferedImageCacheables 0) (getBufferedImage)))
     (when (> self.NUMBER_OF_IMAGES 2)
-      (imagePersistanceUtil.saveWithImageIO (str filePathStringBuffer3) (. (get bufferedImageCacheables 2) (getBufferedImage))))
+      ((if (= (. (type imagePersistanceUtil) __name__) "ImagePersistanceUtil") (getattr imagePersistanceUtil "saveWithImageIO_j2_1" imagePersistanceUtil.saveWithImageIO) imagePersistanceUtil.saveWithImageIO) (str filePathStringBuffer3) (. (get bufferedImageCacheables 2) (getBufferedImage))))
     None)
   (defn save [self #* args]
     (setv implementation (__class__.__dict__.get (+ "save_j" (str (len args)))))

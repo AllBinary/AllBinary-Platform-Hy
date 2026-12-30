@@ -14,6 +14,9 @@
 ; package org.allbinary.image.gui
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.gui.dialog.FileJDialogListenerInterface [FileJDialogListenerInterface])
 ; from javax.swing.JFrame import JFrame
@@ -144,6 +147,8 @@
     (self.fileJDialog.addFinishedListener self)
     None)
   (defn initComponents [self]
+    (import org.jdesktop.layout.GroupLayout [GroupLayout])
+    (import org.jdesktop.layout.LayoutStyle [LayoutStyle])
     (setv self.analysisActionJDialog (JDialog))
     (setv self.titleJLabel (JLabel))
     (setv self.colorRangeJLabel (JLabel))
@@ -184,127 +189,127 @@
     (self.blueJLabel.setText "Blue:")
     (self.okJButton.setText "OK")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN68221 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN68271 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "okJButtonActionPerformed") self _java_listener_owner) (okJButtonActionPerformed evt))
         None))
-    (self.okJButton.addActionListener (_JavaListenerN68221))
+    (self.okJButton.addActionListener (_JavaListenerN68271))
     (setv analysisActionJDialogLayout (GroupLayout (self.analysisActionJDialog.getContentPane)))
     (. (self.analysisActionJDialog.getContentPane) (setLayout analysisActionJDialogLayout))
-    (analysisActionJDialogLayout.setHorizontalGroup (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add (. (analysisActionJDialogLayout.createSequentialGroup) (addContainerGap) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add (. (analysisActionJDialogLayout.createSequentialGroup) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add self.blueJLabel) (add self.greenJLabel) (add self.redJLabel) (add self.colorRangeJLabel))) (add 29 29 29) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING) self.minJLabel (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) 58 Short.MAX_VALUE) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING) False) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.minBlueJTextField) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.minGreenJTextField) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.minRedJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) 42 Short.MAX_VALUE) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.okJButton))))) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED)) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING)) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) (. (analysisActionJDialogLayout.createSequentialGroup) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING) False) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.maxRedJTextField) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) (. (analysisActionJDialogLayout.createSequentialGroup) (add 1 1 1) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add self.maxBlueJTextField) (add self.maxGreenJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) 43 (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)))))))) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED) 17 Short.MAX_VALUE))) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING) self.maxJLabel (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) 61 Short.MAX_VALUE))) (addContainerGap))) (add (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING) (. (analysisActionJDialogLayout.createSequentialGroup) (add self.titleJLabel) (add 25 25 25)))))))))
-    (analysisActionJDialogLayout.setVerticalGroup (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout LEADING)) (add (. (analysisActionJDialogLayout.createSequentialGroup) (add self.titleJLabel) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED)) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout BASELINE)) (add self.minJLabel) (add self.colorRangeJLabel) (add self.maxJLabel))) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED)) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING)) (add self.redJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout BASELINE)) (add self.minRedJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)) (add self.maxRedJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)))))) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED)) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING)) (add self.greenJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout BASELINE)) (add self.minGreenJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)) (add self.maxGreenJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)))))) (addPreferredGap (. (__import__ "org.jdesktop.layout.LayoutStyle" :fromlist ["LayoutStyle"]) LayoutStyle RELATED)) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout TRAILING)) (add self.blueJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout BASELINE)) (add self.minBlueJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)) (add self.maxBlueJTextField (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout PREFERRED_SIZE)))))) (add 16 16 16) (add self.okJButton) (addContainerGap (. (__import__ "org.jdesktop.layout.GroupLayout" :fromlist ["GroupLayout"]) GroupLayout DEFAULT_SIZE) Short.MAX_VALUE)))))
+    (analysisActionJDialogLayout.setHorizontalGroup (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add (. (analysisActionJDialogLayout.createSequentialGroup) (addContainerGap) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add (. (analysisActionJDialogLayout.createSequentialGroup) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add self.blueJLabel) (add self.greenJLabel) (add self.redJLabel) (add self.colorRangeJLabel))) (add 29 29 29) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add GroupLayout.TRAILING self.minJLabel GroupLayout.DEFAULT_SIZE 58 32767) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING False) (add GroupLayout.LEADING self.minBlueJTextField) (add GroupLayout.LEADING self.minGreenJTextField) (add GroupLayout.LEADING self.minRedJTextField GroupLayout.DEFAULT_SIZE 42 32767) (add GroupLayout.LEADING self.okJButton))))) (addPreferredGap LayoutStyle.RELATED) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING) (add GroupLayout.LEADING (. (analysisActionJDialogLayout.createSequentialGroup) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING False) (add GroupLayout.LEADING self.maxRedJTextField) (add GroupLayout.LEADING (. (analysisActionJDialogLayout.createSequentialGroup) (add 1 1 1) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add self.maxBlueJTextField) (add self.maxGreenJTextField GroupLayout.PREFERRED_SIZE 43 GroupLayout.PREFERRED_SIZE))))))) (addPreferredGap LayoutStyle.RELATED 17 32767))) (add GroupLayout.LEADING self.maxJLabel GroupLayout.DEFAULT_SIZE 61 32767))) (addContainerGap))) (add GroupLayout.TRAILING (. (analysisActionJDialogLayout.createSequentialGroup) (add self.titleJLabel) (add 25 25 25)))))))))
+    (analysisActionJDialogLayout.setVerticalGroup (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.LEADING) (add (. (analysisActionJDialogLayout.createSequentialGroup) (add self.titleJLabel) (addPreferredGap LayoutStyle.RELATED) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.BASELINE) (add self.minJLabel) (add self.colorRangeJLabel) (add self.maxJLabel))) (addPreferredGap LayoutStyle.RELATED) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING) (add self.redJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.BASELINE) (add self.minRedJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (add self.maxRedJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))))) (addPreferredGap LayoutStyle.RELATED) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING) (add self.greenJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.BASELINE) (add self.minGreenJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (add self.maxGreenJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))))) (addPreferredGap LayoutStyle.RELATED) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.TRAILING) (add self.blueJLabel) (add (. (analysisActionJDialogLayout.createParallelGroup GroupLayout.BASELINE) (add self.minBlueJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (add self.maxBlueJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))))) (add 16 16 16) (add self.okJButton) (addContainerGap GroupLayout.DEFAULT_SIZE 32767)))))
     (self.setDefaultCloseOperation WindowConstants.EXIT_ON_CLOSE)
     (. (self.getContentPane) (setLayout (GridLayout 1 0)))
     (self.jPanel1.setLayout (GridLayout 1 0))
     (. (self.getContentPane) (add self.jPanel1))
     (self.fileJMenu.setText "File")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN72402 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71060 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "fileJMenuActionPerformed") self _java_listener_owner) (fileJMenuActionPerformed evt))
         None))
-    (self.fileJMenu.addActionListener (_JavaListenerN72402))
+    (self.fileJMenu.addActionListener (_JavaListenerN71060))
     (self.openImageJMenuItem.setText "Open")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN72541 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71199 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "openImageJMenuItemActionPerformed") self _java_listener_owner) (openImageJMenuItemActionPerformed evt))
         None))
-    (self.openImageJMenuItem.addActionListener (_JavaListenerN72541))
+    (self.openImageJMenuItem.addActionListener (_JavaListenerN71199))
     (self.fileJMenu.add self.openImageJMenuItem)
     (self.mainJMenuBar.add self.fileJMenu)
     (self.processingJMenu.setText "Processing")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN72754 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71412 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "processingJMenuActionPerformed") self _java_listener_owner) (processingJMenuActionPerformed evt))
         None))
-    (self.processingJMenu.addActionListener (_JavaListenerN72754))
+    (self.processingJMenu.addActionListener (_JavaListenerN71412))
     (self.analyzeJMenuItem.setText "Image Analyze")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN72893 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71551 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "analyzeJMenuItemActionPerformed") self _java_listener_owner) (analyzeJMenuItemActionPerformed evt))
         None))
-    (self.analyzeJMenuItem.addActionListener (_JavaListenerN72893))
+    (self.analyzeJMenuItem.addActionListener (_JavaListenerN71551))
     (self.processingJMenu.add self.analyzeJMenuItem)
     (self.generateMirrorSpriteMenuItem.setText "Mirror Sprite Generator")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73069 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71727 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "generateMirrorSpriteMenuItemActionPerformed") self _java_listener_owner) (generateMirrorSpriteMenuItemActionPerformed evt))
         None))
-    (self.generateMirrorSpriteMenuItem.addActionListener (_JavaListenerN73069))
+    (self.generateMirrorSpriteMenuItem.addActionListener (_JavaListenerN71727))
     (self.processingJMenu.add self.generateMirrorSpriteMenuItem)
     (self.generateRotationSpriteJMenuItem.setText "Rotation Sprite Generator")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73245 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN71903 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "generateRotationSpriteJMenuItemActionPerformed") self _java_listener_owner) (generateRotationSpriteJMenuItemActionPerformed evt))
         None))
-    (self.generateRotationSpriteJMenuItem.addActionListener (_JavaListenerN73245))
+    (self.generateRotationSpriteJMenuItem.addActionListener (_JavaListenerN71903))
     (self.processingJMenu.add self.generateRotationSpriteJMenuItem)
     (self.generateSpriteSplitterMenuItem.setText "Sprite Splitter Generator")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73421 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72079 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "generateSpriteSplitterMenuItemActionPerformed") self _java_listener_owner) (generateSpriteSplitterMenuItemActionPerformed evt))
         None))
-    (self.generateSpriteSplitterMenuItem.addActionListener (_JavaListenerN73421))
+    (self.generateSpriteSplitterMenuItem.addActionListener (_JavaListenerN72079))
     (self.processingJMenu.add self.generateSpriteSplitterMenuItem)
     (self.generateRotationMenuItem.setText "Rotate Image Generator")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73597 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72255 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "generateRotationMenuItemActionPerformed") self _java_listener_owner) (generateRotationMenuItemActionPerformed evt))
         None))
-    (self.generateRotationMenuItem.addActionListener (_JavaListenerN73597))
+    (self.generateRotationMenuItem.addActionListener (_JavaListenerN72255))
     (self.processingJMenu.add self.generateRotationMenuItem)
     (self.createStripImageJMenuItem.setText "Multi Image Unifier")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73773 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72431 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "createStripImageJMenuItemActionPerformed") self _java_listener_owner) (createStripImageJMenuItemActionPerformed evt))
         None))
-    (self.createStripImageJMenuItem.addActionListener (_JavaListenerN73773))
+    (self.createStripImageJMenuItem.addActionListener (_JavaListenerN72431))
     (self.processingJMenu.add self.createStripImageJMenuItem)
     (self.mirrorJMenuItem.setText "Mirror Image(s)")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73949 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72607 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "mirrorJMenuItemActionPerformed") self _java_listener_owner) (mirrorJMenuItemActionPerformed evt))
         None))
-    (self.mirrorJMenuItem.addActionListener (_JavaListenerN73949))
+    (self.mirrorJMenuItem.addActionListener (_JavaListenerN72607))
     (self.processingJMenu.add self.mirrorJMenuItem)
     (self.scaleImagesJMenuItem.setText "Scale Image(s)")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN74125 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72783 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "scaleImagesJMenuItemActionPerformed") self _java_listener_owner) (scaleImagesJMenuItemActionPerformed evt))
         None))
-    (self.scaleImagesJMenuItem.addActionListener (_JavaListenerN74125))
+    (self.scaleImagesJMenuItem.addActionListener (_JavaListenerN72783))
     (self.processingJMenu.add self.scaleImagesJMenuItem)
     (self.canvasImagesJMenuItem.setText "Canvas Image(s)")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN74301 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN72959 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "canvasImagesJMenuItemActionPerformed") self _java_listener_owner) (canvasImagesJMenuItemActionPerformed evt))
         None))
-    (self.canvasImagesJMenuItem.addActionListener (_JavaListenerN74301))
+    (self.canvasImagesJMenuItem.addActionListener (_JavaListenerN72959))
     (self.processingJMenu.add self.canvasImagesJMenuItem)
     (self.createIconImagesJMenuItem.setText "Create Icon Image(s)")
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN74477 [ActionListener]
-      (defn actionPerformed [self evt]
+    (defclass _JavaListenerN73135 [ActionListener]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "createIconsJMenuItemActionPerformed") self _java_listener_owner) (createIconsJMenuItemActionPerformed evt))
         None))
-    (self.createIconImagesJMenuItem.addActionListener (_JavaListenerN74477))
+    (self.createIconImagesJMenuItem.addActionListener (_JavaListenerN73135))
     (self.processingJMenu.add self.createIconImagesJMenuItem)
     (self.mainJMenuBar.add self.processingJMenu)
     (self.setJMenuBar self.mainJMenuBar)
     (self.pack)
     None)
-  (defn createStripImageJMenuItemActionPerformed [self evt]
+  (defn createStripImageJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.ImageUnifierJPanel [ImageUnifierJPanel])
     (try
       (setv imageUnifierJPanel (ImageUnifierJPanel self.imageProcessorInput))
@@ -315,7 +320,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "createStripImageJMenuItemActionPerformed" e)))
     None)
-  (defn okJButtonActionPerformed [self evt]
+  (defn okJButtonActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.ImageAnalysisResultsJPanel [ImageAnalysisResultsJPanel])
     (import org.allbinary.media.image.analysis.ImageAnalysis [ImageAnalysis])
     (import org.allbinary.media.image.analysis.ImageAnalysisResults [ImageAnalysisResults])
@@ -330,44 +335,44 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "okJButtonActionPerformed" e)))
     None)
-  (defn processingJMenuActionPerformed [self evt]
+  (defn processingJMenuActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn openImageJMenuItemActionPerformed [self evt]
+  (defn openImageJMenuItemActionPerformed [self #^ ActionEvent evt]
     (try
       (self.logUtil.putF "Starting" self "openImageJMenuItemActionPerformed")
       (self.fileJDialog.setVisible True)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "openImageJMenuItemActionPerformed" e)))
     None)
-  (defn onFiles [self files]
+  (defn onFiles [self #^ (get list File) files]
     (import java.io.File [File])
     (import java.util.Comparator [Comparator])
     (import org.allbinary.media.image.ImageProcessorInput [ImageProcessorInput])
     (try
       (self.logUtil.putF (+ "Reading " (str (len files)) " files.") self "onFiles")
       (setv _java_listener_owner self)
-      (defclass _JavaListenerN75892 [Comparator]
-        (defn compare [self file1 file2]
+      (defclass _JavaListenerN74550 [Comparator]
+        (defn compare [self #^ File file1 #^ File file2]
           (import java.io.File [File])
-          (setv fileNameIndexValue1 (. (if (hasattr self "extractIndexNumberIfAnyFromFileName") self _java_listener_owner) (extractIndexNumberIfAnyFromFileName (file1.getName))))
-          (setv fileNameIndexValue2 (. (if (hasattr self "extractIndexNumberIfAnyFromFileName") self _java_listener_owner) (extractIndexNumberIfAnyFromFileName (file2.getName))))
-          (return (- fileNameIndexValue1 fileNameIndexValue2)))
-        (defn extractIndexNumberIfAnyFromFileName [self name]
+          (setv fileNameIndexValue1 (self.extractIndexNumberIfAnyFromFileName (file1.getName)))
+          (setv fileNameIndexValue2 (self.extractIndexNumberIfAnyFromFileName (file2.getName)))
+          (return (if (and (<= (setx _jw (- fileNameIndexValue1 fileNameIndexValue2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+        (defn extractIndexNumberIfAnyFromFileName [self #^ str name]
           (setv i 0)
           (try
             (setv start (+ (name.rfind "_") 1))
             (setv end (name.rfind "."))
-            (setv number (cut name start end None))
-            (setv i (int number))
+            (setv number (java_substring name start end))
+            (setv i (java_parse_int number 10))
             (except [e Exception]
               (setv i 0)))
           (return i)))
-      (Arrays.sort files (_JavaListenerN75892))
+      (Arrays.sort files (_JavaListenerN74550))
       (setv bufferedImageArray (* [None] (len files)))
       (for [index (range 0 (len files))]
         (setv (get bufferedImageArray index) (ImageIO.read (get files index)))
         (when (is (get bufferedImageArray index) None)
-          (raise (Exception (+ "Unable to read file: " (str (. (get files index) (getPath))))))))
+          (raise (Exception (+ "Unable to read file: " (java_str (. (get files index) (getPath))))))))
       (setv self.imageProcessorInput (ImageProcessorInput files bufferedImageArray))
       (self.fileJDialog.setVisible False)
       (when (is-not ImageToolJFrame.imageProcessorInputCompositeInterface None)
@@ -375,16 +380,16 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onFiles" e)))
     None)
-  (defn fileJMenuActionPerformed [self evt]
+  (defn fileJMenuActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn analyzeJMenuItemActionPerformed [self evt]
+  (defn analyzeJMenuItemActionPerformed [self #^ ActionEvent evt]
     (try
       (self.logUtil.putF "Starting" self "analyzeJMenuItemActionPerformed")
       (self.analysisActionJDialog.setVisible True)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "analyzeJMenuItemActionPerformed" e)))
     None)
-  (defn generateRotationSpriteJMenuItemActionPerformed [self evt]
+  (defn generateRotationSpriteJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.RotationSpriteImageJPanel [RotationSpriteImageJPanel])
     (try
       (self.logUtil.putF "Starting" self "generateRotationSpriteJMenuItemActionPerformed")
@@ -396,7 +401,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "generateRotationSpriteJMenuItemActionPerformed" e)))
     None)
-  (defn generateSpriteSplitterMenuItemActionPerformed [self evt]
+  (defn generateSpriteSplitterMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.SpriteSplitterImageJPanel [SpriteSplitterImageJPanel])
     (try
       (self.logUtil.putF "Starting" self "generateRotationSpriteJMenuItemActionPerformed")
@@ -408,7 +413,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "generateRotationMenuItemActionPerformed" e)))
     None)
-  (defn generateRotationMenuItemActionPerformed [self evt]
+  (defn generateRotationMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.RotationImageJPanel [RotationImageJPanel])
     (try
       (self.logUtil.putF "Starting" self "generateRotationSpriteJMenuItemActionPerformed")
@@ -420,7 +425,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "generateRotationMenuItemActionPerformed" e)))
     None)
-  (defn scaleImagesJMenuItemActionPerformed [self evt]
+  (defn scaleImagesJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.ResizeImageJPanel [ResizeImageJPanel])
     (try
       (self.logUtil.putF self.commonStrings.START self "scaleImagesJMenuItemActionPerformed")
@@ -432,7 +437,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "scaleImagesJMenuItemActionPerformed" e)))
     None)
-  (defn createIconsJMenuItemActionPerformed [self evt]
+  (defn createIconsJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.CreateIconImagesJPanel [CreateIconImagesJPanel])
     (try
       (self.logUtil.putF self.commonStrings.START self "createIconsJMenuItemActionPerformed")
@@ -444,7 +449,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "scaleImagesJMenuItemActionPerformed" e)))
     None)
-  (defn canvasImagesJMenuItemActionPerformed [self evt]
+  (defn canvasImagesJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.CanvasImageJPanel [CanvasImageJPanel])
     (try
       (self.logUtil.putF self.commonStrings.START self "canvasImagesJMenuItemActionPerformed")
@@ -456,7 +461,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "scaleImagesJMenuItemActionPerformed" e)))
     None)
-  (defn generateMirrorSpriteMenuItemActionPerformed [self evt]
+  (defn generateMirrorSpriteMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.MirrorSpriteImageJPanel [MirrorSpriteImageJPanel])
     (try
       (self.logUtil.putF "Starting" self "generateMirrorSpriteJMenuItemActionPerformed")
@@ -468,7 +473,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "generateMirrorSpriteJMenuItemActionPerformed" e)))
     None)
-  (defn mirrorJMenuItemActionPerformed [self evt]
+  (defn mirrorJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.image.gui.MirrorImageJPanel [MirrorImageJPanel])
     (try
       (self.logUtil.putF "Starting" self "generateMirrorJMenuItemActionPerformed")
@@ -493,32 +498,32 @@
     (return colorRangeInterface))
   (defn getMaxBlueJTextField [self]
     (return self.maxBlueJTextField))
-  (defn setMaxBlueJTextField [self maxBlueJTextField]
+  (defn setMaxBlueJTextField [self #^ JTextField maxBlueJTextField]
     (setv self.maxBlueJTextField self.maxBlueJTextField)
     None)
   (defn getMaxGreenJTextField [self]
     (return self.maxGreenJTextField))
-  (defn setMaxGreenJTextField [self maxGreenJTextField]
+  (defn setMaxGreenJTextField [self #^ JTextField maxGreenJTextField]
     (setv self.maxGreenJTextField self.maxGreenJTextField)
     None)
   (defn getMaxRedJTextField [self]
     (return self.maxRedJTextField))
-  (defn setMaxRedJTextField [self maxRedJTextField]
+  (defn setMaxRedJTextField [self #^ JTextField maxRedJTextField]
     (setv self.maxRedJTextField self.maxRedJTextField)
     None)
   (defn getMinBlueJTextField [self]
     (return self.minBlueJTextField))
-  (defn setMinBlueJTextField [self minBlueJTextField]
+  (defn setMinBlueJTextField [self #^ JTextField minBlueJTextField]
     (setv self.minBlueJTextField self.minBlueJTextField)
     None)
   (defn getMinGreenJTextField [self]
     (return self.minGreenJTextField))
-  (defn setMinGreenJTextField [self minGreenJTextField]
+  (defn setMinGreenJTextField [self #^ JTextField minGreenJTextField]
     (setv self.minGreenJTextField self.minGreenJTextField)
     None)
   (defn getMinRedJTextField [self]
     (return self.minRedJTextField))
-  (defn setMinRedJTextField [self minRedJTextField]
+  (defn setMinRedJTextField [self #^ JTextField minRedJTextField]
     (setv self.minRedJTextField self.minRedJTextField)
     None))
 
@@ -550,6 +555,8 @@
 ; from javax.swing.JPanel import JPanel
 ; from javax.swing.JTextField import JTextField
 ; from javax.swing.WindowConstants import WindowConstants
+; from org.jdesktop.layout.GroupLayout import GroupLayout
+; from org.jdesktop.layout.LayoutStyle import LayoutStyle
 ; java.lang classes the module uses (Cython resolves module names when it compiles)
 (import java.util.Arrays [Arrays])
 

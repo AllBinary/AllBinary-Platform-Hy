@@ -3,6 +3,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (defclass LayerManager []
   (setv _lock (threading.RLock))
@@ -22,14 +23,14 @@
     (setv self.list_ (BasicArrayListD))
     (setv self.anyType (SynchObject))
     None)
-  (defn __init__ [self layerManagerLogging]
+  (defn __init__ [self #^ LayerManagerLoggingBase layerManagerLogging]
     (__class__._init_fields self)
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR)
     (setv self.layerManagerLogging layerManagerLogging)
     None)
-  (defn contains [self layerInterface]
+  (defn contains [self #^ AllBinaryLayer layerInterface]
     (return (self.list_.contains layerInterface)))
-  (defn update [self layerInterface]
+  (defn update [self #^ AllBinaryLayer layerInterface]
     (setv had (self.list_.remove layerInterface))
     (when had
       (setv nextLayerInterface None)
@@ -41,7 +42,7 @@
           (return)))
       (self.list_.add layerInterface))
     None)
-  (defn insert [self layerInterface]
+  (defn insert [self #^ AllBinaryLayer layerInterface]
     (setv nextLayerInterface None)
     (setv size (self.list_.size))
     (for [index (range 0 size)]
@@ -51,21 +52,21 @@
         (return)))
     (self.append layerInterface)
     None)
-  (defn append [self layerInterface]
+  (defn append [self #^ AllBinaryLayer layerInterface]
     (self.layerManagerLogging.append layerInterface)
     (self.list_.add layerInterface)
     None)
-  (defn appendAt [self layerInterface index]
+  (defn appendAt [self #^ AllBinaryLayer layerInterface #^ int index]
     (self.layerManagerLogging.appendAt layerInterface index)
     (self.list_.addAt index layerInterface)
     None)
-  (defn remove [self layerInterface]
+  (defn remove [self #^ AllBinaryLayer layerInterface]
     (with [(java_monitor self.anyType)]
       (self.layerManagerLogging.remove layerInterface)
       (setv result (self.list_.remove layerInterface))
       (self.layerManagerLogging.removeResult self layerInterface result))
     None)
-  (defn getLayerAt [self index]
+  (defn getLayerAt [self #^ int index]
     (return (get self.list_.objectArray index)))
   (defn getSize [self]
     (return (self.list_.size)))
@@ -76,12 +77,12 @@
       (self.tsUtil.gc)
       (self.tsUtil.gc))
     None)
-  (defn paint [self g x y]
+  (defn paint [self #^ Graphics g #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (with [(java_monitor self.anyType)]
       (setv comp None)
       (setv index (self.list_.size))
-      (while (>= (setx index (- index 1)) 0)
+      (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
         (setv comp (get self.list_.objectArray index))
         (when (and (is-not comp None) (java_predicate comp "isVisible"))
           (comp.paint g))))

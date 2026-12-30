@@ -2,6 +2,7 @@
 ; package javax.microedition.lcdui
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import javax.microedition.lcdui.Canvas [Canvas])
 (defclass [java_inherited_overloads] NullCanvas [Canvas]
@@ -9,9 +10,9 @@
   (defn __init__ [self]
     (. (super) (__init__))
     None)
-  (defn setFullScreenMode [self mode]
+  (defn setFullScreenMode [self #^ bool mode]
     None)
-  (defn sizeChanged [self w h]
+  (defn sizeChanged [self #^ int w #^ int h]
     None)
   (setv _declared_sizeChanged sizeChanged)
   (defn sizeChanged [self #* args #** kwargs]
@@ -21,15 +22,15 @@
   (defn getCommandStack [self]
     (import java.util.Stack [Stack])
     (raise (RuntimeError)))
-  (defn isCommand [self command]
+  (defn isCommand [self #^ Command command]
     (raise (RuntimeError)))
-  (defn addCommand [self command]
+  (defn addCommand [self #^ Command command]
     None)
-  (defn removeCommand [self command]
+  (defn removeCommand [self #^ Command command]
     None)
   (defn removeAllCommands [self]
     None)
-  (defn setCommandListener [self l]
+  (defn setCommandListener [self #^ CommandListener l]
     None)
   (defn getCustomCommandListener [self]
     (raise (RuntimeError)))
@@ -43,17 +44,17 @@
     None)
   (defn process [self]
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     None)
   (defn destroy [self]
     None)
-  (defn setPaused [self isPaused]
+  (defn setPaused [self #^ bool isPaused]
     (raise (RuntimeError)))
-  (defn pointerDragged [self x y]
+  (defn pointerDragged [self #^ int x #^ int y]
     None)
-  (defn pointerPressed [self x y]
+  (defn pointerPressed [self #^ int x #^ int y]
     None)
-  (defn pointerReleased [self x y]
+  (defn pointerReleased [self #^ int x #^ int y]
     None))
 
 ; from java.util.Stack import Stack

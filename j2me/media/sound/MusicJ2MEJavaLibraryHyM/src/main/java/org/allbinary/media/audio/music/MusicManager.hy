@@ -4,6 +4,8 @@
 (import time)
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import javax.microedition.media.PlayerListener [PlayerListener])
 (defclass MusicManager []
@@ -12,11 +14,11 @@
       (when (not-in "musicManager" (vars self))
         (setv self.musicManager None))
       None)
-    (defn __init__ [self musicManager]
+    (defn __init__ [self #^ MusicManager musicManager]
       (__class__._init_fields self)
       (setv self.musicManager musicManager)
       None)
-    (defn playerUpdate [self player event eventData]
+    (defn playerUpdate [self #^ Player player #^ str event #^ object eventData]
       (import javax.microedition.media.Player [Player])
       (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
       (PreLogUtil.put event self self.musicManager.commonStrings.PROCESS)
@@ -38,10 +40,10 @@
     (setv self.gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory.getInstance))
     (setv self.playerStateUtil (PlayerStateUtil.getInstance))
     (setv self.timeDelayHelper (TimeDelayHelper 0))
-    (setv self.playerListener (java_new_inner self MusicManagerPlayerListener self))
+    (setv self.playerListener (java_new_inner self MusicManager.MusicManagerPlayerListener self))
     (setv self.PLAY "Play ")
     (setv self.SONG " for: ")
-    (setv self.NEXT_SONG (+ (str (. (CommonLabels.getInstance) NEXT)) " Song: "))
+    (setv self.NEXT_SONG (+ (java_str (. (CommonLabels.getInstance) NEXT)) " Song: "))
     (setv self.STOPPING "Stopping Current Song: ")
     (setv self.ENDING "Ending Current Song: ")
     (setv self.WAITING_FOR_MEDIA_TO_END "Waiting for media to end")
@@ -57,7 +59,7 @@
       (setv self.noDuration False))
     (setv self.stopped True)
     None)
-  (defn __init__ [self musicServiceClass songList]
+  (defn __init__ [self #^ type musicServiceClass #^ BasicArrayList songList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
     (setv self.songList songList)
@@ -65,12 +67,12 @@
   (defn startNewSong [self]
     (import org.allbinary.media.audio.NoSound [NoSound])
     (import org.allbinary.media.audio.Sound [Sound])
-    (when (= self.nextSongSound (NoSound.getInstance))
+    (when (is self.nextSongSound (NoSound.getInstance))
       (setv randomSongSound (self.basicArrayListUtil.getRandom self.songList))
       (self.nextSong randomSongSound 0 0))
     (self.process)
     None)
-  (defn nextSong [self nextSongSound leftVolume rightVolume]
+  (defn nextSong [self #^ Sound nextSongSound #^ int leftVolume #^ int rightVolume]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.audio.Sound [Sound])
@@ -102,19 +104,19 @@
         (setv endingCurrentSongSound self.currentSongSound)
         (setv nextSongSound self.nextSongSound)
         (setv self.nextSongSound (NoSound.getInstance))
-        (if (= nextSongSound (NoSound.getInstance))
+        (if (is nextSongSound (NoSound.getInstance))
           (setv self.currentSongSound (. (BasicArrayListUtil.getInstance) (getRandom self.songList)))
           (setv self.currentSongSound nextSongSound))
         (setv startingCurrentSongSound self.currentSongSound)
         (setv duration (int (self.currentSongSound.getDuration)))
-        (setv self.timeDelayHelper.delay duration)
+        (setv self.timeDelayHelper.delay (if (and (<= (setx _jw duration) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (when (<= duration 0)
           (setv NO_DURATION_FOR "No Duration for: ")
           (PreLogUtil.put (str (. (StringMaker) (append NO_DURATION_FOR) (append (self.currentSongSound.getResource)))) self self.commonStrings.PROCESS)
           (. (self.currentSongSound.getPlayerP) (addPlayerListener self.playerListener))
           (setv self.noDuration True))
-        (if (!= endingCurrentSongSound (NoSound.getInstance))
-          (if (and (= endingCurrentSongSound startingCurrentSongSound) (= (. (endingCurrentSongSound.getPlayerP) (getState)) Player.STARTED))
+        (if (is-not endingCurrentSongSound (NoSound.getInstance))
+          (if (and (is endingCurrentSongSound startingCurrentSongSound) (= (. (endingCurrentSongSound.getPlayerP) (getState)) Player.STARTED))
             (do
               (PreLogUtil.put (str (. (StringMaker) (append self.ALREADY_PLAYING) (append (endingCurrentSongSound.getResource)))) self self.commonStrings.PROCESS)
               (PreLogUtil.put (str (. (StringMaker) (append self.STOPPING) (append (endingCurrentSongSound.getResource)) (append self.SONG) (appendlong duration))) self self.commonStrings.PROCESS)
@@ -136,11 +138,11 @@
             (. (self.currentSongSound.getPlayerP) (start)))))
       (except [e Exception]
         (setv resource (. (StringUtil.getInstance) EMPTY_STRING))
-        (when (!= self.currentSongSound (NoSound.getInstance))
+        (when (is-not self.currentSongSound (NoSound.getInstance))
           (setv resource (self.currentSongSound.getResource)))
-        (PreLogUtil.putOE (+ (str self.commonStrings.EXCEPTION_LABEL) resource) self self.commonStrings.PROCESS e)))
+        (PreLogUtil.putOE (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not resource None) resource "null")) self self.commonStrings.PROCESS e)))
     None)
-  (defn waitForStateChange [self endingCurrentSongSound startingCurrentSongSound]
+  (defn waitForStateChange [self #^ Sound endingCurrentSongSound #^ Sound startingCurrentSongSound]
     (import javax.microedition.media.Player [Player])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -159,7 +161,7 @@
     (import org.allbinary.media.audio.Sound [Sound])
     (try
       (setv currentSongSound self.currentSongSound)
-      (when (!= currentSongSound (NoSound.getInstance))
+      (when (is-not currentSongSound (NoSound.getInstance))
         (setv self.stopped True)
         (PreLogUtil.put (str (. (StringMaker) (append self.ENDING) (append (currentSongSound.getResource)))) self self.commonStrings.PROCESS)
         (. (currentSongSound.getPlayerP) (stop)))
@@ -167,9 +169,9 @@
       (PreLogUtil.put (str (. (StringMaker) (append self.commonStrings.END) (append (. (StringUtil.getInstance) (toString currentSongSound))))) self self.commonStrings.END)
       (except [e Exception]
         (setv resource (. (StringUtil.getInstance) EMPTY_STRING))
-        (when (!= self.currentSongSound (NoSound.getInstance))
+        (when (is-not self.currentSongSound (NoSound.getInstance))
           (setv resource (self.currentSongSound.getResource)))
-        (PreLogUtil.putOE (+ (str self.commonStrings.EXCEPTION_LABEL) resource) self self.commonStrings.END e)))
+        (PreLogUtil.putOE (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not resource None) resource "null")) self self.commonStrings.END e)))
     None))
 
 ; from org.allbinary.thread.ARunnable import ARunnable

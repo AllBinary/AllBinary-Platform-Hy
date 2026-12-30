@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageCopyUtil []
   (setv #^ ImageCopyUtil instance None)
@@ -37,10 +38,10 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn createImageForRotation [self originalImage]
+  (defn createImageForRotation [self #^ Image originalImage]
     (import javax.microedition.lcdui.Image [Image])
     (return (self.createImage originalImage)))
-  (defn createImage [self originalImage]
+  (defn createImage [self #^ Image originalImage]
     (import javax.microedition.lcdui.Image [Image])
     (when (not (self.features.isFeature self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
       (self.logUtil.put self.NO_COPY self self.commonStrings.CONSTRUCTOR (Exception))
@@ -52,7 +53,7 @@
         (return image))
       (raise (Exception "Not Mutable")))
     None)
-  (defn createImageScale [self originalImage canvasScale resize]
+  (defn createImageScale [self #^ Image originalImage #^ float canvasScale #^ bool resize]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import javax.microedition.lcdui.Image [Image])
     (when (not (self.features.isFeature self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))

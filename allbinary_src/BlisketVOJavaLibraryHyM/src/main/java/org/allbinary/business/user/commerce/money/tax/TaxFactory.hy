@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.tax
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TaxFactory []
   (setv #^ TaxFactory instance None)
@@ -28,7 +30,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2 [self abeClientInformation storeFrontInterface]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.DynamicObjectData [DynamicObjectData])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (import org.allbinary.business.user.commerce.money.tax.components.TaxData [TaxData])
@@ -63,9 +65,10 @@
     (setv abPath (AbPath (str stringBuffer) self.TAXATIONFILENAME))
     (setv transformInfoObjectConfigData (TransformInfoObjectConfigData.getInstance))
     (setv data (. (CryptFileReader transformInfoObjectConfigData.UNCRYPTED_EXTENSION transformInfoObjectConfigData.ENCRYPTED_EXTENSION) (get abPath)))
-    (setv document (DomDocumentHelper.create data))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data))
     (setv taxNameNodeList (document.getElementsByTagName TaxData.NAME))
-    (for [index (range 0 (taxNameNodeList.getLength))]
+    (setv index 0)
+    (while (< index (taxNameNodeList.getLength))
       (setv node (taxNameNodeList.item index))
       (setv nodeList (node.getChildNodes))
       (if (is-not nodeList None)
@@ -78,7 +81,8 @@
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAX))
               (self.logUtil.putF "Class Node Null" self self.commonStrings.GET_INSTANCE))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAX))
-          (self.logUtil.putF "Tax Name Node Node Children" self self.commonStrings.GET_INSTANCE))))
+          (self.logUtil.putF "Tax Name Node Node Children" self self.commonStrings.GET_INSTANCE)))
+      (+= index 1))
     (return (SimpleStateTaxModule)))
   (defn getInstance [[self None] #* args]
     (when (and (is self None) (not args))

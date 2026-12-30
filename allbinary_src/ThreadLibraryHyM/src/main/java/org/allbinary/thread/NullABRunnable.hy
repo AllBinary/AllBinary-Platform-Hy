@@ -13,7 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.thread
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.thread.ABRunnable [ABRunnable])
@@ -26,11 +28,9 @@
   (defn [staticmethod] getInstance []
     (return NullABRunnable.instance))
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _isRunning_unlocked [self]
-    (return False)))
+    (with [(java_monitor self.lockObject)]
+      (return False))
+    None))
 
 (defn _NullABRunnable_instance []
   (return (NullABRunnable)))

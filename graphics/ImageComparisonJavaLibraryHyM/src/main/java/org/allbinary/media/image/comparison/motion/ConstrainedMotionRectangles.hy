@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image.comparison.motion
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.image.comparison.motion.MotionRectangles [MotionRectangles])
 (defclass [java_inherited_overloads] ConstrainedMotionRectangles [MotionRectangles]
   (setv #^ str NAME "constrainedMotionRectangles_")
@@ -27,13 +28,13 @@
     (when (not-in "motionRectangleConstraintsInterface" (vars self))
       (setv self.motionRectangleConstraintsInterface None))
     None)
-  (defn __init__ [self motionRectangleConstraintsInterface motionRectangles]
+  (defn __init__ [self #^ MotionRectangleConstraintsInterface motionRectangleConstraintsInterface #^ MotionRectangles motionRectangles]
     (__class__._java_defaults self)
     (. (super) (__init__ ConstrainedMotionRectangles.NAME (motionRectangles.getImageComparisonResult)))
     (__class__._init_fields self)
     (self.setMotionRectangleConstraintsInterface motionRectangleConstraintsInterface)
     None)
-  (defn applyMotionRectangleConstraints [self motionRectangles]
+  (defn applyMotionRectangleConstraints [self #^ MotionRectangles motionRectangles]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (self.logUtil.putF (+ "Start - Size Before: " (str (. (motionRectangles.getVector) (size)))) self "applyMotionRectangleConstraints")
@@ -63,7 +64,7 @@
     None)
   (defn getMotionRectangleConstraintsInterface [self]
     (return self.motionRectangleConstraintsInterface))
-  (defn setMotionRectangleConstraintsInterface [self motionRectangleConstraintsInterface]
+  (defn setMotionRectangleConstraintsInterface [self #^ MotionRectangleConstraintsInterface motionRectangleConstraintsInterface]
     (setv self.motionRectangleConstraintsInterface motionRectangleConstraintsInterface)
     None))
 

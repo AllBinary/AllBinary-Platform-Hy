@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.context.AbContext [AbContext])
 (import admin.taghelpers.TagHelperInterface [TagHelperInterface])
@@ -40,7 +41,7 @@
     (when (not-in "xslFile" (vars self))
       (setv self.xslFile None))
     None)
-  (defn __init__ [self propertiesHashMap pageContext]
+  (defn __init__ [self #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
@@ -74,7 +75,7 @@
         (self.logUtil.putF "Generated Static Pages Notification Email" self "email"))
       (setv storeFrontInterface (StoreFrontFactory.getInstance self.storeName))
       (setv adminEmailSubject "Generated Static Pages Email Notification")
-      (setv adminEmailTextBody (+ "Generated static pages for store: " self.storeName))
+      (setv adminEmailTextBody (+ "Generated static pages for store: " (if (is-not self.storeName None) self.storeName "null")))
       (setv adminBasicEmailInfo (AdminEmailInfo adminEmailSubject adminEmailTextBody))
       (setv storeAdminBasicEmailInfo (StoreEmailInfo storeFrontInterface adminEmailSubject adminEmailTextBody))
       (setv storeAdminEmailInfo (EmailInfo storeAdminBasicEmailInfo))
@@ -119,8 +120,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv storeFrontInterface (StoreFrontFactory.getInstance self.storeName))
-      (setv fromAbPath (AbPath (+ (storeFrontInterface.getTestHtmlPath) (storeFrontInterface.getStaticPath)) (. (StringUtil.getInstance) EMPTY_STRING)))
-      (setv toAbPath (AbPath (+ (str (URLGLOBALS.getWebappPath)) (storeFrontInterface.getName) (str (. (AbPathData.getInstance) SEPARATOR)) (str (storeFrontInterface.getStaticPath))) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (setv fromAbPath (AbPath (+ (if (is-not (setx _js (storeFrontInterface.getTestHtmlPath)) None) _js "null") (if (is-not (setx _js (storeFrontInterface.getStaticPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (setv toAbPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not (setx _js (storeFrontInterface.getName)) None) _js "null") (if (is-not (setx _js (. (AbPathData.getInstance) SEPARATOR)) None) _js "null") (if (is-not (setx _js (storeFrontInterface.getStaticPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
       (. (FileUtil.getInstance) (copy fromAbPath toAbPath))
       (setv success "Made Public")
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface [AllBinaryGameCanvasInterface])
 (defclass NullAllBinaryGameCanvas [AllBinaryGameCanvasInterface]
@@ -20,17 +21,17 @@
   (defn getLayerManager [self]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (raise (RuntimeError)))
-  (defn addCommand [self cmd]
+  (defn addCommand [self #^ Command cmd]
     (import javax.microedition.lcdui.Command [Command])
     (raise (RuntimeError)))
   (defn getHeight [self]
     (raise (RuntimeError)))
   (defn getWidth [self]
     (raise (RuntimeError)))
-  (defn removeCommand [self cmd]
+  (defn removeCommand [self #^ Command cmd]
     (import javax.microedition.lcdui.Command [Command])
     (raise (RuntimeError)))
-  (defn setCommandListener [self l]
+  (defn setCommandListener [self #^ CommandListener l]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (raise (RuntimeError))))
 

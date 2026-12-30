@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
 (defclass Email [EmailInterface]
   (setv #^ str DEBUG "mail.debug")
@@ -42,17 +44,17 @@
       (= (len args) 8)
         (__class__._constructor8 self #* args))
     None)
-  (defn _constructor7 [self from_ to subject server textBody htmlAttachment contentBase]
+  (defn _constructor7 [self #^ str from_ #^ str to #^ str subject #^ str server #^ str textBody #^ str htmlAttachment #^ str contentBase]
     (__class__._init_fields self)
     (setv self.isDebug False)
     (self.init from_ to subject server textBody htmlAttachment contentBase)
     None)
-  (defn _constructor8 [self from_ to subject server textBody htmlAttachment contentBase isDebug]
+  (defn _constructor8 [self #^ str from_ #^ str to #^ str subject #^ str server #^ str textBody #^ str htmlAttachment #^ str contentBase #^ bool isDebug]
     (__class__._init_fields self)
     (setv self.isDebug isDebug)
     (self.init from_ to subject server textBody htmlAttachment contentBase)
     None)
-  (defn init_j7 [self from_ to subject server textBody htmlAttachment contentBase]
+  (defn init_j7 [self #^ str from_ #^ str to #^ str subject #^ str server #^ str textBody #^ str htmlAttachment #^ str contentBase]
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -67,7 +69,7 @@
         (internetHeaders.addHeader "Content-Type" "text/html")
         (when (not (stringValidationUtil.isEmpty contentBase))
           (internetHeaders.addHeader "Content-Base" contentBase))
-        (setv (get mimeBodyParts 1) (MimeBodyPart internetHeaders (list (htmlAttachment.encode)))))
+        (setv (get mimeBodyParts 1) (MimeBodyPart internetHeaders (java_get_bytes htmlAttachment))))
       (self.init server None [(InternetAddress from_)] [(InternetAddress to)] None None subject mimeBodyParts)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGINGERROR))
@@ -75,7 +77,7 @@
           (self.logUtil.put commonStrings.EXCEPTION self "emailConstructor" e))
         (raise e)))
     None)
-  (defn init_j8 [self server authenticator addresses_from addresses_to addresses_cc addresses_bcc subject mimeBodyParts]
+  (defn init_j8 [self #^ str server #^ Authenticator authenticator #^ (get list InternetAddress) addresses_from #^ (get list InternetAddress) addresses_to #^ (get list InternetAddress) addresses_cc #^ (get list InternetAddress) addresses_bcc #^ str subject #^ (get list MimeBodyPart) mimeBodyParts]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import java.io.PrintStream [PrintStream])
     (import java.util.Properties [Properties])
@@ -123,11 +125,11 @@
     (return self.msg))
   (defn getDebugInfo [self]
     (if self.isDebug
-      (return (+ "More Logging Before This To Standard Out: " (str (str (str self.bs)))))
+      (return (+ "More Logging Before This To Standard Out: " (java_str (java_new_string (str self.bs)))))
       (return "Debugging Is Off"))
     None)
   (defn log [self]
-    (return (+ "\nHashMap: " (str (self.toHashMap)))))
+    (return (+ "\nHashMap: " (if (is-not (setx _js (str (self.toHashMap))) None) _js "null"))))
   (defn toHashMap [self]
     (import org.allbinary.logic.communication.smtp.EmailData [EmailData])
     (import org.allbinary.logic.communication.smtp.EmailData [EmailData])
@@ -162,21 +164,23 @@
       (hashMap.put EmailData.SUBJECT (self.msg.getSubject))
       (setv mimeMultipart (self.msg.getContent))
       (when (is-not mimeMultipart None)
-        (for [index (range 0 (mimeMultipart.getCount))]
+        (setv index 0)
+        (while (< index (mimeMultipart.getCount))
           (setv content (. (mimeMultipart.getBodyPart index) (getContent)))
-          (hashMap.put EmailData.CONTENT content)))
+          (hashMap.put EmailData.CONTENT content)
+          (+= index 1)))
       (return hashMap)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGINGERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "toHashMap()" e))
         (raise e)))
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.smtp.EmailData [EmailData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv node (ModDomHelper.createNameValueNodes document EmailData.NAME (self.toHashMap)))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document EmailData.NAME (self.toHashMap)))
     (return node))
   (defn toXmlDoc [self]
     (import org.allbinary.string.CommonStrings [CommonStrings])

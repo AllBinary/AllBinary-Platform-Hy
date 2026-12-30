@@ -15,7 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
 (defclass StoreFront [StoreFrontInterface]
@@ -83,7 +86,7 @@
     (__class__._init_fields self)
     (setv self.contextConfigurationInterface (ContextConfiguration))
     None)
-  (defn _constructor1_1 [self request]
+  (defn _constructor1_1 [self #^ HttpServletRequest request]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory [ContextConfigurationInterfaceFactory])
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -94,7 +97,7 @@
       (self.logUtil.putF "TWB- needs update for adding and updating context configuration - currently defaults to admin context config" self "StoreFront"))
     (self.setContextConfigurationInterface (. (ContextConfigurationInterfaceFactory.getInstance) (getInstance "Admin")))
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory [ContextConfigurationInterfaceFactory])
@@ -104,22 +107,22 @@
     (self.getFormData hashMap)
     (setv domDocumentString (hashMap.get (. (StoreFrontData.getInstance) CONFIGURATION)))
     (when (is domDocumentString None)
-      (setv document (DomDocumentHelper.create domDocumentString))
+      (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) domDocumentString))
       (self.setContextConfigurationInterface (. (ContextConfigurationInterfaceFactory.getInstance) (getInstance document))))
     None)
-  (defn isColumn [self columnName]
+  (defn isColumn [self #^ str columnName]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.user.UserData [UserData])
-    (if (or (= (- (> columnName (. (StoreFrontData.getInstance) NAME)) (< columnName (. (StoreFrontData.getInstance) NAME))) 0) (= (- (> columnName UserData.MAINEMAIL) (< columnName UserData.MAINEMAIL)) 0))
+    (if (or (= (java_compare_to columnName (. (StoreFrontData.getInstance) NAME)) 0) (= (java_compare_to columnName UserData.MAINEMAIL) 0))
       (return True)
       (return False))
     None)
-  (defn createPath_j2 [self key hashMap]
+  (defn createPath_j2 [self #^ str key #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (AbPath (self.create self.EMPTY_STRING key hashMap) (. (StringUtil.getInstance) EMPTY_STRING))))
-  (defn createPath_j3 [self append key hashMap]
+  (defn createPath_j3 [self #^ str append #^ str key #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -129,20 +132,20 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (createPath #* args))))
-  (defn get [self key hashMap]
+  (defn get [self #^ str key #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (return (self.create self.EMPTY_STRING key hashMap)))
-  (defn create [self append key hashMap]
+  (defn create [self #^ str append #^ str key #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (setv path (hashMap.get key))
     (if (. (StringValidationUtil.getInstance) (isEmpty path))
       (return self.EMPTY_STRING)
       (if (self.isColumn path)
-        (return (+ (str (hashMap.get path)) append))
+        (return (+ (if (is-not (setx _js (hashMap.get path)) None) _js "null") (if (is-not append None) append "null")))
         (return path)))
     None)
-  (defn getFormData [self storeHashMap]
+  (defn getFormData [self #^ HashMap storeHashMap]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
@@ -159,7 +162,7 @@
     (setv self.testHostName (storeHashMap.get storeFrontData.TESTHOSTNAME))
     (setv self.testHostNamePath (self.createPath storeFrontData.TESTHOSTNAMEPATH storeHashMap))
     (setv self.imagePath (self.createPath StoreFront.RESOURCES storeFrontData.IMAGEPATH storeHashMap))
-    (setv self.staticPath (self.createPath (+ " Products" (str (. (AbPathData.getInstance) SEPARATOR))) storeFrontData.STATICPATH storeHashMap))
+    (setv self.staticPath (self.createPath (+ " Products" (if (is-not (setx _js (. (AbPathData.getInstance) SEPARATOR)) None) _js "null")) storeFrontData.STATICPATH storeHashMap))
     (setv self.categoryPath (self.createPath StoreFront.RESOURCES storeFrontData.CATEGORYPATH storeHashMap))
     (setv self.inventoryControl (storeHashMap.get storeFrontData.INVENTORYCONTROL))
     (setv self.subStores (storeHashMap.get storeFrontData.SUBSTORES))
@@ -188,7 +191,7 @@
       (do
         (setv isEscapedCharactersContained False)
         (setv storeNameEscaped (StringEscapeUtils.escapeHtml3 self.name))
-        (when (!= (- (> self.name storeNameEscaped) (< self.name storeNameEscaped)) 0)
+        (when (!= (java_compare_to self.name storeNameEscaped) 0)
           (setv isEscapedCharactersContained True))
         (setv stringValidationUtil (StringValidationUtil.getInstance))
         (setv isSpacesContained False)
@@ -342,7 +345,7 @@
     None)
   (defn getTestHtmlPath [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
-    (return (+ (URLGLOBALS.getTestHtmlPath) (self.getCurrentHostNamePath))))
+    (return (+ (if (is-not (setx _js (URLGLOBALS.getTestHtmlPath)) None) _js "null") (if (is-not (setx _js (self.getCurrentHostNamePath)) None) _js "null"))))
   (defn getCurrentHostName [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (setv location self.EMPTY_STRING)
@@ -435,72 +438,72 @@
     (return self.timeCreated))
   (defn getLastModified [self]
     (return self.lastModified))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
-  (defn setBasketName [self value]
+  (defn setBasketName [self #^ str value]
     (setv self.basketName value)
     None)
-  (defn setHomeHostName [self value]
+  (defn setHomeHostName [self #^ str value]
     (setv self.homeHostName value)
     None)
-  (defn setHomeHostNamePath [self value]
+  (defn setHomeHostNamePath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.homeHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setHostName [self value]
+  (defn setHostName [self #^ str value]
     (setv self.hostName value)
     None)
-  (defn setHostNamePath [self value]
+  (defn setHostNamePath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.hostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setTestHomeHostName [self value]
+  (defn setTestHomeHostName [self #^ str value]
     (setv self.testHomeHostName value)
     None)
-  (defn setTestHomeHostNamePath [self value]
+  (defn setTestHomeHostNamePath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.testHomeHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setTestHostName [self value]
+  (defn setTestHostName [self #^ str value]
     (setv self.testHostName value)
     None)
-  (defn setTestHostNamePath [self value]
+  (defn setTestHostNamePath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.testHostNamePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setImagePath [self value]
+  (defn setImagePath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.imagePath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setStaticPath [self value]
+  (defn setStaticPath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.staticPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setCategoryPath [self value]
+  (defn setCategoryPath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.categoryPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setSubStores [self value]
+  (defn setSubStores [self #^ str value]
     (setv self.subStores value)
     None)
-  (defn setTagLocation [self value]
+  (defn setTagLocation [self #^ str value]
     (setv self.tagLocation value)
     None)
-  (defn setPackageLocation [self value]
+  (defn setPackageLocation [self #^ str value]
     (setv self.packageLocation value)
     None)
-  (defn setInventoryControl [self value]
+  (defn setInventoryControl [self #^ str value]
     (setv self.inventoryControl value)
     None)
-  (defn getPackageLocation_j1 [self value]
+  (defn getPackageLocation_j1 [self #^ str value]
     (setv self.packageLocation value)
     None)
   (defn getPackageLocation [self #* args]
@@ -508,36 +511,36 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getPackageLocation #* args))))
-  (defn setFtp [self value]
+  (defn setFtp [self #^ str value]
     (setv self.ftp value)
     None)
-  (defn setFtpUserName [self value]
+  (defn setFtpUserName [self #^ str value]
     (setv self.ftpUserName value)
     None)
-  (defn setFtpPassword [self value]
+  (defn setFtpPassword [self #^ str value]
     (setv self.ftpPassword value)
     None)
-  (defn setTestFtp [self value]
+  (defn setTestFtp [self #^ str value]
     (setv self.testFtp value)
     None)
-  (defn setTestFtpUserName [self value]
+  (defn setTestFtpUserName [self #^ str value]
     (setv self.testFtpUserName value)
     None)
-  (defn setTestFtpPassword [self value]
+  (defn setTestFtpPassword [self #^ str value]
     (setv self.testFtpPassword value)
     None)
-  (defn setTimeCreated [self value]
+  (defn setTimeCreated [self #^ str value]
     (setv self.timeCreated value)
     None)
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (setv self.lastModified value)
     None)
-  (defn setFtpPath [self value]
+  (defn setFtpPath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.ftpPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn setTestFtpPath [self value]
+  (defn setTestFtpPath [self #^ str value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.testFtpPath (AbPath value (. (StringUtil.getInstance) EMPTY_STRING)))
@@ -546,15 +549,15 @@
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
-    (setv storeAbPath (AbPath (+ (URLGLOBALS.getWebappPath) (self.getCurrentHomeHostNamePath)) (. (StringUtil.getInstance) EMPTY_STRING)))
-    (when (not (self.directory.create storeAbPath))
+    (setv storeAbPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not (setx _js (self.getCurrentHomeHostNamePath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) storeAbPath))
       (return False))
-    (when (not (self.directory.create (AbPath (+ storeAbPath (self.getCategoryPath)) (. (StringUtil.getInstance) EMPTY_STRING))))
+    (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) (AbPath (+ (java_str storeAbPath) (if (is-not (setx _js (self.getCategoryPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING))))
       (return False))
-    (when (not (self.directory.create (AbPath (+ storeAbPath (self.getStaticPath)) (. (StringUtil.getInstance) EMPTY_STRING))))
+    (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) (AbPath (+ (java_str storeAbPath) (if (is-not (setx _js (self.getStaticPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING))))
       (return False))
     (return True))
-  (defn install [self current total]
+  (defn install [self #^ int current #^ int total]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
@@ -587,38 +590,38 @@
       (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
       (setv toDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
       (when (= current 0)
-        (when (not (self.directory.create toDirectoryAbPath))
-          (raise (Exception (+ "Unable to create store view directory: " (str toDirectoryAbPath))))))
-      (setv viewTotal (int (/ (* total 85) 100)))
-      (setv installTotal (int (/ (* total 93) 100)))
+        (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) toDirectoryAbPath))
+          (raise (Exception (+ "Unable to create store view directory: " (if (is-not (setx _js (str toDirectoryAbPath)) None) _js "null"))))))
+      (setv viewTotal (java_idiv (if (and (<= (setx _jw (* total 85)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 100))
+      (setv installTotal (java_idiv (if (and (<= (setx _jw (* total 93)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 100))
       (cond
         (< current viewTotal)
           (do
             (setv file (AbFile.createAbFileFromAbPath fromSpecialDirectoryAbPath))
             (if (java_predicate file "isDirectory")
               (do
-                (setv halfViewTotal (int (/ viewTotal 2)))
+                (setv halfViewTotal (java_idiv viewTotal 2))
                 (cond
                   (< current halfViewTotal)
                     (self.installViews fromSpecialDirectoryAbPath toDirectoryAbPath current halfViewTotal)
                   (< current viewTotal)
-                    (self.installViews fromDirectoryAbPath toDirectoryAbPath (- current halfViewTotal) (- viewTotal halfViewTotal))))
+                    (self.installViews fromDirectoryAbPath toDirectoryAbPath (if (and (<= (setx _jw (- current halfViewTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- viewTotal halfViewTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
               (self.installViews fromDirectoryAbPath toDirectoryAbPath current viewTotal)))
         (< current installTotal)
-          (self.installResources fromDirectoryAbPath (- current viewTotal) (- installTotal viewTotal))
+          (self.installResources fromDirectoryAbPath (if (and (<= (setx _jw (- current viewTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- installTotal viewTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         True
-          (self.installMedia fromDirectoryAbPath (- current installTotal) (- total installTotal)))
+          (self.installMedia fromDirectoryAbPath (if (and (<= (setx _jw (- current installTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- total installTotal)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "install()" e))
         (raise e)))
     None)
-  (defn installViews [self fromDirectoryAbPath toDirectoryAbPath current total]
+  (defn installViews [self #^ AbPath fromDirectoryAbPath #^ AbPath toDirectoryAbPath #^ int current #^ int total]
     (import org.allbinary.logic.io.file.FileUtil [FileUtil])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (. (FileUtil.getInstance) (copyDirectoryPortion fromDirectoryAbPath toDirectoryAbPath True False current total))
     None)
-  (defn installResources [self fromDirectoryAbPath current total]
+  (defn installResources [self #^ AbPath fromDirectoryAbPath #^ int current #^ int total]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.file.FileUtil [FileUtil])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
@@ -639,7 +642,7 @@
     (setv categoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
     (. (FileUtil.getInstance) (copyDirectoryPortion installCategoryAbPath categoryAbPath True False current total))
     None)
-  (defn installMedia [self fromDirectoryAbPath current total]
+  (defn installMedia [self #^ AbPath fromDirectoryAbPath #^ int current #^ int total]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.file.FileUtil [FileUtil])
@@ -654,7 +657,7 @@
     (stringBuffer.append "images")
     (stringBuffer.append (. (AbPathData.getInstance) SEPARATOR))
     (setv viewStoreImagesDirectoryAbPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
-    (setv storeAbPath (AbPath (+ (URLGLOBALS.getWebappPath) (self.getCurrentHomeHostNamePath)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv storeAbPath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not (setx _js (self.getCurrentHomeHostNamePath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
     (. (FileUtil.getInstance) (copyDirectoryPortion viewStoreImagesDirectoryAbPath storeAbPath True False current total))
     None)
   (defn toVector [self]
@@ -690,8 +693,8 @@
     (dataVector.add (str self.testFtpPath))
     (dataVector.add self.testFtpUserName)
     (dataVector.add self.testFtpPassword)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (dataVector.add time)
     (dataVector.add time)
     (return dataVector))
@@ -729,8 +732,8 @@
     (dataHashMap.put storeFrontData.TESTFTPPATH (str self.testFtpPath))
     (dataHashMap.put storeFrontData.TESTFTPUSERNAME self.testFtpUserName)
     (dataHashMap.put storeFrontData.TESTFTPPASSWORD self.testFtpPassword)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (dataHashMap.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return dataHashMap))
   (defn getKey [self]
@@ -738,7 +741,7 @@
   (defn getContextConfigurationInterface [self]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (return self.contextConfigurationInterface))
-  (defn setContextConfigurationInterface [self contextConfigurationInterface]
+  (defn setContextConfigurationInterface [self #^ ContextConfigurationInterface contextConfigurationInterface]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (setv self.contextConfigurationInterface contextConfigurationInterface)
     None))
@@ -782,7 +785,7 @@
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
 (defn _StoreFront_RESOURCES []
   (import org.allbinary.logic.io.path.AbPathData [AbPathData])
-  (return (+ " Resources" (str (. (AbPathData.getInstance) SEPARATOR)))))
+  (return (+ " Resources" (java_str (. (AbPathData.getInstance) SEPARATOR)))))
 
 (lazy_static StoreFront "RESOURCES" _StoreFront_RESOURCES)
 

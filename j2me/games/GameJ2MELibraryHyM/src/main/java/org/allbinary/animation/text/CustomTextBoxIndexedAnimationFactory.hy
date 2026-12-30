@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.text
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
 (defclass CustomTextBoxIndexedAnimationFactory [AnimationInterfaceFactoryInterface]
   (defn _init_fields [self]
@@ -23,14 +24,14 @@
     (when (not-in "maxLength" (vars self))
       (setv self.maxLength 0))
     None)
-  (defn __init__ [self fontSize maxLength]
+  (defn __init__ [self #^ int fontSize #^ int maxLength]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     (__class__._init_fields self)
     (setv self.scaleProperties (ScaleProperties))
     (setv self.scaleProperties.scaleHeight fontSize)
     (setv self.maxLength maxLength)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.text.CustomTextBox2 [CustomTextBox2])
     (import org.allbinary.animation.text.CustomTextBoxIndexedAnimation [CustomTextBoxIndexedAnimation])
     (import javax.microedition.lcdui.Font [Font])
@@ -45,7 +46,7 @@
     (setv font (Font.getFont Font.FACE_SYSTEM Font.STYLE_PLAIN self.scaleProperties.scaleHeight))
     (setv customTextBox (CustomTextBox2 (abCanvas.getCustomCommandListener) (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING) self.maxLength TextField.ANY font (. (abCanvas.getLayerManager) (getBackgroundBasicColor)) (. (abCanvas.getLayerManager) (getForegroundBasicColor))))
     (return (CustomTextBoxIndexedAnimation customTextBox)))
-  (defn setInitialScale [self scaleProperties]
+  (defn setInitialScale [self #^ ScaleProperties scaleProperties]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     (setv fontSize self.scaleProperties.scaleHeight)
     (setv self.scaleProperties scaleProperties)

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.tools
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ToolFactory []
   (setv #^ ToolFactory instance None)
@@ -30,10 +31,10 @@
     None)
   (defn [staticmethod] getInstance []
     (return ToolFactory.instance))
-  (defn setSelectedTool [self tool]
+  (defn setSelectedTool [self #^ str tool]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (try
-      (. (StatusFactory.getInstance) (setStatus (+ self.SELECTED_LABEL tool)))
+      (. (StatusFactory.getInstance) (setStatus (+ (if (is-not self.SELECTED_LABEL None) self.SELECTED_LABEL "null") (if (is-not tool None) tool "null"))))
       (setv self.tool tool)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "setSelectionTool" e)))
@@ -41,11 +42,11 @@
   (defn getSelectedToolFactory [self]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory [GraphicItemFactory])
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
-    (. (StatusFactory.getInstance) (setStatus (+ "Tool In Use: " self.tool)))
+    (. (StatusFactory.getInstance) (setStatus (+ "Tool In Use: " (if (is-not self.tool None) self.tool "null"))))
     (if (is-not self.tool None)
       (do
         (setv self.selectedTool (. (GraphicItemFactory.getInstance) (getInstance self.tool)))
-        (self.logUtil.putF (+ "New Tool: " (str self.selectedTool)) self "getSelectedToolFactory")
+        (self.logUtil.putF (+ "New Tool: " (java_str self.selectedTool)) self "getSelectedToolFactory")
         (return self.selectedTool))
       (return None))
     None))

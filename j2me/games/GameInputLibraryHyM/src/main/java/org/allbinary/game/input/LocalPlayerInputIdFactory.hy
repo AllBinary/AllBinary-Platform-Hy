@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LocalPlayerInputIdFactory []
   (setv #^ LocalPlayerInputIdFactory instance None)
@@ -28,14 +30,14 @@
     None)
   (defn __init__ [self]
     (__class__._init_fields self)
-    (for [index (range (- (len self.deviceIdToplayerId) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len self.deviceIdToplayerId) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv (get self.deviceIdToplayerId index) (- 1)))
     None)
   (defn [staticmethod] getInstance []
     (return LocalPlayerInputIdFactory.instance))
-  (defn getDeviceId [self playerInputId]
+  (defn getDeviceId [self #^ int playerInputId]
     (return (get self.playerIdToDeviceId playerInputId)))
-  (defn getPlayerForDevice [self deviceId]
+  (defn getPlayerForDevice [self #^ int deviceId]
     (import org.allbinary.game.input.analog.AnalogLocationInputFactory [AnalogLocationInputFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv index 0)
@@ -44,7 +46,7 @@
         (setv playerInputId (get self.deviceIdToplayerId deviceId))
         (when (!= playerInputId (- 1))
           (return playerInputId)))
-      (for [index (range (- self.totalDevicesMapped 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- self.totalDevicesMapped 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (when (= (get self.playerIdToDeviceId index) deviceId)
           (return index))))
     (setv index self.totalDevicesMapped)
@@ -53,23 +55,23 @@
       (self.logUtil.putF (str (. (StringMaker) (append "Added DeviceId: ") (appendint deviceId) (append " beyond fast Id list"))) self "getPlayerForDevice"))
     (setv (get self.playerIdToDeviceId index) deviceId)
     (. (AnalogLocationInputFactory.getInstance) (addPlayer self.totalDevicesMapped))
-    (+= self.totalDevicesMapped 1)
+    (setv self.totalDevicesMapped (if (!= self.totalDevicesMapped 2147483647) (+ self.totalDevicesMapped 1) (- 2147483648)))
     (self.logUtil.putF (str (. (StringMaker) (append "Added DeviceId: ") (appendint deviceId) (append " at: ") (appendint index) (append " Total: ") (appendint self.totalDevicesMapped))) self "getPlayerForDevice")
     (return index))
   (defn getTotalDevicesInPlay [self]
     (setv total 0)
-    (for [index (range (- self.totalDevicesMapped 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- self.totalDevicesMapped 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (when (= (get self.playersInPlay index) True)
-        (+= total 1)))
+        (setv total (if (!= total 2147483647) (+ total 1) (- 2147483648)))))
     (return total))
-  (defn isPlayerInPlay [self playerInputId]
+  (defn isPlayerInPlay [self #^ int playerInputId]
     (return (get self.playersInPlay playerInputId)))
-  (defn setPlayerInPlay [self playerInputId]
+  (defn setPlayerInPlay [self #^ int playerInputId]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append "Setting PlayerInPlay with playerInputId: ") (appendint playerInputId))) self "setPlayerInPlay")
     (setv (get self.playersInPlay playerInputId) True)
     None)
-  (defn setPlayerOutOfPlay [self playerInputId]
+  (defn setPlayerOutOfPlay [self #^ int playerInputId]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append "Setting PlayerOutOfPlay with playerInputId: ") (appendint playerInputId))) self "setPlayerOutOfPlay")
     (setv (get self.playersInPlay playerInputId) False)

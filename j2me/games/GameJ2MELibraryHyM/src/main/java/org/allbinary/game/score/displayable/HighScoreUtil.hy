@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score.displayable
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.score.HighScoresResultsListener [HighScoresResultsListener])
 (defclass HighScoreUtil [HighScoresResultsListener]
@@ -36,7 +38,7 @@
       (setv self.highScoresHelper None))
     (setv self.firstTime True)
     None)
-  (defn __init__ [self highScoresFactoryInterface highScoresHelper abeClientInformation gameInfo cmdListener name highScore]
+  (defn __init__ [self #^ HighScoresFactoryInterface highScoresFactoryInterface #^ HighScoresHelperBaseInterface highScoresHelper #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ CommandListener cmdListener #^ str name #^ HighScore highScore]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.game.score.HighScore [HighScore])
@@ -51,13 +53,13 @@
     (setv self.abeClientInformation abeClientInformation)
     (setv self.gameInfo gameInfo)
     None)
-  (defn setHighScoresArray [self highScoresArray]
+  (defn setHighScoresArray [self #^ (get list HighScores) highScoresArray]
     (import org.allbinary.game.score.HighScores [HighScores])
     (setv self.highScoresArray highScoresArray)
     (setv self.firstTime False)
     (self.saveHighScore)
     None)
-  (defn update [self name]
+  (defn update [self #^ str name]
     (import org.allbinary.game.score.HighScoreNamePersistanceSingleton [HighScoreNamePersistanceSingleton])
     (. (HighScoreNamePersistanceSingleton.getInstance) (save self.abeClientInformation self.gameInfo name))
     (self.highScore.setName name)
@@ -81,7 +83,7 @@
       (self.logUtil.putF (str (. (StringMaker) (append "Added/Adding Score: ") (append highScoresAsString))) self "saveHighScore"))
     (self.highScoresHelper.setHighScoresArray self.highScoresArray)
     None)
-  (defn submit [self myCanvas]
+  (defn submit [self #^ MyCanvas myCanvas]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
     (setv commandListener (myCanvas.getCustomCommandListener))

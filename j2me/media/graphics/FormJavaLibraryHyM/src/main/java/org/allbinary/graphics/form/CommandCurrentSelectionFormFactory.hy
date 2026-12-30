@@ -13,8 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.form
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CommandCurrentSelectionFormFactory []
-  (defn [staticmethod] getInstance [title items rectangle formType border moveForSmallScreen backgroundBasicColor foregroundBasicColor]
+  (defn [staticmethod] getInstance [#^ str title #^ (get list ABCustomItem) items #^ Rectangle rectangle #^ FormType formType #^ int border #^ bool moveForSmallScreen #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.form.ScrollSelectionFormNoneFactory [ScrollSelectionFormNoneFactory])
     (import org.allbinary.graphics.form.CommandCurrentSelectionForm [CommandCurrentSelectionForm])
     (import org.allbinary.game.configuration.feature.Features [Features])

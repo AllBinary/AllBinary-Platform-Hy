@@ -12,12 +12,13 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass CategoryFactoryInterface []
   (defn getRootInstance_j0 [self]
     (raise (NotImplementedError)))
-  (defn getRootInstance_j1 [self categoryPath]
+  (defn getRootInstance_j1 [self #^ AbPath categoryPath]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (raise (NotImplementedError)))
   (defn getRootInstance [self #* args]
@@ -25,15 +26,15 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getRootInstance #* args))))
-  (defn getRootInstanceFromNode [self node]
+  (defn getRootInstanceFromNode [self #^ Node node]
     (import org.w3c.dom.Node [Node])
     (raise (NotImplementedError)))
-  (defn getInstance_j3_1 [self rootCategoryInterface parentCategoryInterface name]
+  (defn getInstance_j3_1 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ str name]
     (raise (NotImplementedError)))
-  (defn getInstance_j3_2 [self rootCategoryInterface parentCategoryInterface node]
+  (defn getInstance_j3_2 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ Node node]
     (import org.w3c.dom.Node [Node])
     (raise (NotImplementedError)))
-  (defn getInstance_j3_3 [self rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap]
+  (defn getInstance_j3_3 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ HashMap categoryPropertiesHashMap]
     (import java.util.HashMap [HashMap])
     (raise (NotImplementedError)))
   (defn getInstance [self #* args]

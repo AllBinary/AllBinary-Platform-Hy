@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import javax.microedition.lcdui.Form [Form])
@@ -42,10 +43,10 @@
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
-    (when (= CommandForm.NULL_COMMAND_FORM (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is CommandForm.NULL_COMMAND_FORM (. (NullUtil.getInstance) NULL_OBJECT))
       (setv CommandForm.NULL_COMMAND_FORM (CommandForm NullCommandListener.NULL_COMMAND_LISTENER (. (StringUtil.getInstance) EMPTY_STRING) (. (BasicColorFactory.getInstance) BLACK) (. (BasicColorFactory.getInstance) WHITE))))
     (return CommandForm.NULL_COMMAND_FORM))
-  (defn __init__ [self commandListener formTitle backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener commandListener #^ str formTitle #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -58,7 +59,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.CONSTRUCTOR e)))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     None)
   (defn open [self]
@@ -72,7 +73,7 @@
     None)
   (defn getSourceId [self]
     (return 0))
-  (defn addCommand [self command]
+  (defn addCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
     (self.commandStack.push command)
     (java_super_call (super) "addCommand" command)

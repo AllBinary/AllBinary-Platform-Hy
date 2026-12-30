@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] ArrayAI [BasicAI]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (when (not-in "artificialIntelligenceInterfaceArray" (vars self))
       (setv self.artificialIntelligenceInterfaceArray None))
     None)
-  (defn __init__ [self artificialIntelligenceInterface ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get list ArtificialIntelligenceInterface) artificialIntelligenceInterface #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.ai.ArtificialIntelligenceInterface [ArtificialIntelligenceInterface])
     (import org.allbinary.game.input.GameInput [GameInput])
@@ -32,7 +33,7 @@
     (__class__._init_fields self)
     (setv self.artificialIntelligenceInterfaceArray artificialIntelligenceInterface)
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (setv size (len self.artificialIntelligenceInterfaceArray))
     (for [index (range 0 size)]

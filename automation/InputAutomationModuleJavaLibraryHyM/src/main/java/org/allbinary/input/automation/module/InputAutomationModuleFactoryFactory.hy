@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass InputAutomationModuleFactoryFactory []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -25,7 +26,7 @@
     (when (not-in "helpSetListenerInterface" (vars self))
       (setv self.helpSetListenerInterface None))
     None)
-  (defn __init__ [self inputAutomationModuleConfigurations helpSetListenerInterface]
+  (defn __init__ [self #^ InputAutomationModuleConfigurations inputAutomationModuleConfigurations #^ HelpSetListener helpSetListenerInterface]
     (import org.allbinary.input.automation.module.DefaultListModelHelper [DefaultListModelHelper])
     (import java.util.Collection [Collection])
     (import java.util.Iterator [Iterator])
@@ -43,9 +44,9 @@
       (setv inputAutomationModuleConfiguration (iterator.next))
       (self.add inputAutomationModuleConfiguration))
     (self.defaultListModelHelper.initDefaultModelList)
-    (self.logUtil.putF (+ "Loaded " (str (self.hashMap.size)) "/" (str (. (self.defaultListModelHelper.getListModel) (getSize))) " Input Automation Modules") self "Contructor")
+    (self.logUtil.putF (+ "Loaded " (str (self.hashMap.size)) "/" (java_str (. (self.defaultListModelHelper.getListModel) (getSize))) " Input Automation Modules") self "Contructor")
     None)
-  (defn add [self inputAutomationModuleConfiguration]
+  (defn add [self #^ InputAutomationModuleConfiguration inputAutomationModuleConfiguration]
     (import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration [InputAutomationModuleConfiguration])
     (import org.allbinary.logic.java.help.JavaHelpSetNotifier [JavaHelpSetNotifier])
     (setv inputAutomationModuleInterface (inputAutomationModuleConfiguration.getInputAutomationModuleInterface))
@@ -58,13 +59,13 @@
     None)
   (defn getListModel [self]
     (return (self.defaultListModelHelper.getListModel)))
-  (defn getInstance [self moduleName]
+  (defn getInstance [self #^ str moduleName]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
-    (self.logUtil.putF (+ "Getting Module: " moduleName) self commonStrings.GET_INSTANCE)
+    (self.logUtil.putF (+ "Getting Module: " (if (is-not moduleName None) moduleName "null")) self commonStrings.GET_INSTANCE)
     (setv inputAutomationModuleFactoryInterface (self.hashMap.get moduleName))
     (when (is inputAutomationModuleFactoryInterface None)
-      (self.logUtil.putF (+ "Module: " moduleName " was null") self commonStrings.GET_INSTANCE))
+      (self.logUtil.putF (+ "Module: " (if (is-not moduleName None) moduleName "null") " was null") self commonStrings.GET_INSTANCE))
     (return inputAutomationModuleFactoryInterface)))
 
 ; from java.util.Collection import Collection

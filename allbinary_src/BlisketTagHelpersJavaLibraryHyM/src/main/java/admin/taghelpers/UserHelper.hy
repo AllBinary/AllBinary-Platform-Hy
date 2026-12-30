@@ -14,6 +14,8 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import admin.taghelpers.Table [Table])
 (defclass [java_inherited_overloads] UserHelper [Table]
   (defn _java_defaults [self]
@@ -38,7 +40,7 @@
     (when (not-in "portion" (vars self))
       (setv self.portion None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.installer.Portion [Portion])
@@ -49,7 +51,7 @@
     (setv self.hashMap hashMap)
     (setv self.pageContext pageContext)
     (setv self.request (pageContext.getRequest))
-    (setv self.path (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)))
+    (setv self.path (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null")))
     (setv self.portion (Portion hashMap))
     None)
   (defn delete [self]
@@ -76,7 +78,7 @@
         (self.logUtil.putF success self "delete()"))
       (return success)
       (except [e Exception]
-        (setv error (+ "Failed to remove user with " (str UserData.USERNAME) " from User table"))
+        (setv error (+ "Failed to remove user with " (if (is-not UserData.USERNAME None) UserData.USERNAME "null") " from User table"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "delete()" e))
         (return error)))

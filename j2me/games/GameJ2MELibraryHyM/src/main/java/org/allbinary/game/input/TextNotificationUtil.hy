@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TextNotificationUtil []
   (setv #^ TextNotificationUtil instance None)
@@ -29,25 +30,25 @@
     None)
   (defn [staticmethod] getInstance []
     (return TextNotificationUtil.instance))
-  (defn fireError [self message]
+  (defn fireError [self #^ str message]
     (import org.allbinary.media.audio.ErrorSound [ErrorSound])
     (import org.allbinary.media.audio.PrimaryPlayerQueueFactory [PrimaryPlayerQueueFactory])
     (. (PrimaryPlayerQueueFactory.getInstance) (add (ErrorSound.getInstance)))
     (self.fire message)
     None)
-  (defn fireNew [self message]
+  (defn fireNew [self #^ str message]
     (import org.allbinary.media.audio.PrimaryPlayerQueueFactory [PrimaryPlayerQueueFactory])
     (import org.allbinary.media.audio.SelectSound [SelectSound])
     (. (PrimaryPlayerQueueFactory.getInstance) (add (SelectSound.getInstance)))
     (self.fire message)
     None)
-  (defn fireSuccess [self message]
+  (defn fireSuccess [self #^ str message]
     (import org.allbinary.media.audio.PrimaryPlayerQueueFactory [PrimaryPlayerQueueFactory])
     (import org.allbinary.media.audio.SelectSound [SelectSound])
     (. (PrimaryPlayerQueueFactory.getInstance) (add (SelectSound.getInstance)))
     (self.fire message)
     None)
-  (defn fire [self message]
+  (defn fire [self #^ str message]
     (import org.allbinary.game.layer.hud.event.GameNotificationEvent [GameNotificationEvent])
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (setv gameNotificationEvent (GameNotificationEvent self message self.TWO (. (BasicColorFactory.getInstance) RED) self.FALSE))

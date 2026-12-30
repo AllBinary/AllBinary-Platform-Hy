@@ -14,12 +14,13 @@
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PathFindingNodeCostInfoData []
   (setv #^ PathFindingNodeCostInfoData instance None)
   (defn _init_fields [self]
     (setv self.MAX_TOTAL_COST 2147483647)
-    (setv self.MAX_NODE_COST (java_divide 2147483647 10000))
+    (setv self.MAX_NODE_COST (java_idiv 2147483647 10000))
     None)
   (defn [staticmethod] getInstance []
     (return PathFindingNodeCostInfoData.instance))

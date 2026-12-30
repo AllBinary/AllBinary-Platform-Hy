@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.staticpages.StaticPagesEntityInterface [StaticPagesEntityInterface])
@@ -38,7 +40,7 @@
     (__class__._init_fields self)
     (self.setTableName self.TABLENAME)
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -50,7 +52,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.INSERT e))))
     None)
-  (defn getFile [self store keywords]
+  (defn getFile [self #^ str store #^ str keywords]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.logic.StdUtil [StdUtil])
@@ -60,13 +62,13 @@
     (whereHashMap.put self.basicItemData.KEYWORDS keywords)
     (setv file (java_super_call (super) "getField" whereHashMap SearchData.PAGE))
     (return file))
-  (defn delete [self keywords]
+  (defn delete [self #^ str keywords]
     (java_super_call (super) "deleteWhere" self.basicItemData.KEYWORDS keywords)
     None)
   (defn dropTable [self]
     (setv returnStr (java_super_call (super) "dropTable"))
     (return returnStr))
-  (defn update [self updatedValues]
+  (defn update [self #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (java_super_call (super) "updateWhere" self.basicItemData.KEYWORDS (updatedValues.get self.basicItemData.KEYWORDS) updatedValues)
     None)

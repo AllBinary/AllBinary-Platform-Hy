@@ -16,25 +16,26 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory [BaseResourceAnimationInterfaceFactoryInterfaceFactory])
 (defclass [java_inherited_overloads] TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory [BaseResourceAnimationInterfaceFactoryInterfaceFactory]
   (defn [staticmethod] createFactory []
     (return (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory "TouchButton Animations")))
-  (defn __init__ [self name]
+  (defn __init__ [self #^ str name]
     (import org.allbinary.logic.StdUtil [StdUtil])
     (. (super) (__init__ name (. (StdUtil.getInstance) (createHashtable)) (. (StdUtil.getInstance) (createHashtable)) (. (StdUtil.getInstance) (createHashtable))))
     None)
-  (defn init [self level]
+  (defn init [self #^ int level]
     (import org.allbinary.image.ImageCacheFactory [ImageCacheFactory])
     (self.initImageCache (ImageCacheFactory.getInstance) level)
     None)
-  (defn initImageCache [self imageCache level]
+  (defn initImageCache [self #^ ImageCache imageCache #^ int level]
     (import org.allbinary.image.ImageCache [ImageCache])
     (when (java_predicate self "isInitialized")
       (return))
     (java_super_call (super) "init" level)
     None)
-  (defn isLoadingLevel [self level]
+  (defn isLoadingLevel [self #^ int level]
     (import org.allbinary.game.resource.ResourceLoadingLevelFactory [ResourceLoadingLevelFactory])
     (setv resourceLoadingLevelFactory (ResourceLoadingLevelFactory.getInstance))
     (if (= level (resourceLoadingLevelFactory.LOAD_TOUCH.getLevel))

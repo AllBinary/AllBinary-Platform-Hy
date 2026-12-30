@@ -14,6 +14,8 @@
 ; package org.allbinary.game.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.ai.ArtificialIntelligence [ArtificialIntelligence])
@@ -42,7 +44,7 @@
       (setv self.gameInput None))
     (setv self.lastKey (- 1))
     None)
-  (defn __init__ [self ownerLayerInterface gameInput]
+  (defn __init__ [self #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -51,14 +53,14 @@
     (setv self.ownerLayerInterface ownerLayerInterface)
     (setv self.gameInput gameInput)
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn processKeyAI [self key]
+  (defn processKeyAI [self #^ int key]
     (when (!= key (- 1))
       (self.gameInput.add (self.gameKeyEventFactory.getInstanceForKey self key)))
     None)
-  (defn setLastKey [self lastKey]
+  (defn setLastKey [self #^ int lastKey]
     (setv self.lastKey lastKey)
     None)
   (defn getLastKey [self]

@@ -13,8 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.thread
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.thread.ThreadPool [ThreadPool])
@@ -31,21 +33,18 @@
     None)
   (defn [staticmethod] getInstance []
     (return ImageThreadPool.instance))
-  (defn __init__ [self poolName numThreads priority]
+  (defn __init__ [self #^ str poolName #^ int numThreads #^ int priority]
     (__class__._java_defaults self)
     (. (super) (__init__ poolName numThreads priority))
     (__class__._init_fields self)
     None)
-  (defn runTask [self task]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_runTask_unlocked") (__get__ self __class__)) task)))
+  (defn runTask [self #^ object task]
+    (with [(java_monitor self.lockObject)]
+      (java_super_call (super) "runTask" task))
     None)
-  (defn _runTask_unlocked [self task]
-    (java_super_call (super) "runTask" task)
+  (defn startTask [self #^ object task]
     None)
-  (defn startTask [self task]
-    None)
-  (defn completedTask [self task]
+  (defn completedTask [self #^ object task]
     None))
 
 ; from org.allbinary.string.CommonLabels import CommonLabels

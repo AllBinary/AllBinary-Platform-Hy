@@ -14,6 +14,7 @@
 ; package org.allbinary.game.behavior.topview
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.physics.FrictionProperties [FrictionProperties])
 (defclass [java_inherited_overloads] CharacterFrictionProperties [FrictionProperties]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
     (when (not-in "COLLISION_FRICTION_NOMINATOR" (vars self))
       (setv self.COLLISION_FRICTION_NOMINATOR 0))
     None)
-  (defn __init__ [self airFriction waterFriction collisionFriction]
+  (defn __init__ [self #^ int airFriction #^ int waterFriction #^ int collisionFriction]
     (__class__._java_defaults self)
     (import org.allbinary.game.physics.friction.FrictionData [FrictionData])
     (. (super) (__init__))

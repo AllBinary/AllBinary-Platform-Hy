@@ -14,6 +14,8 @@
 ; package org.allbinary.math
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass NoDecimalTrigTable []
   (setv #^ NoDecimalTrigTable instance None)
@@ -35,11 +37,11 @@
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
-    (setv TOTAL_ANGLE (int (. (AngleFactory.getInstance) TOTAL_ANGLE)))
-    (setv MAX_VALUE (int 2147483647))
+    (setv TOTAL_ANGLE (. (AngleFactory.getInstance) TOTAL_ANGLE))
+    (setv MAX_VALUE 2147483647)
     (setv self.noDecimalSin (* [0] TOTAL_ANGLE))
     (setv self.noDecimalCos (* [0] TOTAL_ANGLE))
-    (setv self.noDecimalTan (* [0] (+ TOTAL_ANGLE 1)))
+    (setv self.noDecimalTan (* [0] (- (& (+ TOTAL_ANGLE 1 0x80000000) 0xffffffff) 0x80000000)))
     (setv (get self.noDecimalSin 0) 0)
     (setv (get self.noDecimalSin 1) 174)
     (setv (get self.noDecimalSin 2) 348)
@@ -1122,27 +1124,27 @@
     (setv (get self.noDecimalTan 359) (- 174))
     (setv (get self.noDecimalTan 0) (- 174))
     None)
-  (defn sin [self angle]
+  (defn sin [self #^ int angle]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (get self.noDecimalSin angle)))
-  (defn cos [self angle]
+  (defn cos [self #^ int angle]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (get self.noDecimalCos angle)))
-  (defn tan [self angle]
+  (defn tan [self #^ int angle]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (get self.noDecimalTan angle)))
-  (defn antiTan [self dx dy]
+  (defn antiTan [self #^ int dx #^ int dy]
     (import org.allbinary.math.PositionStrings [PositionStrings])
     (import org.allbinary.math.PositionStrings [PositionStrings])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (import jsinterop.annotations.JsMethod [JsMethod])
-    (setv MAX_VALUE (int 2147483647))
-    (setv MIN_VALUE (int (- 2147483648)))
-    (setv ratio (- MAX_VALUE 1))
+    (setv MAX_VALUE 2147483647)
+    (setv MIN_VALUE (- 2147483648))
+    (setv ratio (if (and (<= (setx _jw (- MAX_VALUE 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (when (!= dy 0)
       (setv dxl dx)
-      (setv ratio (int (/ (* self.SCALE dxl) dy)))
+      (setv ratio (java_ldiv (if (and (<= (setx _jw (* self.SCALE dxl)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)) dy))
       (when (and (<= dx 0) (< dy 0))
         (setv ratio (self.mathUtil.abslong ratio))))
     (cond
@@ -1159,7 +1161,7 @@
           (when (and (< ratio (get self.noDecimalTan index)) (>= ratio (get self.noDecimalTan (- index 1))))
             (return (- (% (+ (int index) 32768) 65536) 32768))))
       (and (< dx 0) (> dy 0))
-        (for [index (range (- (len self.noDecimalTan) 1) 270 (- 1))]
+        (for [index (range (if (and (<= (setx _jw (- (len self.noDecimalTan) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 270 (- 1))]
           (when (< ratio (get self.noDecimalTan index))
             (cond
               (>= ratio (get self.noDecimalTan (- index 1)))
@@ -1180,7 +1182,7 @@
     (stringBuffer.append (. (PositionStrings.getInstance) DX_LABEL))
     (stringBuffer.appendint dy)
     (raise (Exception (str stringBuffer))))
-  (defn antiTanDebug [self screenX screenY targetX targetY]
+  (defn antiTanDebug [self #^ int screenX #^ int screenY #^ int targetX #^ int targetY]
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (import org.allbinary.math.PositionStrings [PositionStrings])
     (import org.allbinary.math.PositionStrings [PositionStrings])
@@ -1193,20 +1195,20 @@
     (setv TARGET_ANGLE " Targeting angle: ")
     (setv stringMaker (StringMaker))
     (PreLogUtil.put (str (. (stringMaker.append "screenX: ") (appendint screenX) (append " screenY: ") (appendint screenY) (append " targetX: ") (appendint targetX) (append " targetY: ") (appendint targetY))) self METHOD_NAME)
-    (setv targetX2 (- targetX))
-    (setv targetY2 (- targetY))
-    (setv screenX2 (- screenX))
-    (setv screenY2 (- screenY))
+    (setv targetX2 (if (and (<= (setx _jw (- targetX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv targetY2 (if (and (<= (setx _jw (- targetY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv screenX2 (if (and (<= (setx _jw (- screenX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv screenY2 (if (and (<= (setx _jw (- screenY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv dx (* [0] 4))
-    (setv (get dx 0) (- screenX targetX))
-    (setv (get dx 1) (- screenX targetX2))
-    (setv (get dx 2) (- screenX2 targetX))
-    (setv (get dx 3) (- screenX2 targetX2))
+    (setv (get dx 0) (if (and (<= (setx _jw (- screenX targetX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dx 1) (if (and (<= (setx _jw (- screenX targetX2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dx 2) (if (and (<= (setx _jw (- screenX2 targetX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dx 3) (if (and (<= (setx _jw (- screenX2 targetX2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv dy (* [0] 4))
-    (setv (get dy 0) (- screenY targetY))
-    (setv (get dy 1) (- screenY targetY2))
-    (setv (get dy 2) (- screenY2 targetY))
-    (setv (get dy 3) (- screenY2 targetY2))
+    (setv (get dy 0) (if (and (<= (setx _jw (- screenY targetY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dy 1) (if (and (<= (setx _jw (- screenY targetY2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dy 2) (if (and (<= (setx _jw (- screenY2 targetY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get dy 3) (if (and (<= (setx _jw (- screenY2 targetY2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv angleOfTarget 0)
     (setv angleFactory (AngleFactory.getInstance))
     (setv angle None)

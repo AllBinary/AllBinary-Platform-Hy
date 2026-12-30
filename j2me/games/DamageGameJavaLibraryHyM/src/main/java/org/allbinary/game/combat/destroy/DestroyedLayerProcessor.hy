@@ -14,6 +14,7 @@
 ; package org.allbinary.game.combat.destroy
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.layer.BasicLayerProcessor [BasicLayerProcessor])
 (defclass [java_inherited_overloads] DestroyedLayerProcessor [BasicLayerProcessor]
@@ -26,7 +27,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR))
-  (defn process [self allBinaryLayerManager]
+  (defn process [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool [DestroyEventCircularStaticPool])
     (import org.allbinary.game.combat.destroy.event.DestroyedEvent [DestroyedEvent])
     (import org.allbinary.game.combat.destroy.event.DestroyedEventHandler [DestroyedEventHandler])
@@ -47,7 +48,8 @@
           (setv layerInterface layerInterfaceCanBeNull)
           (allBinaryLayerManager.remove layerInterface)
           (setv destroyedEvent (destroyEventCircularStaticPool.getInstanceForLayer layerInterface))
-          (destroyedEventHandler.fireEvent destroyedEvent))
+          (destroyedEventHandler.fireEvent destroyedEvent)
+          (layerInterface.release))
         (setv commonStrings (CommonStrings.getInstance))))
     (list_.clear)
     None))

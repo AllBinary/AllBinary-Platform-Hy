@@ -14,13 +14,14 @@
 ; package org.allbinary.input.motion.trackball.action
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent [GameKeyCompleteMotionGestureInputEvent])
 (defclass [java_inherited_overloads] RightTrackballInputToGameKeyEventAction [GameKeyCompleteMotionGestureInputEvent]
   (setv #^ object instance None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= RightTrackballInputToGameKeyEventAction.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is RightTrackballInputToGameKeyEventAction.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv RightTrackballInputToGameKeyEventAction.instance (RightTrackballInputToGameKeyEventAction)))
     (return RightTrackballInputToGameKeyEventAction.instance))
   (defn __init__ [self]

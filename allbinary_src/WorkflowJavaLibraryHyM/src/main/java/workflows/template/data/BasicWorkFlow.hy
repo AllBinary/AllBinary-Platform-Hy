@@ -14,6 +14,9 @@
 ; package workflows.template.data
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.control.workflow.WorkFlowInterface [WorkFlowInterface])
 (defclass BasicWorkFlow [WorkFlowInterface]
   (defn _init_fields [self]
@@ -30,7 +33,7 @@
     (when (not-in "pageContext" (vars self))
       (setv self.pageContext None))
     None)
-  (defn __init__ [self propertiesHashMap pageContext]
+  (defn __init__ [self #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
     (import org.allbinary.logic.visual.transform.TransformFactory [TransformFactory])
@@ -38,7 +41,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) WORKFLOW))
-      (self.logUtil.putF (+ "Properties: " (str propertiesHashMap)) self "BasicWorkFlow()"))
+      (self.logUtil.putF (+ "Properties: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self "BasicWorkFlow()"))
     (setv self.propertiesHashMap propertiesHashMap)
     (setv self.pageContext pageContext)
     (setv self.validationDomNodeInterface (. (TransformFactory.getInstance) (getInstance self.abeClientInformation propertiesHashMap pageContext)))
@@ -59,10 +62,10 @@
     (if (java_predicate self.validationDomNodeInterface "isValid")
       (do
         (. (self.pageContext.getOut) (print_ (self.validationDomNodeInterface.view)))
-        (return (str TagSupport.EVAL_BODY_INCLUDE)))
+        (return (int TagSupport.EVAL_BODY_INCLUDE)))
       (do
         (. (self.pageContext.getOut) (print_ (self.validationDomNodeInterface.validationInfo)))
-        (return (str TagSupport.SKIP_BODY))))
+        (return (int TagSupport.SKIP_BODY))))
     None))
 
 ; from java.util.HashMap import HashMap

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.configuration.user.event
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass UserEmailEventConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -28,7 +29,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData [UserEmailEventConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData [UserEmailEventConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData [UserEmailEventConfigurationData])
@@ -48,11 +49,11 @@
     (hashMap.put UserEmailEventConfigurationData.LISTENER_CLASSPATH eventListenerClassPath)
     (self.setUserEmailEventConfigurationInterface (UserEmailEventConfiguration hashMap))
     None)
-  (defn _constructor1_2 [self userEmailEventConfigurationInterface]
+  (defn _constructor1_2 [self #^ UserEmailEventConfigurationInterface userEmailEventConfigurationInterface]
     (__class__._init_fields self)
     (self.setUserEmailEventConfigurationInterface userEmailEventConfigurationInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationMapping [UserEmailEventConfigurationMapping])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData [UserEmailEventConfigurationData])
     (import java.util.HashMap [HashMap])
@@ -61,11 +62,11 @@
     (import org.w3c.dom.Node [Node])
     (setv userEmailEventConfigurationMapping (UserEmailEventConfigurationMapping (self.getUserEmailEventConfigurationInterface)))
     (setv hashMap (userEmailEventConfigurationMapping.toHashMap))
-    (setv node (ModDomHelper.createNameValueNodes document UserEmailEventConfigurationData.NAME hashMap))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document UserEmailEventConfigurationData.NAME hashMap))
     (return node))
   (defn getUserEmailEventConfigurationInterface [self]
     (return self.userEmailEventConfigurationInterface))
-  (defn setUserEmailEventConfigurationInterface [self userEmailEventConfigurationInterface]
+  (defn setUserEmailEventConfigurationInterface [self #^ UserEmailEventConfigurationInterface userEmailEventConfigurationInterface]
     (setv self.userEmailEventConfigurationInterface userEmailEventConfigurationInterface)
     None))
 

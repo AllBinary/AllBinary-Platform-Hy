@@ -14,6 +14,8 @@
 ; package org.allbinary.game.score
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass HighScoreNamePersistanceSingleton []
   (setv #^ HighScoreNamePersistanceSingleton SINGLETON None)
@@ -41,7 +43,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.name (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn deleteAll [self abeClientInformation gameInfo]
+  (defn deleteAll [self #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo]
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (setv size (self.nameBasicArrayList.size))
@@ -50,10 +52,10 @@
       (self.delete abeClientInformation gameInfo (int integer)))
     (self.clear)
     None)
-  (defn getRecordId [self abeClientInformation]
+  (defn getRecordId [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (return (self.platformRecordIdUtil.getRecordId abeClientInformation self.RECORD_ID)))
-  (defn delete [self abeClientInformation gameInfo deleteId]
+  (defn delete [self #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ int deleteId]
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.game.configuration.persistance.NullRecordStore [NullRecordStore])
@@ -75,7 +77,7 @@
   (defn getIds [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.nameBasicArrayList))
-  (defn load [self abeClientInformation gameInfo]
+  (defn load [self #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import java.io.DataInputStream [DataInputStream])
     (import javax.microedition.rms.RecordEnumeration [RecordEnumeration])
@@ -121,7 +123,7 @@
           (except [e RecordStoreException]
             (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.LOAD e)))))
     (return self.name))
-  (defn save [self abeClientInformation gameInfo name]
+  (defn save [self #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ str name]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import java.io.DataOutputStream [DataOutputStream])
     (import javax.microedition.rms.RecordStore [RecordStore])

@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.math
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BasicDecimal []
   (setv #^ BasicDecimal ZERO_BIGDECIMAL None)
@@ -25,77 +27,77 @@
     (setv self.factor (. (ScaleFactorFactory.getInstance) DEFAULT_SCALE_FACTOR))
     (setv self.factorValue (. (ScaleFactorFactory.getInstance) DEFAULT_SCALE_VALUE))
     None)
-  (defn [staticmethod] createBigDecimal [bigDecimal]
+  (defn [staticmethod] createBigDecimal [#^ BasicDecimal bigDecimal]
     (return (BasicDecimal (bigDecimal.getUnscaled))))
-  (defn __init__ [self units]
+  (defn __init__ [self #^ long units]
     (__class__._init_fields self)
     (setv self.units units)
     (self.updateScaled)
     None)
-  (defn setint [self value]
+  (defn setint [self #^ int value]
     (setv self.units value)
     (self.updateScaled)
     None)
-  (defn setlong [self value]
+  (defn setlong [self #^ long value]
     (setv self.units value)
     (self.updateScaled)
     None)
-  (defn set [self bigDecimal]
+  (defn set [self #^ BasicDecimal bigDecimal]
     (setv self.units (bigDecimal.getUnscaled))
     (self.updateScaled)
     None)
-  (defn addint [self value]
-    (setv self.units (+ self.units value))
+  (defn addint [self #^ int value]
+    (setv self.units (if (and (<= (setx _jw (+ self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn addlong [self value]
-    (setv self.units (+ self.units value))
+  (defn addlong [self #^ long value]
+    (setv self.units (if (and (<= (setx _jw (+ self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn add [self bigDecimal]
-    (setv self.units (+ self.units (bigDecimal.getUnscaled)))
+  (defn add [self #^ BasicDecimal bigDecimal]
+    (setv self.units (if (and (<= (setx _jw (+ self.units (bigDecimal.getUnscaled))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn subtractint [self value]
-    (setv self.units (- self.units value))
+  (defn subtractint [self #^ int value]
+    (setv self.units (if (and (<= (setx _jw (- self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn subtractlong [self value]
-    (setv self.units (- self.units value))
+  (defn subtractlong [self #^ long value]
+    (setv self.units (if (and (<= (setx _jw (- self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn subtract [self bigDecimal]
-    (setv self.units (- self.units (bigDecimal.getUnscaled)))
+  (defn subtract [self #^ BasicDecimal bigDecimal]
+    (setv self.units (if (and (<= (setx _jw (- self.units (bigDecimal.getUnscaled))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn multiplyint [self value]
-    (setv self.units (* self.units value))
+  (defn multiplyint [self #^ int value]
+    (setv self.units (if (and (<= (setx _jw (* self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn multiplylong [self value]
-    (setv self.units (* self.units value))
+  (defn multiplylong [self #^ long value]
+    (setv self.units (if (and (<= (setx _jw (* self.units value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn multiply [self bigDecimal]
-    (setv self.units (* self.units (bigDecimal.getUnscaled)))
+  (defn multiply [self #^ BasicDecimal bigDecimal]
+    (setv self.units (if (and (<= (setx _jw (* self.units (bigDecimal.getUnscaled))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (self.updateScaled)
     None)
-  (defn divideint [self value]
-    (setv self.units (int (/ self.units value)))
+  (defn divideint [self #^ int value]
+    (setv self.units (java_ldiv self.units value))
     (self.updateScaled)
     None)
-  (defn dividelong [self value]
-    (setv self.units (int (/ self.units value)))
+  (defn dividelong [self #^ long value]
+    (setv self.units (java_ldiv self.units value))
     (self.updateScaled)
     None)
-  (defn divide [self bigDecimal]
-    (setv self.units (java_divide self.units (bigDecimal.getUnscaled)))
+  (defn divide [self #^ BasicDecimal bigDecimal]
+    (setv self.units (java_ldiv self.units (bigDecimal.getUnscaled)))
     (self.updateScaled)
     None)
   (defn getUnscaled [self]
     (return self.units))
   (defn updateScaled [self]
-    (setv self.scaled (int (/ self.units self.factorValue)))
+    (setv self.scaled (if (and (<= (setx _jw (java_ldiv self.units self.factorValue)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
   (defn getScaled [self]
     (return self.scaled))

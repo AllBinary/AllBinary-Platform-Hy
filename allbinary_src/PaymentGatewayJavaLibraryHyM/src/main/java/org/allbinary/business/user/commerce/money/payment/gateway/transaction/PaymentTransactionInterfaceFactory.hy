@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PaymentTransactionInterfaceFactory []
   (setv #^ PaymentTransactionInterfaceFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j1 [self orderReview]
+  (defn getInstance_j1 [self #^ OrderHistory orderReview]
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
     (import org.allbinary.business.user.commerce.money.payment.types.PaymentType [PaymentType])
     (import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil [PaymentTypeUtil])
@@ -39,7 +40,7 @@
         (setv paymentTransactionInterfaceFactoryInterface (paymentType.getPaymentTransactionInterfaceFactoryInterface))
         (setv paymentTransactionInterface (paymentTransactionInterfaceFactoryInterface.getInstance orderReview))
         (return paymentTransactionInterface))
-      (raise (Exception (+ "Failed to create PaymentTransactionInterface: " "GatewayName is: " gatewayName)))
+      (raise (Exception (+ "Failed to create PaymentTransactionInterface: " "GatewayName is: " (if (is-not gatewayName None) gatewayName "null"))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PAYMENTERROR))
           (setv commonStrings (CommonStrings.getInstance))

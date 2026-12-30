@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass TransformInfoDomNode []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -39,7 +41,7 @@
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import org.allbinary.logic.visual.transform.info.TransformInfo [TransformInfo])
     (import org.allbinary.logic.visual.transform.info.TransformInfo [TransformInfo])
@@ -54,7 +56,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Constructing TransformInfo From TransformInfoDomNode: " (str (node.getNodeName))) self "TransformInfoDomNode(Node node)"))
+      (self.logUtil.putF (+ "Constructing TransformInfo From TransformInfoDomNode: " (if (is-not (setx _js (node.getNodeName)) None) _js "null")) self "TransformInfoDomNode(Node node)"))
     (setv transformInfoData (TransformInfoData.getInstance))
     (setv attributes (node.getAttributes))
     (setv attrNode (attributes.getNamedItem transformInfoData.NAME))
@@ -94,17 +96,17 @@
       (setv self.mappedName (templateAttrNode.getValue))
       (setv self.mappedName (. (self.getTransformInfoInterface) (getName))))
     None)
-  (defn _constructor1_2 [self transformInfoInterface]
+  (defn _constructor1_2 [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._init_fields self)
     (setv self.transformInfoInterface transformInfoInterface)
     (setv self.mappedName (transformInfoInterface.getName))
     None)
-  (defn _constructor2_1 [self transformInfoInterface mappedName]
+  (defn _constructor2_1 [self #^ TransformInfoInterface transformInfoInterface #^ str mappedName]
     (__class__._init_fields self)
     (setv self.transformInfoInterface transformInfoInterface)
     (setv self.mappedName mappedName)
     None)
-  (defn _constructor2_2 [self name mappedName]
+  (defn _constructor2_2 [self #^ str name #^ str mappedName]
     (import org.allbinary.logic.visual.transform.info.TransformInfo [TransformInfo])
     (__class__._init_fields self)
     (setv self.transformInfoInterface (TransformInfo name))
@@ -124,7 +126,7 @@
     (stringBuffer.append "\"/>")
     (setv key (str stringBuffer))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Component Key: " key) self "getReplaceKey()"))
+      (self.logUtil.putF (+ "Component Key: " (if (is-not key None) key "null")) self "getReplaceKey()"))
     (return key)))
 
 ; from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper

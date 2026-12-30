@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.game.configuration.persistance.BasicPersitance [BasicPersitance])
 ;GameInputPersistanceLibrary
 (defclass [java_inherited_overloads] InputPersistance [BasicPersitance]
@@ -28,12 +31,12 @@
     (setv self.tsUtil (TsUtil.getInstance))
     (setv self.hashtableUtil (HashtableUtil.getInstance))
     None)
-  (defn __init__ [self name]
+  (defn __init__ [self #^ str name]
     (__class__._java_defaults self)
     (. (super) (__init__ name))
     (__class__._init_fields self)
     None)
-  (defn loadAll [self abeClientInformation]
+  (defn loadAll [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.game.input.GameKeyMappingFactory [GameKeyMappingFactory])
     (import org.allbinary.game.input.InputFactory [InputFactory])
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
@@ -79,17 +82,17 @@
             (setv value 0)
             (while (> (inputStream.available) 0)
               (setv gameActionInputIdAsString (inputStream.readUTF))
-              (setv value (int gameActionInputIdAsString))
+              (setv value (java_parse_int gameActionInputIdAsString 10))
               (setv gameActionInputId value)
               (inputStream.readUTF)
-              (setv value (int (inputStream.readUTF)))
+              (setv value (java_parse_int (inputStream.readUTF) 10))
               (setv inputId value)
-              (setv gameActionInput (gameKeyFactory.getGameKey gameActionInputId))
-              (setv input (inputFactory.getInstanceById inputId))
-              (if (or (= input inputFactory.NO_INPUT) (is gameActionInput None))
+              (setv gameActionInput (gameKeyFactory.getGameKey (if (and (<= (setx _jw gameActionInputId) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+              (setv input (inputFactory.getInstanceById (if (and (<= (setx _jw inputId) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+              (if (or (is input inputFactory.NO_INPUT) (is gameActionInput None))
                 (do
                   (stringBuffer.delete 0 (stringBuffer.length))
-                  (when (= input inputFactory.NO_INPUT)
+                  (when (is input inputFactory.NO_INPUT)
                     (stringBuffer.append self.persistanceStrings.ERROR_LOADING_ID)
                     (stringBuffer.appendlong inputId)
                     (stringBuffer.append self.persistanceStrings.GAME_ACTION_INPUT)
@@ -114,7 +117,7 @@
           (PreLogUtil.put self.persistanceStrings.CLOSING_RECORDSTORE self self.persistanceStrings.LOAD_ALL)
           (recordStore.closeRecordStore))))
     None)
-  (defn save [self abeClientInformation hashtable]
+  (defn save [self #^ AbeClientInformationInterface abeClientInformation #^ (get ABHashtable #(object object)) hashtable]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import java.io.DataOutputStream [DataOutputStream])
     (import javax.microedition.rms.RecordStore [RecordStore])

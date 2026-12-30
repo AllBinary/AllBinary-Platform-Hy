@@ -14,6 +14,8 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
@@ -46,27 +48,27 @@
       (__class__._constructor3_1 self #* args)
       (__class__._constructor3_2 self #* args))
     None)
-  (defn _constructor2 [self genericProfileActionsJPanel name]
+  (defn _constructor2 [self #^ GenericProfileActionsJPanel genericProfileActionsJPanel #^ str name]
     (__class__._init_fields self)
     (self.setName name)
     (self.init genericProfileActionsJPanel)
     (self.load)
     None)
-  (defn _constructor3_1 [self genericProfileActionsJPanel abPath name]
+  (defn _constructor3_1 [self #^ GenericProfileActionsJPanel genericProfileActionsJPanel #^ AbPath abPath #^ str name]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (__class__._init_fields self)
     (self.setName name)
     (self.init genericProfileActionsJPanel)
     (self.load)
     None)
-  (defn _constructor3_2 [self genericProfileActionsJPanel fileInputStream name]
+  (defn _constructor3_2 [self #^ GenericProfileActionsJPanel genericProfileActionsJPanel #^ FileInputStream fileInputStream #^ str name]
     (import java.io.FileInputStream [FileInputStream])
     (__class__._init_fields self)
     (self.setName name)
     (self.init genericProfileActionsJPanel)
     (self.fileInit fileInputStream)
     None)
-  (defn init [self genericProfileActionsJPanel]
+  (defn init [self #^ GenericProfileActionsJPanel genericProfileActionsJPanel]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.input.automation.module.DefaultListModelHelper [DefaultListModelHelper])
     (self.setGenericProfileActionsJPanel genericProfileActionsJPanel)
@@ -77,13 +79,13 @@
     (import java.io.DataOutputStream [DataOutputStream])
     (import java.io.FileOutputStream [FileOutputStream])
     (import org.allbinary.data.tree.dom.document.XmlDocumentHelper [XmlDocumentHelper])
-    (setv idFile (FileOutputStream (+ (str GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) (self.getName) (str self.commonFileStrings._XML))))
+    (setv idFile (FileOutputStream (+ (if (is-not GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH None) GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH "null") (if (is-not (setx _js (self.getName)) None) _js "null") (if (is-not self.commonFileStrings._XML None) self.commonFileStrings._XML "null"))))
     (setv idOutData (DataOutputStream idFile))
     (idOutData.writeBytes (XmlDocumentHelper.toString (self.toXmlDoc)))
     None)
-  (defn getFile [self name]
+  (defn getFile [self #^ str name]
     (import java.io.File [File])
-    (setv fileName (+ GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH name (str self.commonFileStrings._XML)))
+    (setv fileName (+ (if (is-not GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH None) GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH "null") (if (is-not name None) name "null") (if (is-not self.commonFileStrings._XML None) self.commonFileStrings._XML "null")))
     (return (File fileName)))
   (defn load [self]
     (import java.io.File [File])
@@ -93,9 +95,9 @@
       (do
         (setv idFile (FileInputStream file))
         (self.fileInit idFile))
-      (self.logUtil.putF (+ "No Profile: " (str (file.getAbsolutePath))) self "Contructor"))
+      (self.logUtil.putF (+ "No Profile: " (java_str (file.getAbsolutePath))) self "Contructor"))
     None)
-  (defn fileInit [self fileInputStream]
+  (defn fileInit [self #^ FileInputStream fileInputStream]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData [GenericProfileActionsData])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData [GenericProfileActionData])
     (import java.io.FileInputStream [FileInputStream])
@@ -105,40 +107,42 @@
     (import org.w3c.dom.NodeList [NodeList])
     (setv bytes (* [0] 100000))
     (setv length (fileInputStream.read bytes))
-    (setv data (. (bytes bytes) (decode)))
+    (setv data (java_new_string bytes))
     (setv endIndex (data.rfind ">"))
-    (setv document (DomDocumentHelper.create (cut data 0 (+ endIndex 1) None)))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (java_substring data 0 (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
     (setv nameNodeList (document.getElementsByTagName GenericProfileActionsData.NAME))
-    (self.logUtil.putF (+ "Number Of Profiles Specified: " (str (nameNodeList.getLength))) self "Contructor")
+    (self.logUtil.putF (+ "Number Of Profiles Specified: " (java_str (nameNodeList.getLength))) self "Contructor")
     (for [index (range 0 (nameNodeList.getLength))]
       (setv node (nameNodeList.item index))
       (setv nodeList (node.getChildNodes))
       (if (is-not nodeList None)
         (self.initActions nodeList)
-        (raise (Exception (+ (str GenericProfileActionData.NAME) " Name Node Node Children")))))
+        (raise (Exception (+ (if (is-not GenericProfileActionData.NAME None) GenericProfileActionData.NAME "null") " Name Node Node Children")))))
     (self.logUtil.putF (+ "Loaded: " (str (. (self.getHashMap) (size))) " Configuration Profile Action(s)") self "Contructor")
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
     None)
-  (defn initActions [self nodeList]
+  (defn initActions [self #^ NodeList nodeList]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData [GenericProfileActionData])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction [GenericProfileAction])
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv actionNode (nodeList.item index))
       (if (is-not actionNode None)
         (do
           (setv genericConfigurationProfileAction (GenericProfileAction (. (self.getGenericProfileActionsJPanel) (getGenericProfileActionJPanel)) actionNode))
           (. (self.getHashMap) (put (genericConfigurationProfileAction.getName) genericConfigurationProfileAction))
           (. (self.getDefaultListModelHelper) (add (genericConfigurationProfileAction.getName))))
-        (raise (Exception (+ (str GenericProfileActionData.NAME) " Node Null")))))
+        (raise (Exception (+ (if (is-not GenericProfileActionData.NAME None) GenericProfileActionData.NAME "null") " Node Null"))))
+      (+= index 1))
     None)
   (defn getDefaultListModelHelper [self]
     (import org.allbinary.input.automation.module.DefaultListModelHelper [DefaultListModelHelper])
     (return self.actionsDefaultListModelHelper))
-  (defn getAction [self string]
+  (defn getAction [self #^ str string]
     (return (. (self.getHashMap) (get string))))
-  (defn add [self name]
+  (defn add [self #^ str name]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction [GenericProfileAction])
     (setv genericProfileAction (GenericProfileAction name))
     (. (self.getHashMap) (put (genericProfileAction.getName) genericProfileAction))
@@ -146,7 +150,7 @@
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
     (self.save)
     None)
-  (defn remove [self name]
+  (defn remove [self #^ str name]
     (. (self.getHashMap) (remove name))
     (. (self.getDefaultListModelHelper) (remove name))
     (. (self.getDefaultListModelHelper) (initDefaultModelList))
@@ -156,9 +160,9 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsData [GenericProfileActionsData])
     (import java.util.Set [Set])
     (import org.w3c.dom.Document [Document])
@@ -182,19 +186,19 @@
     (return document))
   (defn getGenericProfileActionsJPanel [self]
     (return self.genericProfileActionsJPanel))
-  (defn setGenericProfileActionsJPanel [self genericProfileActionsJPanel]
+  (defn setGenericProfileActionsJPanel [self #^ GenericProfileActionsJPanel genericProfileActionsJPanel]
     (setv self.genericProfileActionsJPanel genericProfileActionsJPanel)
     None)
   (defn getHashMap [self]
     (import java.util.HashMap [HashMap])
     (return self.hashMap))
-  (defn setHashMap [self hashMap]
+  (defn setHashMap [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (setv self.hashMap hashMap)
     None)
   (defn getName [self]
     (return self.name))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None))
 
@@ -217,7 +221,7 @@
 ; from org.w3c.dom.NodeList import NodeList
 (defn _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH []
   (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles [GenericProfiles])
-  (return (+ (str GenericProfiles.DEFAULT_PROFILES_PATH) "actions/")))
+  (return (+ (if (is-not GenericProfiles.DEFAULT_PROFILES_PATH None) GenericProfiles.DEFAULT_PROFILES_PATH "null") "actions/")))
 
 (lazy_static GenericProfileActions "DEFAULT_PROFILE_ACTIONS_PATH" _GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH)
 

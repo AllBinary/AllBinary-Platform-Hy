@@ -17,6 +17,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
 (defclass [java_inherited_overloads] AndroidTitleProgressBar [ProgressCanvas]
   (defclass TitleProgressBarSetProgressRunnable [object]
@@ -24,7 +25,7 @@
       (when (not-in "androidTitleProgressBar" (vars self))
         (setv self.androidTitleProgressBar None))
       None)
-    (defn __init__ [self androidTitleProgressBar]
+    (defn __init__ [self #^ AndroidTitleProgressBar androidTitleProgressBar]
       (__class__._init_fields self)
       (setv self.androidTitleProgressBar androidTitleProgressBar)
       None)
@@ -44,7 +45,7 @@
       (when (not-in "androidTitleProgressBar" (vars self))
         (setv self.androidTitleProgressBar None))
       None)
-    (defn __init__ [self androidTitleProgressBar]
+    (defn __init__ [self #^ AndroidTitleProgressBar androidTitleProgressBar]
       (__class__._init_fields self)
       (setv self.androidTitleProgressBar androidTitleProgressBar)
       None)
@@ -64,7 +65,7 @@
       (when (not-in "androidTitleProgressBar" (vars self))
         (setv self.androidTitleProgressBar None))
       None)
-    (defn __init__ [self androidTitleProgressBar]
+    (defn __init__ [self #^ AndroidTitleProgressBar androidTitleProgressBar]
       (__class__._init_fields self)
       (setv self.androidTitleProgressBar androidTitleProgressBar)
       None)
@@ -84,7 +85,7 @@
       (when (not-in "androidTitleProgressBar" (vars self))
         (setv self.androidTitleProgressBar None))
       None)
-    (defn __init__ [self androidTitleProgressBar]
+    (defn __init__ [self #^ AndroidTitleProgressBar androidTitleProgressBar]
       (__class__._init_fields self)
       (setv self.androidTitleProgressBar androidTitleProgressBar)
       None)
@@ -108,26 +109,26 @@
     None)
   (defn _init_fields [self]
     (import org.allbinary.android.activity.NullProgressActivity [NullProgressActivity])
-    (setv self.showTitleProgressBarRunnable (java_new_inner self ShowTitleProgressBarRunnable self))
-    (setv self.dismissTitleProgressBarRunnable (java_new_inner self DismissTitleProgressBarRunnable self))
-    (setv self.progressDialogPortionSetProgressRunnable (java_new_inner self TitleProgressBarPortionSetProgressRunnable self))
-    (setv self.progressDialogSetProgressRunnable (java_new_inner self TitleProgressBarSetProgressRunnable self))
+    (setv self.showTitleProgressBarRunnable (java_new_inner self AndroidTitleProgressBar.ShowTitleProgressBarRunnable self))
+    (setv self.dismissTitleProgressBarRunnable (java_new_inner self AndroidTitleProgressBar.DismissTitleProgressBarRunnable self))
+    (setv self.progressDialogPortionSetProgressRunnable (java_new_inner self AndroidTitleProgressBar.TitleProgressBarPortionSetProgressRunnable self))
+    (setv self.progressDialogSetProgressRunnable (java_new_inner self AndroidTitleProgressBar.TitleProgressBarSetProgressRunnable self))
     (setv self.progressActivity NullProgressActivity.NULL_PROGRESS_ACTIVITY)
     (setv self.portion 0)
     None)
-  (defn __init__ [self title backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ title backgroundBasicColor foregroundBasicColor))
     (__class__._init_fields self)
     None)
-  (defn init [self activity]
+  (defn init [self #^ ProgressActivityInterface activity]
     (import org.allbinary.android.activity.ProgressActivityInterface [ProgressActivityInterface])
     (setv self.progressActivity activity)
     None)
   (defn isInitialized [self]
     (import org.allbinary.android.activity.NullProgressActivity [NullProgressActivity])
-    (if (!= self.progressActivity NullProgressActivity.NULL_PROGRESS_ACTIVITY)
+    (if (is-not self.progressActivity NullProgressActivity.NULL_PROGRESS_ACTIVITY)
       (return True)
       (return False))
     None)
@@ -147,7 +148,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.END_METHOD_NAME e)))
     None)
-  (defn addPortion [self value text index]
+  (defn addPortion [self #^ int value #^ str text #^ int index]
     (try
       (java_super_call (super) "addPortion" value text index)
       (setv self.portion value)
@@ -155,7 +156,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.ADD_PORTION e)))
     None)
-  (defn addNormalPortion [self value text]
+  (defn addNormalPortion [self #^ int value #^ str text]
     (try
       (java_super_call (super) "addNormalPortion" value text)
       (setv self.portion value)
@@ -163,7 +164,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.ADD_PORTION e)))
     None)
-  (defn setValue [self value]
+  (defn setValue [self #^ int value]
     (try
       (java_super_call (super) "setValue" value)
       (self.progressActivity.runOnUiThread self.progressDialogSetProgressRunnable)
@@ -172,7 +173,7 @@
     None)
   (defn waitUntilDisplayed [self]
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

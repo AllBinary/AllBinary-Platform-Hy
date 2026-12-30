@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.system.os.android
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AndroidOperatingSystemFactory []
   (setv #^ AndroidOperatingSystemFactory instance None)
@@ -44,7 +45,7 @@
         (setv GenericOperatingSystem (AndroidOS))
         (if (java_predicate (OperatingSystems.getInstance) "isUnknownSpecificOSAllowed")
           (setv GenericOperatingSystem (AndroidOS))
-          (raise (Exception (+ "Specific Android OS Not Supported: " osName)))))
+          (raise (Exception (+ "Specific Android OS Not Supported: " (if (is-not osName None) osName "null"))))))
       (return GenericOperatingSystem)
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))

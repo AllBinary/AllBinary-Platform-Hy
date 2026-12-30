@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.html
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass HtmlTags []
   (defn _init_fields [self]
     (when (not-in "htmlTagVector" (vars self))
@@ -23,9 +24,9 @@
     (__class__._init_fields self)
     (setv self.htmlTagVector (BasicArrayListD))
     None)
-  (defn get [self index]
+  (defn get [self #^ int index]
     (return (self.htmlTagVector.get index)))
-  (defn add [self htmlTag]
+  (defn add [self #^ HtmlTag htmlTag]
     (self.htmlTagVector.add htmlTag)
     None)
   (defn size [self]

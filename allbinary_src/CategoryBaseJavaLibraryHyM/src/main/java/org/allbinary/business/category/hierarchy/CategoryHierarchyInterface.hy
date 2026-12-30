@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category.hierarchy
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass CategoryHierarchyInterface []
   (defn getLevel [self]
     (raise (NotImplementedError)))
@@ -25,12 +26,12 @@
   (defn getParent [self]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (raise (NotImplementedError)))
-  (defn setLevel [self level]
+  (defn setLevel [self #^ int level]
     (raise (NotImplementedError)))
-  (defn setRoot [self categoryInterface]
+  (defn setRoot [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (raise (NotImplementedError)))
-  (defn setParent [self categoryInterface]
+  (defn setParent [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (raise (NotImplementedError))))
 

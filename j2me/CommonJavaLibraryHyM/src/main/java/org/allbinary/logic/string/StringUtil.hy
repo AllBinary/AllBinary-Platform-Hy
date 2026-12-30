@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.string
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass StringUtil []
   (setv #^ StringUtil instance None)
@@ -31,21 +33,21 @@
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
     None)
-  (defn getNonNull [self string]
+  (defn getNonNull [self #^ str string]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return string))
   (defn getArrayInstance [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return self.stringArray))
-  (defn count [self string aChar]
+  (defn count [self #^ str string #^ str aChar]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv count 0)
     (setv size (len string))
     (for [index (range 0 size)]
       (when (= (get string index) aChar)
-        (+= count 1)))
+        (setv count (if (!= count 2147483647) (+ count 1) (- 2147483648)))))
     (return count))
-  (defn toString [self anyType]
+  (defn toString [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (is-not anyType None)
       (return (str anyType))

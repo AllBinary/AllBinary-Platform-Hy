@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.io.file.zip
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ZipFileUtil []
   (setv #^ ZipFileUtil instance None)
@@ -28,7 +30,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return ZipFileUtil.instance))
-  (defn create [self outFilename fileBasicArrayList]
+  (defn create [self #^ str outFilename #^ BasicArrayList fileBasicArrayList]
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.AbFileOutputStream [AbFileOutputStream])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
@@ -66,13 +68,13 @@
                 (outputStream.closeEntry)
                 (streamUtil.close fileInputStream)
                 (except [e Exception]
-                  (self.logUtil.putF (+ "Skipping File (Probably Local): " (str (file.getPath))) self "create()")))))
-        (+= current 1))
+                  (self.logUtil.putF (+ "Skipping File (Probably Local): " (if (is-not (setx _js (file.getPath)) None) _js "null")) self "create()")))))
+        (setv current (if (!= current 2147483647) (+ current 1) (- 2147483648))))
       (streamUtil.close outputStream)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "create" e)))
     None)
-  (defn unzip [self path zipFile fileName]
+  (defn unzip [self #^ str path #^ AbFile zipFile #^ str fileName]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.DataOutputStreamFactory [DataOutputStreamFactory])
@@ -92,7 +94,7 @@
         (if (java_predicate zipEntry "isDirectory")
           None
           (do
-            (setv entryFile (AbFile.createAbFile (+ path entryName)))
+            (setv entryFile (AbFile.createAbFile (+ (if (is-not path None) path "null") (if (is-not entryName None) entryName "null"))))
             (stringBuffer.delete 0 (stringBuffer.length))
             (stringBuffer.append "ZipEntry Name: ")
             (stringBuffer.append entryName)

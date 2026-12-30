@@ -14,6 +14,8 @@
 ; package org.allbinary.animation.image.sprite
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (import org.allbinary.graphics.color.ColorCompositeInterface [ColorCompositeInterface])
@@ -31,7 +33,7 @@
     (when (not-in "basicColorArray" (vars self))
       (setv self.basicColorArray None))
     None)
-  (defn __init__ [self sprite image basicColorArray animationBehavior]
+  (defn __init__ [self #^ Sprite sprite #^ Image image #^ (get list BasicColor) basicColorArray #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
@@ -49,10 +51,10 @@
     None)
   (defn getAnimationSize [self]
     (return (self.getSize)))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (for [index (range 0 (len self.basicColorArray))]
-      (when (= basicColor (get self.basicColorArray index))
+      (when (is basicColor (get self.basicColorArray index))
         (self.setFrame index)
         (break)))
     None)
@@ -63,18 +65,18 @@
       (return (get self.basicColorArray (self.getFrame)))
       (return (. (BasicColorFactory.getInstance) WHITE)))
     None)
-  (defn paintFrame [self graphics frame x y]
+  (defn paintFrame [self #^ Graphics graphics #^ int frame #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.setFrame frame)
     (self.sprite.setPosition x y)
     (self.sprite.paint graphics)
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.sprite.setPosition x y)
     (self.sprite.paint graphics)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.sprite.paint graphics)
     None)
@@ -86,19 +88,19 @@
     None)
   (defn getSize [self]
     (return (self.sprite.getRawFrameCount)))
-  (defn setFrame [self frame]
+  (defn setFrame [self #^ int frame]
     (self.sprite.setFrame frame)
     None)
   (defn getFrame [self]
     (return (self.sprite.getFrame)))
   (defn isLastFrame [self]
-    (if (= (self.sprite.getFrame) (- (self.getSize) 1))
+    (if (= (self.sprite.getFrame) (if (and (<= (setx _jw (- (self.getSize) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True)
       (return False))
     None)
   (defn getLastFrame [self]
     (return (self.getSize)))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])

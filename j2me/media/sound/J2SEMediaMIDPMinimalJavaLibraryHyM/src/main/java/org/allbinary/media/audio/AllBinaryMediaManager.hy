@@ -13,9 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
+(import java.lang.JavaRuntimeStatic [lazy_static])
 ;J2SEMediaMIDPMinimalJavaLibrary
 (defclass AllBinaryMediaManager []
+  (setv #^ SynchObject CLASS_LOCK_OBJECT None)
   (setv #^ str THIS "AllBinaryMediaManagerPC")
   (setv #^ str CREATE_PLAYER "createPlayer")
   (setv _lock (threading.RLock))
@@ -23,11 +28,11 @@
     None)
   (defn [staticmethod] isMuted []
     (return False))
-  (defn [staticmethod] setMuted [aMuted]
+  (defn [staticmethod] setMuted [#^ bool aMuted]
     None)
   (defn [staticmethod] update []
     (return True))
-  (defn [staticmethod] init [soundsFactoryInterface]
+  (defn [staticmethod] init [#^ SoundsFactoryInterface soundsFactoryInterface]
     (import org.allbinary.media.audio.Sounds [Sounds])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -38,7 +43,7 @@
     (. (ProgressCanvasFactory.getInstance) (addNormalPortion 50 "Media Manager"))
     (. (Sounds soundsFactoryInterface) (init))
     None)
-  (defn [staticmethod] shutdown [soundsFactoryInterface]
+  (defn [staticmethod] shutdown [#^ SoundsFactoryInterface soundsFactoryInterface]
     (import org.allbinary.media.audio.Sounds [Sounds])
     (import org.allbinary.media.audio.Sounds [Sounds])
     (import org.allbinary.TsUtil [TsUtil])
@@ -46,7 +51,7 @@
     (. (Sounds soundsFactoryInterface) (closeAll))
     (. (TsUtil.getInstance) (gc))
     None)
-  (defn [staticmethod] createPlayer [resource]
+  (defn [staticmethod] createPlayer [#^ str resource]
     (import org.allbinary.media.audio.NoPlayer [NoPlayer])
     (import org.allbinary.media.audio.PCClipWavPlayer [PCClipWavPlayer])
     (import org.allbinary.media.audio.NoPlayer [NoPlayer])
@@ -63,7 +68,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (cond
-      (resource.startswith Manager.TONE_DEVICE_LOCATOR)
+      (and (is-not resource None) (is-not Manager.TONE_DEVICE_LOCATOR None) (resource.startswith Manager.TONE_DEVICE_LOCATOR))
         (return (AllBinaryMediaManager.createPlayerFromInputStream (ByteArrayInputStream (. (NullUtil.getInstance) NULL_BYTE_ARRAY)) (. (AudioContentTypeDataFactory.getInstance) MIME_AUDIO_TONE (getName))))
       (. (Features.getInstance) (isFeature (. (GameFeatureFactory.getInstance) SOUND)))
         (try
@@ -78,18 +83,16 @@
       True
         (return NoPlayer.NO_PLAYER))
     None)
-  (defn [staticmethod] createPlayerFromInputStream [stream type_]
+  (defn [staticmethod] createPlayerFromInputStream [#^ InputStream stream #^ str type_]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.media.MediaException [MediaException])
     (import javax.microedition.media.Player [Player])
     (raise (MediaException "No Impl")))
-  (defn [staticmethod] playTone [frequency time volume]
-    (with [AllBinaryMediaManager._lock]
-      (return (AllBinaryMediaManager._playTone_unlocked frequency time volume)))
-    None)
-  (defn [staticmethod] _playTone_unlocked [frequency time volume]
+  (defn [staticmethod] playTone [#^ int frequency #^ int time #^ int volume]
     (import javax.microedition.media.MediaException [MediaException])
-    (raise (MediaException "No Impl")))
+    (with [(java_monitor AllBinaryMediaManager.CLASS_LOCK_OBJECT)]
+      (raise (MediaException "No Impl")))
+    None)
   (defn [staticmethod] isInitialized []
     (return True)))
 
@@ -109,4 +112,10 @@
 ; from org.allbinary.logic.NullUtil import NullUtil
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
+(defn _AllBinaryMediaManager_CLASS_LOCK_OBJECT []
+  (import org.allbinary.thread.SynchObject [SynchObject])
+  (return (SynchObject)))
+
+(lazy_static AllBinaryMediaManager "CLASS_LOCK_OBJECT" _AllBinaryMediaManager_CLASS_LOCK_OBJECT)
 

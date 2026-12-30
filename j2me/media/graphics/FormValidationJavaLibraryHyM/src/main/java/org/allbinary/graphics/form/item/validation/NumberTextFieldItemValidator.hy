@@ -14,6 +14,9 @@
 ; package org.allbinary.graphics.form.item.validation
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.control.validate.ValidatorBase [ValidatorBase])
 (defclass [java_inherited_overloads] NumberTextFieldItemValidator [ValidatorBase]
   (defn _java_defaults [self]
@@ -32,7 +35,7 @@
     (when (not-in "maxChars" (vars self))
       (setv self.maxChars 0))
     None)
-  (defn __init__ [self textFieldItem maxChars min max]
+  (defn __init__ [self #^ ABTextFieldItem textFieldItem #^ int maxChars #^ int min #^ int max]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.form.item.ABTextFieldItem [ABTextFieldItem])
     (. (super) (__init__))
@@ -42,10 +45,10 @@
     (setv self.max max)
     (setv self.maxChars maxChars)
     None)
-  (defn isNumberValid [self value]
+  (defn isNumberValid [self #^ int value]
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (return (. (BooleanFactory.getInstance) TRUE)))
-  (defn toNumberVector [self value]
+  (defn toNumberVector [self #^ int value]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (return (BasicArrayListD)))
@@ -56,7 +59,7 @@
     (setv textLength (len string))
     (if (and (> textLength 0) (< textLength self.maxChars))
       (try
-        (int (self.textFieldItem.getString))
+        (java_parse_int (self.textFieldItem.getString) 10)
         (except [e ValueError]
           (setv result (. (BooleanFactory.getInstance) FALSE))))
       (cond
@@ -74,12 +77,12 @@
     (setv string (self.textFieldItem.getString))
     (setv textLength (len string))
     (setv label (self.textFieldItem.getLabel))
-    (setv name (cut label 0 (- (len label) 2) None))
+    (setv name (java_substring label 0 (if (and (<= (setx _jw (- (len label) 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv smallIntegerSingletonFactory (SmallIntegerSingletonFactory.getInstance))
     (setv stringMaker (StringMaker))
     (if (and (> textLength 0) (< textLength self.maxChars))
       (try
-        (setv number (smallIntegerSingletonFactory.createInstance (int (self.textFieldItem.getString))))
+        (setv number (smallIntegerSingletonFactory.createInstance (java_parse_int (self.textFieldItem.getString) 10)))
         (cond
           (> (int number) self.min)
             (do

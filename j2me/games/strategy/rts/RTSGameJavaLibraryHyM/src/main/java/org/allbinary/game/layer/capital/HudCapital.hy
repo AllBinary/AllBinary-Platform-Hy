@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.capital.Capital [Capital])
 (defclass [java_inherited_overloads] HudCapital [Capital]
   (defn _java_defaults [self]
@@ -24,20 +25,20 @@
     (when (not-in "capitalGraphic" (vars self))
       (setv self.capitalGraphic None))
     None)
-  (defn __init__ [self moneyGraphic]
+  (defn __init__ [self #^ NumberStringHud moneyGraphic]
     (__class__._java_defaults self)
     (import org.allbinary.game.ag.layer.hud.basic.NumberStringHud [NumberStringHud])
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.capitalGraphic moneyGraphic)
     None)
-  (defn removeMoney [self points]
+  (defn removeMoney [self #^ int points]
     (java_super_call (super) "removeMoney" points)
     (self.capitalGraphic.reduce points)
     None)
   (defn getTotalMoney [self]
     (return (self.capitalGraphic.get)))
-  (defn addMoney [self points]
+  (defn addMoney [self #^ int points]
     (java_super_call (super) "addMoney" points)
     (self.capitalGraphic.add points)
     None))

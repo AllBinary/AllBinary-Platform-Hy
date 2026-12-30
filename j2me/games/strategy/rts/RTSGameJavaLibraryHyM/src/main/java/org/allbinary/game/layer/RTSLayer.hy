@@ -17,6 +17,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer [MultiPlayerGameLayer])
 (import org.allbinary.game.input.GameInputInterface [GameInputInterface])
@@ -129,7 +130,7 @@
     (setv self.rtsLayerUtil (RTSLayerUtil.getInstance))
     (setv self.layerDistanceUtil (LayerDistanceUtil.getInstance))
     None)
-  (defn [staticmethod] createSimulatedInstance [remoteInfo]
+  (defn [staticmethod] createSimulatedInstance [#^ RemoteInfo remoteInfo]
     (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
     (import org.allbinary.animation.NullAnimationFactory [NullAnimationFactory])
     (import org.allbinary.animation.NullIndexedAnimationFactory [NullIndexedAnimationFactory])
@@ -143,7 +144,7 @@
     (setv nullAnimationInterfaceFactoryInterface (NullAnimationFactory.getFactoryInstance))
     (setv nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance))
     (return (RTSLayer RemoteInfo.REMOTE_INFO (. (GroupFactory.getInstance) NULL_GROUP_ARRAY) (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING) Health.NULL_HEALTH (NullRTSFormInputFactory.getInstance) nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance) RectangleFactory.SINGLETON 0 0 (TileLayerPositionIntoViewPosition))))
-  (defn __init__ [self remoteInfo groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y viewPosition]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ (get list Group) groupInterface #^ str rootName #^ str name #^ Health healthInterface #^ RTSFormInput rtsFormInput #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ int x #^ int y #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.GeographicMapCellPositionArea [GeographicMapCellPositionArea])
     (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
@@ -179,7 +180,7 @@
     (setv self.animationInterface self.initAnimationInterface)
     (setv self.geographicMapCellPositionAreaBase (GeographicMapCellPositionArea self))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.view.TileLayerPositionIntoViewPosition [TileLayerPositionIntoViewPosition])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface [GeographicMapCompositeInterface])
@@ -191,11 +192,11 @@
     (viewPosition2.setTiledLayer tiledLayer)
     (self.updateWaypointBehavior geographicMapInterface)
     None)
-  (defn updateWaypointBehavior [self geographicMapInterface]
+  (defn updateWaypointBehavior [self #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (self.geographicMapCellPositionAreaBase.update geographicMapInterface)
     None)
-  (defn construct [self rtsPlayerLayerInterface]
+  (defn construct [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.view.event.ViewPositionEventHandler [ViewPositionEventHandler])
     (. (ViewPositionEventHandler.getInstance) (addListener self))
@@ -215,7 +216,7 @@
     (setv self.sensorRangeAnimation animation)
     (self.setSelected False)
     None)
-  (defn setSelected [self selected]
+  (defn setSelected [self #^ bool selected]
     (setv self.selected selected)
     None)
   (defn isSelected [self]
@@ -229,11 +230,11 @@
     (import org.allbinary.game.input.GameInputProcessorUtil [GameInputProcessorUtil])
     (GameInputProcessorUtil.init self.inputProcessorArray)
     None)
-  (defn processBuiltTick [self allBinaryLayerManager]
+  (defn processBuiltTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (setv self.animationInterface self.indexedButShouldBeRotationAnimationInterface)
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (try
       (if (java_predicate self "isCompleted")
@@ -242,18 +243,18 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "processTick" e)))
     None)
-  (defn processInput [self layerManager]
+  (defn processInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
   (defn reload [self]
     None)
-  (defn onMovement [self trackingEvent]
+  (defn onMovement [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     None)
-  (defn onMovementFound [self trackingEvent]
+  (defn onMovementFound [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (java_super_call (super) "paintFirst" graphics)
@@ -262,7 +263,7 @@
     (setv viewY (viewPosition.getY))
     (. (self.getAnimationInterface) (paintXY graphics viewX viewY))
     None)
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     None)
   (defn getSourceId [self]
     (return RTSLayer.id))
@@ -281,8 +282,8 @@
     (when (java_predicate self.buildFrameTimeHelper "isTimeTNT")
       (setv self.animationInterface self.buildAnimationInterface)
       (self.verticleBuildAnimationInterface.nextFrame)
-      (+= self.hackVerticleBuild 1))
-    (setv self.percentCompleteP (int (/ (* 100 self.hackVerticleBuild) self.BUILD_VALUE)))
+      (setv self.hackVerticleBuild (if (!= self.hackVerticleBuild 2147483647) (+ self.hackVerticleBuild 1) (- 2147483648))))
+    (setv self.percentCompleteP (java_idiv (if (and (<= (setx _jw (* 100 self.hackVerticleBuild)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.BUILD_VALUE))
     (. (self.getHudPaintable) (updateInfo))
     None)
   (defn isSelfUpgradeable [self]
@@ -305,7 +306,7 @@
     None)
   (defn getLevel [self]
     (return self.level))
-  (defn setLevel [self level]
+  (defn setLevel [self #^ int level]
     (setv self.level level)
     None)
   (defn getVerticleBuildAnimationInterface [self]
@@ -314,11 +315,11 @@
   (defn getAnimationInterface [self]
     (import org.allbinary.animation.Animation [Animation])
     (return self.animationInterface))
-  (defn setAnimationInterface [self animationInterface]
+  (defn setAnimationInterface [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.animationInterface animationInterface)
     None)
-  (defn setTarget [self targetGameLayer]
+  (defn setTarget [self #^ PathFindingLayerInterface targetGameLayer]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv anotherTargetDistance (self.layerDistanceUtil.getDistance self targetGameLayer))
     (setv waypointBehaviorBase (self.getWaypointBehavior))
@@ -330,13 +331,13 @@
     (raise (RuntimeError)))
   (defn getMaxLevel [self]
     (return self.maxLevel))
-  (defn setMaxLevel [self maxLevel]
+  (defn setMaxLevel [self #^ int maxLevel]
     (setv self.maxLevel maxLevel)
     None)
   (defn getHealthInterface [self]
     (import org.allbinary.game.health.Health [Health])
     (return self.healthInterface))
-  (defn setHealthInterface [self healthInterface]
+  (defn setHealthInterface [self #^ Health healthInterface]
     (import org.allbinary.game.health.Health [Health])
     (setv self.healthInterface healthInterface)
     None)
@@ -345,7 +346,7 @@
     (return self.rtsFormInput))
   (defn isDestroyed [self]
     (return self.destroyed))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.game.combat.destroy.DestroyedLayerProcessor [DestroyedLayerProcessor])
     (import org.allbinary.view.event.ViewPositionEventHandler [ViewPositionEventHandler])
     (setv self.destroyed destroyed)
@@ -360,7 +361,7 @@
     (return self.geographicMapCellPositionAreaBase))
   (defn shouldHandleStartSameAsEnd [self]
     (return True))
-  (defn handleCost [self ownerLayer]
+  (defn handleCost [self #^ PathFindingLayerInterface ownerLayer]
     None)
   (defn getWaypointBehavior [self]
     (raise (RuntimeError)))
@@ -384,7 +385,7 @@
     (raise (RuntimeError)))
   (defn isShowMoreCaptionStates [self]
     (return self.showMoreCaptionStates))
-  (defn init [self geographicMapCellHistory geographicMapCellPositionBasicArrayList]
+  (defn init [self #^ GeographicMapCellHistory geographicMapCellHistory #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     None)
@@ -394,31 +395,31 @@
   (defn getTopLeftGeographicMapCellPosition [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (raise (RuntimeError)))
-  (defn getMoveOutOfBuildAreaPath [self geographicMapCellPosition]
+  (defn getMoveOutOfBuildAreaPath [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn setClosestGeographicMapCellHistory [self pathsList]
+  (defn setClosestGeographicMapCellHistory [self #^ BasicArrayList pathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     None)
-  (defn teleportTo [self geographicMapCellPosition]
+  (defn teleportTo [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     None)
-  (defn setLoad [self resource]
+  (defn setLoad [self #^ int resource]
     None)
   (defn getSurroundingGeographicMapCellPositionList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn trackTo [self reason]
+  (defn trackTo [self #^ str reason]
     None)
-  (defn trackToDXY [self dx dy]
+  (defn trackToDXY [self #^ int dx #^ int dy]
     None)
   (defn isWaypointListEmptyOrOnlyTargets [self]
     (return False))
   (defn getTrackingEvent [self]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (raise (RuntimeError)))
-  (defn buildingChase [self allbinaryLayer cellPosition]
+  (defn buildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (return False))
@@ -428,7 +429,7 @@
     (return 1))
   (defn [staticmethod] getMaxStaticType []
     (return 4))
-  (defn [staticmethod] isRTSLayer [layerInterface]
+  (defn [staticmethod] isRTSLayer [#^ AllBinaryLayer layerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (when (and (>= (layerInterface.getType) (RTSLayer.getMinStaticType)) (<= (layerInterface.getType) (RTSLayer.getMaxStaticType)))
       (return True))
@@ -442,10 +443,10 @@
   (defn getRotationAnimationInterface [self]
     (import org.allbinary.animation.RotationAnimation [RotationAnimation])
     (return self.indexedButShouldBeRotationAnimationInterface))
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (. (self.getRotationAnimationInterface) (setFrame index))
     None)
-  (defn setRotationAnimationInterface [self rotationAnimationInterface]
+  (defn setRotationAnimationInterface [self #^ RotationAnimation rotationAnimationInterface]
     (import org.allbinary.animation.RotationAnimation [RotationAnimation])
     (setv self.indexedButShouldBeRotationAnimationInterface rotationAnimationInterface)
     None))

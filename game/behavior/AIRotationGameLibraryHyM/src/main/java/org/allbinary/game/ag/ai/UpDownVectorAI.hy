@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] UpDownVectorAI [BasicAI]
   (defn _java_defaults [self]
@@ -25,7 +26,7 @@
       (setv self.velocityInterface None))
     (setv self.index 0)
     None)
-  (defn __init__ [self ownerLayerInterface gameInput]
+  (defn __init__ [self #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface [VelocityInterfaceCompositeInterface])
@@ -36,7 +37,7 @@
     (setv self.velocityInterface (velocityInterfaceCompositeInterface.getVelocityProperties))
     (. (self.velocityInterface.getVelocityYBasicDecimalP) (setint 0))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (setv y (* (. (self.getOwnerLayerInterface) (getHeight)) 270))
@@ -46,13 +47,13 @@
           (setv basicDecimal (self.velocityInterface.getVelocityYBasicDecimalP))
           (basicDecimal.setint 0)
           (basicDecimal.addint y)
-          (+= self.index 1))
+          (setv self.index (if (!= self.index 2147483647) (+ self.index 1) (- 2147483648))))
       (< self.index 10)
         (do
           (setv basicDecimal (self.velocityInterface.getVelocityYBasicDecimalP))
           (basicDecimal.setint 0)
           (basicDecimal.subtractint y)
-          (+= self.index 1))
+          (setv self.index (if (!= self.index 2147483647) (+ self.index 1) (- 2147483648))))
       True
         (do
           (setv self.index 0)

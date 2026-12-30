@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.util.visitor.Visitor [Visitor])
 (defclass [java_inherited_overloads] ThrustAIVisitor [Visitor]
   (defn _java_defaults [self]
@@ -31,7 +32,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn visit [self anyType]
+  (defn visit [self #^ object anyType]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.ai.BasicAI [BasicAI])
     (import org.allbinary.string.CommonStrings [CommonStrings])

@@ -14,6 +14,8 @@
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode [PathFindingNode])
 (defclass [java_inherited_overloads] PathFindingNodeCost [#* (java_bases PathFindingNode object)]
@@ -28,7 +30,7 @@
     (when (not-in "pathFindingNodeCostInfoP" (vars self))
       (setv self.pathFindingNodeCostInfoP None))
     None)
-  (defn __init__ [self parent geographicMapCellPosition pathFindingNodeCostInfo]
+  (defn __init__ [self #^ object parent #^ GeographicMapCellPosition geographicMapCellPosition #^ PathFindingNodeCostInfo pathFindingNodeCostInfo]
     (__class__._java_defaults self)
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (. (super) (__init__ parent geographicMapCellPosition))
@@ -41,10 +43,10 @@
     None)
   (defn getPathFindingNodeCostInfo [self]
     (return self.pathFindingNodeCostInfoP))
-  (defn setPathFindingNodeCostInfo [self pathFindingNodeCostInfo]
+  (defn setPathFindingNodeCostInfo [self #^ PathFindingNodeCostInfo pathFindingNodeCostInfo]
     (setv self.pathFindingNodeCostInfoP pathFindingNodeCostInfo)
     None)
-  (defn compareTo [self pathFindingNodeCost]
+  (defn compareTo [self #^ PathFindingNodeCost pathFindingNodeCost]
     (return (self.pathFindingNodeCostInfoP.compareTo pathFindingNodeCost.pathFindingNodeCostInfoP)))
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])

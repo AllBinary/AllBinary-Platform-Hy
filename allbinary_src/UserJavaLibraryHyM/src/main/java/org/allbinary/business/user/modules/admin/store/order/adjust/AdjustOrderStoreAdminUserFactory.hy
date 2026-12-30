@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.modules.admin.store.order.adjust
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.user.UserFactoryInterface [UserFactoryInterface])
 (defclass AdjustOrderStoreAdminUserFactory [UserFactoryInterface]
   (defn __init__ [self]
@@ -21,7 +22,7 @@
     (import org.allbinary.business.user.modules.admin.store.order.adjust.AdjustOrderStoreAdminUser [AdjustOrderStoreAdminUser])
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (return (AdjustOrderStoreAdminUser)))
-  (defn getInstance_j1 [self hashMap]
+  (defn getInstance_j1 [self #^ HashMap hashMap]
     (import org.allbinary.business.user.modules.admin.store.order.adjust.AdjustOrderStoreAdminUser [AdjustOrderStoreAdminUser])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserInterface [UserInterface])

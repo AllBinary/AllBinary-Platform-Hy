@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.special
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
@@ -22,14 +23,14 @@
   (setv #^ SpecialAnimation NULL_SPECIAL_ANIMATION None)
   (defn [staticmethod] getInstance []
     (return SpecialAnimation.NULL_SPECIAL_ANIMATION))
-  (defn __init__ [self animationBehavior]
+  (defn __init__ [self #^ AnimationBehavior animationBehavior]
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (. (super) (__init__ animationBehavior))
     None)
   (defn nextFrame [self]
     (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
     (setv indexedAnimationBehavior self.animationBehaviorP)
-    (+= indexedAnimationBehavior.loopIndex 1)
+    (setv indexedAnimationBehavior.loopIndex (if (!= indexedAnimationBehavior.loopIndex 2147483647) (+ indexedAnimationBehavior.loopIndex 1) (- 2147483648)))
     None)
   (defn setLastFrame [self]
     None)

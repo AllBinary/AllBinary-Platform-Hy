@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] PaymentTag [StoreValidationTransformTag]
   (defn __init__ [self]
@@ -29,16 +30,16 @@
       (self.setObjectFile "views.generic.payment.ValidationView")
       (when (is-not (self.getCommand) None)
         (cond
-          (or (= (. (self.getCommand) (compareTo PaymentData.VIEW)) 0) (= (. (self.getCommand) (compareTo PaymentData.CHANGE)) 0) (= (. (self.getCommand) (compareTo PaymentData.ADDNEW)) 0))
+          (or (= (java_compare_to (self.getCommand) PaymentData.VIEW) 0) (= (java_compare_to (self.getCommand) PaymentData.CHANGE) 0) (= (java_compare_to (self.getCommand) PaymentData.ADDNEW) 0))
             None
-          (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0)
             None
-          (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0)
             (return self.EVAL_BODY_INCLUDE)
-          (= (. (self.getCommand) (compareTo PaymentData.SELECT)) 0)
+          (= (java_compare_to (self.getCommand) PaymentData.SELECT) 0)
             (return self.EVAL_BODY_INCLUDE)
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null")))))
         (return (java_super_call (super) "doStartTag")))
       (raise (Exception "Command Null"))
       (except [e LicensingException]

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.building
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.building.BuildingPropertiesFactory [BuildingPropertiesFactory])
 (defclass [java_inherited_overloads] SimulatedBuildingPropertiesFactory [BuildingPropertiesFactory]
@@ -23,14 +24,14 @@
     None)
   (defn [staticmethod] getInstance []
     (return SimulatedBuildingPropertiesFactory.instanceC))
-  (defn getEfficiencyPerLevel [self buildingLayer]
+  (defn getEfficiencyPerLevel [self #^ BuildingLayer buildingLayer]
     (return 0))
-  (defn getDamageFloaters [self buildingLayer]
+  (defn getDamageFloaters [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.combat.damage.DamageFloaters [DamageFloaters])
     (setv damageFloaters (DamageFloaters.getInstance))
     (setv self.damageFloatersPaintableInterface damageFloaters)
     (return damageFloaters))
-  (defn getHealthBar [self buildingLayer]
+  (defn getHealthBar [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.graphics.paint.NullPaintable [NullPaintable])
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return (NullPaintable.getInstance)))
@@ -38,7 +39,7 @@
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return (. (StdUtil.getInstance) NULL_TABLE)))
-  (defn getTrackingEvent [self buildingLayer]
+  (defn getTrackingEvent [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (import org.allbinary.game.tracking.TrackingEventHandler [TrackingEventHandler])
     (return (TrackingEvent (TrackingEventHandler.getInstance)))))

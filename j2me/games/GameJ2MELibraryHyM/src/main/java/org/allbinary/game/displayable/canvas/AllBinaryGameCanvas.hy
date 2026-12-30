@@ -18,6 +18,9 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.canvas.RunnableCanvas [RunnableCanvas])
@@ -240,7 +243,7 @@
     (setv self.inputProcessor (self.getRawGameInputProcessor))
     (setv self.YIELD_SLEEP 100)
     None)
-  (defn __init__ [self commandListener gameLayerManager highScoresFactoryInterface gameInitializationInterfaceFactoryInterface buffered]
+  (defn __init__ [self #^ CommandListener commandListener #^ AllBinaryGameLayerManager gameLayerManager #^ HighScoresFactoryInterface highScoresFactoryInterface #^ BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface #^ bool buffered]
     (__class__._java_defaults self)
     (import org.allbinary.game.displayable.canvas.BaseGameBehavior [BaseGameBehavior])
     (import org.allbinary.game.displayable.canvas.DemoGameBehavior [DemoGameBehavior])
@@ -257,7 +260,7 @@
     (setv self.gameInitializationInterfaceFactoryInterface gameInitializationInterfaceFactoryInterface)
     (self.init gameLayerManager buffered)
     (setv self.highScoresFactoryInterface highScoresFactoryInterface)
-    (if (or (= (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.BOT) (= (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.NONE))
+    (if (or (is (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.BOT) (is (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.NONE))
       (do
         (setv self.gameBehavior (DemoGameBehavior.getInstance))
         (setv self.menuBehavior (BaseMenuBehavior.getInstance)))
@@ -269,7 +272,7 @@
     (self.initSpecialPaint)
     (. (DisplayChangeEventHandler.getInstance) (addListenerInterface self))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import org.allbinary.game.displayable.canvas.NoMenuInputProcessor [NoMenuInputProcessor])
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
@@ -284,7 +287,7 @@
       (setv popupMenuRectangle (self.myFormUtil.getPopupMenuRectangle))
       (setv basicPopupMenuPaintable (self.getOpenMenuPaintable))
       (basicPopupMenuPaintable.init popupMenuRectangle)
-      (when (!= (self.getPopupMenuInputProcessor) (NoMenuInputProcessor.getInstance))
+      (when (is-not (self.getPopupMenuInputProcessor) (NoMenuInputProcessor.getInstance))
         (setv popupMenuInputProcessor (self.getPopupMenuInputProcessor))
         (popupMenuInputProcessor.init popupMenuRectangle))
       (setv self.myFontProcessor (MyFontProcessor.getInstance))
@@ -300,13 +303,13 @@
       (java_super_call (super) "setCurrentThreadFake")
       (java_super_call (super) "setCurrentThread"))
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onDisplayChangeEvent [self displayChangeEvent]
+  (defn onDisplayChangeEvent [self #^ DisplayChangeEvent displayChangeEvent]
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEvent [DisplayChangeEvent])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -317,7 +320,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.canvasStrings.ON_DISPLAY_CHANGE_EVENT e)))
     None)
-  (defn updateMenuFromEvent [self displayChangeEvent]
+  (defn updateMenuFromEvent [self #^ DisplayChangeEvent displayChangeEvent]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEvent [DisplayChangeEvent])
     (import org.allbinary.graphics.form.FormType [FormType])
@@ -326,7 +329,7 @@
     (setv formType (. (FormTypeFactory.getInstance) (getFormType)))
     (setv rectangle (self.formUtil.createFormRectangle))
     (self.menuForm.init rectangle formType)
-    (when (!= self.currentTouchInputFactory (NoButtonsTouchInputFactory.getInstance))
+    (when (is-not self.currentTouchInputFactory (NoButtonsTouchInputFactory.getInstance))
       (self.touchButtonFactory.toggle (java_predicate self "isPaused") (self.currentTouchInputFactory.getList)))
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
@@ -346,7 +349,7 @@
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
-    (if (= self.popupMenuInputProcessor (NoMenuInputProcessor.getInstance))
+    (if (is self.popupMenuInputProcessor (NoMenuInputProcessor.getInstance))
       (do
         (setv features (Features.getInstance))
         (setv popupMenuRectangle (self.myFormUtil.getPopupMenuRectangle))
@@ -389,7 +392,7 @@
       (setv self.mainMenuInputProcessor (PopupCommandFormInputProcessor (BasicArrayListD) (- 1) self scrollSelectionForm (self.getPopupMenuInputProcessor)))
       None)
     (self.setMenuInputProcessor (self.getPopupMenuInputProcessor))
-    (if (!= scrollSelectionForm (ScrollSelectionFormNoneFactory.getInstance))
+    (if (is-not scrollSelectionForm (ScrollSelectionFormNoneFactory.getInstance))
       (self.setFormPaintable (FormPaintable scrollSelectionForm))
       None)
     (self.closeMenu)
@@ -421,34 +424,28 @@
     (scrollSelectionForm.init rectangle formType)
     None)
   (defn pause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_pause_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _pause_unlocked [self]
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
-    (self.gameBehavior.pause self)
-    (self.closeMenu)
-    (java_super_call (super) "pause")
-    (self.touchButtonFactory.toggle (java_predicate self "isPaused") (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
-    (self.tsUtil.gc)
+    (with [(java_monitor self.lockObject)]
+      (self.gameBehavior.pause self)
+      (self.closeMenu)
+      (java_super_call (super) "pause")
+      (self.touchButtonFactory.toggle (java_predicate self "isPaused") (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
+      (self.tsUtil.gc))
     None)
   (defn unPause [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_unPause_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _unPause_unlocked [self]
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
-    (self.logUtil.putF self.commonStrings.START self self.gameStrings.UNPAUSE)
-    (self.closeMenu)
-    (self.tsUtil.gc)
-    (java_super_call (super) "unPause")
-    (self.touchButtonFactory.toggle (java_predicate self "isPaused") (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
-    (self.gameBehavior.unPause self)
+    (with [(java_monitor self.lockObject)]
+      (self.logUtil.putF self.commonStrings.START self self.gameStrings.UNPAUSE)
+      (self.closeMenu)
+      (self.tsUtil.gc)
+      (java_super_call (super) "unPause")
+      (self.touchButtonFactory.toggle (java_predicate self "isPaused") (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
+      (self.gameBehavior.unPause self))
     None)
   (defn isPausable [self]
     (import org.allbinary.game.displayable.canvas.NullWaitGameRunnable [NullWaitGameRunnable])
     (import org.allbinary.graphics.opengles.CurrentDisplayableFactory [CurrentDisplayableFactory])
-    (if (= (. (CurrentDisplayableFactory.getInstance) (getUsedRunnable)) (NullWaitGameRunnable.getInstance))
+    (if (is (. (CurrentDisplayableFactory.getInstance) (getUsedRunnable)) (NullWaitGameRunnable.getInstance))
       (return True)
       (return False))
     None)
@@ -467,12 +464,12 @@
     (import org.allbinary.media.audio.SelectSound [SelectSound])
     (self.logUtil.putF self.commonStrings.START self self.gameStrings.TOGGLE_MENU)
     (cond
-      (= (self.getMenuPaintable) (self.getOpenMenuPaintable))
+      (is (self.getMenuPaintable) (self.getOpenMenuPaintable))
         (do
           (self.pause)
           (self.updateMenu)
           (self.popupMenu))
-      (= (self.getMenuPaintable) (self.getFormPaintable))
+      (is (self.getMenuPaintable) (self.getFormPaintable))
         (do
           (self.primaryPlayerQueue.add (SelectSound.getInstance))
           (self.unPause)))
@@ -493,6 +490,10 @@
   (defn close [self]
     (self.basicMotionGesturesHandler.removeListener self.menuInputProcessor)
     (self.gameKeyEventHandler.removeListener self.menuInputProcessor)
+    (setv popupMenuInputProcessor (self.getPopupMenuInputProcessor))
+    (when (is-not popupMenuInputProcessor self.menuInputProcessor)
+      (self.basicMotionGesturesHandler.removeListener popupMenuInputProcessor)
+      (self.gameKeyEventHandler.removeListener popupMenuInputProcessor))
     (self.primaryPlayerQueue.clear)
     (self.secondaryPlayerQueue.clear)
     None)
@@ -508,7 +509,7 @@
   (defn initSpecialPaint [self]
     (self.menuBehavior.initSpecialPaint self)
     None)
-  (defn init [self gameLayerManager buffered]
+  (defn init [self #^ AllBinaryGameLayerManager gameLayerManager #^ bool buffered]
     (import org.allbinary.game.displayable.canvas.CheatGameInputProcessor [CheatGameInputProcessor])
     (import org.allbinary.game.displayable.canvas.EndGameProcessor [EndGameProcessor])
     (import org.allbinary.game.displayable.canvas.StartIntermissionProcessor [StartIntermissionProcessor])
@@ -546,7 +547,7 @@
     (self.setIntermissionPaintable (NullPaintable.getInstance))
     (. (self.getStartIntermissionInterface) (setListener self))
     None)
-  (defn notifyIntermission [self enable]
+  (defn notifyIntermission [self #^ bool enable]
     (import org.allbinary.canvas.Processor [Processor])
     (import org.allbinary.graphics.paint.NullPaintable [NullPaintable])
     (if enable
@@ -560,11 +561,7 @@
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (ForcedLogUtil.log self.commonStrings.NOT_IMPLEMENTED self)
     None)
-  (defn initConfigurable [self abeClientInformation]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_initConfigurable_unlocked") (__get__ self __class__)) abeClientInformation)))
-    None)
-  (defn _initConfigurable_unlocked [self abeClientInformation]
+  (defn initConfigurable [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.game.configuration.event.ChangedGameFeatureListener [ChangedGameFeatureListener])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.GameFeatureFactory [GameFeatureFactory])
@@ -575,25 +572,26 @@
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
-    (setv progressCanvas (ProgressCanvasFactory.getInstance))
-    (progressCanvas.addNormalPortion 50 "Setting Configurables")
-    (. (GameInitializationUtil.getInstance) (initGame abeClientInformation self self.gameInitializationInterfaceFactoryInterface))
-    (setv gameFeatureFactory (GameFeatureFactory.getInstance))
-    (setv changedGameFeatureListener (ChangedGameFeatureListener.getInstance))
-    (when (changedGameFeatureListener.isChangedFeature gameFeatureFactory.SOUND)
-      (setv features (Features.getInstance))
-      (self.logUtil.putF (str (. (StringMaker) (append "Sound Changing To: ") (appendboolean (features.isFeature gameFeatureFactory.SOUND)))) self "initConfigurable")
-      (self.mediaInit)
-      (changedGameFeatureListener.remove gameFeatureFactory.SOUND))
-    (setv sensorFeatureFactory (SensorFeatureFactory.getInstance))
-    (when (or (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.ORIENTATION_SENSORS) (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.NO_ORIENTATION) (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS))
-      (changedGameFeatureListener.remove sensorFeatureFactory.NO_ORIENTATION)
-      (changedGameFeatureListener.remove sensorFeatureFactory.ORIENTATION_SENSORS)
-      (changedGameFeatureListener.remove sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS))
-    (setv resourceLoadingLevelFactory (ResourceLoadingLevelFactory.getInstance))
-    (self.loadResourceLoadingLevel resourceLoadingLevelFactory.LOAD_GAME)
+    (with [(java_monitor self.lockObject)]
+      (setv progressCanvas (ProgressCanvasFactory.getInstance))
+      (progressCanvas.addNormalPortion 50 "Setting Configurables")
+      (. (GameInitializationUtil.getInstance) (initGame abeClientInformation self self.gameInitializationInterfaceFactoryInterface))
+      (setv gameFeatureFactory (GameFeatureFactory.getInstance))
+      (setv changedGameFeatureListener (ChangedGameFeatureListener.getInstance))
+      (when (changedGameFeatureListener.isChangedFeature gameFeatureFactory.SOUND)
+        (setv features (Features.getInstance))
+        (self.logUtil.putF (str (. (StringMaker) (append "Sound Changing To: ") (appendboolean (features.isFeature gameFeatureFactory.SOUND)))) self "initConfigurable")
+        (self.mediaInit)
+        (changedGameFeatureListener.remove gameFeatureFactory.SOUND))
+      (setv sensorFeatureFactory (SensorFeatureFactory.getInstance))
+      (when (or (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.ORIENTATION_SENSORS) (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.NO_ORIENTATION) (changedGameFeatureListener.isChangedFeature sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS))
+        (changedGameFeatureListener.remove sensorFeatureFactory.NO_ORIENTATION)
+        (changedGameFeatureListener.remove sensorFeatureFactory.ORIENTATION_SENSORS)
+        (changedGameFeatureListener.remove sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS))
+      (setv resourceLoadingLevelFactory (ResourceLoadingLevelFactory.getInstance))
+      (self.loadResourceLoadingLevel resourceLoadingLevelFactory.LOAD_GAME))
     None)
-  (defn initApp [self abeClientInformation]
+  (defn initApp [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (self.initConfigurable abeClientInformation)
     (self.processorInit)
@@ -614,10 +612,10 @@
     (self.updateTouch)
     (self.postInitTouch)
     None)
-  (defn updateCurrentTouchInputFactory [self nextTouchInput]
+  (defn updateCurrentTouchInputFactory [self #^ BaseTouchInput nextTouchInput]
     (import org.allbinary.input.motion.button.BaseTouchInput [BaseTouchInput])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
-    (when (!= nextTouchInput self.currentTouchInputFactory)
+    (when (is-not nextTouchInput self.currentTouchInputFactory)
       (setv self.currentTouchInputFactory nextTouchInput)
       (PreLogUtil.put (str self.currentTouchInputFactory) self self.gameInputStrings.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
       (self.touchButtonFactory.toggle (java_predicate self "isPaused") (self.currentTouchInputFactory.getList)))
@@ -638,7 +636,7 @@
     (self.setTouchButtonsPaintable (TouchButtonsPaintableFactory.getInstance (self.gameLayerManager.getForegroundBasicColor)))
     (self.updateScreenButtonPaintable)
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (self.removeAllCommands)
     (self.addCommands)
@@ -657,7 +655,7 @@
     (import org.allbinary.logic.system.os.OperatingSystemFactory [OperatingSystemFactory])
     (setv gameCommandsFactory (GameCommandsFactory.getInstance))
     (setv myCommandsFactory (MyCommandsFactory.getInstance))
-    (when (!= (DebugFactory.getInstance) (NoDebug.getInstance))
+    (when (is-not (DebugFactory.getInstance) (NoDebug.getInstance))
       (self.addCommand gameCommandsFactory.START_TRACE))
     (self.addCommand gameCommandsFactory.RESTART_COMMAND)
     (self.addCommand myCommandsFactory.PAUSE_COMMAND)
@@ -675,7 +673,7 @@
           (self.addCommand gameCommandsFactory.SAVE)
           (self.addCommand gameCommandsFactory.DISPLAY_LOAD_FORM)))
     None)
-  (defn itemStateChanged [self item]
+  (defn itemStateChanged [self #^ Item item]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import javax.microedition.lcdui.Item [Item])
     (import org.allbinary.game.configuration.feature.GameFeatureUtil [GameFeatureUtil])
@@ -717,22 +715,17 @@
   (defn getLayerManager [self]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (return self.gameLayerManager))
-  (defn setLayerManager [self layerManager]
+  (defn setLayerManager [self #^ AllBinaryGameLayerManager layerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (setv self.gameLayerManager layerManager)
     None)
   (defn isGameOver [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isGameOver_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.gameOver))
     None)
-  (defn _isGameOver_unlocked [self]
-    (return self.gameOver))
-  (defn setGameOver [self gameOver]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setGameOver_unlocked") (__get__ self __class__)) gameOver)))
-    None)
-  (defn _setGameOver_unlocked [self gameOver]
-    (setv self.gameOver gameOver)
+  (defn setGameOver [self #^ bool gameOver]
+    (with [(java_monitor self.lockObject)]
+      (setv self.gameOver gameOver))
     None)
   (defn processGameOver [self]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -744,7 +737,7 @@
     None)
   (defn isHighScoreSubmitted [self]
     (return self.highScoreSubmitted))
-  (defn setHighScoreSubmitted [self highScoreSubmitted]
+  (defn setHighScoreSubmitted [self #^ bool highScoreSubmitted]
     (import org.allbinary.game.score.NullHighScoresSingletonFactory [NullHighScoresSingletonFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv self.highScoreSubmitted highScoreSubmitted)
@@ -755,7 +748,7 @@
   (defn getGameState [self]
     (import org.allbinary.game.state.GameState [GameState])
     (return self.gameState))
-  (defn setGameState [self gameState]
+  (defn setGameState [self #^ GameState gameState]
     (import org.allbinary.game.state.GameState [GameState])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append self.gameStrings.GAME_STATE) (append (self.stringUtil.toString gameState)))) self self.gameStrings.SET_GAME_STATE)
@@ -769,11 +762,11 @@
     (import org.allbinary.game.GameAdState [GameAdState])
     (setv gameAdState (self.gameAdStateFactory.getCurrentInstance))
     (gameAdState.processAdState self.gameState (. (self.gameLayerManager.getGameInfo) (getGameType)))
-    (when (!= self.gameState self.gameStateFactory.PLAYING_GAME_STATE)
+    (when (is-not self.gameState self.gameStateFactory.PLAYING_GAME_STATE)
       (gameAdState.processPageAdState))
     None)
   (defn updateGameKeyEventProcessor [self]
-    (if (or (!= (self.getGameState) self.gameStateFactory.PLAYING_GAME_STATE) self.isCheating)
+    (if (or (is-not (self.getGameState) self.gameStateFactory.PLAYING_GAME_STATE) self.isCheating)
       None
       None)
     None)
@@ -786,12 +779,12 @@
   (defn removeAllGameKeyInputListeners2 [self]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (self.logUtil.putF "Remove PlayerInput Listeners" self "removeAllGameKeyInputListeners")
-    (for [index (range (- (self.localPlayerGameInputList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.localPlayerGameInputList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv playerGameInput (self.localPlayerGameInputList.get index))
       (self.removeKeyInputListener playerGameInput)
       (playerGameInput.removeNonAIInputGameKeyEvents))
     None)
-  (defn removeKeyInputListener [self playerGameInput]
+  (defn removeKeyInputListener [self #^ PlayerGameInput playerGameInput]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (self.gameKeyEventHandler.removeListener playerGameInput)
     None)
@@ -800,11 +793,11 @@
     None)
   (defn updateEndGameProcessor2 [self]
     (import org.allbinary.canvas.Processor [Processor])
-    (if (or (= (self.getGameState) self.gameStateFactory.SHOW_END_RESULT_GAME_STATE) (= (self.getGameState) self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE))
+    (if (or (is (self.getGameState) self.gameStateFactory.SHOW_END_RESULT_GAME_STATE) (is (self.getGameState) self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE))
       (self.setEndGameProcessor self.realEndGameProcessor)
       (self.setEndGameProcessor (Processor.getInstance)))
     None)
-  (defn buildGameInit [self isPortion]
+  (defn buildGameInit [self #^ bool isPortion]
     None)
   (defn cleanupGame [self]
     (import org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory [GameLevelDisplayChangeEventListenersFactory])
@@ -817,7 +810,7 @@
     (self.secondaryPlayerQueue.clear)
     (. (GameLevelDisplayChangeEventListenersFactory.getInstance) (clear))
     None)
-  (defn loadResourceLoadingLevel [self resourceLoadingLevel]
+  (defn loadResourceLoadingLevel [self #^ ResourceLoadingLevel resourceLoadingLevel]
     (import org.allbinary.game.configuration.event.GameInitializedEvent [GameInitializedEvent])
     (import org.allbinary.game.configuration.event.GameInitializedEventHandler [GameInitializedEventHandler])
     (import org.allbinary.game.init.GameInitializationUtil [GameInitializationUtil])
@@ -826,7 +819,7 @@
     (gameInitializedEvent.setResourceLoadingLevel resourceLoadingLevel)
     (. (GameInitializedEventHandler.getInstance) (fireEvent gameInitializedEvent))
     None)
-  (defn loadResources [self level]
+  (defn loadResources [self #^ int level]
     (import org.allbinary.game.configuration.event.GameInitializedEvent [GameInitializedEvent])
     (import org.allbinary.game.configuration.event.GameInitializedEventHandler [GameInitializedEventHandler])
     (import org.allbinary.game.init.GameInitializationUtil [GameInitializationUtil])
@@ -836,7 +829,7 @@
     None)
   (defn updateColor [self]
     None)
-  (defn buildGame [self portion]
+  (defn buildGame [self #^ int portion]
     (import javax.microedition.lcdui.NullCommandListener [NullCommandListener])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.InputFeatureFactory [InputFeatureFactory])
@@ -870,7 +863,7 @@
           (progressCanvas.end))
         (progressCanvas.end))
       (self.setInitialized True))
-    (if (= (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
+    (if (is (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
       (do
         (self.logUtil.putF "Show Game Paintable in DemoCanvas Thread" self self.BUILD_GAME)
         (self.gameCanvasStartListener.showGamePaintable))
@@ -884,18 +877,18 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (PreLogUtil.put (str (. (StringMaker) (append self.gameInputStrings.ENABLE_PLAYER_GAME_INPUTS) (appendint (self.localPlayerGameInputList.size)))) self self.BUILD_GAME)
     (setv playerGameInput None)
-    (for [index (range (- (self.localPlayerGameInputList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.localPlayerGameInputList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv playerGameInput (self.localPlayerGameInputList.get index))
       (PreLogUtil.put (str (. (StringMaker) (append self.gameInputStrings.ENABLE_PLAYER_GAME_INPUT) (append (str playerGameInput)))) self self.BUILD_GAME)
       (playerGameInput.removeNonAIInputGameKeyEvents)
       (self.addKeyInputListener playerGameInput))
     None)
-  (defn addKeyInputListener [self playerGameInput]
+  (defn addKeyInputListener [self #^ PlayerGameInput playerGameInput]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (import org.allbinary.game.input.event.GameKeyEventHandler [GameKeyEventHandler])
     (. (GameKeyEventHandler.getInstance) (addListenerForPlayer playerGameInput (playerGameInput.getPlayerInputId)))
     None)
-  (defn setGameCanvasStartListener [self gameCanvasStartListener]
+  (defn setGameCanvasStartListener [self #^ DemoPaintableInterface gameCanvasStartListener]
     (setv self.gameCanvasStartListener gameCanvasStartListener)
     None)
   (defn loadState [self]
@@ -905,7 +898,7 @@
     (setv hashtable (self.getLoadStateHashtable))
     (when (and (is-not hashtable None) (> (hashtable.size) 0))
       (setv levelAsString (hashtable.get GameInfo.LEVEL_NAME))
-      (setv level (int (str levelAsString)))
+      (setv level (int (int levelAsString)))
       (setv gameInfo (self.gameLayerManager.getGameInfo))
       (gameInfo.setCurrentLevel level))
     None)
@@ -914,7 +907,7 @@
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (self.logUtil.putF (str (. (StringMaker) (append self.commonLabels.START_LABEL) (append (self.stringUtil.toString self.hashtable)))) self "getLoadStateHashtable")
     (return self.hashtable))
-  (defn setLoadStateHashtable [self hashtable]
+  (defn setLoadStateHashtable [self #^ (get ABHashtable #(object object)) hashtable]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (self.logUtil.putF (str (. (StringMaker) (append self.commonLabels.START_LABEL) (append (self.stringUtil.toString hashtable)))) self "setLoadStateHashtable")
@@ -926,25 +919,25 @@
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (setv hashtable (self.stdUtil.createHashtable))
     (setv level (. (self.gameLayerManager.getGameInfo) (getCurrentLevel)))
-    (hashtable.put (str GameInfo.LEVEL_NAME) (str level))
+    (hashtable.put GameInfo.LEVEL_NAME (java_str level))
     (self.logUtil.putF (str (. (StringMaker) (append "End: ") (append (self.stringUtil.toString hashtable)))) self "getCurrentStateHashtable")
     (return hashtable))
-  (defn paintGameOver [self graphics]
+  (defn paintGameOver [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (ForcedLogUtil.log self.commonStrings.NOT_IMPLEMENTED self)
     None)
-  (defn draw [self graphics]
+  (defn draw [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.colorFillPaintable.paint graphics)
     (self.basicSetColorUtil.setBasicColorP graphics (self.gameLayerManager.getForegroundBasicColor))
     (self.gameSpecificPaintable.paint graphics)
     None)
-  (defn clear [self graphics]
+  (defn clear [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.colorFillPaintable.paint graphics)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (self.baseGameStatistics.nextRefresh)
@@ -952,43 +945,43 @@
     (self.menuPaintable.paint graphics)
     (self.progressPaintable.paint graphics)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn processEndLevelIntermissionGameState [self]
     None)
-  (defn nonBotPaint [self graphics]
+  (defn nonBotPaint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.endGamePaintable.paint graphics)
     (self.intermissionPaintable.paint graphics)
     (self.paintIntermission graphics)
     (self.touchPaintable.paint graphics)
     None)
-  (defn paintIntermission [self graphics]
+  (defn paintIntermission [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn keyPressed [self keyCode]
+  (defn keyPressed [self #^ int keyCode]
     (self.keyPressedByDevice keyCode 0)
     None)
-  (defn keyReleased [self keyCode]
+  (defn keyReleased [self #^ int keyCode]
     (self.keyReleasedByDevice keyCode 0)
     None)
-  (defn keyRepeated [self keyCode]
+  (defn keyRepeated [self #^ int keyCode]
     (self.keyRepeatedByDevice keyCode 0)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (self.inputProcessor.keyPressedByDevice keyCode deviceId)
     None)
-  (defn keyRepeatedByDevice [self keyCode deviceId]
+  (defn keyRepeatedByDevice [self #^ int keyCode #^ int deviceId]
     (when self.isSingleKeyRepeatableProcessing
       (self.inputProcessor.keyPressedByDevice keyCode deviceId))
     None)
-  (defn keyReleasedByDevice [self keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ int keyCode #^ int deviceId]
     (self.inputProcessor.keyReleasedByDevice self keyCode deviceId)
     None)
-  (defn handleRawKey [self keyCode deviceId repeated]
+  (defn handleRawKey [self #^ int keyCode #^ int deviceId #^ bool repeated]
     None)
-  (defn endProgress [self isProgress]
+  (defn endProgress [self #^ bool isProgress]
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.graphics.displayable.command.MyCommandsFactory [MyCommandsFactory])
@@ -1021,8 +1014,8 @@
     (self.baseGameStatistics.nextFrame)
     None)
   (defn notifyDonePainting [self]
-    (with [(java_monitor self)]
-      (self.threadObjectUtil.notifyObject self))
+    (with [(java_monitor self.lockObject)]
+      (self.threadObjectUtil.notifyObject self.lockObject))
     None)
   (defn shouldWait [self]
     (import org.allbinary.AndroidUtil [AndroidUtil])
@@ -1051,11 +1044,11 @@
       (progressCanvas.addNormalPortion 50 "Game Thread")
       (self.setCurrentThread)
       (self.setRunning True)
-      (when (= (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
+      (when (is (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
         (time.sleep (/ self.YIELD_SLEEP 1000)))
       (self.shouldWait)
       (self.threadInit)
-      (when (= (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
+      (when (is (self.getCustomCommandListener) NullCommandListener.NULL_COMMAND_LISTENER)
         (time.sleep (/ self.YIELD_SLEEP 1000)))
       (self.open)
       (setv gameAdState (self.gameAdStateFactory.getCurrentInstance))
@@ -1104,7 +1097,7 @@
     (self.processGame)
     (self.processLoopSleep)
     None)
-  (defn setRunning [self running]
+  (defn setRunning [self #^ bool running]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.layer.SWTUtil [SWTUtil])
     (import org.allbinary.graphics.opengles.CurrentDisplayableFactory [CurrentDisplayableFactory])
@@ -1114,7 +1107,7 @@
       (if running
         None
         (when (or (features.isDefault self.openGLFeatureFactory.OPENGL) SWTUtil.isSWT)
-          (when (!= (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.BOT)
+          (when (is-not (. (self.gameLayerManager.getGameInfo) (getGameType)) self.gameTypeFactory.BOT)
             (setv currentDisplayableFactory (CurrentDisplayableFactory.getInstance))
             (currentDisplayableFactory.clearRunnable))
           (self.end)))
@@ -1141,17 +1134,17 @@
     (setv gameAdState (self.gameAdStateFactory.getCurrentInstance))
     (gameAdState.notPlayingAdState)
     None)
-  (defn createHighScore [self score]
+  (defn createHighScore [self #^ long score]
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.game.PlayerTypesFactory [PlayerTypesFactory])
     (import org.allbinary.game.score.HighScore [HighScore])
     (setv gameInfo (self.gameLayerManager.getGameInfo))
     (return (HighScore 0 "NONE" (GameInfo (gameInfo.getGameType) (gameInfo.getGameMode) (. (PlayerTypesFactory.getInstance) PLAYER_TYPE_ONE) 0 0) score)))
-  (defn setHighScore [self abeClientInformation name score autoSubmit isLast]
+  (defn setHighScore [self #^ AbeClientInformationInterface abeClientInformation #^ str name #^ long score #^ bool autoSubmit #^ bool isLast]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (self.gameBehavior.setHighScore abeClientInformation self name score autoSubmit isLast)
     None)
-  (defn setHighScore2 [self abeClientInformation name score autoSubmit isLast]
+  (defn setHighScore2 [self #^ AbeClientInformationInterface abeClientInformation #^ str name #^ long score #^ bool autoSubmit #^ bool isLast]
     (import org.allbinary.game.displayable.canvas.SaveHighScoreRunnable [SaveHighScoreRunnable])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (import org.allbinary.game.score.HighScore [HighScore])
@@ -1168,14 +1161,14 @@
   (defn getGameStateTimeHelper [self]
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
     (return self.gameStateTimeHelper))
-  (defn setInitialized [self initialized]
+  (defn setInitialized [self #^ bool initialized]
     (setv self.initialized initialized)
     None)
   (defn isInitialized [self]
     (return self.initialized))
   (defn getSourceId [self]
     (return AllBinaryGameCanvas.id))
-  (defn setProgressPaintable [self paintable]
+  (defn setProgressPaintable [self #^ PaintableInterface paintable]
     (import org.allbinary.graphics.paint.PaintableInterface [PaintableInterface])
     (setv self.progressPaintable paintable)
     None)
@@ -1185,21 +1178,21 @@
   (defn getEndLevelIntermissionInterface [self]
     (import org.allbinary.game.IntermissionInterface [IntermissionInterface])
     (return self.endLevelIntermissionInterface))
-  (defn setTouchPaintableP [self paintable]
+  (defn setTouchPaintableP [self #^ Paintable paintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.touchPaintable paintable)
     None)
   (defn getTouchPaintableP [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.touchPaintable))
-  (defn setEndGamePaintable [self endGamePaintable]
+  (defn setEndGamePaintable [self #^ Paintable endGamePaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.endGamePaintable endGamePaintable)
     None)
   (defn getEndGamePaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.endGamePaintable))
-  (defn setIntermissionPaintable [self intermissionPaintable]
+  (defn setIntermissionPaintable [self #^ Paintable intermissionPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.intermissionPaintable intermissionPaintable)
     None)
@@ -1208,7 +1201,7 @@
     (return self.intermissionPaintable))
   (defn getEndGameInfoP [self]
     (return self.endGameInfo))
-  (defn setHighScoresPaintable [self highScoresPaintable]
+  (defn setHighScoresPaintable [self #^ Paintable highScoresPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.highScoresPaintable highScoresPaintable)
     None)
@@ -1221,16 +1214,16 @@
   (defn clearPlayerGameInputList [self]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (setv playerGameInput None)
-    (for [index (range (- (self.localPlayerGameInputList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (self.localPlayerGameInputList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv playerGameInput (self.localPlayerGameInputList.get index))
       (self.gameKeyEventHandler.removeListener playerGameInput))
     (self.localPlayerGameInputList.clear)
     None)
-  (defn addPlayerGameInput [self playerGameInput]
+  (defn addPlayerGameInput [self #^ PlayerGameInput playerGameInput]
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (self.localPlayerGameInputList.add playerGameInput)
     None)
-  (defn setMenuInputProcessor [self menuInputProcessor]
+  (defn setMenuInputProcessor [self #^ BasicMenuInputProcessor menuInputProcessor]
     (setv self.menuInputProcessor menuInputProcessor)
     None)
   (defn getMenuInputProcessor [self]
@@ -1238,79 +1231,79 @@
   (defn getMenuForm [self]
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
     (return self.menuForm))
-  (defn setMenuForm [self menuForm]
+  (defn setMenuForm [self #^ ScrollSelectionForm menuForm]
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
     (setv self.menuForm menuForm)
     None)
   (defn getStartLevel [self]
     (return self.startLevel))
-  (defn setStartLevel [self startLevel]
+  (defn setStartLevel [self #^ int startLevel]
     (setv self.startLevel startLevel)
     None)
-  (defn setTouchButtonsPaintable [self touchButtonsPaintable]
+  (defn setTouchButtonsPaintable [self #^ Paintable touchButtonsPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.touchButtonsPaintable touchButtonsPaintable)
     None)
   (defn getTouchButtonsPaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.touchButtonsPaintable))
-  (defn setGameInputProcessor [self gameInputProcessor]
+  (defn setGameInputProcessor [self #^ Processor gameInputProcessor]
     (import org.allbinary.canvas.Processor [Processor])
     (setv self.gameInputProcessor gameInputProcessor)
     None)
   (defn getGameInputProcessor [self]
     (import org.allbinary.canvas.Processor [Processor])
     (return self.gameInputProcessor))
-  (defn setEndGameProcessor [self endGameProcessor]
+  (defn setEndGameProcessor [self #^ Processor endGameProcessor]
     (import org.allbinary.canvas.Processor [Processor])
     (setv self.endGameProcessor endGameProcessor)
     None)
   (defn getEndGameProcessor [self]
     (import org.allbinary.canvas.Processor [Processor])
     (return self.endGameProcessor))
-  (defn setEndGameStatePaintable [self endGameStatePaintable]
+  (defn setEndGameStatePaintable [self #^ Paintable endGameStatePaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.endGameStatePaintable endGameStatePaintable)
     None)
   (defn getEndGameStatePaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.endGameStatePaintable))
-  (defn setNonBotPaintableP [self nonBotPaintable]
+  (defn setNonBotPaintableP [self #^ Paintable nonBotPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.nonBotPaintable nonBotPaintable)
     None)
   (defn getNonBotPaintableP [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.nonBotPaintable))
-  (defn setStartIntermissionPaintable [self startIntermissionPaintable]
+  (defn setStartIntermissionPaintable [self #^ InitUpdatePaintable startIntermissionPaintable]
     (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
     (setv self.startIntermissionPaintable startIntermissionPaintable)
     None)
   (defn getStartIntermissionPaintable [self]
     (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
     (return self.startIntermissionPaintable))
-  (defn setMainStateProcessor [self mainStateProcessor]
+  (defn setMainStateProcessor [self #^ Processor mainStateProcessor]
     (import org.allbinary.canvas.Processor [Processor])
     (setv self.mainStateProcessor mainStateProcessor)
     None)
   (defn getMainStateProcessor [self]
     (import org.allbinary.canvas.Processor [Processor])
     (return self.mainStateProcessor))
-  (defn setProcessGameProcessor [self processGameProcessor]
+  (defn setProcessGameProcessor [self #^ Processor processGameProcessor]
     (import org.allbinary.canvas.Processor [Processor])
     (setv self.processGameProcessor processGameProcessor)
     None)
   (defn getProcessGameProcessor [self]
     (import org.allbinary.canvas.Processor [Processor])
     (return self.processGameProcessor))
-  (defn setOpenMenuPaintable [self openMenuPaintable]
+  (defn setOpenMenuPaintable [self #^ Paintable openMenuPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.openMenuPaintable openMenuPaintable)
     None)
   (defn getOpenMenuPaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.openMenuPaintable))
-  (defn setPopupMenuInputProcessor [self popupMenuInputProcessor]
+  (defn setPopupMenuInputProcessor [self #^ BasicMenuInputProcessor popupMenuInputProcessor]
     (setv self.popupMenuInputProcessor popupMenuInputProcessor)
     None)
   (defn getPopupMenuInputProcessor [self]
@@ -1324,28 +1317,28 @@
   (defn getRawInputProcessor [self]
     (import org.allbinary.game.input.InputProcessor [InputProcessor])
     (return self.rawInputProcessor))
-  (defn setInputProcessor [self inputProcessor]
+  (defn setInputProcessor [self #^ InputProcessor inputProcessor]
     (import org.allbinary.game.input.InputProcessor [InputProcessor])
     (setv self.inputProcessor inputProcessor)
     None)
   (defn getInputProcessor [self]
     (import org.allbinary.game.input.InputProcessor [InputProcessor])
     (return self.inputProcessor))
-  (defn setMenuPaintable [self menuPaintable]
+  (defn setMenuPaintable [self #^ Paintable menuPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.menuPaintable menuPaintable)
     None)
   (defn getMenuPaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.menuPaintable))
-  (defn setFormPaintable [self formPaintable]
+  (defn setFormPaintable [self #^ Paintable formPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.formPaintable formPaintable)
     None)
   (defn getFormPaintable [self]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (return self.formPaintable))
-  (defn setGameSpecificPaintableP [self gameSpecificPaintable]
+  (defn setGameSpecificPaintableP [self #^ Paintable gameSpecificPaintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.gameSpecificPaintable gameSpecificPaintable)
     None)

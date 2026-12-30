@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.username
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass UserName []
   (setv #^ UserName instance None)
@@ -34,7 +35,7 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self hashMap]
+  (defn _constructor1 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (__class__._init_fields self)
@@ -52,7 +53,7 @@
     None)
   (defn get [self]
     (return self.userName))
-  (defn isValid_j1 [self aUserName]
+  (defn isValid_j1 [self #^ str aUserName]
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -64,7 +65,7 @@
       (setv booleanFactory (BooleanFactory.getInstance))
       (setv valid booleanFactory.TRUE)
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VALIDATION))
-        (self.logUtil.putF (+ "UserName: " aUserName) self commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "UserName: " (if (is-not aUserName None) aUserName "null")) self commonStrings.IS_VALID))
       (when (not (. (StringValidationUtil.getInstance) (isValidRequired aUserName 5 UserData.MAXLEN)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VALIDATION))
           (self.logUtil.putF "UserName is invalid" self commonStrings.IS_VALID))
@@ -80,7 +81,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (isValid #* args))))
-  (defn [staticmethod] getValidationInfo [aUserName]
+  (defn [staticmethod] getValidationInfo [#^ str aUserName]
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])

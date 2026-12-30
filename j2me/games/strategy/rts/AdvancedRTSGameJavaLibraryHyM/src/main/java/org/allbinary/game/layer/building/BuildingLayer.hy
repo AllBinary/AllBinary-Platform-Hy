@@ -17,6 +17,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
 (import org.allbinary.animation.RotationAnimationInterfaceCompositeInterface [RotationAnimationInterfaceCompositeInterface])
@@ -74,7 +75,7 @@
     (setv nullAnimationInterfaceFactoryInterface (NullAnimationFactory.getFactoryInstance))
     (setv nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance))
     (return (BuildingLayer RemoteInfo.REMOTE_INFO (SimulatedBuildingPropertiesFactory.getInstance) (AdvancedRTSProperties.createPropertiesSimulated) (. (GroupFactory.getInstance) NULL_GROUP_ARRAY) (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING) Health.NULL_HEALTH (NullRTSFormInputFactory.getInstance) nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance) RectangleFactory.SINGLETON 0 0)))
-  (defn __init__ [self remoteInfo buildingPropertiesFactory advancedRTSProperties groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ BuildingPropertiesFactory buildingPropertiesFactory #^ AdvancedRTSProperties advancedRTSProperties #^ (get list Group) groupInterface #^ str rootName #^ str name #^ Health healthInterface #^ RTSFormInput rtsFormInput #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ int x #^ int y]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
     (import org.allbinary.game.layer.AdvancedRTSProperties [AdvancedRTSProperties])
@@ -105,7 +106,7 @@
     (self.generateMoveOutOfBuildAreaPaths)
     (setv self.trackingEvent (buildingPropertiesFactory.getTrackingEvent self))
     None)
-  (defn initVisibility [self rtsPlayerLayerInterface]
+  (defn initVisibility [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface [AdvancedRTSPlayerLayerInterface])
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (setv advancedRTSPlayerLayerInterface rtsPlayerLayerInterface)
@@ -116,13 +117,13 @@
       (setv self.local False))
     (java_super_call (super) "initVisibility" rtsPlayerLayerInterface)
     None)
-  (defn construct [self rtsPlayerLayerInterface]
+  (defn construct [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.game.tracking.TrackingEventHandler [TrackingEventHandler])
     (java_super_call (super) "construct" rtsPlayerLayerInterface)
     (. (TrackingEventHandler.getInstance) (addListenerInterface self))
     None)
-  (defn onMovement [self trackingEvent]
+  (defn onMovement [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (try
       (setv layerInterface (trackingEvent.getLayerInterface))
@@ -131,7 +132,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onMovement" e)))
     None)
-  (defn processBuiltTick [self allBinaryLayerManager]
+  (defn processBuiltTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound [ExplosionBasicSound])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.media.audio.SecondaryPlayerQueueFactory [SecondaryPlayerQueueFactory])
@@ -161,41 +162,41 @@
   (defn getCost [self]
     (import org.allbinary.game.layer.RTSLayerUtil [RTSLayerUtil])
     (setv total (. (RTSLayerUtil.getInstance) (getCostExponential (int (* (self.getLevel) (self.getBuildingLevelCost))))))
-    (return total))
+    (return (if (and (<= (setx _jw total) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getDowngradeCost [self]
     (import org.allbinary.game.layer.RTSLayerUtil [RTSLayerUtil])
     (setv downgradeCost (. (RTSLayerUtil.getInstance) (getCostExponential (int (* (- (self.getLevel) 1) (self.getBuildingLevelCost))))))
     (self.logUtil.putF (+ "Cost: " (str downgradeCost)) self "getDowngradeCost")
-    (return (int (/ (* downgradeCost 9) 10))))
+    (return (java_idiv (if (and (<= (setx _jw (* (if (and (<= (setx _jw downgradeCost) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 9)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 10)))
   (defn getUpgradeCost [self]
     (import org.allbinary.game.layer.RTSLayerUtil [RTSLayerUtil])
     (setv upgradeCost (. (RTSLayerUtil.getInstance) (getCostExponential (int (* (+ (self.getLevel) 1) (self.getBuildingLevelCost))))))
-    (return upgradeCost))
+    (return (if (and (<= (setx _jw upgradeCost) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn downgrade [self]
     (java_super_call (super) "downgrade")
-    (self.setProductivity (- (self.getProductivity) 1))
-    (self.setEfficiency (- (self.getEfficiency) (self.calculateEfficiency)))
+    (self.setProductivity (if (and (<= (setx _jw (- (self.getProductivity) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.setEfficiency (if (and (<= (setx _jw (- (self.getEfficiency) (self.calculateEfficiency))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (. (self.getHealthInterface) (setMaxHealth (- (. (self.getHealthInterface) (getMaxHealth)) (* (+ (self.getLevel) 1) 100))))
     None)
   (defn upgrade [self]
     (java_super_call (super) "upgrade")
-    (self.setProductivity (+ (self.getProductivity) 1))
-    (self.setEfficiency (+ (self.getEfficiency) (self.calculateEfficiency)))
+    (self.setProductivity (if (and (<= (setx _jw (+ (self.getProductivity) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.setEfficiency (if (and (<= (setx _jw (+ (self.getEfficiency) (self.calculateEfficiency))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (. (self.getHealthInterface) (setMaxHealth (+ (. (self.getHealthInterface) (getMaxHealth)) (* (self.getLevel) 100))))
     None)
   (defn getBuildingLevelCost [self]
     (return self.buildingLevelCost))
-  (defn setBuildingLevelCost [self buildingLevelCost]
+  (defn setBuildingLevelCost [self #^ int buildingLevelCost]
     (setv self.buildingLevelCost buildingLevelCost)
     None)
   (defn getProductivity [self]
     (return self.productivity))
-  (defn setProductivity [self productivity]
+  (defn setProductivity [self #^ int productivity]
     (setv self.productivity productivity)
     None)
   (defn getEfficiency [self]
     (return self.efficiency))
-  (defn setEfficiency [self efficiency]
+  (defn setEfficiency [self #^ int efficiency]
     (setv self.efficiency efficiency)
     None)
   (defn generateMoveOutOfBuildAreaPaths [self]
@@ -214,18 +215,18 @@
     (setv occupyGeographicMapCellPosition None)
     (setv surroundGeographicMapCellPosition None)
     (setv list_ None)
-    (for [index2 (range (- (occupyList.size) 1) (- 0 1) (- 1))]
+    (for [index2 (range (if (and (<= (setx _jw (- (occupyList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv pathsList (BasicArrayListD))
       (setv occupyGeographicMapCellPosition (occupyList.get index2))
-      (for [index (range (- (surroundList.size) 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- (surroundList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv surroundGeographicMapCellPosition (surroundList.get index))
-        (when (!= (geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition surroundGeographicMapCellPosition occupyGeographicMapCellPosition) NO_DIRECTION)
+        (when (is-not (geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition surroundGeographicMapCellPosition occupyGeographicMapCellPosition) NO_DIRECTION)
           (setv list_ (BasicArrayListS 1))
           (list_.add surroundGeographicMapCellPosition)
           (pathsList.add list_)))
       (self.pathsHashtable.put occupyGeographicMapCellPosition pathsList))
     None)
-  (defn getMoveOutOfBuildAreaPath [self geographicMapCellPosition]
+  (defn getMoveOutOfBuildAreaPath [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv pathsList (self.pathsHashtable.get geographicMapCellPosition))
@@ -235,20 +236,20 @@
     (return (self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList)))
   (defn shouldHandleStartSameAsEnd [self]
     (return False))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (when (java_predicate self "isVisible")
       (java_super_call (super) "paint" graphics)
       (self.damageFloatersPaintableInterface.paint graphics)
       (self.healthBar.paint graphics))
     None)
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     (java_super_call (super) "damage" damage damageType)
     (self.damageFloaters.add damage)
     (when (> damage 0)
       (. (self.getHealthInterface) (damage damage)))
     None)
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (return 0))
   (defn addVisibility [self]
     (import org.allbinary.game.input.form.VisibleCellPositionsSingleton [VisibleCellPositionsSingleton])
@@ -268,7 +269,7 @@
     (setv surroundList (self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList))
     (. (VisibleCellPositionsSingleton.getInstance) (removeStationaryCellPositions surroundList))
     None)
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound [ExplosionBasicSound])
     (import org.allbinary.game.tracking.TrackingEventHandler [TrackingEventHandler])
     (import org.allbinary.media.audio.SecondaryPlayerQueueFactory [SecondaryPlayerQueueFactory])
@@ -291,11 +292,11 @@
             (< damage 1000)
               (do
                 (self.shakeListener.onMediumShakeEvent)
-                (self.vibration.vibrate (* self.duration 2) 0 0))
+                (self.vibration.vibrate (if (and (<= (setx _jw (* self.duration 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 0))
             (< damage 3000)
               (do
                 (self.shakeListener.onLargeShakeEvent)
-                (self.vibration.vibrate (* self.duration 4) 0 0))))))
+                (self.vibration.vibrate (if (and (<= (setx _jw (* self.duration 4)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 0))))))
     None)
   (defn createHudPaintable [self]
     (import org.allbinary.game.layer.building.BuildingInfoHudPaintable [BuildingInfoHudPaintable])
@@ -316,7 +317,7 @@
   (defn getRotationAnimationInterface [self]
     (import org.allbinary.animation.RotationAnimation [RotationAnimation])
     (return (java_super_call (super) "getRotationAnimationInterface")))
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (java_super_call (super) "setFrame" index)
     None))
 

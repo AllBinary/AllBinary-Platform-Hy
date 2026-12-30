@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.init
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameInitializationUtil []
   (setv #^ GameInitializationUtil instance None)
@@ -23,7 +24,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn initDemo [self abeClientInformation canvas gameInitializationInterfaceFactoryInterface]
+  (defn initDemo [self #^ AbeClientInformationInterface abeClientInformation #^ MyCanvas canvas #^ BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface]
     (import org.allbinary.game.configuration.event.ChangedGameFeatureListener [ChangedGameFeatureListener])
     (import org.allbinary.game.configuration.event.GameInitializedEventHandler [GameInitializedEventHandler])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -47,7 +48,7 @@
           (raise (Exception "No Loading Feature Available")))
       (. (GameInitializedEventHandler.getInstance) (fireEvent self.EVENT)))
     None)
-  (defn initGame [self abeClientInformation canvas gameInitializationInterfaceFactoryInterface]
+  (defn initGame [self #^ AbeClientInformationInterface abeClientInformation #^ MyCanvas canvas #^ BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface]
     (import org.allbinary.game.configuration.event.ChangedGameFeatureListener [ChangedGameFeatureListener])
     (import org.allbinary.game.configuration.event.GameInitializedEventHandler [GameInitializedEventHandler])
     (import org.allbinary.game.configuration.feature.MainFeatureFactory [MainFeatureFactory])

@@ -12,16 +12,17 @@
 ;   
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass KeyInterface []
-  (defn keyPressed [self keyCode]
+  (defn keyPressed [self #^ int keyCode]
     (raise (NotImplementedError)))
-  (defn keyReleased [self keyCode]
+  (defn keyReleased [self #^ int keyCode]
     (raise (NotImplementedError)))
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (raise (NotImplementedError)))
-  (defn keyReleasedByDevice [self keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ int keyCode #^ int deviceId]
     (raise (NotImplementedError))))
 
 

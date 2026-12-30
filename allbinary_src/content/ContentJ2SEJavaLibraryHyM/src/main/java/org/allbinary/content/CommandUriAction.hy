@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.content
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CommandUriAction []
   (setv #^ CommandUriAction instance None)
@@ -29,18 +30,18 @@
     None)
   (defn [staticmethod] getInstance []
     (return CommandUriAction.instance))
-  (defn add [self command url]
+  (defn add [self #^ Command command #^ str url]
     (import javax.microedition.lcdui.Command [Command])
     (self.hashtable.put command url)
     None)
-  (defn process [self command]
+  (defn process [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
     (try
       None
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.PROCESS e)))
     None)
-  (defn getIntent [self command]
+  (defn getIntent [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
     (setv url (self.hashtable.get command))
     (return self.intent)))

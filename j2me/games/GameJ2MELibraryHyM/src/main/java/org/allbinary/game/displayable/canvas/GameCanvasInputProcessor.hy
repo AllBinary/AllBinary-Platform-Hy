@@ -14,6 +14,8 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.input.InputProcessor [InputProcessor])
 (defclass [java_inherited_overloads] GameCanvasInputProcessor [InputProcessor]
   (defn _java_defaults [self]
@@ -47,20 +49,20 @@
     (setv self.NONE (. (GameKeyFactory.getInstance) NONE))
     (setv self.gameKeyEventFactory (GameKeyEventFactory.getInstance))
     None)
-  (defn __init__ [self allBinaryGameCanvas]
+  (defn __init__ [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.allBinaryGameCanvas allBinaryGameCanvas)
     (self.inputToGameKeyMapping.init self.allBinaryGameCanvas)
     None)
-  (defn keyPressedByDevice [self keyCode deviceId]
+  (defn keyPressedByDevice [self #^ int keyCode #^ int deviceId]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
       (setv gameKey (self.inputToGameKeyMapping.getInstanceForCanvas self.allBinaryGameCanvas keyCode))
-      (if (!= gameKey self.NONE)
+      (if (is-not gameKey self.NONE)
         (do
           (setv gameKeyEvent (self.gameKeyEventFactory.getInstanceForInput self.allBinaryGameCanvas gameKey))
           (self.downGameKeyEventHandler.fireEvent gameKeyEvent)
@@ -72,11 +74,11 @@
       (except [e Exception]
         (self.logUtil.put "Key Event Error" self self.gameInputStrings.ADD_KEY_EVENT e)))
     None)
-  (defn keyReleasedByDevice [self canvas keyCode deviceId]
+  (defn keyReleasedByDevice [self #^ Canvas canvas #^ int keyCode #^ int deviceId]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (self.removeGameKeyEvent canvas keyCode deviceId False)
     None)
-  (defn removeGameKeyEvent [self canvas keyCode deviceId repeated]
+  (defn removeGameKeyEvent [self #^ Canvas canvas #^ int keyCode #^ int deviceId #^ bool repeated]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.GameKeyEventSourceInterface [GameKeyEventSourceInterface])
@@ -84,7 +86,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
       (setv gameKey (self.inputToGameKeyMapping.getInstanceForCanvas canvas keyCode))
-      (if (!= gameKey self.NONE)
+      (if (is-not gameKey self.NONE)
         (do
           (setv gameKeyEventSourceInterface canvas)
           (setv gameKeyEvent (self.gameKeyEventFactory.getInstanceForInput gameKeyEventSourceInterface gameKey))

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.business.user.commerce.money.payment.PaymentInterface [PaymentInterface])
@@ -60,11 +62,11 @@
         (__class__._constructor0 self #* args))
     None)
   (defn __jconstructor1 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))))
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self payment]
+  (defn _constructor1_1 [self #^ HashMap payment]
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
@@ -91,7 +93,7 @@
     (setv self.number (. (SuperCrypt (int (int self.encryption))) (decrypt (payment.get PaymentData.NUMBER))))
     (setv self.id (payment.get PaymentData.ID))
     (setv def_ (payment.get (. (EntryData.getInstance) DEFAULT)))
-    (if (and (is-not def_ None) (= (- (> def_ (. (EntryData.getInstance) DEFAULT)) (< def_ (. (EntryData.getInstance) DEFAULT))) 0))
+    (if (and (is-not def_ None) (= (java_compare_to def_ (. (EntryData.getInstance) DEFAULT)) 0))
       (setv self.isDefault_field True)
       (setv self.isDefault_field False))
     (setv self.tenderType (payment.get PaymentData.TENDERTYPE))
@@ -105,7 +107,7 @@
     (setv self.driversLicense (payment.get PaymentData.DRIVERSLICENSE))
     (setv self.magneticInkCheckReader (payment.get PaymentData.MAGNETICINKCHECKREADER))
     None)
-  (defn _constructor1_2 [self request]
+  (defn _constructor1_2 [self #^ ServletRequest request]
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
@@ -144,54 +146,54 @@
     (import org.allbinary.business.user.commerce.money.payment.types.CreditCardType [CreditCardType])
     (setv stringUtil (StringUtil.getInstance))
     (setv aFalse False)
-    (when (or (is self.name None) (= (- (> self.name stringUtil.EMPTY_STRING) (< self.name stringUtil.EMPTY_STRING)) 0))
+    (when (or (is self.name None) (= (java_compare_to self.name stringUtil.EMPTY_STRING) 0))
       (return aFalse))
-    (when (or (is self.type_ None) (= (- (> self.type_ stringUtil.EMPTY_STRING) (< self.type_ stringUtil.EMPTY_STRING)) 0))
+    (when (or (is self.type_ None) (= (java_compare_to self.type_ stringUtil.EMPTY_STRING) 0))
       (return aFalse))
-    (when (or (is self.expiration None) (= (- (> self.expiration stringUtil.EMPTY_STRING) (< self.expiration stringUtil.EMPTY_STRING)) 0))
+    (when (or (is self.expiration None) (= (java_compare_to self.expiration stringUtil.EMPTY_STRING) 0))
       (return aFalse))
-    (when (or (is self.number None) (= (- (> self.number stringUtil.EMPTY_STRING) (< self.number stringUtil.EMPTY_STRING)) 0))
+    (when (or (is self.number None) (= (java_compare_to self.number stringUtil.EMPTY_STRING) 0))
       (return aFalse))
     (when (> (len self.number) CreditCardType.MAXLEN)
       (return aFalse))
     (return True))
-  (defn setTenderType [self value]
+  (defn setTenderType [self #^ str value]
     (setv self.tenderType value)
     None)
-  (defn setTransactionType [self value]
+  (defn setTransactionType [self #^ str value]
     (setv self.transactionType value)
     None)
-  (defn setAuthorizationCode [self value]
+  (defn setAuthorizationCode [self #^ str value]
     (setv self.authorizationCode value)
     None)
-  (defn setCheckType [self value]
+  (defn setCheckType [self #^ str value]
     (setv self.checkType value)
     None)
-  (defn setCheckNumber [self value]
+  (defn setCheckNumber [self #^ str value]
     (setv self.checkNumber value)
     None)
-  (defn setDriversLicense [self value]
+  (defn setDriversLicense [self #^ str value]
     (setv self.driversLicense value)
     None)
-  (defn setMagneticInkCheckReader [self value]
+  (defn setMagneticInkCheckReader [self #^ str value]
     (setv self.magneticInkCheckReader value)
     None)
-  (defn setAba [self value]
+  (defn setAba [self #^ str value]
     (setv self.aba value)
     None)
-  (defn setAccountType [self value]
+  (defn setAccountType [self #^ str value]
     (setv self.accountType value)
     None)
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
-  (defn setType [self value]
+  (defn setType [self #^ str value]
     (setv self.type_ value)
     None)
-  (defn setExpiration [self value]
+  (defn setExpiration [self #^ str value]
     (setv self.expiration value)
     None)
-  (defn setNumber [self value]
+  (defn setNumber [self #^ str value]
     (setv self.number value)
     None)
   (defn getId [self]
@@ -230,7 +232,7 @@
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (if (and (> (len self.number) PaymentData.MIN) (<= (len self.number) PaymentData.MAX))
-      (return (cut self.number (- (len self.number) 4) None None))
+      (return (java_substring self.number (if (and (<= (setx _jw (- (len self.number) 4)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (return "Invalid #"))
     None)
   (defn isDefault [self]
@@ -271,14 +273,14 @@
       (hashMap.put (. (EntryData.getInstance) DEFAULT) (. (EntryData.getInstance) DEFAULT))
       (hashMap.put (. (EntryData.getInstance) DEFAULT) (. (StringUtil.getInstance) EMPTY_STRING)))
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.money.payment.PaymentData [PaymentData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv hashMap (self.toHashMap))
-    (setv node (ModDomHelper.createNameValueNodes document PaymentData.PAYMENT hashMap))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document PaymentData.PAYMENT hashMap))
     (return node))
   (defn toXmlDoc [self]
     (import org.w3c.dom.Document [Document])
@@ -288,7 +290,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

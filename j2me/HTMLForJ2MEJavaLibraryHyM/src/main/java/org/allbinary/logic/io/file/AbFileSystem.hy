@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.file
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;HTMLForJ2ME
 (defclass AbFileSystem []
@@ -28,17 +29,17 @@
     None)
   (defn [staticmethod] getInstance []
     (return AbFileSystem.instance))
-  (defn isDirectoryOrFile [self path]
+  (defn isDirectoryOrFile [self #^ str path]
     (return False))
-  (defn isDirectory [self path]
+  (defn isDirectory [self #^ str path]
     (return False))
-  (defn getFilesAsStringArrayForPath [self currentDirPath]
+  (defn getFilesAsStringArrayForPath [self #^ str currentDirPath]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (. (StringUtil.getInstance) (getArrayInstance))))
-  (defn readAsString_j1 [self fileName]
+  (defn readAsString_j1 [self #^ str fileName]
     (setv bytes (* [0] 1000000))
     (return (self.readAsString fileName bytes)))
-  (defn readAsString_j2 [self fileName bytes]
+  (defn readAsString_j2 [self #^ str fileName #^ (get list int) bytes]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (. (StringUtil.getInstance) EMPTY_STRING)))
   (defn readAsString [self #* args]
@@ -46,7 +47,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (readAsString #* args))))
-  (defn close [self closeable]
+  (defn close [self #^ object closeable]
     (import java.io.InputStream [InputStream])
     (try
       (when (is-not closeable None)

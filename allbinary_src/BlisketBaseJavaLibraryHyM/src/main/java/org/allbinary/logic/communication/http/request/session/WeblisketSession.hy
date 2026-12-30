@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.request.session
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
 (defclass WeblisketSession [WeblisketSessionInterface]
   (defn _init_fields [self]
@@ -24,15 +26,15 @@
       (__class__.__jconstructor2 self #* args))
     None)
   (defn __jconstructor2 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor2_1 [self hashMap pageContext]
+  (defn _constructor2_1 [self #^ HashMap hashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (__class__.__jconstructor2 self hashMap (pageContext.getRequest))
     None)
-  (defn _constructor2_2 [self hashMap httpServletRequest]
+  (defn _constructor2_2 [self #^ HashMap hashMap #^ HttpServletRequest httpServletRequest]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (__class__._init_fields self)
@@ -44,15 +46,15 @@
     None)
   (defn getId [self]
     (return (self.session.getId)))
-  (defn setPassword [self password]
+  (defn setPassword [self #^ str password]
     (import org.allbinary.business.user.UserData [UserData])
     (self.session.setAttribute UserData.PASSWORD password)
     None)
-  (defn setUserName [self userName]
+  (defn setUserName [self #^ str userName]
     (import org.allbinary.business.user.UserData [UserData])
     (self.session.setAttribute UserData.USERNAME userName)
     None)
-  (defn setPaymentMethod [self value]
+  (defn setPaymentMethod [self #^ str value]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
     (self.session.setAttribute (str PaymentGatewayData.NAME) value)
     None)
@@ -61,20 +63,20 @@
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (self.session.setAttribute WeblisketSessionData.AUTHENTICATED (. (BooleanFactory.getInstance) TRUE_STRING))
     None)
-  (defn setRole [self aRole]
+  (defn setRole [self #^ UserRole aRole]
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
-    (self.session.setAttribute (str UserRoleData.NAME) aRole)
+    (self.session.setAttribute UserRoleData.NAME aRole)
     None)
-  (defn setAttempts [self value]
+  (defn setAttempts [self #^ int value]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionData [WeblisketSessionData])
     (self.session.setAttribute WeblisketSessionData.ATTEMPTS value)
     None)
-  (defn setTimeout [self value]
+  (defn setTimeout [self #^ str value]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionData [WeblisketSessionData])
     (self.session.setAttribute WeblisketSessionData.TIMEOUT value)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (self.session.setAttribute (. (StoreFrontData.getInstance) NAME) value)
     None)
@@ -106,7 +108,7 @@
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (import org.allbinary.business.user.role.UserRoleB [UserRoleB])
     (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
-    (setv userRole (self.session.getAttribute (str UserRoleData.NAME)))
+    (setv userRole (self.session.getAttribute UserRoleData.NAME))
     (if (is-not userRole None)
       (return (UserRoleB.getRole (. (userRole.getBasicUserRole) (getRole))))
       (return None))
@@ -129,7 +131,7 @@
         (return orderInterface))
       (raise (Exception "Basket Name Not Found")))
     None)
-  (defn setAuthenticated_j1 [self value]
+  (defn setAuthenticated_j1 [self #^ bool value]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionData [WeblisketSessionData])
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (self.session.setAttribute WeblisketSessionData.AUTHENTICATED (. (BooleanFactory.getInstance) FALSE_STRING))
@@ -146,7 +148,7 @@
     (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
     (self.session.removeAttribute WeblisketSessionData.AUTHENTICATED)
     (self.session.removeAttribute WeblisketSessionData.TIMEOUT)
-    (self.session.removeAttribute (str UserRoleData.NAME))
+    (self.session.removeAttribute UserRoleData.NAME)
     (self.session.removeAttribute UserData.USERNAME)
     None)
   (defn getCreationTime [self]

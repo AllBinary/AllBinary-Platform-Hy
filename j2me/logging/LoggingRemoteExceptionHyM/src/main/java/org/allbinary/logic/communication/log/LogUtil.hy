@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.System [System])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import traceback)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ActualPlatform
@@ -35,7 +37,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn putL [self log]
+  (defn putL [self #^ Log log]
     (when (is log None)
       (return))
     (setv specialMessage (log.getSpecialMessage))
@@ -44,11 +46,11 @@
     (setv exception (log.getThrowable))
     (self.put specialMessage anyType functionName exception)
     None)
-  (defn putF [self specialMessage anyType functionName]
+  (defn putF [self #^ str specialMessage #^ object anyType #^ str functionName]
     None)
-  (defn putFS [self specialMessage className functionName]
+  (defn putFS [self #^ str specialMessage #^ str className #^ str functionName]
     None)
-  (defn put [self specialMessage anyType functionName exception]
+  (defn put [self #^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
     (import org.allbinary.logic.communication.log.XmlRpcRemoteLogClient [XmlRpcRemoteLogClient])
     (import org.apache.xmlrpc.XmlRpcException [XmlRpcException])
@@ -57,15 +59,15 @@
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (when (is-not exception None)
-      (when (= (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type exception)) (compareTo (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name XmlRpcException)))) 0)
+      (when (= (java_compare_to (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type exception))) (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name XmlRpcException))) 0)
         (return))
-      (when (= (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type exception)) (compareTo (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name IOException)))) 0)
+      (when (= (java_compare_to (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type exception))) (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name IOException))) 0)
         (return))
       (when (or self.isFirstException (java_predicate self.timeDelayHelper "isTimeTNT"))
         (setv className (. (CommonStrings.getInstance) EMPTY))
         (setv self.isFirstException False)
         (when (and (is-not anyType None) (is-not (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))) None))
-          (setv className (str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))))
+          (setv className (java_new_string (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))))
         (setv message (. (LogFormatUtil.getInstance) (get className functionName specialMessage exception)))
         (try
           (print "Eeeek")

@@ -16,7 +16,10 @@
 (import random)
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface [OrderHistoryEntityInterface])
@@ -37,7 +40,7 @@
     (__class__._init_fields self)
     (self.setTableName self.tableName)
     None)
-  (defn insert_j2 [self userName order]
+  (defn insert_j2 [self #^ str userName #^ Order order]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
@@ -76,19 +79,19 @@
       (setv taxRate (. (TaxFactory.getInstance) (getInstance abeClientInformation storeFrontInterface) (getTaxRate shippingAddress storeFrontInterface)))
       (setv tax (Money))
       (setv total (Money))
-      (total.add (str shippingCost))
-      (total.add (str subTotal))
-      (tax.add (str total))
-      (tax.multiply taxRate)
-      (total.add (str tax))
+      ((if (= (. (type total) __name__) "Money") (getattr total "add_j1_2" total.add) total.add) (str shippingCost))
+      ((if (= (. (type total) __name__) "Money") (getattr total "add_j1_2" total.add) total.add) (str subTotal))
+      ((if (= (. (type tax) __name__) "Money") (getattr tax "add_j1_2" tax.add) tax.add) (str total))
+      ((if (= (. (type tax) __name__) "Money") (getattr tax "multiply_j1_1" tax.multiply) tax.multiply) taxRate)
+      ((if (= (. (type total) __name__) "Money") (getattr total "add_j1_2" total.add) total.add) (str tax))
       (setv empty (. (StringUtil.getInstance) EMPTY_STRING))
       (vector.add (. (OrderHistoryIdGenerator) (getNext)))
       (setv ZERO (. (TableDataFactory.getInstance) ZERO_STRING))
       (vector.add (order.getId))
       (vector.add userName)
       (vector.add (order.getStoreName))
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (vector.add ZERO)
       (vector.add time)
       (vector.add ZERO)
@@ -100,7 +103,7 @@
           (vector.add (paymentInterface.getName))
           (vector.add (paymentInterface.getType))
           (vector.add (paymentInterface.getExpiration))
-          (setv random (. (random.Random) (nextInt SuperCrypt.KEYMAX)))
+          (setv random (. (random.Random) (randrange SuperCrypt.KEYMAX)))
           (vector.add (. (SuperCrypt random) (encrypt (paymentInterface.getNumber))))
           (vector.add (str (int random))))
         (do
@@ -154,9 +157,9 @@
         (self.logUtil.putF self.commonStrings.SUCCESS self self.INSERT))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (self.logUtil.put (+ "Command Failed: " (str vector)) self self.INSERT e))))
+          (self.logUtil.put (+ "Command Failed: " (java_str vector)) self self.INSERT e))))
     None)
-  (defn insert_j1 [self values]
+  (defn insert_j1 [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -173,7 +176,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (insert #* args))))
-  (defn setStatus [self orderId status]
+  (defn setStatus [self #^ str orderId #^ str status]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
@@ -181,21 +184,21 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (setv updateHashMap (. (StdUtil.getInstance) (createHashMap)))
       (updateHashMap.put OrderHistoryData.STATUS status)
       (cond
-        (= (- (> status OrderHistoryData.CANCELLED) (< status OrderHistoryData.CANCELLED)) 0)
+        (= (java_compare_to status OrderHistoryData.CANCELLED) 0)
           (updateHashMap.put OrderHistoryData.CANCELDATE time)
-        (= (- (> status OrderHistoryData.SHIPPED) (< status OrderHistoryData.SHIPPED)) 0)
+        (= (java_compare_to status OrderHistoryData.SHIPPED) 0)
           (updateHashMap.put OrderHistoryData.SHIPPEDDATE time))
       (java_super_call (super) "updateWhere" OrderData.ID orderId updateHashMap)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "setStatus" e))))
     None)
-  (defn setPaymentMethod [self orderId paymentMethod]
+  (defn setPaymentMethod [self #^ str orderId #^ str paymentMethod]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
@@ -204,8 +207,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (setv updateHashMap (. (StdUtil.getInstance) (createHashMap)))
       (updateHashMap.put PaymentData.METHOD paymentMethod)
       (updateHashMap.put OrderHistoryData.TRANSDATE time)
@@ -214,7 +217,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "setPaymentMethod" e))))
     None)
-  (defn getStoreOrders [self storeFrontInterface]
+  (defn getStoreOrders [self #^ StoreFrontInterface storeFrontInterface]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -233,7 +236,7 @@
       (setv orderReview (OrderHistory (Basket) orderReviewHashMap))
       (orderReviewVector.add orderReview))
     (return orderReviewVector))
-  (defn getOrders_j1 [self userName]
+  (defn getOrders_j1 [self #^ str userName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -251,7 +254,7 @@
       (setv orderReview (OrderHistory (Basket) orderReviewHashMap))
       (orderReviewVector.add orderReview))
     (return orderReviewVector))
-  (defn getOrders_j3 [self status fromDate toDate]
+  (defn getOrders_j3 [self #^ str status #^ str fromDate #^ str toDate]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -269,7 +272,7 @@
       (setv orderReview (OrderHistory (Basket) orderReviewHashMap))
       (orderReviewVector.add orderReview))
     (return orderReviewVector))
-  (defn getOrders_j2 [self fromDate toDate]
+  (defn getOrders_j2 [self #^ str fromDate #^ str toDate]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -289,7 +292,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getOrders #* args))))
-  (defn getOrder [self id]
+  (defn getOrder [self #^ str id]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.basket.Basket [Basket])
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
@@ -402,7 +405,7 @@
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
   (defn dropTable [self]
     (return (java_super_call (super) "dropTable")))
-  (defn update [self whereHashMap orderHashMap]
+  (defn update [self #^ HashMap whereHashMap #^ HashMap orderHashMap]
     (import java.util.HashMap [HashMap])
     (try
       (self.updateWhere whereHashMap orderHashMap)

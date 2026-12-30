@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.actions.script.condition.processors.output
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass ImageTypes []
   (defn _init_fields [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -28,7 +30,7 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
@@ -36,15 +38,17 @@
     (import org.w3c.dom.NodeList [NodeList])
     (__class__._init_fields self)
     (setv nodeList (node.getChildNodes))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv childNode (nodeList.item index))
-      (if (= (. (childNode.getNodeName) (compareTo ImageActionScriptOutputData.TYPE)) 0)
+      (if (= (java_compare_to (childNode.getNodeName) ImageActionScriptOutputData.TYPE) 0)
         (do
           (setv nextImageTypeString (DomNodeHelper.getTextNodeValue childNode))
           (. (self.getVector) (add (InputImageType.getInstance nextImageTypeString))))
-        (raise (Exception "ImageTypes Unknown Node"))))
+        (raise (Exception "ImageTypes Unknown Node")))
+      (+= index 1))
     None)
-  (defn [staticmethod] valueOf [anyType]
+  (defn [staticmethod] valueOf [#^ (get list object) anyType]
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
     (setv imageTypes (ImageTypes))
     (for [index (range 0 (len anyType))]
@@ -54,7 +58,7 @@
   (defn getVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.vector))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -76,7 +80,7 @@
     (for [index (range 0 size)]
       (setv imageType (self.vector.get index))
       (stringBuffer.append (imageType.getName))
-      (when (< index (- size 1))
+      (when (< index (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (stringBuffer.append ", ")))
     (return (str stringBuffer)))
   (defn __str__ [self]

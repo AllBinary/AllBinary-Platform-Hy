@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.input.automation.module.game.MeteredGameObjectInterface [MeteredGameObjectInterface])
 (defclass MeteredGameObject [MeteredGameObjectInterface]
   (defn _init_fields [self]
@@ -34,17 +36,17 @@
     (setv self.IS_GOOD_LABEL "isGood: ")
     (setv self.IS_DROPPPING_LABEL "isDropping: ")
     None)
-  (defn __init__ [self bufferedImage minX maxX y]
+  (defn __init__ [self #^ (get list BufferedImage) bufferedImage #^ int minX #^ int maxX #^ int y]
     (import org.allbinary.input.automation.module.game.GraphicsAnalysisUtil [GraphicsAnalysisUtil])
     (__class__._init_fields self)
     (self.setRatios (* [None] (len bufferedImage)))
     (self.setMinX minX)
     (self.setMaxX maxX)
     (self.setY y)
-    (self.setSize (- maxX minX))
+    (self.setSize (if (and (<= (setx _jw (- maxX minX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (for [index (range 0 (len bufferedImage))]
       (setv nominator (GraphicsAnalysisUtil.getNominator (get bufferedImage index) (self.getMinX) (self.getMaxX) (self.getY)))
-      (setv (get (self.getRatios) index) (float (/ nominator (self.getSize)))))
+      (. (self.getRatios) (__setitem__ index (float (java_fdiv nominator (float (self.getSize)))))))
     (if (> (float (get (self.getRatios) (- (len bufferedImage) 1))) 0.93)
       (self.setGood True)
       (self.setGood False))
@@ -54,12 +56,12 @@
     None)
   (defn isGood [self]
     (return self.good))
-  (defn setGood [self good]
+  (defn setGood [self #^ bool good]
     (setv self.good good)
     None)
   (defn isDropping [self]
     (return self.dropping))
-  (defn setDropping [self dropping]
+  (defn setDropping [self #^ bool dropping]
     (setv self.dropping dropping)
     None)
   (defn getRatios [self]
@@ -71,10 +73,12 @@
     (setv commonSeps (CommonSeps.getInstance))
     (stringBuffer.append commonSeps.NEW_LINE)
     (stringBuffer.append self.RATIOS_LABEL)
-    (for [index (range 0 (len (self.getRatios)))]
+    (setv index 0)
+    (while (< index (len (self.getRatios)))
       (stringBuffer.append (str (get (self.getRatios) index)))
-      (when (< index (- (len (self.getRatios)) 1))
-        (stringBuffer.append commonSeps.COMMA_SEP)))
+      (when (< index (if (and (<= (setx _jw (- (len (self.getRatios)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+        (stringBuffer.append commonSeps.COMMA_SEP))
+      (+= index 1))
     (stringBuffer.append commonSeps.NEW_LINE)
     (stringBuffer.append self.IS_GOOD_LABEL)
     (stringBuffer.appendboolean (java_predicate self "isGood"))
@@ -84,27 +88,27 @@
     (return (str stringBuffer)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn setRatios [self ratios]
+  (defn setRatios [self #^ (get list float) ratios]
     (setv self.ratios ratios)
     None)
   (defn getMinX [self]
     (return self.minX))
-  (defn setMinX [self minX]
+  (defn setMinX [self #^ int minX]
     (setv self.minX minX)
     None)
   (defn getMaxX [self]
     (return self.maxX))
-  (defn setMaxX [self maxX]
+  (defn setMaxX [self #^ int maxX]
     (setv self.maxX maxX)
     None)
   (defn getY [self]
     (return self.y))
-  (defn setY [self y]
+  (defn setY [self #^ int y]
     (setv self.y y)
     None)
   (defn getSize [self]
     (return self.size))
-  (defn setSize [self size]
+  (defn setSize [self #^ int size]
     (setv self.size size)
     None))
 

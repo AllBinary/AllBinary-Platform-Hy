@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer [MultiPlayerGameLayer])
 (import org.allbinary.game.layer.pickup.PickedUpLayerInterface [PickedUpLayerInterface])
@@ -32,7 +33,7 @@
       (setv self.destroyed False))
     (setv self.animationInterface (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))
     None)
-  (defn __init__ [self name remoteInfo total pickedUpLayerInterfaceFactoryInterface animationInterface rectangle viewPosition]
+  (defn __init__ [self #^ str name #^ RemoteInfo remoteInfo #^ int total #^ PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface #^ Animation animationInterface #^ Rectangle rectangle #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory [CollidableAlwaysPickupNeverCollideBehaviorFactory])
@@ -47,16 +48,16 @@
     (self.setLayerHeight 10)
     (self.init pickedUpLayerInterfaceFactoryInterface animationInterface)
     None)
-  (defn init [self pickedUpLayerInterfaceFactoryInterface animationInterface]
+  (defn init [self #^ PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.pickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface)
     (setv self.animationInterface animationInterface)
     (self.setDestroyed False)
     None)
-  (defn initXYZ [self x y z]
+  (defn initXYZ [self #^ int x #^ int y #^ int z]
     (self.setPosition x y z)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.getViewPosition))
@@ -64,7 +65,7 @@
     (setv viewY (viewPosition.getY))
     (self.animationInterface.paintXY graphics viewX viewY)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.getViewPosition))
@@ -79,17 +80,17 @@
     None)
   (defn isDestroyed [self]
     (return self.destroyed))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.game.combat.destroy.DestroyedLayerProcessor [DestroyedLayerProcessor])
     (setv self.destroyed destroyed)
     (when (java_predicate self "isDestroyed")
       (. (DestroyedLayerProcessor.getInstance) (add self)))
     None)
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     None)
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (return 0))
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface [OpenGLSurfaceChangedInterface])
     (setv openGLSurfaceChangedInterface self.animationInterface)

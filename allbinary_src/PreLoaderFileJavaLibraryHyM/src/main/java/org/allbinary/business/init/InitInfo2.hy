@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InitInfo2 []
   (setv #^ InitInfo2 instance None)
@@ -25,12 +26,12 @@
     None)
   (defn [staticmethod] getInstance []
     (return InitInfo2.instance))
-  (defn isTestHtmlPathValid [self value]
+  (defn isTestHtmlPathValid [self #^ AbPath value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (self.directory.create value)))
-  (defn isMainPathValid [self value]
+    (return ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) value)))
+  (defn isMainPathValid [self #^ AbPath value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (self.directory.create value))))
+    (return ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) value))))
 
 ; from org.allbinary.logic.io.file.directory.Directory import Directory
 ; from org.allbinary.logic.io.path.AbPath import AbPath

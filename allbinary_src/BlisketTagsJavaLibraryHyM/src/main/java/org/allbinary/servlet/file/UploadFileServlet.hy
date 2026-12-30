@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 ; from javax.servlet.http.HttpServlet import HttpServlet
 (defclass [java_inherited_overloads] UploadFileServlet [HttpServlet]
   (defn _java_defaults [self]
@@ -38,7 +41,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn processRequest [self request response]
+  (defn processRequest [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (import java.io.InputStream [InputStream])
     (import java.util.HashMap [HashMap])
     (import admin.taghelpers.AuthenticationHelper [AuthenticationHelper])
@@ -68,7 +71,7 @@
           (do
             (self.saveFile filePath)
             (response.setContentType "text/plain")
-            (. (response.getOutputStream) (write (list (. "OK!" (encode))))))
+            (. (response.getOutputStream) (write (java_get_bytes "OK!"))))
           (do
             (setv isError True)
             (response.sendError HttpServletResponse.SC_UNAUTHORIZED "You are not Authorized")))
@@ -86,7 +89,7 @@
         (when (not (. (StreamUtil.getInstance) (close inputStream)))
           None)))
     None)
-  (defn saveFile [self filePath]
+  (defn saveFile [self #^ str filePath]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.communication.http.file.upload.FileUploadData [FileUploadData])
     (import org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil [HttpFileUploadUtil])
@@ -103,8 +106,8 @@
       (when (and (is-not fileItem None) (> (fileItem.getSize) 1))
         (setv self.fileName (. (HttpRequestUtil.getInstance) (generateFileName (fileItem.getName))))
         (when (or (filePath.endswith "/") (filePath.endswith "\\"))
-          (setv filePath (+ filePath self.fileName)))
-        (setv file (AbFile.createAbFile (+ (str (URLGLOBALS.getWebappPath)) filePath)))
+          (setv filePath (+ (if (is-not filePath None) filePath "null") (if (is-not self.fileName None) self.fileName "null"))))
+        (setv file (AbFile.createAbFile (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not filePath None) filePath "null"))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) HTTPREQUEST))
           (setv stringBuffer (StringMaker))
           (stringBuffer.append "Uploaded File: ")
@@ -112,21 +115,21 @@
           (stringBuffer.append " New File: ")
           (stringBuffer.append (file.getPath))
           (self.logUtil.putF (str stringBuffer) self "saveFile()"))
-        (HttpFileUploadUtil.log fileItem)
+        ((getattr HttpFileUploadUtil "log_j1_2" HttpFileUploadUtil.log) fileItem)
         (setv byteArray (fileItem.get))
         (when (java_predicate file "isFile")
           (file.delete)
           (file.createNewFile))
         (setv fileOutputStream (AbFileOutputStream.createFromAbFile file))
-        (fileOutputStream.write byteArray))
+        ((if (= (. (type fileOutputStream) __name__) "AbFileOutputStream") (getattr fileOutputStream "write_j1_1" fileOutputStream.write) fileOutputStream.write) byteArray))
       (finally
         (when (is-not fileOutputStream None)
           (fileOutputStream.close))))
     None)
-  (defn doGet [self request response]
+  (defn doGet [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (self.processRequest request response)
     None)
-  (defn doPost [self request response]
+  (defn doPost [self #^ HttpServletRequest request #^ HttpServletResponse response]
     (self.processRequest request response)
     None)
   (defn getServletInfo [self]

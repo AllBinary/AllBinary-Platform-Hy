@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.unit
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface [ItemArraySingletonFactoryInterface])
 (defclass UnitItemArrayFactory [ItemArraySingletonFactoryInterface]
@@ -25,21 +28,21 @@
     (when (not-in "resources" (vars self))
       (setv self.resources None))
     None)
-  (defn __init__ [self resources]
+  (defn __init__ [self #^ (get list BasicGameResources) resources]
     (import org.allbinary.game.layer.resources.BasicGameResources [BasicGameResources])
     (__class__._init_fields self)
     (setv self.resources resources)
     None)
-  (defn createFlagItem [self flagResources layerInterfaceFactoryInterface]
+  (defn createFlagItem [self #^ FlagGameResources flagResources #^ LayerInterfaceFactoryInterface layerInterfaceFactoryInterface]
     (import org.allbinary.game.layer.waypoint.FlagGameResources [FlagGameResources])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.layer.LayerInterfaceFactoryInterface [LayerInterfaceFactoryInterface])
     (setv name flagResources.NAME)
     (setv index (name.find self.commonSeps.SPACE))
     (when (>= index 0)
-      (setv name (cut name index None None)))
+      (setv name (java_substring name index)))
     (return (self.createNamedFlagItem flagResources name layerInterfaceFactoryInterface)))
-  (defn createNamedFlagItem [self flagResources name layerInterfaceFactoryInterface]
+  (defn createNamedFlagItem [self #^ FlagGameResources flagResources #^ str name #^ LayerInterfaceFactoryInterface layerInterfaceFactoryInterface]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.ImageItem [ImageItem])
     (import org.allbinary.game.layer.RTSGameStrings [RTSGameStrings])
@@ -61,10 +64,10 @@
   (defn getResources [self]
     (import org.allbinary.game.layer.resources.BasicGameResources [BasicGameResources])
     (return self.resources))
-  (defn indexOf [self basicGameResources]
+  (defn indexOf [self #^ BasicGameResources basicGameResources]
     (import org.allbinary.game.layer.resources.BasicGameResources [BasicGameResources])
-    (for [index (range (- (len self.resources) 1) (- 0 1) (- 1))]
-      (when (= (get self.resources index) basicGameResources)
+    (for [index (range (if (and (<= (setx _jw (- (len self.resources) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+      (when (is (get self.resources index) basicGameResources)
         (return index)))
     (return (- 1))))
 

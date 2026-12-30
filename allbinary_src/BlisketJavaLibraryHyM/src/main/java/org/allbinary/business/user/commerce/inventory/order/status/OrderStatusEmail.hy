@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.order.status
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass OrderStatusEmail []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -28,7 +29,7 @@
     (when (not-in "user" (vars self))
       (setv self.user None))
     None)
-  (defn __init__ [self abeClientInformation orderHistory]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ OrderHistory orderHistory]
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
     (import org.allbinary.data.tables.user.UserEntityFactory [UserEntityFactory])
@@ -58,8 +59,8 @@
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
         (self.logUtil.putF "Order Email" self "emailStoreAdmin"))
-      (setv adminEmailSubject (+ "Order " (str (self.orderHistory.getStatus)) " Attempt"))
-      (setv adminEmailTextBody (+ "Order attempt: " (str (self.orderHistory.getId)) " Preprocessing by: " (str (self.user.getUserName))))
+      (setv adminEmailSubject (+ "Order " (if (is-not (setx _js (self.orderHistory.getStatus)) None) _js "null") " Attempt"))
+      (setv adminEmailTextBody (+ "Order attempt: " (if (is-not (setx _js (self.orderHistory.getId)) None) _js "null") " Preprocessing by: " (if (is-not (setx _js (self.user.getUserName)) None) _js "null")))
       (setv adminBasicEmailInfo (AdminEmailInfo adminEmailSubject adminEmailTextBody))
       (setv storeAdminBasicEmailInfo (StoreEmailInfo self.storeFrontInterface adminEmailSubject adminEmailTextBody))
       (setv storeAdminEmailInfo (EmailInfo storeAdminBasicEmailInfo))
@@ -85,8 +86,8 @@
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
         (self.logUtil.putF "Email User" self "notifyUser()"))
-      (setv subject (+ "Order " (str (self.orderHistory.getStatus)) " Attempt"))
-      (setv textBody (+ "Order attempt: " (str (self.orderHistory.getId)) " Preprocessing by: " (str (self.user.getUserName))))
+      (setv subject (+ "Order " (if (is-not (setx _js (self.orderHistory.getStatus)) None) _js "null") " Attempt"))
+      (setv textBody (+ "Order attempt: " (if (is-not (setx _js (self.orderHistory.getId)) None) _js "null") " Preprocessing by: " (if (is-not (setx _js (self.user.getUserName)) None) _js "null")))
       (setv basicEmailInfo (StoreEmailInfo self.storeFrontInterface subject textBody))
       (setv emailInfo (EmailInfo basicEmailInfo))
       (setv userEmailEventNameData (UserEmailEventNameData.getInstance (self.orderHistory.getStatus)))

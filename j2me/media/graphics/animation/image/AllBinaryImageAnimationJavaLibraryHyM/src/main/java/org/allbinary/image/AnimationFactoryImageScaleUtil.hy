@@ -14,6 +14,7 @@
 ; package org.allbinary.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AnimationFactoryImageScaleUtil []
   (setv #^ AnimationFactoryImageScaleUtil instance None)
@@ -26,22 +27,22 @@
     None)
   (defn [staticmethod] getInstance []
     (return AnimationFactoryImageScaleUtil.instance))
-  (defn createImage [self image width height scaleWidth scaleHeight]
+  (defn createImage [self #^ Image image #^ int width #^ int height #^ int scaleWidth #^ int scaleHeight]
     (import javax.microedition.lcdui.Image [Image])
     (setv scaledImage None)
     (if (and (!= scaleWidth 0) (!= scaleHeight 0))
       (do
-        (setv scaleX (/ (float scaleWidth) (float width)))
-        (setv scaleY (/ (float scaleHeight) (float height)))
+        (setv scaleX (java_fdiv (float scaleWidth) (float width)))
+        (setv scaleY (java_fdiv (float scaleHeight) (float height)))
         (if (or (and (= scaleX 1.0) (= scaleY 1.0)) (or (= scaleX 0.0) (= scaleY 0.0)))
           (setv scaledImage image)
           (do
-            (setv scaledWidth (int (* scaleX (float width))))
-            (setv scaledHeight (int (* scaleY (float height))))
+            (setv scaledWidth (java_d2i (* scaleX (float width))))
+            (setv scaledHeight (java_d2i (* scaleY (float height))))
             (setv scaledImage (self.imageScaleUtil.scale image scaledWidth scaledHeight)))))
       (setv scaledImage image))
     (return scaledImage))
-  (defn processAdjust [self baseImageAnimationFactory]
+  (defn processAdjust [self #^ BaseImageAnimationFactory baseImageAnimationFactory]
     (import org.allbinary.animation.image.AnimationFactoryInitializationVisitor [AnimationFactoryInitializationVisitor])
     (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
@@ -49,13 +50,13 @@
     (if (and (!= scaleProperties.scaleWidth 0) (!= scaleProperties.scaleHeight 0))
       (do
         (setv animationFactoryInitializationVisitor (baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP))
-        (setv scaleX (/ (float scaleProperties.scaleWidth) (float animationFactoryInitializationVisitor.width)))
-        (setv scaleY (/ (float scaleProperties.scaleHeight) (float animationFactoryInitializationVisitor.height)))
+        (setv scaleX (java_fdiv (float scaleProperties.scaleWidth) (float animationFactoryInitializationVisitor.width)))
+        (setv scaleY (java_fdiv (float scaleProperties.scaleHeight) (float animationFactoryInitializationVisitor.height)))
         (if (or (and (= scaleX 1.0) (= scaleY 1.0)) (or (= scaleX 0.0) (= scaleY 0.0)))
           None
           (do
-            (setv animationFactoryInitializationVisitor.dx (int (* animationFactoryInitializationVisitor.originalDx scaleX)))
-            (setv animationFactoryInitializationVisitor.dy (int (* animationFactoryInitializationVisitor.originalDy scaleY))))))
+            (setv animationFactoryInitializationVisitor.dx (java_d2i (* (float animationFactoryInitializationVisitor.originalDx) scaleX)))
+            (setv animationFactoryInitializationVisitor.dy (java_d2i (* (float animationFactoryInitializationVisitor.originalDy) scaleY))))))
       None)
     None))
 

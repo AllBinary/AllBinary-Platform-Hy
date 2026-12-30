@@ -14,6 +14,7 @@
 ; package org.allbinary.game.init
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.init.GameInitializationInterface [GameInitializationInterface])
 (defclass BaseGameInitialization [GameInitializationInterface]
@@ -34,15 +35,15 @@
     (when (not-in "allLoaded" (vars self))
       (setv self.allLoaded False))
     None)
-  (defn __init__ [self resourceInitializationArray portion]
+  (defn __init__ [self #^ (get list ResourceInitialization) resourceInitializationArray #^ int portion]
     (import org.allbinary.game.resource.ResourceInitialization [ResourceInitialization])
     (__class__._init_fields self)
     (setv self.resourceInitializationArray resourceInitializationArray)
     (setv self.portion portion)
     None)
-  (defn initKey [self portion]
+  (defn initKey [self #^ int portion]
     None)
-  (defn initKeyMapping [self abeClientInformation portion]
+  (defn initKeyMapping [self #^ AbeClientInformationInterface abeClientInformation #^ int portion]
     (import org.allbinary.game.configuration.event.ChangedGameFeatureListener [ChangedGameFeatureListener])
     (import org.allbinary.game.configuration.feature.InputFeatureFactory [InputFeatureFactory])
     (import org.allbinary.game.input.PlatformInputMappingFactory [PlatformInputMappingFactory])
@@ -53,7 +54,7 @@
       (. (ProgressCanvasFactory.getInstance) (addNormalPortion 50 "Game Keys"))
       (. (ChangedGameFeatureListener.getInstance) (remove (. (InputFeatureFactory.getInstance) INPUT_MAPPING))))
     None)
-  (defn init [self abeClientInformation commandListener level]
+  (defn init [self #^ AbeClientInformationInterface abeClientInformation #^ CommandListener commandListener #^ int level]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.input.PlatformInputMappingFactory [PlatformInputMappingFactory])
     (import org.allbinary.game.input.event.GameKeyEventFactory [GameKeyEventFactory])
@@ -85,7 +86,7 @@
       (progressCanvas.addNormalPortion localPortion "Image Cache")
       (. (get self.resourceInitializationArray self.EARLY_RESOURCES) (init)))
     None)
-  (defn resourceInitialization [self level]
+  (defn resourceInitialization [self #^ int level]
     (import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory [FeaturedAnimationInterfaceFactoryInterfaceFactory])
     (import org.allbinary.game.resource.ResourceLoadingLevelFactory [ResourceLoadingLevelFactory])
     (setv resourceLoadingLevelFactory (ResourceLoadingLevelFactory.getInstance))
@@ -121,14 +122,14 @@
     (featuredAnimationInterfaceFactoryInterfaceFactory.clear)
     (. (FeaturedResourceRelativeRelationshipFactory.getInstance) (clear))
     None)
-  (defn setGameInitialized [self gameInitialized]
+  (defn setGameInitialized [self #^ bool gameInitialized]
     (setv self.gameInitialized gameInitialized)
     None)
   (defn isGameInitialized [self]
     (return self.gameInitialized))
   (defn getPortion [self]
     (return self.portion))
-  (defn setInitialized [self initialized]
+  (defn setInitialized [self #^ bool initialized]
     (setv self.initialized initialized)
     None)
   (defn isInitialized [self]

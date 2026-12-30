@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.types
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BasicPaymentTypeUtil []
   (setv #^ BasicPaymentTypeUtil instance None)
@@ -27,19 +28,19 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn add [self paymentType]
+  (defn add [self #^ BasicPaymentType paymentType]
     (self.paymentTypeVector.add paymentType)
     None)
-  (defn get [self paymentTypeString]
+  (defn get [self #^ str paymentTypeString]
     (setv size (self.paymentTypeVector.size))
     (for [i (range 0 size)]
       (setv paymentType (self.paymentTypeVector.get i))
-      (when (= (. (paymentType.getName) (compareTo paymentTypeString)) 0)
+      (when (= (java_compare_to (paymentType.getName) paymentTypeString) 0)
         (return paymentType)))
-    (raise (Exception (+ "Unknown PaymentType: " paymentTypeString))))
-  (defn isContain [self paymentType]
+    (raise (Exception (+ "Unknown PaymentType: " (if (is-not paymentTypeString None) paymentTypeString "null")))))
+  (defn isContain [self #^ BasicPaymentType paymentType]
     (return (self.paymentTypeVector.contains paymentType)))
-  (defn difference [self a_PaymentTypeVector]
+  (defn difference [self #^ BasicArrayList a_PaymentTypeVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv diff (BasicArrayListD))

@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageCompleteUtil []
   (setv #^ ImageCompleteUtil instance None)
@@ -26,10 +27,10 @@
     None)
   (defn [staticmethod] getInstance []
     (return ImageCompleteUtil.instance))
-  (defn waitForImage [self image name]
+  (defn waitForImage [self #^ Image image #^ str name]
     (import javax.microedition.lcdui.Image [Image])
     None)
-  (defn isReady [self image name timeDelayHelper]
+  (defn isReady [self #^ Image image #^ str name #^ TimeDelayHelper timeDelayHelper]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -44,11 +45,11 @@
     (when (not (java_predicate image "isReady"))
       (image.init (image.getImage))
       (when (not (java_predicate image "isReady"))
-        (PreLogUtil.put (+ "Waiting for Not Ready Image: " (image.getName)) self self.ISREADY)))
+        (PreLogUtil.put (+ "Waiting for Not Ready Image: " (if (is-not (setx _js (image.getName)) None) _js "null")) self self.ISREADY)))
     (setv commonStrings (CommonStrings.getInstance))
-    (PreLogUtil.put (+ self.COMPLETE (image.getName)) self commonStrings.SUCCESS)
+    (PreLogUtil.put (+ (if (is-not self.COMPLETE None) self.COMPLETE "null") (if (is-not (setx _js (image.getName)) None) _js "null")) self commonStrings.SUCCESS)
     (return True))
-  (defn handleTimeout [self name]
+  (defn handleTimeout [self #^ str name]
     None)
   (defn waitForAll [self]
     None))

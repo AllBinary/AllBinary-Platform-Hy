@@ -12,12 +12,13 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass AdvertisementsInterface []
-  (defn add [self advertisementInterface]
+  (defn add [self #^ AdvertisementInterface advertisementInterface]
     (raise (NotImplementedError)))
-  (defn get [self index]
+  (defn get [self #^ int index]
     (raise (NotImplementedError)))
   (defn getCurrentPageNum [self]
     (raise (NotImplementedError)))
@@ -35,17 +36,17 @@
     (raise (NotImplementedError)))
   (defn isSearchValid [self]
     (raise (NotImplementedError)))
-  (defn setCurrentPageNum [self currentPageNum]
+  (defn setCurrentPageNum [self #^ int currentPageNum]
     (raise (NotImplementedError)))
-  (defn setErrorDescription [self errorDescription]
+  (defn setErrorDescription [self #^ str errorDescription]
     (raise (NotImplementedError)))
-  (defn setErrorNum [self errorNum]
+  (defn setErrorNum [self #^ str errorNum]
     (raise (NotImplementedError)))
-  (defn setNumberOfProductsInPage [self numberOfProductsInPage]
+  (defn setNumberOfProductsInPage [self #^ int numberOfProductsInPage]
     (raise (NotImplementedError)))
-  (defn setStatusCode [self statusCode]
+  (defn setStatusCode [self #^ int statusCode]
     (raise (NotImplementedError)))
-  (defn setTotalNumberOfProducts [self totalNumberOfProducts]
+  (defn setTotalNumberOfProducts [self #^ int totalNumberOfProducts]
     (raise (NotImplementedError)))
   (defn toString [self]
     (raise (NotImplementedError)))

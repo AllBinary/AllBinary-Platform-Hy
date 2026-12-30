@@ -14,6 +14,8 @@
 ; package tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import tags.transform.info.TransformInfoTag [TransformInfoTag])
 (defclass [java_inherited_overloads] TransformTag [TransformInfoTag]
   (defn _java_defaults [self]
@@ -40,7 +42,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
       (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn _constructor1 [self tagHelperFactoryInterface]
+  (defn _constructor1 [self #^ TagHelperFactoryInterface tagHelperFactoryInterface]
     (__class__._java_defaults self)
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -69,7 +71,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
-        (self.logUtil.putF (+ "Creating with: \n" (str (self.getPropertiesHashMap))) self self.tagStrings.DO_START_TAG))
+        (self.logUtil.putF (+ "Creating with: \n" (if (is-not (setx _js (str (self.getPropertiesHashMap))) None) _js "null")) self self.tagStrings.DO_START_TAG))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
         (setv stringBuffer (StringMaker))
         (stringBuffer.append "ViewTag Start For: ")

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.input
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
 (import org.allbinary.game.input.CompleteMotionGestureInputInterface [CompleteMotionGestureInputInterface])
@@ -31,7 +32,7 @@
     (setv self.name (. (StringUtil.getInstance) EMPTY_STRING))
     (setv self.motionGestureInput (. (TouchMotionGestureFactory.getInstance) NO_MOTION))
     None)
-  (defn __init__ [self name motionGestureInput]
+  (defn __init__ [self #^ str name #^ MotionGestureInput motionGestureInput]
     (__class__._java_defaults self)
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -44,12 +45,12 @@
         (setv commonStrings (CommonStrings.getInstance))
         (self.logUtil.put commonStrings.EXCEPTION self "InputToGameKeyEventAction" e)))
     None)
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
   (defn getName [self]
     (return self.name))
-  (defn setMotionGestureInput [self motionGestureInput]
+  (defn setMotionGestureInput [self #^ MotionGestureInput motionGestureInput]
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (setv self.motionGestureInput motionGestureInput)
     None)

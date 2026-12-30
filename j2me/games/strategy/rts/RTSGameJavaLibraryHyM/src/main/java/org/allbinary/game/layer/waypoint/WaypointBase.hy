@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.waypoint
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
 (defclass WaypointBase [EventListenerInterface]
@@ -25,7 +26,7 @@
       (setv self.sound None))
     (setv self.allBinaryGameLayerManagerP (AllBinaryGameLayerManager.getNullInstance))
     None)
-  (defn __init__ [self sound]
+  (defn __init__ [self #^ Sound sound]
     (import org.allbinary.media.audio.Sound [Sound])
     (__class__._init_fields self)
     (setv self.sound sound)
@@ -33,38 +34,38 @@
   (defn getSound [self]
     (import org.allbinary.media.audio.Sound [Sound])
     (return self.sound))
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (setv self.allBinaryGameLayerManagerP allBinaryGameLayerManager)
     None)
   (defn getConnectedWaypointList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.connectedWaypointList))
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn getPathFindingInfo [self geographicMapCellPosition]
+  (defn getPathFindingInfo [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
     (raise (RuntimeError)))
-  (defn getPathsList [self geographicMapCellPosition pathFindingInfo multipassState]
+  (defn getPathsList [self #^ GeographicMapCellPosition geographicMapCellPosition #^ PathFindingInfo pathFindingInfo #^ MultipassState multipassState]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.pathfinding.MultipassState [MultipassState])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn getPathsListRunnable [self geographicMapCellPosition]
+  (defn getPathsListRunnable [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn getPathsListFromCacheOnly [self geographicMapCellPosition]
+  (defn getPathsListFromCacheOnly [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn visit [self unitLayer]
+  (defn visit [self #^ PathFindingLayerInterface unitLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     None)
   (defn reset [self]

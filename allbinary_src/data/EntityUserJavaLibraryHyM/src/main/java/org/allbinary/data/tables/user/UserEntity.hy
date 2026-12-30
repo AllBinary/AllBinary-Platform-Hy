@@ -15,13 +15,15 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.UserEntityInterface [UserEntityInterface])
 (defclass [java_inherited_overloads] UserEntity [#* (java_bases AbSqlBean UserEntityInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pUserEntity" None))
     (. (vars self) (setdefault "COMMAND_SUCCESS_FOR_USER" None))
     (. (vars self) (setdefault "PASSWORD_LABEL" None))
     (. (vars self) (setdefault "EQUALS" None))
@@ -34,7 +36,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.tableName "user")
+    (setv self.tableName_pUserEntity "user")
     (setv self.COMMAND_SUCCESS_FOR_USER "Command Success for user: ")
     (setv self.PASSWORD_LABEL " Password: ")
     (setv self.EQUALS "==")
@@ -48,9 +50,9 @@
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pUserEntity)
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -66,7 +68,7 @@
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.role.UserRoleFactory [UserRoleFactory])
     (return (self.getUsersWithRole (. (UserRoleFactory.getInstance) ADMINISTRATOR))))
-  (defn getStoreManagers [self storeFrontInterface]
+  (defn getStoreManagers [self #^ StoreFrontInterface storeFrontInterface]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -78,7 +80,7 @@
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv keysAndValues (. (StdUtil.getInstance) (createHashMap)))
     (setv usersVector (BasicArrayListD))
-    (keysAndValues.put (str UserRoleData.NAME) (str (. (UserRoleFactory.getInstance) STOREMANAGER)))
+    (keysAndValues.put UserRoleData.NAME (str (. (UserRoleFactory.getInstance) STOREMANAGER)))
     (keysAndValues.put UserData.PERMISSIONS (storeFrontInterface.getName))
     (setv usersHashMapVector (java_super_call (super) "getRows" keysAndValues))
     (setv size (usersHashMapVector.size))
@@ -91,7 +93,7 @@
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.role.UserRoleFactory [UserRoleFactory])
     (return (self.getUsersWithRole (. (UserRoleFactory.getInstance) CUSTOMER))))
-  (defn getUsersWithRole [self userRole]
+  (defn getUsersWithRole [self #^ UserRole userRole]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -101,7 +103,7 @@
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv keysAndValues (. (StdUtil.getInstance) (createHashMap)))
     (setv usersVector (BasicArrayListD))
-    (keysAndValues.put (str UserRoleData.NAME) (str userRole))
+    (keysAndValues.put UserRoleData.NAME (str userRole))
     (setv usersHashMapVector (java_super_call (super) "getRows" keysAndValues))
     (setv size (usersHashMapVector.size))
     (for [index (range 0 size)]
@@ -109,7 +111,7 @@
       (when (is-not userHashMap None)
         (usersVector.add (User userHashMap))))
     (return usersVector))
-  (defn getUsers [self storeFrontInterface]
+  (defn getUsers [self #^ StoreFrontInterface storeFrontInterface]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -127,7 +129,7 @@
       (when (is-not userHashMap None)
         (usersVector.add (User userHashMap))))
     (return usersVector))
-  (defn getUser [self userName]
+  (defn getUser [self #^ str userName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.CreateUserFactory [CreateUserFactory])
     (import org.allbinary.business.user.UserData [UserData])
@@ -140,7 +142,7 @@
       (return (CreateUserFactory.getInstance userHashMap))
       (return None))
     None)
-  (defn deleteWhere [self key value]
+  (defn deleteWhere [self #^ str key #^ str value]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
@@ -151,7 +153,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "deleteWhere" e))))
     None)
-  (defn login [self userName password]
+  (defn login [self #^ str userName #^ str password]
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
@@ -163,11 +165,11 @@
       (setv isUserNameAndPasswordCorrect 0)
       (setv result (java_super_call (super) "getField" UserData.USERNAME userName UserData.PASSWORD))
       (setv encryption (java_super_call (super) "getField" UserData.USERNAME userName (. (EntryData.getInstance) ENCRYPTION)))
-      (if (and (is-not encryption None) (!= (- (> encryption self.stringUtil.EMPTY_STRING) (< encryption self.stringUtil.EMPTY_STRING)) 0))
-        (setv isUserNameAndPasswordCorrect (- (> result (. (SuperCrypt (int (int encryption))) (encrypt password))) (< result (. (SuperCrypt (int (int encryption))) (encrypt password)))))
+      (if (and (is-not encryption None) (!= (java_compare_to encryption self.stringUtil.EMPTY_STRING) 0))
+        (setv isUserNameAndPasswordCorrect (java_compare_to result (. (SuperCrypt (int (int encryption))) (encrypt password))))
         (do
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-            (self.logUtil.putF (+ "Command Success but login failed for user: " userName " because user did not exist") self "login"))
+            (self.logUtil.putF (+ "Command Success but login failed for user: " (if (is-not userName None) userName "null") " because user did not exist") self "login"))
           (return GLOBALS2.LOGINFAILED)))
       (if (= isUserNameAndPasswordCorrect 0)
         (do
@@ -198,7 +200,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self "login" e))
         (return "Error")))
     None)
-  (defn update [self userName updatedValues]
+  (defn update [self #^ str userName #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (java_super_call (super) "updateWhere" UserData.USERNAME userName updatedValues)
@@ -212,7 +214,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv entryData (EntryData.getInstance))
     (setv stringBuffer (StringMaker))
-    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName) (append self.sqlStrings.START) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.PREFIXNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.FIRSTNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.LASTNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.MIDDLENAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.SUFFIXNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.COMPANY) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.POSITIONATCOMPANY) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.MAINEMAIL) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.SECONDARYEMAIL) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.HOMEPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.CELLPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.WORKPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.OTHERCONTACT) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.ELECTRONICDEVICE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.FAX) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append (str UserRoleData.NAME)) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.CONFIGURATION) (append self.sqlTypeStrings.BLOB_NOT_NULL) (append UserData.PERMISSIONS) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append entryData.ENCRYPTION) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append UserData.SECRET) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.PASSWORD) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.ENABLE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append entryData.TIMECREATED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append entryData.LASTMODIFIED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append self.sqlStrings.PRIMARY_KEY) (append UserData.USERNAME) (append self.sqlStrings.END))
+    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName_pUserEntity) (append self.sqlStrings.START) (append UserData.USERNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.PREFIXNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.FIRSTNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.LASTNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.MIDDLENAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.SUFFIXNAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.COMPANY) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.POSITIONATCOMPANY) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.MAINEMAIL) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.SECONDARYEMAIL) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.HOMEPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.CELLPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.WORKPHONE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.OTHERCONTACT) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.ELECTRONICDEVICE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.FAX) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserRoleData.NAME) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append UserData.CONFIGURATION) (append self.sqlTypeStrings.BLOB_NOT_NULL) (append UserData.PERMISSIONS) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append entryData.ENCRYPTION) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append UserData.SECRET) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append UserData.PASSWORD) (append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL) (append entryData.ENABLE) (append self.sqlTypeStrings.MAX_CHAR_COLUMN) (append entryData.TIMECREATED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append entryData.LASTMODIFIED) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL) (append self.sqlStrings.PRIMARY_KEY) (append UserData.USERNAME) (append self.sqlStrings.END))
     (return (str stringBuffer)))
   (defn createTable [self]
     (return (java_super_call (super) "createTable" (self.createTableStatement))))

@@ -14,6 +14,7 @@
 ; package org.allbinary.bundle.logic.system.loader
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CryptService []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -28,9 +29,9 @@
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (__class__._init_fields self)
     (. (Globals.getInstance) (init (. (__import__ "java.lang.ClassLoader" :fromlist ["ClassLoader"]) ClassLoader (getSystemClassLoader)) "./"))
-    (self.logUtil.putF (+ "Set Globals: " (str (URLGLOBALS.getWebappPath))) self self.commonStrings.CONSTRUCTOR)
+    (self.logUtil.putF (+ "Set Globals: " (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null")) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn getDecryptedInputStream [self abeClientInformation name inputStream]
+  (defn getDecryptedInputStream [self #^ AbeClientInformationInterface abeClientInformation #^ str name #^ InputStream inputStream]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.system.security.AbKeys [AbKeys])
@@ -45,7 +46,7 @@
       (except [e Exception]
         (self.showLicenseDialog abeClientInformation e)))
     (return None))
-  (defn showLicenseDialog [self abeClientInformation e]
+  (defn showLicenseDialog [self #^ AbeClientInformationInterface abeClientInformation #^ Exception e]
     (import org.allbinary.gui.dialog.BasicTextJDialog [BasicTextJDialog])
     (import org.allbinary.gui.dialog.ExitCloseListener [ExitCloseListener])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
@@ -58,7 +59,7 @@
       (setv basicTextJDialog (BasicTextJDialog (str e)))
       (try
         (setv abeLicenseInterface (. (AbeLicenseInterfaceFactory.getInstance) (getLicenseInstance abeClientInformation)))
-        (when (!= abeLicenseInterface (AbeNoLicense.getInstance))
+        (when (is-not abeLicenseInterface (AbeNoLicense.getInstance))
           (when (java_predicate abeLicenseInterface "isValid")
             (basicTextJDialog.setText "Subscription Invalid")))
         (except [e2 LicensingException]

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.style.css.property
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass CssProperty [DomNodeInterface]
   (defn _init_fields [self]
@@ -32,13 +34,13 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self name]
+  (defn _constructor1_1 [self #^ str name]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues [CssPropertyValues])
     (__class__._init_fields self)
     (setv self.propertyName name)
     (setv self.cssPropertyValues (CssPropertyValues))
     None)
-  (defn _constructor1_2 [self node]
+  (defn _constructor1_2 [self #^ Node node]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData [CssPropertyData])
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues [CssPropertyValues])
     (import org.allbinary.data.tree.dom.DomData [DomData])
@@ -51,7 +53,7 @@
     (setv propertyNode (DomSearchHelper.getNode DomData.VALUE (node.getChildNodes)))
     (setv self.propertyName (DomNodeHelper.getTextNodeValue propertyNode))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) STYLE))
-      (self.logUtil.putF (+ "Name: " (self.getName)) self "CssProperty()"))
+      (self.logUtil.putF (+ "Name: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "CssProperty()"))
     (setv propertyValuesNode (DomSearchHelper.getNode (. (CssPropertyData.getInstance) VALUES) (node.getChildNodes)))
     (setv self.cssPropertyValues (CssPropertyValues propertyValuesNode))
     None)
@@ -64,7 +66,7 @@
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
     (hashMap.put (. (CssPropertyData.getInstance) NAME) self.propertyName)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData [CssPropertyData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -74,8 +76,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv hashMap (self.toHashMap))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "CssView HashMap: " (str hashMap)) self "toXmlNode()"))
-    (setv node (ModDomHelper.createNameValueNodes document (. (CssPropertyData.getInstance) NAME) self.propertyName))
+      (self.logUtil.putF (+ "CssView HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toXmlNode()"))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document (. (CssPropertyData.getInstance) NAME) self.propertyName))
     (node.appendChild (self.cssPropertyValues.toXmlNode document))
     (return node)))
 

@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.thread
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ThreadObjectUtil []
   (setv #^ ThreadObjectUtil instance None)
@@ -12,13 +13,13 @@
     None)
   (defn [staticmethod] getInstance []
     (return ThreadObjectUtil.instance))
-  (defn notifyObject [self anyType]
+  (defn notifyObject [self #^ object anyType]
     None)
-  (defn waitObject [self anyType]
+  (defn waitObject [self #^ object anyType]
     None)
-  (defn waitObjectFor [self anyType delay]
+  (defn waitObjectFor [self #^ object anyType #^ long delay]
     None)
-  (defn processThread [self runnable]
+  (defn processThread [self #^ object runnable]
     (runnable.run)
     None))
 

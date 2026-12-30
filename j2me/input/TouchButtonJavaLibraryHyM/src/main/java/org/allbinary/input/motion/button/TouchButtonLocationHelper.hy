@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import math)
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass TouchButtonLocationHelper []
   (defn _init_fields [self]
     (when (not-in "totalColumns" (vars self))
@@ -36,8 +38,8 @@
     (__class__._init_fields self)
     (setv buttonSize (. (CommonButtons.getInstance) STANDARD_BUTTON_SIZE))
     (setv displayInfo (DisplayInfoSingleton.getInstance))
-    (setv self.totalColumns (int (math.floor (+ (/ (float (displayInfo.getLastWidth)) (float buttonSize)) 0.5))))
-    (setv self.totalRows (int (math.floor (+ (/ (float (displayInfo.getLastHeight)) (float buttonSize)) 0.5))))
+    (setv self.totalColumns (java_round (if (float buttonSize) (/ (float (displayInfo.getLastWidth)) (float buttonSize)) (java_fdiv (float (displayInfo.getLastWidth)) (float buttonSize))) 32))
+    (setv self.totalRows (java_round (if (float buttonSize) (/ (float (displayInfo.getLastHeight)) (float buttonSize)) (java_fdiv (float (displayInfo.getLastHeight)) (float buttonSize))) 32))
     (setv self.columnsRemainder (% (displayInfo.getLastWidth) buttonSize))
     (setv self.columnsRemainderHalf (>> (int self.columnsRemainder) (& (int 1) 31)))
     (setv self.rowsRemainder (% (displayInfo.getLastHeight) buttonSize))

@@ -14,6 +14,7 @@
 ; package org.allbinary.midlet
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.midlet.AllBinaryMidlet [AllBinaryMidlet])
 ;AndroidToJ2ME
 (defclass [java_inherited_overloads] ProgressMidlet [AllBinaryMidlet]
@@ -24,7 +25,7 @@
     (when (not-in "abeClientInformation" (vars self))
       (setv self.abeClientInformation None))
     None)
-  (defn __init__ [self clientInformationFactory]
+  (defn __init__ [self #^ ClientInformationFactory clientInformationFactory]
     (__class__._java_defaults self)
     (import org.allbinary.TsUtil [TsUtil])
     (import org.allbinary.globals.Globals [Globals])
@@ -38,7 +39,7 @@
     None)
   (defn preInit [self]
     None)
-  (defn exitProgress [self isProgress]
+  (defn exitProgress [self #^ bool isProgress]
     (import org.allbinary.midlet.MidletExitProcessorFactory [MidletExitProcessorFactory])
     (import org.allbinary.midlet.ExitRunnable [ExitRunnable])
     (import org.allbinary.canvas.Processor [Processor])

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.crypt.jcehelper
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.init.crypt.jcehelper.CryptInterface [CryptInterface])
 (defclass AbBasicCrypt [CryptInterface]
   (defn _init_fields [self]
@@ -25,13 +27,13 @@
     (when (not-in "key" (vars self))
       (setv self.key None))
     None)
-  (defn __init__ [self algorithm key]
+  (defn __init__ [self #^ str algorithm #^ str key]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (__class__._init_fields self)
     (try
       (setv self.algorithm algorithm)
-      (setv self.key (key.getBytes))
+      (setv self.key (java_get_bytes key))
       (self.init)
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))
@@ -54,13 +56,13 @@
         (setv commonStrings (CommonStrings.getInstance))
         (PreLogUtil.putOE "init Failed" self commonStrings.INIT e)))
     None)
-  (defn encrypt [self array]
+  (defn encrypt [self #^ (get list int) array]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (try
       (self.cipher.init Cipher.ENCRYPT_MODE self.secretKey)
       (setv ivArray (self.secretKey.getEncoded))
       (setv encrypted (self.cipher.doFinal array))
-      (setv result (* [0] (+ (len ivArray) (len encrypted))))
+      (setv result (* [0] (- (& (+ (len ivArray) (len encrypted) 0x80000000) 0xffffffff) 0x80000000)))
       (PreLogUtil.put (+ "ivArray Length: " (str (len ivArray))) self "encrypt")
       (for [index (range 0 (len ivArray))]
         (setv (get result index) (get ivArray index)))
@@ -71,7 +73,7 @@
         (PreLogUtil.putOE "Encrypt Failed" self "encrypt" e)
         (return None)))
     None)
-  (defn decrypt [self array]
+  (defn decrypt [self #^ (get list int) array]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (try
       (self.cipher.init Cipher.DECRYPT_MODE self.secretKey)
@@ -79,7 +81,7 @@
       (for [index (range 0 8)]
         (setv (get ivArray index) (get array index)))
       (PreLogUtil.put (+ "ivArray Length: " (str (len ivArray))) self "encrypt")
-      (setv result (* [0] (- (len array) (len ivArray))))
+      (setv result (* [0] (- (& (+ (- (len array) (len ivArray)) 0x80000000) 0xffffffff) 0x80000000)))
       (for [index (range (len ivArray) (len array))]
         (setv (get result (- index (len ivArray))) (get array index)))
       (setv decrypted (self.cipher.doFinal result))

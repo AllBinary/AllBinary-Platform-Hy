@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.util.event
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AllBinaryEventObject []
   (setv #^ AllBinaryEventObject NULL_EVENT None)
@@ -20,7 +21,7 @@
     (when (not-in "source" (vars self))
       (setv self.source None))
     None)
-  (defn __init__ [self anyType]
+  (defn __init__ [self #^ object anyType]
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
     (setv self.source anyType)
@@ -28,7 +29,7 @@
   (defn getSource [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return self.source))
-  (defn setSource [self source]
+  (defn setSource [self #^ object source]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv self.source source)
     None))

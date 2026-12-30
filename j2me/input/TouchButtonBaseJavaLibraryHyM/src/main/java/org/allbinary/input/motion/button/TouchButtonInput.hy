@@ -14,6 +14,7 @@
 ; package org.allbinary.input.motion.button
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.GameKeyEventSourceInterface [GameKeyEventSourceInterface])
 (import org.allbinary.game.input.Input [Input])
@@ -33,7 +34,7 @@
     (setv self.TOUCH_BUTTON_SOURCE_ID self.gameKeyEventFactory.TOUCH_BUTTON_SOURCE_ID)
     (setv self.gameKeyEvent GameKeyEvent.NONE)
     None)
-  (defn __init__ [self id name]
+  (defn __init__ [self #^ int id #^ str name]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.InputFactory [InputFactory])
     (. (super) (__init__ id name))
@@ -41,7 +42,7 @@
     (setv inputFactory (InputFactory.getInstance))
     (inputFactory.add (self.getId) self)
     None)
-  (defn update [self inputToGameKeyMapping]
+  (defn update [self #^ InputToGameKeyMapping inputToGameKeyMapping]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.mapping.InputToGameKeyMapping [InputToGameKeyMapping])
     (import org.allbinary.string.CommonStrings [CommonStrings])

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.displayable.canvas.GameCommandCanvas [GameCommandCanvas])
 (import org.allbinary.game.score.HighScoresResultsListener [HighScoresResultsListener])
@@ -56,7 +58,7 @@
     (setv self.currentCommand (get self.highScoreCommandsFactory.HIGH_SCORE_COMMANDS 0))
     (setv self.hasPainted False)
     None)
-  (defn __init__ [self commandListener allBinaryGameLayerManager gameInfo paintable highScoresFactoryInterface highScoresCanvasInputProcessorFactoryInterface]
+  (defn __init__ [self #^ CommandListener commandListener #^ AllBinaryGameLayerManager allBinaryGameLayerManager #^ GameInfo gameInfo #^ HighScoresPaintable paintable #^ HighScoresFactoryInterface highScoresFactoryInterface #^ HighScoresCanvasInputProcessorFactoryInterface highScoresCanvasInputProcessorFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.game.score.displayable.HighScoreRunnable [HighScoreRunnable])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -86,7 +88,7 @@
         (self.setPaintable (self.getHighScoresPaintable))))
     (. (SecondaryThreadPool.getInstance) (runTask (HighScoreRunnable self)))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (self.removeAllCommands)
@@ -101,11 +103,11 @@
     (java_super_call (super) "close")
     (self.highScoresCanvasInputProcessor.close)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.colorFillPaintable.paint graphics)
     (self.paintable.paint graphics)
-    (when (!= self.waitPaintable self.paintable)
+    (when (is-not self.waitPaintable self.paintable)
       (self.highScoresCanvasInputProcessor.paint graphics))
     (java_super_call (super) "paint" graphics)
     (setv self.hasPainted True)
@@ -119,7 +121,7 @@
   (defn getHighScoresPaintable [self]
     (import org.allbinary.game.score.HighScoresPaintable [HighScoresPaintable])
     (return self.highScoresPaintable))
-  (defn setHighScoresArray [self highScoresArray]
+  (defn setHighScoresArray [self #^ (get list HighScores) highScoresArray]
     (import org.allbinary.game.score.HighScores [HighScores])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
@@ -132,7 +134,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e)))
     None)
-  (defn updateCommand [self command]
+  (defn updateCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (import org.allbinary.game.score.HighScores [HighScores])
@@ -142,7 +144,7 @@
     (setv gameCommandsFactory (GameCommandsFactory.getInstance))
     (when (self.highScoreCommandsFactory.isHighScoreCommand command)
       (setv index (self.highScoreCommandsFactory.getIndex command))
-      (setv nextIndex (+ index 1))
+      (setv nextIndex (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv highScoresArray (self.highScoresHelper.getHighScoresArray))
       (when (>= nextIndex (len highScoresArray))
         (setv nextIndex 0))
@@ -162,7 +164,7 @@
   (defn getGameInfo [self]
     (import org.allbinary.game.GameInfo [GameInfo])
     (return self.gameInfo))
-  (defn setPaintable [self paintable]
+  (defn setPaintable [self #^ Paintable paintable]
     (import org.allbinary.graphics.paint.Paintable [Paintable])
     (setv self.paintable paintable)
     (self.repaintBehavior.onChangeRepaint self)

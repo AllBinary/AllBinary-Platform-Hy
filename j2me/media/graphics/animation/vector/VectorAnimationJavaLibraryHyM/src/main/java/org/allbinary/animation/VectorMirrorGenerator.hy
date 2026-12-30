@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass VectorMirrorGenerator []
   (setv #^ VectorMirrorGenerator instance None)
@@ -26,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2_1 [self points width]
+  (defn getInstance_j2_1 [self #^ (get list (get list (get list int))) points #^ int width]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -47,7 +48,7 @@
           (pointBasicArrayList.add (pointFactory.createXY (get (get nextPoints index) 0) (get (get nextPoints index) 1))))
         (pointsBasicArrayList.add pointBasicArrayList))
       (for [index (range 0 (len points))]
-        (pointsBasicArrayList.add (self.getInstance (get pointsBasicArrayList.objectArray index) width)))
+        (pointsBasicArrayList.add ((if (= (. (type self) __name__) "VectorMirrorGenerator") (getattr self "getInstance_j2_2" self.getInstance) self.getInstance) (get pointsBasicArrayList.objectArray index) width)))
       (setv newPoints (self.vectorAnimationUtil.toAnimationArrayFromListOfPointList pointsBasicArrayList))
       (return newPoints)
       (except [e Exception]
@@ -55,7 +56,7 @@
         (self.logUtil.put commonStrings.EXCEPTION self commonStrings.GET_INSTANCE e)
         (return (. (NullUtil.getInstance) NULL_INT_ARRAY_ARRAY_ARRAY))))
     None)
-  (defn getInstance_j2_2 [self pointBasicArrayList width]
+  (defn getInstance_j2_2 [self #^ BasicArrayList pointBasicArrayList #^ int width]
     (import org.allbinary.graphics.pipeline.BasicGraphicsPipeline [BasicGraphicsPipeline])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv graphicsPipe (BasicGraphicsPipeline pointBasicArrayList))

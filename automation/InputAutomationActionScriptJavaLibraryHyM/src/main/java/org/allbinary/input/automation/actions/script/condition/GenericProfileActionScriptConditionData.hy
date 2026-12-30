@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.actions.script.condition
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass GenericProfileActionScriptConditionData []
   (setv #^ str NAME "GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME")
   (defn __init__ [self]

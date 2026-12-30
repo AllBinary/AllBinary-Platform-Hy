@@ -13,18 +13,19 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.behavior.topview
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass TopViewCharacterBehavior []
-  (defn terrainEvent [self layer direction x y geographicMapInterfaceArray geographicMapCellPosition]
+  (defn terrainEvent [self #^ AllBinaryLayer layer #^ Direction direction #^ int x #^ int y #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     None)
-  (defn terrainMove [self layer geographicMapInterfaceArray x y]
+  (defn terrainMove [self #^ AllBinaryLayer layer #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ int x #^ int y]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     None)
-  (defn hasSolidBlock [self geographicMapInterfaceArray geographicMapCellTypeArray]
+  (defn hasSolidBlock [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory [BasicTopViewGeographicMapCellTypeFactory])

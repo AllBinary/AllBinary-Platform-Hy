@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package javax.microedition.lcdui
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ChoiceGroupImageFactory []
   (setv #^ ChoiceGroupImageFactory instance None)
@@ -40,7 +41,7 @@
     (return ChoiceGroupImageFactory.instance))
   (defn getImageArray [self]
     (return self.imageArray))
-  (defn init [self imageArray]
+  (defn init [self #^ (get list Image) imageArray]
     (setv self.imgMultiOff (get imageArray 0))
     (setv (get self.imageArray 0) self.imgMultiOff)
     (setv self.imgMultiOn (get imageArray 1))

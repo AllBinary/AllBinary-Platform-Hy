@@ -13,39 +13,40 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.opengles
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass OpenGLESStrings []
-  (defn set [self gl]
+  (defn set [self #^ GL10 gl]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (raise (RuntimeError)))
-  (defn initFont [self gl width height]
+  (defn initFont [self #^ GL10 gl #^ int width #^ int height]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (raise (RuntimeError)))
-  (defn update [self gl width height]
+  (defn update [self #^ GL10 gl #^ int width #^ int height]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (raise (RuntimeError)))
-  (defn drawChar [self gl graphics character x y anchor]
-    (import javax.microedition.khronos.opengles.GL10 [GL10])
-    (import javax.microedition.lcdui.Graphics [Graphics])
-    (raise (RuntimeError)))
-  (defn drawChars [self gl graphics data offset length x y anchor]
+  (defn drawChar [self #^ GL10 gl #^ Graphics graphics #^ str character #^ int x #^ int y #^ int anchor]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (raise (RuntimeError)))
-  (defn drawString [self gl graphics string x y anchor]
+  (defn drawChars [self #^ GL10 gl #^ Graphics graphics #^ (get list str) data #^ int offset #^ int length #^ int x #^ int y #^ int anchor]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (raise (RuntimeError)))
-  (defn drawSubstring [self gl graphics string offset len_ x y anchor]
+  (defn drawString [self #^ GL10 gl #^ Graphics graphics #^ str string #^ int x #^ int y #^ int anchor]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (raise (RuntimeError)))
-  (defn charWidth [self ch]
+  (defn drawSubstring [self #^ GL10 gl #^ Graphics graphics #^ str string #^ int offset #^ int len_ #^ int x #^ int y #^ int anchor]
+    (import javax.microedition.khronos.opengles.GL10 [GL10])
+    (import javax.microedition.lcdui.Graphics [Graphics])
     (raise (RuntimeError)))
-  (defn charsWidth [self ch offset length]
+  (defn charWidth [self #^ str ch]
     (raise (RuntimeError)))
-  (defn stringWidth_j1 [self string]
+  (defn charsWidth [self #^ (get list str) ch #^ int offset #^ int length]
     (raise (RuntimeError)))
-  (defn stringWidth_j3 [self string offset len_]
+  (defn stringWidth_j1 [self #^ str string]
+    (raise (RuntimeError)))
+  (defn stringWidth_j3 [self #^ str string #^ int offset #^ int len_]
     (raise (RuntimeError)))
   (defn stringWidth [self #* args]
     (setv implementation (__class__.__dict__.get (+ "stringWidth_j" (str (len args)))))

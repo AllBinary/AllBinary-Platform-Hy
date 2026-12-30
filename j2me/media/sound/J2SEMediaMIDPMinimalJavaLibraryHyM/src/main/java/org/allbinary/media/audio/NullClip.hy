@@ -13,15 +13,16 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import javax.sound.sampled.Clip [Clip])
 (defclass NullClip [Clip]
   (setv #^ NullJ2SEControl NULL_CONTROL None)
-  (defn open_j4 [self format data offset bufferSize]
+  (defn open_j4 [self #^ AudioFormat format #^ (get list int) data #^ int offset #^ int bufferSize]
     (import javax.sound.sampled.AudioFormat [AudioFormat])
     (import javax.sound.sampled.LineUnavailableException [LineUnavailableException])
     None)
-  (defn open_j1 [self stream]
+  (defn open_j1 [self #^ AudioInputStream stream]
     (import javax.sound.sampled.AudioInputStream [AudioInputStream])
     (import javax.sound.sampled.LineUnavailableException [LineUnavailableException])
     None)
@@ -29,13 +30,13 @@
     (return 0))
   (defn getMicrosecondLength [self]
     (return 0))
-  (defn setFramePosition [self frames]
+  (defn setFramePosition [self #^ int frames]
     None)
-  (defn setMicrosecondPosition [self microseconds]
+  (defn setMicrosecondPosition [self #^ long microseconds]
     None)
-  (defn setLoopPoints [self start end]
+  (defn setLoopPoints [self #^ int start #^ int end]
     None)
-  (defn loop [self count]
+  (defn loop [self #^ int count]
     None)
   (defn drain [self]
     None)
@@ -67,6 +68,8 @@
     (return 0.0))
   (defn getLineInfo [self]
     (import org.allbinary.media.audio.NullAudioFormat [NullAudioFormat])
+    (import javax.sound.sampled.DataLine [DataLine])
+    (setv Info DataLine.Info)
     (return (Info (type self) NullAudioFormat.NULL_AUDIO_FORMAT)))
   (defn open_j0 [self]
     (import javax.sound.sampled.LineUnavailableException [LineUnavailableException])
@@ -83,15 +86,15 @@
   (defn getControls [self]
     (import javax.sound.sampled.Control [Control])
     (return (* [None] 0)))
-  (defn isControlSupported [self control]
+  (defn isControlSupported [self #^ Type control]
     (return False))
-  (defn getControl [self control]
+  (defn getControl [self #^ Type control]
     (import javax.sound.sampled.Control [Control])
     (return NullClip.NULL_CONTROL))
-  (defn addLineListener [self listener]
+  (defn addLineListener [self #^ LineListener listener]
     (import javax.sound.sampled.LineListener [LineListener])
     None)
-  (defn removeLineListener [self listener]
+  (defn removeLineListener [self #^ LineListener listener]
     (import javax.sound.sampled.LineListener [LineListener])
     None))
 

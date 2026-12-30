@@ -13,21 +13,22 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.image.opengles
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OpenGLESImageProcessor []
   (setv #^ OpenGLESImageProcessor instance None)
   (defn [staticmethod] getInstance []
     (return OpenGLESImageProcessor.instance))
-  (defn translate [self gl translateX translateY]
+  (defn translate [self #^ GL10 gl #^ float translateX #^ float translateY]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
-  (defn rotate [self gl angle]
+  (defn rotate [self #^ GL10 gl #^ float angle]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
-  (defn scale [self gl scaleX scaleY]
+  (defn scale [self #^ GL10 gl #^ float scaleX #^ float scaleY]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
-  (defn colorMask [self gl red green blue alpha]
+  (defn colorMask [self #^ GL10 gl #^ float red #^ float green #^ float blue #^ float alpha]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None))
 

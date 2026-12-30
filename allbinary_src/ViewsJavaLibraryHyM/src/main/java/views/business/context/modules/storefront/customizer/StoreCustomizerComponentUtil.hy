@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package views.business.context.modules.storefront.customizer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass StoreCustomizerComponentUtil []
   (setv #^ StoreCustomizerComponentUtil instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn generate_j2 [self abeClientInformation transformInfoInterface]
+  (defn generate_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (import views.business.context.modules.storefront.customizer.CustomizerUtil [CustomizerUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -35,7 +36,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Generating Modified Views For: " (transformInfoInterface.getName)) self "generateModifiedViews()"))
+      (self.logUtil.putF (+ "Generating Modified Views For: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "generateModifiedViews()"))
     (setv customizerUtil (CustomizerUtil.getInstance))
     (setv allCustomizedViews (customizerUtil.getTransformInfoObjectConfigGroupComponentNodes transformInfoInterface))
     (setv size (allCustomizedViews.size))
@@ -43,10 +44,10 @@
       (setv nextTransformInfoInterface (allCustomizedViews.get index))
       (setv allViewsToBeModified (customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize transformInfoInterface nextTransformInfoInterface))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "View or component that was modified by a Customizer: " (nextTransformInfoInterface.getName)) self "generateModifiedViews()"))
+        (self.logUtil.putF (+ "View or component that was modified by a Customizer: " (if (is-not (setx _js (nextTransformInfoInterface.getName)) None) _js "null")) self "generateModifiedViews()"))
       (self.generate abeClientInformation transformInfoInterface allViewsToBeModified))
     (return (. (StringUtil.getInstance) EMPTY_STRING)))
-  (defn generate_j3 [self abeClientInformation transformInfoInterface allViewsToBeModifiedVector]
+  (defn generate_j3 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ BasicArrayList allViewsToBeModifiedVector]
     (import views.business.context.modules.storefront.customizer.CustomizerUtil [CustomizerUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
@@ -61,7 +62,7 @@
       (setv nextTransformInfoInterface (allViewsToBeModifiedVector.get index))
       (setv specifiedTransformInfoInterface (customizerUtil.getTransformInfoInterfaceToCustomize transformInfoInterface nextTransformInfoInterface))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Retrieved: " (specifiedTransformInfoInterface.getName)) self "generateModifiedViews()"))
+        (self.logUtil.putF (+ "Retrieved: " (if (is-not (setx _js (specifiedTransformInfoInterface.getName)) None) _js "null")) self "generateModifiedViews()"))
       (. (TransformGeneratorUtil.getInstance) (generate abeClientInformation nextTransformInfoInterface specifiedTransformInfoInterface)))
     None)
   (defn generate [self #* args]

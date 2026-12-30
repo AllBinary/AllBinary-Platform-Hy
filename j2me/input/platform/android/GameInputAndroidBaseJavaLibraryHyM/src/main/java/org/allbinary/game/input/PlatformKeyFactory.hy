@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PlatformKeyFactory []
   (setv #^ object instance None)
@@ -12,27 +13,27 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= PlatformKeyFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is PlatformKeyFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv PlatformKeyFactory.instance (PlatformKeyFactory)))
     (return PlatformKeyFactory.instance))
-  (defn getString [self keyCode]
+  (defn getString [self #^ int keyCode]
     (import org.allbinary.game.input.AndroidGameKey [AndroidGameKey])
     (return (AndroidGameKey.getString keyCode)))
-  (defn isSubmission [self input]
+  (defn isSubmission [self #^ Input input]
     (return (self.androidKeyFactory.isSubmission input)))
-  (defn isDelete [self input]
+  (defn isDelete [self #^ Input input]
     (return (self.androidKeyFactory.isDelete input)))
-  (defn isBackSpace [self input]
+  (defn isBackSpace [self #^ Input input]
     (return (self.androidKeyFactory.isBackSpace input)))
-  (defn isLeft [self input]
+  (defn isLeft [self #^ Input input]
     (return (self.androidKeyFactory.isLeft input)))
-  (defn isRight [self input]
+  (defn isRight [self #^ Input input]
     (return (self.androidKeyFactory.isRight input)))
-  (defn isUp [self input]
+  (defn isUp [self #^ Input input]
     (return (self.androidKeyFactory.isUp input)))
-  (defn isDown [self input]
+  (defn isDown [self #^ Input input]
     (return (self.androidKeyFactory.isDown input)))
-  (defn isEnter [self input]
+  (defn isEnter [self #^ Input input]
     (return (self.androidKeyFactory.isEnter input))))
 
 ; from org.allbinary.logic.NullUtil import NullUtil

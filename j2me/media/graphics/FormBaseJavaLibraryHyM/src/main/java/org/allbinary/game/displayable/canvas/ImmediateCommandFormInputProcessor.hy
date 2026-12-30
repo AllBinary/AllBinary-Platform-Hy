@@ -13,9 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.game.displayable.canvas.CommandFormInputProcessor [CommandFormInputProcessor])
 (defclass [java_inherited_overloads] ImmediateCommandFormInputProcessor [CommandFormInputProcessor]
@@ -30,7 +32,7 @@
     (when (not-in "gameCommandCanvas" (vars self))
       (setv self.gameCommandCanvas None))
     None)
-  (defn __init__ [self gameKeyEventList playerInputId gameCommandCanvas form]
+  (defn __init__ [self #^ BasicArrayList gameKeyEventList #^ int playerInputId #^ GameCommandCanvas gameCommandCanvas #^ ScrollSelectionForm form]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -38,49 +40,40 @@
     (__class__._init_fields self)
     (setv self.gameCommandCanvas gameCommandCanvas)
     None)
-  (defn onPressGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onPressGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onPressGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onPressGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (try
-      (java_super_call (super) "onPressGameKeyEvent" gameKeyEvent)
-      (when (java_predicate self.timeHelper "isTimeTNT")
-        (self.processInputList)
-        (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_PRESS_GAME_KEY e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (java_super_call (super) "onPressGameKeyEvent" gameKeyEvent)
+        (when (java_predicate self.timeHelper "isTimeTNT")
+          (self.processInputList)
+          (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_PRESS_GAME_KEY e))))
     None)
-  (defn onDownGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onDownGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onDownGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onDownGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (try
-      (java_super_call (super) "onDownGameKeyEvent" gameKeyEvent)
-      (when (java_predicate self.timeHelper "isTimeTNT")
-        (self.processInputList)
-        (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_DOWN_GAME_KEY e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (java_super_call (super) "onDownGameKeyEvent" gameKeyEvent)
+        (when (java_predicate self.timeHelper "isTimeTNT")
+          (self.processInputList)
+          (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_DOWN_GAME_KEY e))))
     None)
-  (defn onUpGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onUpGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onUpGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onUpGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (try
-      (java_super_call (super) "onUpGameKeyEvent" gameKeyEvent)
-      (when (java_predicate self.timeHelper "isTimeTNT")
-        (self.processInputList)
-        (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_UP_GAME_KEY e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (java_super_call (super) "onUpGameKeyEvent" gameKeyEvent)
+        (when (java_predicate self.timeHelper "isTimeTNT")
+          (self.processInputList)
+          (self.gameCommandCanvas.repaintBehavior.onChangeRepaint (self.getCanvas)))
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.gameInputStrings.ON_UP_GAME_KEY e))))
     None)
-  (defn onMotionGestureEvent [self motionGestureEvent]
+  (defn onMotionGestureEvent [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     (try
       (java_super_call (super) "onMotionGestureEvent" motionGestureEvent)

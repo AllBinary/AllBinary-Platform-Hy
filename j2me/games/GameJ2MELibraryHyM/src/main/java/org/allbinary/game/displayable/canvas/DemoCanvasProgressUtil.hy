@@ -13,11 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass DemoCanvasProgressUtil []
-  (defn [staticmethod] showProgress [demoCanvas]
+  (defn [staticmethod] showProgress [#^ DemoCanvas demoCanvas]
     (DemoCanvasProgressUtil.showProgressOptionallyInTheBackground demoCanvas False)
     None)
-  (defn [staticmethod] showProgressOptionallyInTheBackground [demoCanvas background]
+  (defn [staticmethod] showProgressOptionallyInTheBackground [#^ DemoCanvas demoCanvas #^ bool background]
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory [ProgressCanvasFactory])
     (import org.allbinary.graphics.paint.PaintableComposite [PaintableComposite])

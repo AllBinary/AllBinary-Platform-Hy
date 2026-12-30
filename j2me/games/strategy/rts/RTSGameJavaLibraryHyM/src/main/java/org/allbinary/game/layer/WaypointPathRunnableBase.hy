@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.thread.PriorityRunnable [PriorityRunnable])
@@ -34,12 +35,12 @@
     None)
   (defn isRunning [self]
     (return self.runningP))
-  (defn setRunning [self isRunning]
+  (defn setRunning [self #^ bool isRunning]
     (setv self.runningP isRunning)
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     None)
-  (defn setTargetLayer [self waypointLayer]
+  (defn setTargetLayer [self #^ PathFindingLayerInterface waypointLayer]
     (setv self.targetPathFindingLayer waypointLayer)
     (self.setPriority)
     None)
@@ -49,12 +50,12 @@
     (setv targetLayer self.targetPathFindingLayer)
     (when (is-not targetLayer None)
       (setv distance (self.layerDistanceUtil.getDistance targetLayer pathFindingLayer))
-      (setv distanceCategory (int (/ distance 70)))
+      (setv distanceCategory (java_idiv distance 70))
       (setv self.priorityP distanceCategory))
     None)
   (defn getTargetLayer [self]
     (return self.targetPathFindingLayer))
-  (defn setUnitLayer [self unitLayer]
+  (defn setUnitLayer [self #^ PathFindingLayerInterface unitLayer]
     (setv self.pathFindingLayer unitLayer)
     None)
   (defn getPriority [self]

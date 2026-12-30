@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (defclass InitSql []
   (setv _lock (threading.RLock))
@@ -23,6 +26,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv self.lockObject (object))
     (setv self.stringUtil (StringUtil.getInstance))
     (setv self.commonSeps (CommonSeps.getInstance))
     (setv self.sqlTypeStrings (SqlTypeStrings.getInstance))
@@ -53,19 +57,19 @@
     (setv self.NO_RESULTS_IN_RESULT_SET "No Results in ResultSet")
     (setv self.INSERT_END "')")
     None)
-  (defn __init__ [self databaseConnectionInfoInterface]
+  (defn __init__ [self #^ DbConnectionInfo databaseConnectionInfoInterface]
     (import org.allbinary.business.init.db.DbConnectionInfo [DbConnectionInfo])
     (__class__._init_fields self)
     (self.setDatabaseConnectionInfoInterface databaseConnectionInfoInterface)
     None)
-  (defn setTable [self tableName]
+  (defn setTable [self #^ str tableName]
     (setv self.tableName tableName)
     None)
-  (defn setDatabaseConnectionInfoInterface [self databaseConnectionInfoInterface]
+  (defn setDatabaseConnectionInfoInterface [self #^ DbConnectionInfo databaseConnectionInfoInterface]
     (import org.allbinary.business.init.db.DbConnectionInfo [DbConnectionInfo])
     (setv self.databaseConnectionInfoInterface databaseConnectionInfoInterface)
     None)
-  (defn createTable [self tableData]
+  (defn createTable [self #^ str tableData]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -86,7 +90,7 @@
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (setv sqlStatement (+ (str self.sqlStrings.DROP_TABLE) self.tableName))
+    (setv sqlStatement (+ (if (is-not self.sqlStrings.DROP_TABLE None) self.sqlStrings.DROP_TABLE "null") (if (is-not self.tableName None) self.tableName "null")))
     (try
       (self.executeSQLStatement sqlStatement)
       (return True)
@@ -95,7 +99,7 @@
           (PreLogUtil.putOE self.commonStrings.EXCEPTION self.INIT_SQL "dropTables()" e))
         (return False)))
     None)
-  (defn getRow [self keysAndValues]
+  (defn getRow [self #^ HashMap keysAndValues]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -113,16 +117,16 @@
       (setv size (len keyArray))
       (for [i (range 0 size)]
         (setv key (get keyArray i))
-        (setv value (str (keysAndValues.get key)))
+        (setv value (java_new_string (keysAndValues.get key)))
         (stringBuffer.append key)
         (stringBuffer.append self.sqlStrings.EQUAL_QUOTE)
         (stringBuffer.append (self.getValue value))
         (stringBuffer.append self.sqlStrings.CLOSE_QUOTE)
-        (when (< i (- size 1))
+        (when (< i (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
           (stringBuffer.append self.sqlStrings.AND)))
       (setv sqlStatement (str stringBuffer))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-        (PreLogUtil.put (+ (str self.sqlStrings.SQL_STATEMENT_LABEL) sqlStatement) self.INIT_SQL self.METHOD_GET_ROW))
+        (PreLogUtil.put (+ (if (is-not self.sqlStrings.SQL_STATEMENT_LABEL None) self.sqlStrings.SQL_STATEMENT_LABEL "null") (if (is-not sqlStatement None) sqlStatement "null")) self.INIT_SQL self.METHOD_GET_ROW))
       (setv rset (self.executeSQLStatement sqlStatement))
       (setv resultSetMetaData (rset.getMetaData))
       (while (rset.next)
@@ -133,60 +137,57 @@
           (setv field (rset.getString columnName))
           (result.put columnName field))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (PreLogUtil.put (+ self.ROW_VALUE_LABEL (str result)) self.INIT_SQL self.METHOD_GET_ROW))
+          (PreLogUtil.put (+ (if (is-not self.ROW_VALUE_LABEL None) self.ROW_VALUE_LABEL "null") (if (is-not (setx _js (str result)) None) _js "null")) self.INIT_SQL self.METHOD_GET_ROW))
         (return result))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
         (PreLogUtil.put self.NO_RESULTS_IN_RESULT_SET self.INIT_SQL self.METHOD_GET_ROW))
       (return None)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (PreLogUtil.putOE (+ self.FAILED_SQL_STATEMENT (str stringBuffer)) self.INIT_SQL self.METHOD_GET_ROW e))
+          (PreLogUtil.putOE (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (java_str stringBuffer)) self.INIT_SQL self.METHOD_GET_ROW e))
         (return None)))
     None)
-  (defn updateWhere [self key value updatedKeyValuePairs]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_updateWhere_unlocked") (__get__ self __class__)) key value updatedKeyValuePairs)))
-    None)
-  (defn _updateWhere_unlocked [self key value updatedKeyValuePairs]
+  (defn updateWhere [self #^ str key #^ str value #^ HashMap updatedKeyValuePairs]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (setv stringBuffer (StringMaker))
-    (stringBuffer.append self.sqlStrings.UPDATE)
-    (stringBuffer.append self.tableName)
-    (stringBuffer.append self.sqlStrings.SET)
-    (try
-      (setv columnArray (. (updatedKeyValuePairs.keySet) (toArray)))
-      (setv size (len columnArray))
-      (for [i (range 0 size)]
-        (setv columnName (str (get columnArray i)))
-        (stringBuffer.append self.commonSeps.SPACE)
-        (stringBuffer.append columnName)
-        (stringBuffer.append self.EQUAL_QUOTE)
-        (setv columnValue (updatedKeyValuePairs.get columnName))
-        (if (is columnValue None)
-          (setv columnValue self.stringUtil.EMPTY_STRING)
-          None)
-        (stringBuffer.append (self.getValue columnValue))
+    (with [(java_monitor self.lockObject)]
+      (setv stringBuffer (StringMaker))
+      (stringBuffer.append self.sqlStrings.UPDATE)
+      (stringBuffer.append self.tableName)
+      (stringBuffer.append self.sqlStrings.SET)
+      (try
+        (setv columnArray (. (updatedKeyValuePairs.keySet) (toArray)))
+        (setv size (len columnArray))
+        (for [i (range 0 size)]
+          (setv columnName (str (get columnArray i)))
+          (stringBuffer.append self.commonSeps.SPACE)
+          (stringBuffer.append columnName)
+          (stringBuffer.append self.EQUAL_QUOTE)
+          (setv columnValue (updatedKeyValuePairs.get columnName))
+          (if (is columnValue None)
+            (setv columnValue self.stringUtil.EMPTY_STRING)
+            None)
+          (stringBuffer.append (self.getValue columnValue))
+          (stringBuffer.append self.sqlStrings.CLOSE_QUOTE)
+          (when (< i (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+            (stringBuffer.append self.commonSeps.COMMA)))
+        (stringBuffer.append self.sqlStrings.WHERE)
+        (stringBuffer.append key)
+        (stringBuffer.append self.sqlStrings.EQUAL_QUOTE)
+        (stringBuffer.append (self.getValue value))
         (stringBuffer.append self.sqlStrings.CLOSE_QUOTE)
-        (when (< i (- size 1))
-          (stringBuffer.append self.commonSeps.COMMA)))
-      (stringBuffer.append self.sqlStrings.WHERE)
-      (stringBuffer.append key)
-      (stringBuffer.append self.sqlStrings.EQUAL_QUOTE)
-      (stringBuffer.append (self.getValue value))
-      (stringBuffer.append self.sqlStrings.CLOSE_QUOTE)
-      (setv sqlStatement (str stringBuffer))
-      (self.executeSQLStatement sqlStatement)
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-        (PreLogUtil.put (+ self.SUCCESS_SQL_STATEMENT sqlStatement) self.INIT_SQL self.METHOD_UPDATE_WHERE))
-      (except [e Exception]
-        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (PreLogUtil.putOE (+ self.FAILED_SQL_STATEMENT (str stringBuffer)) self.INIT_SQL self.METHOD_UPDATE_WHERE e))))
+        (setv sqlStatement (str stringBuffer))
+        (self.executeSQLStatement sqlStatement)
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
+          (PreLogUtil.put (+ (if (is-not self.SUCCESS_SQL_STATEMENT None) self.SUCCESS_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self.INIT_SQL self.METHOD_UPDATE_WHERE))
+        (except [e Exception]
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
+            (PreLogUtil.putOE (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (java_str stringBuffer)) self.INIT_SQL self.METHOD_UPDATE_WHERE e)))))
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -198,32 +199,29 @@
     (stringBuffer.append self.sqlStrings.VALUES)
     (try
       (setv size (values.size))
-      (for [i (range 0 (- size 1))]
+      (for [i (range 0 (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))]
         (setv value (self.getValue (values.get i)))
         (stringBuffer.append value)
         (stringBuffer.append self.sqlStrings.SINGLE_QUOTE_COMMA_SEP))
-      (setv value (self.getValue (values.get (- (values.size) 1))))
+      (setv value (self.getValue (values.get (if (and (<= (setx _jw (- (values.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
       (stringBuffer.append value)
       (stringBuffer.append self.INSERT_END)
       (setv sqlStatement (str stringBuffer))
       (self.executeSQLStatement sqlStatement)
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-        (PreLogUtil.put (+ self.SUCCESS_SQL_STATEMENT sqlStatement) self.INIT_SQL self.INSERT))
+        (PreLogUtil.put (+ (if (is-not self.SUCCESS_SQL_STATEMENT None) self.SUCCESS_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self.INIT_SQL self.INSERT))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (PreLogUtil.putOE (+ self.FAILED_SQL_STATEMENT (str stringBuffer)) self.INIT_SQL self.INSERT e))))
+          (PreLogUtil.putOE (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not (setx _js (str stringBuffer)) None) _js "null")) self.INIT_SQL self.INSERT e))))
     None)
-  (defn getValue [self value]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_getValue_unlocked") (__get__ self __class__)) value)))
-    None)
-  (defn _getValue_unlocked [self value]
+  (defn getValue [self #^ str value]
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
-    (if (. (StringValidationUtil.getInstance) (isEmpty value))
-      (return self.stringUtil.EMPTY_STRING)
-      (return value))
+    (with [(java_monitor self.lockObject)]
+      (if (. (StringValidationUtil.getInstance) (isEmpty value))
+        (return self.stringUtil.EMPTY_STRING)
+        (return value)))
     None)
-  (defn executeSQLStatement [self statement]
+  (defn executeSQLStatement [self #^ str statement]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -266,7 +264,7 @@
         (. ((fn [jname] (getattr (__import__ jname :fromlist ["*"]) (get (jname.rsplit "." 1) (- 1)))) jdbcDriver) (newInstance))
         (except [e Exception]
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-            (PreLogUtil.putOE (+ "LoadDriver Failed: " (str (self.databaseConnectionInfoInterface.getJdbcDriver))) self.INIT_SQL "initialize()" e))
+            (PreLogUtil.putOE (+ "LoadDriver Failed: " (if (is-not (setx _js (self.databaseConnectionInfoInterface.getJdbcDriver)) None) _js "null")) self.INIT_SQL "initialize()" e))
           (raise e)))
       (when (and (is self.userid None) (is self.password None))
         (setv self.useridAndPassword True))

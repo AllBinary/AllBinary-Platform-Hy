@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.mapping.InputMapping [InputMapping])
 (defclass [java_inherited_overloads] InputToGameKeyMapping [InputMapping]
@@ -36,7 +38,7 @@
     None)
   (defn [staticmethod] getNullInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= InputToGameKeyMapping.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is InputToGameKeyMapping.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv InputToGameKeyMapping.instance (InputToGameKeyMapping)))
     (return InputToGameKeyMapping.instance))
   (defn __init__ [self]
@@ -47,33 +49,33 @@
     (self.clear)
     None)
   (defn clear [self]
-    (for [index (range (- (len self.platformToGameKeyMapping) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len self.platformToGameKeyMapping) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv (get self.platformToGameKeyMapping index) self.gameKeyFactory.NONE))
     None)
   (defn removeAll [self]
     (java_super_call (super) "removeAll")
     (self.clear)
     None)
-  (defn addMapping [self inputToGameKeyMapping]
+  (defn addMapping [self #^ InputToGameKeyMapping inputToGameKeyMapping]
     (import org.allbinary.game.input.Input [Input])
-    (for [index (range (- (inputToGameKeyMapping.getMaxMappable) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (inputToGameKeyMapping.getMaxMappable) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv input (inputToGameKeyMapping.getInstance index))
-      (when (!= input self.gameKeyFactory.NONE)
+      (when (is-not input self.gameKeyFactory.NONE)
         (self.addAll input (inputToGameKeyMapping.getMappedInput input))))
     None)
-  (defn addAll [self input list_]
+  (defn addAll [self #^ Input input #^ BasicArrayList list_]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv mappedToInput (get list_.objectArray index))
       (self.add input mappedToInput))
     None)
-  (defn add [self input mappedToInput]
+  (defn add [self #^ Input input #^ Input mappedToInput]
     (import org.allbinary.game.input.Input [Input])
     (java_super_call (super) "add" input mappedToInput)
     (self.set input mappedToInput)
     None)
-  (defn remove [self input mappedToInput]
+  (defn remove [self #^ Input input #^ Input mappedToInput]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -82,7 +84,7 @@
     (java_super_call (super) "remove" input mappedToInput)
     (self.set input self.gameKeyFactory.NONE)
     None)
-  (defn set [self input mappedToInput]
+  (defn set [self #^ Input input #^ Input mappedToInput]
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.game.input.Input [Input])
     (setv id (mappedToInput.getId))
@@ -91,7 +93,7 @@
     None)
   (defn getMaxMappable [self]
     (return (len self.platformToGameKeyMapping)))
-  (defn getReverseInstance [self id]
+  (defn getReverseInstance [self #^ int id]
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.game.input.InputFactory [InputFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -104,7 +106,7 @@
         (when (is-not input None)
           (list_.add input))))
     (return list_))
-  (defn initGameKey [self canvas gameKey]
+  (defn initGameKey [self #^ Canvas canvas #^ GameKey gameKey]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.input.GameKey [GameKey])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -112,63 +114,63 @@
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv key (canvas.getKeyCode (gameKey.getId)))
     (cond
-      (and (< key 0) (< (- key) (len self.negativePlatformToGameKeyMapping)))
-        (setv (get self.negativePlatformToGameKeyMapping (- key)) gameKey)
+      (and (< key 0) (< (if (and (<= (setx _jw (- key)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (len self.negativePlatformToGameKeyMapping)))
+        (setv (get self.negativePlatformToGameKeyMapping (if (and (<= (setx _jw (- key)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) gameKey)
       (> key 0)
-        (when (= (get self.platformToGameKeyMapping key) self.gameKeyFactory.NONE)
+        (when (is (get self.platformToGameKeyMapping key) self.gameKeyFactory.NONE)
           (setv (get self.platformToGameKeyMapping key) gameKey))
       True
         (PreLogUtil.putOE (str (. (StringMaker) (append (str gameKey)) (append (. (CommonSeps.getInstance) COLON_SEP)) (appendint key))) self self.commonStrings.INIT (Exception)))
     None)
-  (defn getSmallestCanvasGameKeyCode [self canvas]
+  (defn getSmallestCanvasGameKeyCode [self #^ Canvas canvas]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (setv nextKey 0)
     (setv smallestKey 0)
     (setv index (len self.mappedGameKeys))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv nextKey (canvas.getKeyCode (. (get self.mappedGameKeys index) (getId))))
       (when (< nextKey smallestKey)
         (setv smallestKey nextKey)))
     (return smallestKey))
-  (defn init [self canvas]
+  (defn init [self #^ Canvas canvas]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.input.GameKey [GameKey])
     (try
       (setv negativePlatformToGameKeyMapping (* [None] 0))
       (setv smallestKey (self.getSmallestCanvasGameKeyCode canvas))
       (when (< smallestKey 0)
-        (-= smallestKey 1)
+        (setv smallestKey (if (!= smallestKey (- 2147483648)) (- smallestKey 1) 2147483647))
         (when (< smallestKey (- 256))
           (setv smallestKey (- 256)))
-        (setv negativePlatformToGameKeyMapping (* [None] (- smallestKey)))
+        (setv negativePlatformToGameKeyMapping (* [None] (- (& (+ (- smallestKey) 0x80000000) 0xffffffff) 0x80000000)))
         (setv index (len negativePlatformToGameKeyMapping))
-        (while (>= (setx index (- index 1)) 0)
+        (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
           (setv (get negativePlatformToGameKeyMapping index) self.gameKeyFactory.NONE))
         (setv self.negativePlatformToGameKeyMapping negativePlatformToGameKeyMapping))
       (setv index (len self.mappedGameKeys))
-      (while (>= (setx index (- index 1)) 0)
+      (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
         (self.initGameKey canvas (get self.mappedGameKeys index)))
       (except [t BaseException]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.INIT t)))
     None)
-  (defn getInstanceForCanvas [self canvas id]
+  (defn getInstanceForCanvas [self #^ Canvas canvas #^ int id]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.input.GameKey [GameKey])
     (cond
       (and (>= id 0) (< id (len self.platformToGameKeyMapping)))
         (return (get self.platformToGameKeyMapping id))
-      (and (< id 0) (< (- id) (len self.negativePlatformToGameKeyMapping)))
-        (return (get self.negativePlatformToGameKeyMapping (- id)))
+      (and (< id 0) (< (if (and (<= (setx _jw (- id)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (len self.negativePlatformToGameKeyMapping)))
+        (return (get self.negativePlatformToGameKeyMapping (if (and (<= (setx _jw (- id)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       True
         (return self.gameKeyFactory.NONE))
     None)
-  (defn getInstance [self id]
+  (defn getInstance [self #^ int id]
     (import org.allbinary.game.input.GameKey [GameKey])
     (cond
       (and (>= id 0) (< id (len self.platformToGameKeyMapping)))
         (return (get self.platformToGameKeyMapping id))
-      (and (< id 0) (< (- id) (len self.negativePlatformToGameKeyMapping)))
-        (return (get self.negativePlatformToGameKeyMapping (- id)))
+      (and (< id 0) (< (if (and (<= (setx _jw (- id)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (len self.negativePlatformToGameKeyMapping)))
+        (return (get self.negativePlatformToGameKeyMapping (if (and (<= (setx _jw (- id)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       True
         (return self.gameKeyFactory.NONE))
     None))

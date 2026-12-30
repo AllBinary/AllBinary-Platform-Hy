@@ -14,6 +14,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
 (defclass [java_inherited_overloads] UnitRTSFormInput [RTSFormInput]
@@ -28,7 +30,7 @@
     (when (not-in "newUnitGameNotificationEvent" (vars self))
       (setv self.newUnitGameNotificationEvent None))
     None)
-  (defn __init__ [self groupInterface]
+  (defn __init__ [self #^ (get list Group) groupInterface]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.RTSGameStrings [RTSGameStrings])
     (import org.allbinary.game.layer.waypoint.WorkWaypoint [WorkWaypoint])
@@ -45,7 +47,7 @@
     (setv self.newUnitGameNotificationEvent (GameNotificationEvent self (. (RTSGameStrings.getInstance) NEW_UNIT) (smallIntegerSingletonFactory.getAt 2) basicColorFactory.WHITE (. (BooleanFactory.getInstance) FALSE)))
     (. (self.getHashtable) (put WorkWaypoint.ID (smallIntegerSingletonFactory.getAt 50)))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface [GeographicMapCompositeInterface])
@@ -55,7 +57,7 @@
     (self.noMoneyGameNotificationEvent.setBasicColorP (geographicMapInterface.getForegroundBasicColor))
     (self.newUnitGameNotificationEvent.setBasicColorP (geographicMapInterface.getForegroundBasicColor))
     None)
-  (defn processGameSpecific [self associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex]
+  (defn processGameSpecific [self #^ CollidableDestroyableDamageableLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ ABCustomItem item #^ int itemIndex]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface [AdvancedRTSPlayerLayerInterface])
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
@@ -74,8 +76,8 @@
     (setv geographicMapCellPosition (geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition))
     (. (self.getHashtable) (put Layer.ID associatedRtsLayer))
     (. (self.getHashtable) (put UnitRTSFormInput.DECAL_ID (rtsPlayerLayerInterface.getDecalBasicColor)))
-    (if (= (get self.newUnconstructedRTSLayerInterfaceArray itemIndex) (CollidableDestroyableDamageableLayer.getNullInstance))
-      (setv (get self.newUnconstructedRTSLayerInterfaceArray itemIndex) (self.getInstance layerManager item geographicMapCellPosition))
+    (if (is (get self.newUnconstructedRTSLayerInterfaceArray itemIndex) (CollidableDestroyableDamageableLayer.getNullInstance))
+      (self.newUnconstructedRTSLayerInterfaceArray.__setitem__ itemIndex (self.getInstance layerManager item geographicMapCellPosition))
       (do
         (setv selectedCellPoint (geographicMapCellPosition.getPoint))
         (setv positionedLayer (get self.newUnconstructedRTSLayerInterfaceArray itemIndex))
@@ -88,7 +90,7 @@
     (rtsLayer.setPosition (- (cellPoint.getX) (rtsLayer.getHalfWidth)) (- (cellPoint.getY) (rtsLayer.getHalfHeight)) (rtsLayer.getZP))
     (self.attemptBuild associatedRtsLayer2 rtsPlayerLayerInterface layerManager rtsLayer itemIndex)
     None)
-  (defn attemptBuild [self associatedRtsLayer rtsPlayerLayerInterface layerManager layerInterface itemIndex]
+  (defn attemptBuild [self #^ RTSLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ RTSLayer layerInterface #^ int itemIndex]
     (import org.allbinary.game.input.form.AssignWaypointsUtil [AssignWaypointsUtil])
     (import org.allbinary.game.input.form.PlayersSingletonFactory [PlayersSingletonFactory])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -117,7 +119,7 @@
     (if (<= cost (capital.getTotalMoney))
       (do
         (layerInterface.construct rtsPlayerLayerInterface)
-        (setv (get self.newUnconstructedRTSLayerInterfaceArray itemIndex) (CollidableDestroyableDamageableLayer.getNullInstance))
+        (self.newUnconstructedRTSLayerInterfaceArray.__setitem__ itemIndex (CollidableDestroyableDamageableLayer.getNullInstance))
         (rtsPlayerLayerInterface.add (BuildingSound.getInstance))
         (capital.removeMoney cost)
         (. (AssignWaypointsUtil.getInstance) (set layerInterface associatedRtsLayer))

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.file
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass SimpleFileUtil []
   (setv #^ SimpleFileUtil instance None)
@@ -45,11 +47,11 @@
     (import java.io.Reader [Reader])
     (import org.allbinary.logic.io.NullReader [NullReader])
     (return NullReader.NULL_READER))
-  (defn loadFileAsList [self inputStream max byteArray1]
+  (defn loadFileAsList [self #^ InputStream inputStream #^ int max #^ (get list int) byteArray1]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return (self.loadFileAsListReturnLine inputStream max byteArray1 0)))
-  (defn loadFileAsListReturnLine [self inputStream max byteArray1 includeReturnLine]
+  (defn loadFileAsListReturnLine [self #^ InputStream inputStream #^ int max #^ (get list int) byteArray1 #^ int includeReturnLine]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import java.io.InputStream [InputStream])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -73,17 +75,17 @@
     (setv returnLine 0)
     (while (< index size)
       (setv startIndex index)
-      (while (and (< index (- size 1)) (!= (get byteArray index) (ord "\n")))
-        (+= index 1))
+      (while (and (< index (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (!= (get byteArray index) (ord "\n")))
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
       (when (= includeReturnLine 0)
         (if (and (> index 0) (= (get byteArray (- index 1)) (ord "\r")))
           (setv returnLine 1)
           (setv returnLine 0)))
-      (setv s (. (bytes byteArray startIndex (- (+ index includeReturnLine) returnLine startIndex)) (decode)))
+      (setv s (java_new_string byteArray startIndex (if (and (<= (setx _jw (- (+ index includeReturnLine) returnLine startIndex)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (stringList.add s)
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return stringList))
-  (defn createStringFromArrayOfStrings [self stringArray]
+  (defn createStringFromArrayOfStrings [self #^ (get list str) stringArray]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringMaker (StringMaker))
     (setv size (len stringArray))

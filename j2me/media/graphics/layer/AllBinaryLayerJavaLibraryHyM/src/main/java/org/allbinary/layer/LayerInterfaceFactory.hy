@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LayerInterfaceFactory []
   (setv #^ LayerInterfaceFactory SINGLETON None)
@@ -32,7 +34,7 @@
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv self.list_ (BasicArrayListD))
     None)
-  (defn getNexInstance [self hashtable x y z]
+  (defn getNexInstance [self #^ (get ABHashtable #(object object)) hashtable #^ int x #^ int y #^ int z]
     (import org.allbinary.layer.Layer [Layer])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -43,7 +45,7 @@
     (setv typeInteger (hashtable.get Layer.ID))
     (setv layerInterfaceFactoryInterface (get self.list_.objectArray (- (int typeInteger) 1)))
     (return (layerInterfaceFactoryInterface.getNextInstance hashtable x y z)))
-  (defn add [self layerInterfaceFactoryInterface]
+  (defn add [self #^ LayerInterfaceFactoryInterface layerInterfaceFactoryInterface]
     (self.list_.add layerInterfaceFactoryInterface)
     None))
 

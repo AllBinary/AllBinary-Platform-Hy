@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] GenericProfileActionJPanel [JPanel]
   (defn _java_defaults [self]
@@ -63,19 +64,19 @@
     (. (self.getGenericProfileActionScriptJPanel) (setGenericProfileActionScript (. (self.getGenericProfileAction) (getGenericProfileActionScript))))
     (. (self.getGenericProfileActionScriptJPanel) (updateJTree))
     (setv layout (self.blankProfileActionScriptJPanel.getLayout))
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 Short.MAX_VALUE) (addComponent (self.getGenericProfileActionScriptJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 Short.MAX_VALUE) (addComponent (self.getGenericProfileActionScriptJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 32767) (addComponent (self.getGenericProfileActionScriptJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 32767) (addComponent (self.getGenericProfileActionScriptJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
     (self.logUtil.putF "Updated UI" self "updateUI")
     None)
   (defn getGenericProfileAction [self]
     (return self.genericProfileAction))
-  (defn setGenericProfileAction [self genericProfileAction]
+  (defn setGenericProfileAction [self #^ GenericProfileAction genericProfileAction]
     (setv self.genericProfileAction genericProfileAction)
     None)
   (defn getGenericProfileActionScriptJPanel [self]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel [GenericProfileActionScriptJPanel])
     (return self.genericProfileActionScriptJPanel))
-  (defn setGenericProfileActionScriptJPanel [self genericProfileActionScriptJPanel]
+  (defn setGenericProfileActionScriptJPanel [self #^ GenericProfileActionScriptJPanel genericProfileActionScriptJPanel]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel [GenericProfileActionScriptJPanel])
     (setv self.genericProfileActionScriptJPanel genericProfileActionScriptJPanel)
     None)
@@ -92,51 +93,51 @@
     (self.blankProfileActionScriptJPanel.setMinimumSize (Dimension 400 200))
     (setv blankProfileActionScriptJPanelLayout (GroupLayout self.blankProfileActionScriptJPanel))
     (self.blankProfileActionScriptJPanel.setLayout blankProfileActionScriptJPanelLayout)
-    (blankProfileActionScriptJPanelLayout.setHorizontalGroup (. (blankProfileActionScriptJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 9996 Short.MAX_VALUE)))
-    (blankProfileActionScriptJPanelLayout.setVerticalGroup (. (blankProfileActionScriptJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 9967 Short.MAX_VALUE)))
+    (blankProfileActionScriptJPanelLayout.setHorizontalGroup (. (blankProfileActionScriptJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 9996 32767)))
+    (blankProfileActionScriptJPanelLayout.setVerticalGroup (. (blankProfileActionScriptJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 9967 32767)))
     (self.genericProfileActionScriptJScrollPane.setViewportView self.blankProfileActionScriptJPanel)
     (self.ifJLabel.setText "Conditions:")
     (self.newColorAtJButton.setText "Color Range At")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67962 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "newColorAtJButtonActionPerformed") self _java_listener_owner) (newColorAtJButtonActionPerformed evt))
         None))
     (self.newColorAtJButton.addActionListener (_JavaListenerN67962))
     (self.newTimeIntervalJButton.setText "Time Interval")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68101 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "newTimeIntervalJButtonActionPerformed") self _java_listener_owner) (newTimeIntervalJButtonActionPerformed evt))
         None))
     (self.newTimeIntervalJButton.addActionListener (_JavaListenerN68101))
     (self.newAlwaysJButton.setText "Always On/Off")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68240 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "newAlwaysJButtonActionPerformed") self _java_listener_owner) (newAlwaysJButtonActionPerformed evt))
         None))
     (self.newAlwaysJButton.addActionListener (_JavaListenerN68240))
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.ifJLabel) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newColorAtJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newTimeIntervalJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newAlwaysJButton) (addContainerGap 61 Short.MAX_VALUE))) (addComponent self.genericProfileActionScriptJScrollPane GroupLayout.DEFAULT_SIZE 440 Short.MAX_VALUE)))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.ifJLabel GroupLayout.PREFERRED_SIZE 14 GroupLayout.PREFERRED_SIZE) (addComponent self.newColorAtJButton) (addComponent self.newTimeIntervalJButton) (addComponent self.newAlwaysJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.genericProfileActionScriptJScrollPane GroupLayout.DEFAULT_SIZE 246 Short.MAX_VALUE)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.ifJLabel) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newColorAtJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newTimeIntervalJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newAlwaysJButton) (addContainerGap 61 32767))) (addComponent self.genericProfileActionScriptJScrollPane GroupLayout.DEFAULT_SIZE 440 32767)))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.ifJLabel GroupLayout.PREFERRED_SIZE 14 GroupLayout.PREFERRED_SIZE) (addComponent self.newColorAtJButton) (addComponent self.newTimeIntervalJButton) (addComponent self.newAlwaysJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.genericProfileActionScriptJScrollPane GroupLayout.DEFAULT_SIZE 246 32767)))))
     None)
-  (defn newTimeIntervalJButtonActionPerformed [self evt]
+  (defn newTimeIntervalJButtonActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
     (import org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition [TimeIntervalActionScriptCondition])
     (self.logUtil.putF "New Time Interval Action Condition" self "newTimeIntervalJButtonActionPerformed")
     (. (self.getGenericProfileAction) (getGenericProfileActionScript) (addCondition (TimeIntervalActionScriptCondition)))
     (self.updateProfileActionUI)
     None)
-  (defn newAlwaysJButtonActionPerformed [self evt]
+  (defn newAlwaysJButtonActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition [AlwaysActionScriptCondition])
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
     (self.logUtil.putF "New EveryTime Action Condition" self "newEveryTimeJButtonActionPerformed")
     (. (self.getGenericProfileAction) (getGenericProfileActionScript) (addCondition (AlwaysActionScriptCondition)))
     (self.updateProfileActionUI)
     None)
-  (defn newColorAtJButtonActionPerformed [self evt]
+  (defn newColorAtJButtonActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition [ColorAtActionScriptCondition])
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
     (self.logUtil.putF "New Color At Action Condition" self "newColorAtJButtonActionPerformed")

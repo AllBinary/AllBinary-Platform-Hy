@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.RotationAnimation [RotationAnimation])
 (defclass [java_inherited_overloads] HackRotationSpriteIndexedAnimation [RotationAnimation]
   (defn _java_defaults [self]
@@ -27,7 +28,7 @@
     (when (not-in "image" (vars self))
       (setv self.image None))
     None)
-  (defn __init__ [self sprite image angleInfo animationBehavior]
+  (defn __init__ [self #^ Sprite sprite #^ Image image #^ AngleInfo angleInfo #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
@@ -41,17 +42,17 @@
     None)
   (defn getAnimationSize [self]
     (return (self.getSize)))
-  (defn paintFrame [self g frame x y]
+  (defn paintFrame [self #^ Graphics g #^ int frame #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.setFrame frame)
     (self.paintXY g x y)
     None)
-  (defn paintXY [self g x y]
+  (defn paintXY [self #^ Graphics g #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.sprite.setPosition x y)
     (self.paint g)
     None)
-  (defn paint [self g]
+  (defn paint [self #^ Graphics g]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.sprite.paint g)
     None)
@@ -63,12 +64,12 @@
     None)
   (defn getSize [self]
     (return (self.sprite.getRawFrameCount)))
-  (defn setFrame [self frame]
+  (defn setFrame [self #^ int frame]
     (self.sprite.setFrame frame)
     None)
   (defn getFrame [self]
     (return (self.sprite.getFrame)))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])

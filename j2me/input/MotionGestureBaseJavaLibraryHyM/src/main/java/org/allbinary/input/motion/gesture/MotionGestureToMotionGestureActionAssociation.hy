@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MotionGestureToMotionGestureActionAssociation []
   (defn _init_fields [self]
     (when (not-in "list_" (vars self))
@@ -20,7 +21,7 @@
     (when (not-in "motionGestureAction" (vars self))
       (setv self.motionGestureAction None))
     None)
-  (defn __init__ [self list_ commandAction]
+  (defn __init__ [self #^ BasicArrayList list_ #^ CompleteMotionGestureInputEvent commandAction]
     (import org.allbinary.game.input.CompleteMotionGestureInputEvent [CompleteMotionGestureInputEvent])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
@@ -30,24 +31,24 @@
   (defn getMotionGesture [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.list_))
-  (defn setMotionGestures [self list_]
+  (defn setMotionGestures [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.list_ list_)
     None)
   (defn getCommandAction [self]
     (import org.allbinary.game.input.CompleteMotionGestureInputEvent [CompleteMotionGestureInputEvent])
     (return self.motionGestureAction))
-  (defn setMotionGestureAction [self commandAction]
+  (defn setMotionGestureAction [self #^ CompleteMotionGestureInputEvent commandAction]
     (import org.allbinary.game.input.CompleteMotionGestureInputEvent [CompleteMotionGestureInputEvent])
     (setv self.motionGestureAction commandAction)
     None)
-  (defn isMotionGestureArrayEquals [self aList]
+  (defn isMotionGestureArrayEquals [self #^ BasicArrayList aList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv size (aList.size))
     (when (!= (self.list_.size) size)
       (return False))
-    (for [i (range (- size 1) (- 0 1) (- 1))]
-      (when (!= (get aList.objectArray i) (get self.list_.objectArray i))
+    (for [i (range (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+      (when (is-not (get aList.objectArray i) (get self.list_.objectArray i))
         (return False)))
     (return True)))
 

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton [CurrentlyPressedTouchButtonSingleton])
 (defclass [java_inherited_overloads] CurrentlyPressedTouchButtonSingletonDebug [CurrentlyPressedTouchButtonSingleton]
@@ -49,7 +51,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return CurrentlyPressedTouchButtonSingletonDebug.instanceC))
-  (defn appendTouchButtonInput [self append touchButtonInput]
+  (defn appendTouchButtonInput [self #^ str append #^ TouchButtonInput touchButtonInput]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (setv stringBuffer (StringMaker))
@@ -59,12 +61,12 @@
     (setv self.appendText (str stringBuffer))
     (setv self.string (str (. (StringMaker) (append self.listString) (append self.appendText))))
     None)
-  (defn append [self append]
+  (defn append [self #^ str append]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv self.appendText (str (. (StringMaker) (append self.appendText) (append append))))
     (setv self.string (str (. (StringMaker) (append self.listString) (append self.appendText))))
     None)
-  (defn clearLog [self x y]
+  (defn clearLog [self #^ int x #^ int y]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -74,34 +76,34 @@
   (defn releaseAndNotFired [self]
     (self.append self.RELEASED_AND_NOT_FIRED)
     None)
-  (defn releaseAndFired [self touchButtonInput]
+  (defn releaseAndFired [self #^ TouchButtonInput touchButtonInput]
     (self.appendTouchButtonInput self.RELEASED_AND_FIRED touchButtonInput)
     None)
-  (defn releaseAndFired2 [self touchButtonInput]
+  (defn releaseAndFired2 [self #^ TouchButtonInput touchButtonInput]
     (self.appendTouchButtonInput self.RELEASED_AND_FIRED_2 touchButtonInput)
     None)
-  (defn releaseAndFiredAssociated [self touchButtonInput]
+  (defn releaseAndFiredAssociated [self #^ TouchButtonInput touchButtonInput]
     (self.appendTouchButtonInput self.ASSOCIATED_RELEASED_AND_FIRED touchButtonInput)
     None)
-  (defn pressedAndFired [self touchButtonInput]
+  (defn pressedAndFired [self #^ TouchButtonInput touchButtonInput]
     (self.appendTouchButtonInput self.PRESSED_AND_FIRED touchButtonInput)
     None)
-  (defn pressedAndNotFired [self touchButtonInput]
+  (defn pressedAndNotFired [self #^ TouchButtonInput touchButtonInput]
     (self.appendTouchButtonInput self.PRESSED_AND_NOT_FIRED touchButtonInput)
     None)
-  (defn removeAt [self index]
+  (defn removeAt [self #^ int index]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv touchButtonInput (java_super_call (super) "removeAt" index))
     (setv self.listString (str self.list_))
     (setv self.string (str (. (StringMaker) (append self.listString) (append self.appendText))))
     (return touchButtonInput))
-  (defn remove [self touchButtonInput]
+  (defn remove [self #^ TouchButtonInput touchButtonInput]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv isRemoved (java_super_call (super) "remove" touchButtonInput))
     (setv self.listString (str self.list_))
     (setv self.string (str (. (StringMaker) (append self.listString) (append self.appendText))))
     (return isRemoved))
-  (defn add [self touchButtonInput]
+  (defn add [self #^ TouchButtonInput touchButtonInput]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (java_super_call (super) "add" touchButtonInput)
     (setv self.listString (str self.list_))

@@ -16,7 +16,10 @@
 (import java.lang.JavaRuntimeStatic [java_equals])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import admin.taghelpers.TagHelper [TagHelper])
 (defclass [java_inherited_overloads] AuthenticationHelper [TagHelper]
   (defn _java_defaults [self]
@@ -49,16 +52,16 @@
       (__class__.__jconstructor2 self #* args))
     None)
   (defn __jconstructor2 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor2_1 [self hashMap pageContext]
+  (defn _constructor2_1 [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (__class__.__jconstructor2 self hashMap (pageContext.getRequest))
     None)
-  (defn _constructor2_2 [self hashMap httpServletRequest]
+  (defn _constructor2_2 [self #^ HashMap hashMap #^ HttpServletRequest httpServletRequest]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.http.request.session.WeblisketSession [WeblisketSession])
@@ -97,7 +100,7 @@
       (do
         (setv timeCreated (self.weblisketSession.getCreationTime))
         (setv sessionTimout (self.role.getSessionTimeout))
-        (setv calendar (datetime.datetime.now))
+        (setv calendar (Calendar.getInstance))
         (setv timeFirst (- (calendar.getTimeInMillis) sessionTimout))
         (when (> timeFirst timeCreated)
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) AUTHENTICATION))
@@ -122,7 +125,7 @@
         (setv timeCreated (self.weblisketSession.getCreationTime))
         (setv lastAccess (self.weblisketSession.getLastAccessedTime))
         (setv inactivityAllowed (self.role.getSessionInactivityTimeout))
-        (setv calendar (datetime.datetime.now))
+        (setv calendar (Calendar.getInstance))
         (setv timeFirst (- (calendar.getTimeInMillis) lastAccess))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) AUTHENTICATION))
           (setv stringBuffer (StringMaker))
@@ -172,7 +175,7 @@
       (return True)
       (return False))
     None)
-  (defn isAuthenticationSessionValid [self roles]
+  (defn isAuthenticationSessionValid [self #^ BasicArrayList roles]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.business.user.role.BasicUserRole [BasicUserRole])
@@ -208,10 +211,10 @@
     None)
   (defn nextAttempt [self]
     (if (and (is-not self.attemptsInteger None) (> (int self.attemptsInteger) 0))
-      (self.weblisketSession.setAttempts (int (+ (int self.attemptsInteger) 1)))
+      (self.weblisketSession.setAttempts (int (if (and (<= (setx _jw (+ (int self.attemptsInteger) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (self.weblisketSession.setAttempts (int 1)))
     None)
-  (defn processIfNewLogin [self userName password]
+  (defn processIfNewLogin [self #^ str userName #^ str password]
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.data.tables.user.UserEntityFactory [UserEntityFactory])
     (import org.allbinary.data.tables.user.UserEntityInterface [UserEntityInterface])
@@ -221,12 +224,12 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) AUTHENTICATIONERROR))
-        (self.logUtil.putF (+ "Starting: " userName) self "processIfNewLogin()"))
-      (when (and (is-not userName None) (!= (- (> userName (. (StringUtil.getInstance) EMPTY_STRING)) (< userName (. (StringUtil.getInstance) EMPTY_STRING))) 0) (is-not password None) (!= (- (> password (. (StringUtil.getInstance) EMPTY_STRING)) (< password (. (StringUtil.getInstance) EMPTY_STRING))) 0))
+        (self.logUtil.putF (+ "Starting: " (if (is-not userName None) userName "null")) self "processIfNewLogin()"))
+      (when (and (is-not userName None) (!= (java_compare_to userName (. (StringUtil.getInstance) EMPTY_STRING)) 0) (is-not password None) (!= (java_compare_to password (. (StringUtil.getInstance) EMPTY_STRING)) 0))
         (setv login None)
         (setv userEntityInterface (UserEntityFactory.getInstance))
         (setv login (userEntityInterface.login userName password))
-        (when (= (- (> login GLOBALS2.LOGINSUCCESS) (< login GLOBALS2.LOGINSUCCESS)) 0)
+        (when (= (java_compare_to login GLOBALS2.LOGINSUCCESS) 0)
           (setv userInterface (userEntityInterface.getUser userName))
           (when (java_predicate userInterface "isSessionValid")
             (self.weblisketSession.setAttempts (int 0))
@@ -260,11 +263,11 @@
   (defn outputSessionInfo [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (try
-      (setv calendar (datetime.datetime.now))
+      (setv calendar (Calendar.getInstance))
       (setv timeCreated (self.weblisketSession.getCreationTime))
       (setv stringBuffer (StringMaker))
       (setv lastAccess (self.weblisketSession.getLastAccessedTime))
-      (stringBuffer.append (+ "Time Since Last Access: " (str (- (calendar.getTimeInMillis) lastAccess)) "<br/>\n"))
+      (stringBuffer.append (+ "Time Since Last Access: " (java_str (- (calendar.getTimeInMillis) lastAccess)) "<br/>\n"))
       (if (is-not self.role None)
         (do
           (stringBuffer.append "Auth: ")

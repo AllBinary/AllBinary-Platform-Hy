@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.generator
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformGeneratorUtil []
   (setv #^ TransformGeneratorUtil instance None)
@@ -25,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn generate_j3_1 [self abeClientInformation transformInfoInterface ownerTransformInfoInterface]
+  (defn generate_j3_1 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ TransformInfoInterface ownerTransformInfoInterface]
     (import org.allbinary.logic.io.InputOutputTypeData [InputOutputTypeData])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.TransformFactory [TransformFactory])
@@ -37,7 +39,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Generating View: " (transformInfoInterface.getName)) self "generate()"))
+        (self.logUtil.putF (+ "Generating View: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "generate()"))
       (setv componentInterface (. (TransformFactory.getInstance) (getInstance abeClientInformation (transformInfoInterface.getName) ownerTransformInfoInterface)))
       (setv result (componentInterface.view))
       (setv httpTransformInfoInterface (componentInterface.getTransformInfoInterface))
@@ -51,11 +53,11 @@
           (self.logUtil.put "Failed to generate a view" self "generate()" e))
         (raise e)))
     None)
-  (defn generate_j3_2 [self abeClientInformation transformInfoDomNode ownerTransformInfoInterface]
+  (defn generate_j3_2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoDomNode transformInfoDomNode #^ TransformInfoInterface ownerTransformInfoInterface]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoDomNode [TransformInfoDomNode])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
-    (self.generate abeClientInformation (transformInfoDomNode.getTransformInfoInterface) ownerTransformInfoInterface)
+    ((if (= (. (type self) __name__) "TransformGeneratorUtil") (getattr self "generate_j3_1" self.generate) self.generate) abeClientInformation (transformInfoDomNode.getTransformInfoInterface) ownerTransformInfoInterface)
     None)
   (defn generate [self #* args]
     (when (and (= (len args) 3) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "AbeClientInformationInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "TransformInfoInterface")))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "TransformInfoInterface")))))

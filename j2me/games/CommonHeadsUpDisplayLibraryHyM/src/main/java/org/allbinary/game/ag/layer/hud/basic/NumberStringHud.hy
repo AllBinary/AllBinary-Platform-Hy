@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.graphics.hud.BasicHud [BasicHud])
 (import org.allbinary.graphics.paint.PaintableInterface [PaintableInterface])
@@ -47,7 +48,7 @@
     (when (not-in "valueTotalDigits" (vars self))
       (setv self.valueTotalDigits 0))
     None)
-  (defn __init__ [self prependString max location direction bufferZone basicColor]
+  (defn __init__ [self #^ str prependString #^ int max #^ int location #^ int direction #^ int bufferZone #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.game.graphics.hud.BasicHudFactory [BasicHudFactory])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -58,13 +59,13 @@
     (setv self.prependString prependString)
     (setv self.PREPEND_STRING (list prependString))
     (setv self.valueString (get (. (PrimitiveLongSingleton.getInstance) NUMBER_CHAR_ARRAYS) 0))
-    (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen (+ max 1)))
+    (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen (if (and (<= (setx _jw (+ max 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv self.max max)
     (setv self.value 0)
     (when (= direction 0)
       (raise (RuntimeError (. (BasicHudFactory.getInstance) DIRECTION_EXCEPTION))))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -74,24 +75,24 @@
     None)
   (defn get [self]
     (return self.value))
-  (defn add [self value]
-    (self.set (+ self.value value))
+  (defn add [self #^ int value]
+    (self.set (if (and (<= (setx _jw (+ self.value value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn set [self value]
+  (defn set [self #^ int value]
     (setv self.value value)
     (when (> self.value self.max)
       (setv self.value 0))
     (setv self.valueString (self.primitiveLongUtil.getCharArray self.value))
     (setv self.valueTotalDigits (self.primitiveLongUtil.getCurrentTotalDigits))
     None)
-  (defn reduce [self value]
-    (self.set (- self.value value))
+  (defn reduce [self #^ int value]
+    (self.set (if (and (<= (setx _jw (- self.value value)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paintDX" graphics self.PREPEND_STRING 0 (len self.PREPEND_STRING) self.valueString 0 self.valueTotalDigits self.offset)
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (setv charArray self.PREPEND_STRING)
@@ -100,9 +101,9 @@
     (setv len2 self.valueTotalDigits)
     (self.basicSetColorUtil.setBasicColorP graphics (self.getBasicColorP))
     (graphics.drawChars charArray 0 len_ x y 0)
-    (graphics.drawChars charArray2 0 len2 (- x self.offset) y 0)
+    (graphics.drawChars charArray2 0 len2 (if (and (<= (setx _jw (- x self.offset)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) y 0)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.communication.sql
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.communication.sql.AbSqlTable [AbSqlTable])
 (defclass [java_inherited_overloads] AbSqlColumn [AbSqlTable]
   (defn _java_defaults [self]
@@ -33,13 +35,13 @@
     (setv self.METHOD_GET_COLUMN_WHERE "getColumnWhere")
     (setv self.INVALID_RESULT "-1")
     None)
-  (defn __init__ [self databaseConnectionInfoInterface]
+  (defn __init__ [self #^ DbConnectionInfo databaseConnectionInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.DbConnectionInfo [DbConnectionInfo])
     (. (super) (__init__ databaseConnectionInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn getLargestIntegerInColumnWhere [self columnName key value]
+  (defn getLargestIntegerInColumnWhere [self #^ str columnName #^ str key #^ str value]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -72,10 +74,10 @@
       (return largestAsString)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN e))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN e))
         (return self.INVALID_RESULT)))
     None)
-  (defn getColumn [self columnName]
+  (defn getColumn [self #^ str columnName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -103,10 +105,10 @@
       (return column)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_GET_COLUMN e))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_GET_COLUMN e))
         (return column)))
     None)
-  (defn getColumnWhere [self columnName key value]
+  (defn getColumnWhere [self #^ str columnName #^ str key #^ str value]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -141,7 +143,7 @@
       (return column)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_GET_COLUMN_WHERE e))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_GET_COLUMN_WHERE e))
         (return column)))
     None))
 

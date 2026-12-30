@@ -14,6 +14,7 @@
 ; package org.allbinary.gui.swing.workers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.SwingWorker import SwingWorker
 (defclass [java_inherited_overloads] JListSwingWorker [SwingWorker]
   (defn _java_defaults [self]
@@ -26,7 +27,7 @@
     (when (not-in "listModel" (vars self))
       (setv self.listModel None))
     None)
-  (defn __init__ [self jList listModel]
+  (defn __init__ [self #^ JList jList #^ ListModel listModel]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -40,12 +41,12 @@
     None)
   (defn getJList [self]
     (return self.jList))
-  (defn setJList [self jList]
+  (defn setJList [self #^ JList jList]
     (setv self.jList jList)
     None)
   (defn getListModel [self]
     (return self.listModel))
-  (defn setListModel [self listModel]
+  (defn setListModel [self #^ ListModel listModel]
     (setv self.listModel listModel)
     None))
 

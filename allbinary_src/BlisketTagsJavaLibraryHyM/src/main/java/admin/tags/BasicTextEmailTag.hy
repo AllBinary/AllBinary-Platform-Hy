@@ -14,6 +14,7 @@
 ; package admin.tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.CustomTagSupport [CustomTagSupport])
 (defclass [java_inherited_overloads] BasicTextEmailTag [CustomTagSupport]
   (defn _java_defaults [self]
@@ -34,10 +35,10 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setSubject [self value]
+  (defn setSubject [self #^ str value]
     (setv self.subject value)
     None)
-  (defn setBody [self value]
+  (defn setBody [self #^ str value]
     (setv self.body value)
     None)
   (defn send [self]

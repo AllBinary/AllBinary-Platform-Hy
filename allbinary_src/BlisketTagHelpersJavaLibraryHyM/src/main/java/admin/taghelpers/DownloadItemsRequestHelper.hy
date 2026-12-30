@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.ModifyTable [ModifyTable])
 (defclass [java_inherited_overloads] DownloadItemsRequestHelper [ModifyTable]
   (defn _java_defaults [self]
@@ -26,7 +27,7 @@
     (when (not-in "downloadableItem" (vars self))
       (setv self.downloadableItem None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import admin.taghelpers.InventoryItemViewParentTagHelper [InventoryItemViewParentTagHelper])
     (import java.util.HashMap [HashMap])
@@ -48,12 +49,12 @@
     (try
       (setv vector (self.downloadableItem.toVector))
       (. (DownloadItemsEntityFactory.getInstance) (getDownloadItemsEntityInstance) (insert vector))
-      (setv success (+ "Successfully inserted " (str (self.downloadableItem.getId)) " into downloaditems table"))
+      (setv success (+ "Successfully inserted " (if (is-not (setx _js (self.downloadableItem.getId)) None) _js "null") " into downloaditems table"))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF success self "insert()"))
       (return success)
       (except [e Exception]
-        (setv error (+ "Failed to insert " (str (self.downloadableItem.getId)) " into downloaditems table"))
+        (setv error (+ "Failed to insert " (if (is-not (setx _js (self.downloadableItem.getId)) None) _js "null") " into downloaditems table"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "inserts()" e))
         (return error)))
@@ -85,10 +86,10 @@
       (setv values (self.downloadableItem.toHashMap))
       (. (DownloadItemsEntityFactory.getInstance) (getDownloadItemsEntityInstance) (update values))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
-        (self.logUtil.putF (+ (str (+ (self.downloadableItem.getId) (. (CommonSeps.getInstance) SPACE))) success) self "update()"))
+        (self.logUtil.putF (+ (if (is-not (setx _js (self.downloadableItem.getId)) None) _js "null") (if (is-not (setx _js (. (CommonSeps.getInstance) SPACE)) None) _js "null") (if (is-not success None) success "null")) self "update()"))
       (return success)
       (except [e Exception]
-        (setv error (+ "Failed to update: " (str (self.downloadableItem.getId))))
+        (setv error (+ "Failed to update: " (if (is-not (setx _js (self.downloadableItem.getId)) None) _js "null")))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "update()" e))
         (return error)))

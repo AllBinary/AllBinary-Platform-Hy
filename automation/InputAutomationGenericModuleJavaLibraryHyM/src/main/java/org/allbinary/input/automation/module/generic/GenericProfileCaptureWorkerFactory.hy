@@ -13,10 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.generic
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass GenericProfileCaptureWorkerFactory []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getInstance [genericProfile]
+  (defn [staticmethod] getInstance [#^ GenericProfile genericProfile]
     (import org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker [SavedCaptureImagesWorker])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile [GenericProfile])
@@ -29,9 +30,9 @@
     (for [index (range 0 size)]
       (setv genericProfileDataWorkerType (vector.get index))
       (cond
-        (= genericProfileDataWorkerType GenericProfileDataWorkerType.SCREEN_CAPTURE)
+        (is genericProfileDataWorkerType GenericProfileDataWorkerType.SCREEN_CAPTURE)
           (return (ScreenCaptureImagesWorker))
-        (= genericProfileDataWorkerType GenericProfileDataWorkerType.SAVED_CAPTURE)
+        (is genericProfileDataWorkerType GenericProfileDataWorkerType.SAVED_CAPTURE)
           (return (SavedCaptureImagesWorker genericProfileDataWorkerType))))
     (raise (Exception "No CaptureWorkerInterface specified in GenericProfile"))))
 

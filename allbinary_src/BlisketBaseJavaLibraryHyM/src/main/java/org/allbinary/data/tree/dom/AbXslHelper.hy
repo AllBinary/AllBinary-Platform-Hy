@@ -13,18 +13,20 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.data.tree.dom
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AbXslHelper []
   (setv #^ AbXslHelper instance None)
   (defn [staticmethod] getInstance []
     (return AbXslHelper.instance))
-  (defn translate_j2_1 [self xslFile xmlFile]
+  (defn translate_j2_1 [self #^ AbFile xslFile #^ AbFile xmlFile]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
-    (return (self.translate (xslFile.getAbsolutePath) (xmlFile.getAbsolutePath))))
-  (defn translate_j2_2 [self xslPath xmlPath]
+    (return ((if (= (. (type self) __name__) "AbXslHelper") (getattr self "translate_j2_3" self.translate) self.translate) (xslFile.getAbsolutePath) (xmlFile.getAbsolutePath))))
+  (defn translate_j2_2 [self #^ AbPath xslPath #^ AbPath xmlPath]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (self.translate (xslPath.getPath) (xmlPath.getPath))))
-  (defn translate_j2_3 [self xsltFilePath xmlFilePath]
+    (return ((if (= (. (type self) __name__) "AbXslHelper") (getattr self "translate_j2_3" self.translate) self.translate) (xslPath.getPath) (xmlPath.getPath))))
+  (defn translate_j2_3 [self #^ str xsltFilePath #^ str xmlFilePath]
     (import org.allbinary.data.tree.dom.XslHelper [XslHelper])
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (try

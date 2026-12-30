@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.gyro
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OrientationMotionGestureFactory []
   (setv #^ object instance None)
@@ -32,7 +33,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= OrientationMotionGestureFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is OrientationMotionGestureFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv OrientationMotionGestureFactory.instance (OrientationMotionGestureFactory)))
     (return OrientationMotionGestureFactory.instance))
   (defn __init__ [self]
@@ -40,12 +41,12 @@
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (__class__._init_fields self)
     (setv MAX (. (InputFactory.getInstance) MAX))
-    (setv self.LEFT (MotionGestureInput (- MAX 20) "Left Orient"))
-    (setv self.RIGHT (MotionGestureInput (- MAX 21) "Right Orient"))
-    (setv self.UP (MotionGestureInput (- MAX 22) "Up Orient"))
-    (setv self.DOWN (MotionGestureInput (- MAX 23) "Down Orient"))
-    (setv self.ROLL_LEFT (MotionGestureInput (- MAX 24) "Roll Left"))
-    (setv self.ROLL_RIGHT (MotionGestureInput (- MAX 25) "Roll Right"))
+    (setv self.LEFT (MotionGestureInput (if (and (<= (setx _jw (- MAX 20)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Left Orient"))
+    (setv self.RIGHT (MotionGestureInput (if (and (<= (setx _jw (- MAX 21)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Right Orient"))
+    (setv self.UP (MotionGestureInput (if (and (<= (setx _jw (- MAX 22)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Up Orient"))
+    (setv self.DOWN (MotionGestureInput (if (and (<= (setx _jw (- MAX 23)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Down Orient"))
+    (setv self.ROLL_LEFT (MotionGestureInput (if (and (<= (setx _jw (- MAX 24)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Roll Left"))
+    (setv self.ROLL_RIGHT (MotionGestureInput (if (and (<= (setx _jw (- MAX 25)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Roll Right"))
     None))
 
 ; from org.allbinary.game.input.InputFactory import InputFactory

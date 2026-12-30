@@ -12,40 +12,41 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.order
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass OrderHistoryInterface []
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setDefaultShippingAddress [self shippingAddress]
+  (defn setDefaultShippingAddress [self #^ StreetAddress shippingAddress]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (raise (NotImplementedError)))
-  (defn setBillingAddress [self billingAddress]
+  (defn setBillingAddress [self #^ StreetAddress billingAddress]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (raise (NotImplementedError)))
-  (defn setPaymentInfo [self payment]
+  (defn setPaymentInfo [self #^ Payment payment]
     (import org.allbinary.business.user.commerce.money.payment.Payment [Payment])
     (raise (NotImplementedError)))
-  (defn setShipDate [self value]
+  (defn setShipDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setOrderDate [self value]
+  (defn setOrderDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTransDate [self value]
+  (defn setTransDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCancelDate [self value]
+  (defn setCancelDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setStatus [self value]
+  (defn setStatus [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSubTotal [self value]
+  (defn setSubTotal [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (raise (NotImplementedError)))
-  (defn setShippingCost [self value]
+  (defn setShippingCost [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (raise (NotImplementedError)))
-  (defn setTaxes [self value]
+  (defn setTaxes [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (raise (NotImplementedError)))
-  (defn setTotal [self value]
+  (defn setTotal [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (raise (NotImplementedError)))
   (defn getUserName [self]

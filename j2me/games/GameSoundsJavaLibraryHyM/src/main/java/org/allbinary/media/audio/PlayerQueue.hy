@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass PlayerQueue []
   (setv #^ str TOTAL "Sounds In Queue: ")
   (defn _init_fields [self]
@@ -23,11 +25,11 @@
     (when (not-in "max" (vars self))
       (setv self.max 0))
     None)
-  (defn __init__ [self max]
+  (defn __init__ [self #^ int max]
     (__class__._init_fields self)
     (setv self.max max)
     None)
-  (defn add [self sound]
+  (defn add [self #^ Sound sound]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (try
       (when (not (self.list_.contains sound))

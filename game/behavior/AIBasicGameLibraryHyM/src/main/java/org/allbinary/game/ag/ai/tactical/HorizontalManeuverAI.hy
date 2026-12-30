@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] HorizontalManeuverAI [BasicAI]
   (defn _java_defaults [self]
@@ -26,7 +27,7 @@
     (when (not-in "currentSpeed" (vars self))
       (setv self.currentSpeed 0))
     None)
-  (defn __init__ [self ownerLayerInterface gameInput]
+  (defn __init__ [self #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -34,7 +35,7 @@
     (__class__._init_fields self)
     (setv self.currentSpeed 5)
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -50,9 +51,9 @@
       (self.drop))
     (cond
       (= self.currentRelativeAngle 0)
-        (+= x self.currentSpeed)
+        (setv x (if (and (<= (setx _jw (+ x self.currentSpeed)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (= self.currentRelativeAngle 180)
-        (-= x self.currentSpeed))
+        (setv x (if (and (<= (setx _jw (- x self.currentSpeed)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (ownerLayerInterface.setPosition x (ownerLayerInterface.getYP) (ownerLayerInterface.getZP))
     (cond
       (= self.currentRelativeAngle 0)
@@ -69,7 +70,7 @@
     None)
   (defn accelerate [self]
     (when (< self.currentSpeed 20)
-      (+= self.currentSpeed 1))
+      (setv self.currentSpeed (if (!= self.currentSpeed 2147483647) (+ self.currentSpeed 1) (- 2147483648))))
     None)
   (defn drop [self]
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])

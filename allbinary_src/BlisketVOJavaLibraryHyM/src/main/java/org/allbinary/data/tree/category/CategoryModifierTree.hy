@@ -13,8 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.data.tree.category
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.category.CategoryPrivateTree [CategoryPrivateTree])
@@ -34,7 +37,7 @@
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.directory (Directory.getInstance))
     None)
-  (defn __init__ [self categoryFactoryInterface]
+  (defn __init__ [self #^ CategoryFactoryInterface categoryFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.category.CategoryFactoryInterface [CategoryFactoryInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -44,56 +47,50 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
       (self.logUtil.putF self.commonStrings.START self "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
     None)
-  (defn insert [self parentCategoryInterface newChildCategoryInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_insert_unlocked") (__get__ self __class__)) parentCategoryInterface newChildCategoryInterface)))
-    None)
-  (defn _insert_unlocked [self parentCategoryInterface newChildCategoryInterface]
+  (defn insert [self #^ CategoryInterface parentCategoryInterface #^ CategoryInterface newChildCategoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (try
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-        (self.logUtil.putF "Inserting" self "insert()"))
-      (if (java_predicate parentCategoryInterface "isValid")
-        (do
-          (parentCategoryInterface.addChild newChildCategoryInterface)
-          (setv directoryToBeCreatedAbPath (AbPath (+ (str (newChildCategoryInterface.getRootFilePath)) (str (newChildCategoryInterface.getPath))) (. (StringUtil.getInstance) EMPTY_STRING)))
-          (self.directory.create directoryToBeCreatedAbPath)
-          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-            (self.logUtil.putF "Saving" self "insert()"))
-          (self.save parentCategoryInterface)
-          (self.save newChildCategoryInterface))
-        (raise (Exception "Will Not Add Null Category")))
-      (except [e Exception]
-        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (self.logUtil.put self.commonStrings.FAILURE self "insert" e))))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
+          (self.logUtil.putF "Inserting" self "insert()"))
+        (if (java_predicate parentCategoryInterface "isValid")
+          (do
+            (parentCategoryInterface.addChild newChildCategoryInterface)
+            (setv directoryToBeCreatedAbPath (AbPath (+ (if (is-not (setx _js (str (newChildCategoryInterface.getRootFilePath))) None) _js "null") (if (is-not (setx _js (str (newChildCategoryInterface.getPath))) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+            ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) directoryToBeCreatedAbPath)
+            (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
+              (self.logUtil.putF "Saving" self "insert()"))
+            (self.save parentCategoryInterface)
+            (self.save newChildCategoryInterface))
+          (raise (Exception "Will Not Add Null Category")))
+        (except [e Exception]
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
+            (self.logUtil.put self.commonStrings.FAILURE self "insert" e)))))
     None)
-  (defn delete [self parentCategoryInterface existingChildCategoryInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_delete_unlocked") (__get__ self __class__)) parentCategoryInterface existingChildCategoryInterface)))
-    None)
-  (defn _delete_unlocked [self parentCategoryInterface existingChildCategoryInterface]
+  (defn delete [self #^ CategoryInterface parentCategoryInterface #^ CategoryInterface existingChildCategoryInterface]
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (try
-      (if (java_predicate parentCategoryInterface "isValid")
-        (do
-          (parentCategoryInterface.addChild existingChildCategoryInterface)
-          (setv directoryToBeDeletedAbPath (AbPath (+ (str (existingChildCategoryInterface.getRootFilePath)) (str (existingChildCategoryInterface.getPath))) (. (StringUtil.getInstance) EMPTY_STRING)))
-          (self.delete existingChildCategoryInterface)
-          (parentCategoryInterface.removeChild existingChildCategoryInterface)
-          (self.save parentCategoryInterface)
-          (self.directory.remove directoryToBeDeletedAbPath))
-        (raise (Exception "Will Not Add Null Category")))
-      (except [e Exception]
-        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.delete e))))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (if (java_predicate parentCategoryInterface "isValid")
+          (do
+            (parentCategoryInterface.addChild existingChildCategoryInterface)
+            (setv directoryToBeDeletedAbPath (AbPath (+ (if (is-not (setx _js (str (existingChildCategoryInterface.getRootFilePath))) None) _js "null") (if (is-not (setx _js (str (existingChildCategoryInterface.getPath))) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+            (self.delete existingChildCategoryInterface)
+            (parentCategoryInterface.removeChild existingChildCategoryInterface)
+            (self.save parentCategoryInterface)
+            ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "remove_j1_1" self.directory.remove) self.directory.remove) directoryToBeDeletedAbPath))
+          (raise (Exception "Will Not Add Null Category")))
+        (except [e Exception]
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
+            (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.delete e)))))
     None)
   (setv _declared_delete delete)
   (defn delete [self #* args #** kwargs]

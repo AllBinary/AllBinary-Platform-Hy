@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] DownloadItemsTag [TableTag]
   (defn __init__ [self]
@@ -33,7 +34,7 @@
     (try
       (when (java_predicate self "isEnabled")
         (when (is-not (self.getCommand) None)
-          (when (and (!= (. (self.getCommand) (compareTo GLOBALS2.BACKUP)) 0) (!= (. (self.getCommand) (compareTo GLOBALS2.RESTORE)) 0) (!= (. (self.getCommand) (compareTo self.commonStrings.CREATE)) 0) (!= (. (self.getCommand) (compareTo self.commonStrings.DROP)) 0))
+          (when (and (!= (java_compare_to (self.getCommand) GLOBALS2.BACKUP) 0) (!= (java_compare_to (self.getCommand) GLOBALS2.RESTORE) 0) (!= (java_compare_to (self.getCommand) self.commonStrings.CREATE) 0) (!= (java_compare_to (self.getCommand) self.commonStrings.DROP) 0))
             (setv parentTag (self.getParent))
             (. (ParentInventoryTagHelper.getInstance) (isValid self parentTag))
             (. (self.getPropertiesHashMap) (put AbTagData.PARENT parentTag)))

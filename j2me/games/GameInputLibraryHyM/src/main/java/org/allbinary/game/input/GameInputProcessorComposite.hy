@@ -13,8 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
 (defclass [java_inherited_overloads] GameInputProcessorComposite [PlayerGameInput]
@@ -31,7 +34,7 @@
       (setv self.gameInputProcessorInterface None))
     (setv self.NAME_LABEL " GameInputProcessorInterface: ")
     None)
-  (defn __init__ [self name gameInputProcessorInterface]
+  (defn __init__ [self #^ str name #^ GameInputProcessorInterface gameInputProcessorInterface]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (. (super) (__init__ (BasicArrayListD) (BasicArrayListD) (- 1)))
@@ -40,16 +43,13 @@
     (setv self.gameInputProcessorInterface gameInputProcessorInterface)
     None)
   (defn update [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_update_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _update_unlocked [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (try
-      (setv list_ (self.getGameKeyEventList))
-      (self.gameInputProcessorInterface.onInput list_)
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (setv list_ (self.getGameKeyEventList))
+        (self.gameInputProcessorInterface.onInput list_)
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.UPDATE e))))
     None)
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])

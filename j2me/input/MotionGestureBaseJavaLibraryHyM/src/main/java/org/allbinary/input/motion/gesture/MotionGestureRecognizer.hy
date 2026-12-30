@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import math)
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MotionGestureRecognizer []
   (defn _init_fields [self]
     (import org.allbinary.graphics.Line [Line])
@@ -36,7 +37,7 @@
     (when (not-in "motionEventCircularPool" (vars self))
       (setv self.motionEventCircularPool None))
     None)
-  (defn __init__ [self id]
+  (defn __init__ [self #^ int id]
     (import org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler [BasicMotionGesturesHandler])
     (import org.allbinary.input.motion.gesture.observer.MotionEventCircularPool [MotionEventCircularPool])
     (import org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler [MovedMotionGesturesHandler])
@@ -59,7 +60,7 @@
     (setv self.movedMotionGesturesHandler movedMotionGesturesHandler)
     (setv self.scrolledMotionGesturesHandler scrolledMotionGesturesHandler)
     None)
-  (defn processPressedMotionEvent [self current deviceId button]
+  (defn processPressedMotionEvent [self #^ GPoint current #^ int deviceId #^ int button]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
@@ -70,7 +71,7 @@
     (event.setCurrentPoint current)
     (self.motionGesturesHandler.fireEvent event)
     (return True))
-  (defn processReleasedMotionEvent [self current deviceId button]
+  (defn processReleasedMotionEvent [self #^ GPoint current #^ int deviceId #^ int button]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
@@ -79,13 +80,13 @@
     (event.setCurrentPoint current)
     (self.motionGesturesHandler.fireEvent event)
     (return True))
-  (defn processDraggedMotionEvent [self current deviceId buttonMask]
+  (defn processDraggedMotionEvent [self #^ GPoint current #^ int deviceId #^ int buttonMask]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration [MotionGestureConfiguration])
     (import org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory [MotionGestureConfigurationFactory])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
-    (when (or (= self.previous self.origin) (= self.intermediate self.origin))
+    (when (or (is self.previous self.origin) (is self.intermediate self.origin))
       (setv self.previous current)
       (setv self.intermediate current)
       (return))
@@ -127,7 +128,7 @@
     (event.setCurrentPoint current)
     (self.motionGesturesHandler.fireEvent event)
     (return))
-  (defn processMovedMotionEvent [self current deviceId button]
+  (defn processMovedMotionEvent [self #^ GPoint current #^ int deviceId #^ int button]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
@@ -136,7 +137,7 @@
     (event.setCurrentPoint current)
     (self.movedMotionGesturesHandler.fireEvent event)
     (return True))
-  (defn processScrolledMotionEvent [self current deviceId button]
+  (defn processScrolledMotionEvent [self #^ GPoint current #^ int deviceId #^ int button]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])

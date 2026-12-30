@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.communication.http.request
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass AbResponseHandler []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -22,7 +23,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn [staticmethod] sendJspTagRedirect [pageContext e]
+  (defn [staticmethod] sendJspTagRedirect [#^ PageContext pageContext #^ Exception e]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -37,7 +38,7 @@
           (logUtil.put "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" e))
         (raise (JspTagException))))
     None)
-  (defn [staticmethod] sendServletRedirect [pageContext e]
+  (defn [staticmethod] sendServletRedirect [#^ PageContext pageContext #^ Exception e]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -52,7 +53,7 @@
           (logUtil.put "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" e))
         (raise (ServletException))))
     None)
-  (defn [staticmethod] sendJspTagLicensingRedirect [pageContext e]
+  (defn [staticmethod] sendJspTagLicensingRedirect [#^ PageContext pageContext #^ Exception e]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -67,7 +68,7 @@
           (logUtil.put "Exception in Redirect Handling" "AbResponseHandler" "sendJspTagLicensingRedirect" e))
         (raise (JspTagException))))
     None)
-  (defn [staticmethod] sendServletLicensingRedirect [pageContext e]
+  (defn [staticmethod] sendServletLicensingRedirect [#^ PageContext pageContext #^ Exception e]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -82,7 +83,7 @@
           (logUtil.put "Exception in Redirect Handling" "AbResponseHandler" "sendServletLicensingRedirect" e))
         (raise (ServletException))))
     None)
-  (defn [staticmethod] sendRedirect [pageContext page]
+  (defn [staticmethod] sendRedirect [#^ PageContext pageContext #^ str page]
     (setv request (pageContext.getRequest))
     (setv response (pageContext.getResponse))
     (setv requestDispatcher (request.getRequestDispatcher page))
@@ -91,7 +92,7 @@
       (try
         (requestDispatcher.forward request response)
         (except [e Exception]
-          (. (pageContext.getOut) (print_ (+ "Error: " page))))))
+          (. (pageContext.getOut) (print_ (+ "Error: " (if (is-not page None) page "null")))))))
     None))
 
 ; from javax.servlet.RequestDispatcher import RequestDispatcher

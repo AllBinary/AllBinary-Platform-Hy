@@ -14,6 +14,8 @@
 ; package org.allbinary.media.image.comparison
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass ImageComparisonResult []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -45,7 +47,7 @@
       (setv self.tolerance 0))
     (setv self.matchingPercent (float (- 1)))
     None)
-  (defn __init__ [self name bufferedImage bufferedImage2 frameOne frameTwo tolerance]
+  (defn __init__ [self #^ str name #^ BufferedImage bufferedImage #^ BufferedImage bufferedImage2 #^ int frameOne #^ int frameTwo #^ int tolerance]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.media.image.ImageUtil [ImageUtil])
     (__class__._init_fields self)
@@ -75,14 +77,14 @@
     (when (or (not self.isSameWidth) (not self.isSameHeight))
       (setv imageUtil (ImageUtil.getInstance))
       (self.logUtil.putF "Images were not the same size? Most likely a resolution change." self self.commonStrings.CONSTRUCTOR)
-      (self.logUtil.putF (+ "1: " (imageUtil.toString bufferedImage)) self self.commonStrings.CONSTRUCTOR)
-      (self.logUtil.putF (+ "2: " (imageUtil.toString bufferedImage2)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "1: " (if (is-not (setx _js (imageUtil.toString bufferedImage)) None) _js "null")) self self.commonStrings.CONSTRUCTOR)
+      (self.logUtil.putF (+ "2: " (if (is-not (setx _js (imageUtil.toString bufferedImage2)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     None)
   (defn getMatchingPercent [self]
     (when (= self.matchingPercent (float (- 1)))
-      (setv self.matchingPercent (/ (float self.pixelsThatMatch) (float (* self.imageWidth self.imageHeight)))))
+      (setv self.matchingPercent (java_fdiv (float self.pixelsThatMatch) (float (if (and (<= (setx _jw (* self.imageWidth self.imageHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))))
     (return self.matchingPercent))
-  (defn add [self pixel]
+  (defn add [self #^ PixelDelta pixel]
     (import org.allbinary.media.image.comparison.pixel.PixelDelta [PixelDelta])
     (self.nonMatchingPixelVector.add pixel)
     None)
@@ -98,7 +100,7 @@
     (return self.bufferedImages))
   (defn getTolerance [self]
     (return self.tolerance))
-  (defn setTolerance [self tolerance]
+  (defn setTolerance [self #^ int tolerance]
     (setv self.tolerance tolerance)
     None)
   (defn getFrameOne [self]

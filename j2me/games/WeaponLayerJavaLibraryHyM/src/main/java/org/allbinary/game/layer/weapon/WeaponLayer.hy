@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer [MultiPlayerGameLayer])
 (import org.allbinary.game.tick.TickableInterface [TickableInterface])
@@ -58,7 +59,7 @@
       (setv self.multiPlayerType 0))
     (setv self.collidableWeaponBehavior (CollidableWeaponBehavior.getNullInstance))
     None)
-  (defn __init__ [self name remoteInfo multiPlayerType movement animationInterface destroyedAnimationInterface rectangle viewPosition]
+  (defn __init__ [self #^ str name #^ RemoteInfo remoteInfo #^ int multiPlayerType #^ Movement movement #^ Animation animationInterface #^ Animation destroyedAnimationInterface #^ Rectangle rectangle #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.identification.BasicGroupFactory [BasicGroupFactory])
@@ -74,17 +75,17 @@
     (setv self.movement movement)
     (setv self.multiPlayerType multiPlayerType)
     None)
-  (defn setCollidableInferface [self collidableInferface]
+  (defn setCollidableInferface [self #^ CollidableBaseBehavior collidableInferface]
     (import org.allbinary.game.collision.CollidableBaseBehavior [CollidableBaseBehavior])
     (java_super_call (super) "setCollidableInferface" collidableInferface)
     (setv self.collidableWeaponBehavior (self.getCollidableInferface))
     None)
-  (defn initXYZ [self x y z]
+  (defn initXYZ [self #^ int x #^ int y #^ int z]
     (setv self.x x)
     (setv self.y y)
     (setv self.z z)
     None)
-  (defn init [self sourceLayerInterface angle otherAngle weaponProperties scoreable]
+  (defn init [self #^ AllBinaryLayer sourceLayerInterface #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreable]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -108,7 +109,7 @@
       (self.setGroupInterface basicGroupFactory.ENEMY_ARRAY)
       (self.setGroupInterface (self.sourceLayerInterface.getGroupInterface)))
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (when (and (java_predicate self "isExhausted") (not (java_predicate self "isDestroyed")))
@@ -132,10 +133,10 @@
     None)
   (defn isDestroyed [self]
     (return self.destroyed))
-  (defn damage [self damage damageType]
-    (+= self.totalDamage (* damage damage))
+  (defn damage [self #^ int damage #^ int damageType]
+    (setv self.totalDamage (if (and (<= (setx _jw (+ self.totalDamage (* damage damage))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn givePoints [self total]
+  (defn givePoints [self #^ int total]
     (import org.allbinary.game.configuration.GameConfigurationUtil [GameConfigurationUtil])
     (self.scoreableInterface.addPoints (* (. (GameConfigurationUtil.getInstance) (getCompetitionValue)) total))
     None)
@@ -144,13 +145,13 @@
       (return True)
       (return False))
     None)
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (when (not (java_predicate self "isExhausted"))
-      (setv total (- (self.getInitDamage) self.totalDamage))
+      (setv total (if (and (<= (setx _jw (- (self.getInitDamage) self.totalDamage)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.givePoints total)
       (return total))
     (return 0))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.game.combat.destroy.DestroyedLayerProcessor [DestroyedLayerProcessor])
     (import org.allbinary.game.score.NoScoreable [NoScoreable])
     (setv self.destroyed destroyed)
@@ -160,7 +161,7 @@
     None)
   (defn getInitDamage [self]
     (return self.initDamage))
-  (defn setAnimationInterface [self animationInterface]
+  (defn setAnimationInterface [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.animationInterface animationInterface)
     None)
@@ -170,7 +171,7 @@
   (defn getInitAnimationInterfaceP [self]
     (import org.allbinary.animation.Animation [Animation])
     (return self.initAnimationInterface))
-  (defn setInitAnimationInterfaceP [self initAnimationInterface]
+  (defn setInitAnimationInterfaceP [self #^ Animation initAnimationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.initAnimationInterface initAnimationInterface)
     None)
@@ -180,17 +181,17 @@
   (defn getOwnerLayerInterface [self]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return self.sourceLayerInterface))
-  (defn setOwnerLayerInterface [self sourceLayerInterface]
+  (defn setOwnerLayerInterface [self #^ AllBinaryLayer sourceLayerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv self.sourceLayerInterface sourceLayerInterface)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.getViewPosition))
     (self.animationInterface.paintXY graphics (- (viewPosition.getX) (self.getHalfWidth)) (- (viewPosition.getY) (self.getHalfHeight)))
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.getViewPosition))
@@ -199,7 +200,7 @@
   (defn getMovement [self]
     (import org.allbinary.physics.movement.Movement [Movement])
     (return self.movement))
-  (defn setMovement [self movement]
+  (defn setMovement [self #^ Movement movement]
     (import org.allbinary.physics.movement.Movement [Movement])
     (setv self.movement movement)
     None)
@@ -209,7 +210,7 @@
     (return 0))
   (defn getMultiPlayerType [self]
     (return self.multiPlayerType))
-  (defn setWeaponPropertiesP [self weaponProperties]
+  (defn setWeaponPropertiesP [self #^ WeaponProperties weaponProperties]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (setv self.weaponProperties weaponProperties)
     None)
@@ -218,7 +219,7 @@
     (return self.weaponProperties))
   (defn implmentsTickableInterface [self]
     (return True))
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (self.initAnimationInterface.set gl)
     None))

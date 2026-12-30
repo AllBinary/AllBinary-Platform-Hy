@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor [BaseGameInputMotionEventProcessor])
 (defclass [java_inherited_overloads] GameInputMotionEventProcessorAPI5 [BaseGameInputMotionEventProcessor]
@@ -37,7 +38,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= GameInputMotionEventProcessorAPI5.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is GameInputMotionEventProcessorAPI5.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv GameInputMotionEventProcessorAPI5.instance (GameInputMotionEventProcessorAPI5)))
     (return GameInputMotionEventProcessorAPI5.instance))
   (defn __init__ [self]
@@ -50,18 +51,18 @@
     (setv self.motionRecognizerArray (* [None] size))
     (setv self.TOTAL_MINUS_ONE size)
     (for [index (range 0 size)]
-      (setv (get self.motionRecognizerArray index) (AllMotionRecognizer)))
+      (self.motionRecognizerArray.__setitem__ index (AllMotionRecognizer)))
     None)
-  (defn isValid [self pointerId]
+  (defn isValid [self #^ int pointerId]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (if (> pointerId self.TOTAL_MINUS_ONE)
       (do
         (setv message "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ")
-        (ForcedLogUtil.log (+ message (str pointerId)) self)
+        (ForcedLogUtil.log (+ (if (is-not message None) message "null") (str pointerId)) self)
         (return False))
       (return True))
     None)
-  (defn process [self motionEvent]
+  (defn process [self #^ MotionEvent motionEvent]
     (import android.view.MotionEvent [MotionEvent])
     (import org.allbinary.graphics.displayable.ScalableListener [ScalableListener])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
@@ -72,8 +73,8 @@
         (setv total (motionEvent.getPointerCount))
         (do
           (setv message "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ")
-          (ForcedLogUtil.log (+ message (str (motionEvent.getPointerCount))) self)))
-      (setv totalMinusOne (- total 1))
+          (ForcedLogUtil.log (+ (if (is-not message None) message "null") (java_str (motionEvent.getPointerCount))) self)))
+      (setv totalMinusOne (if (and (<= (setx _jw (- total 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (cond
         (= action MotionEvent.ACTION_DOWN)
           (for [pointerIndex (range totalMinusOne (- 0 1) (- 1))]

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.waypoint.Waypoint2LogHelper [Waypoint2LogHelper])
 (defclass [java_inherited_overloads] Waypoint2SelectedLogHelper [Waypoint2LogHelper]
@@ -58,7 +60,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return Waypoint2SelectedLogHelper.instanceC))
-  (defn initRange [self associatedAdvancedRTSGameLayer closeRange sensorRange]
+  (defn initRange [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ int closeRange #^ int sensorRange]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -69,7 +71,7 @@
     (stringBuffer.appendint sensorRange)
     (self.logUtil.putF (str stringBuffer) self "selected: initRange")
     None)
-  (defn processPossibleTarget [self associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance isShorterThanCurrentTargetDistance isCurrentTargetDestroyed]
+  (defn processPossibleTarget [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase #^ PathFindingLayerInterface layerInterface #^ int anotherTargetDistance #^ bool isShorterThanCurrentTargetDistance #^ bool isCurrentTargetDestroyed]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
@@ -87,7 +89,7 @@
       (stringBuffer.appendboolean (is (waypointBehaviorBase.getCurrentTargetLayerInterface) None))
       (self.logUtil.putF (str stringBuffer) self self.PROCESS_POSSIBLE_TARGET))
     None)
-  (defn processSetTarget [self associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance]
+  (defn processSetTarget [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase #^ PathFindingLayerInterface layerInterface #^ int anotherTargetDistance]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -101,7 +103,7 @@
     (stringBuffer.appendint anotherTargetDistance)
     (self.logUtil.putF (str stringBuffer) self "selected: processPossibleTarget2")
     None)
-  (defn processPossibleTargetCloser [self associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance]
+  (defn processPossibleTargetCloser [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase #^ PathFindingLayerInterface layerInterface #^ int anotherTargetDistance]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -115,7 +117,7 @@
     (stringBuffer.appendint anotherTargetDistance)
     (self.logUtil.putF (str stringBuffer) self "selected: processPossibleTarget3")
     None)
-  (defn setTarget [self associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance]
+  (defn setTarget [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase #^ PathFindingLayerInterface layerInterface #^ int anotherTargetDistance]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -131,11 +133,11 @@
     (stringBuffer.append (waypointBehaviorBase.getCurrentTargetingStateString))
     (self.logUtil.putF (str stringBuffer) self "selected: setTarget")
     None)
-  (defn setTargetPath [self associatedAdvancedRTSGameLayer]
+  (defn setTargetPath [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (self.logUtil.putF "Target Destroyed" self "selected: setTargetPath")
     None)
-  (defn setTargetPathIgnoreNewPath [self associatedAdvancedRTSGameLayer waypointBehaviorBase]
+  (defn setTargetPathIgnoreNewPath [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -147,7 +149,7 @@
     (stringBuffer.append (self.stringUtil.toString (waypointBehaviorBase.getCurrentTargetLayerInterface)))
     (self.logUtil.putF (str stringBuffer) self "selected: setTargetPath")
     None)
-  (defn processWaypoint [self associatedAdvancedRTSGameLayer waypointBehaviorBase targetLayer size]
+  (defn processWaypoint [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase #^ PathFindingLayerInterface targetLayer #^ int size]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -165,7 +167,7 @@
     (stringBuffer.appendboolean (java_predicate waypointBehaviorBase "isWaypointOverridesAttacking"))
     (self.logUtil.putF (str stringBuffer) self "selected: processWaypoint")
     None)
-  (defn processWaypointTracked [self associatedAdvancedRTSGameLayer waypointBehaviorBase]
+  (defn processWaypointTracked [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase waypointBehaviorBase]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -179,7 +181,7 @@
     (stringBuffer.append (self.stringUtil.toString (. (waypointBehaviorBase.getCurrentGeographicMapCellHistory) (getTracked))))
     (self.logUtil.putF (str stringBuffer) self "selected: processWaypoint")
     None)
-  (defn processWaypointTrackedVisit [self associatedAdvancedRTSGameLayer geographicMapCellPosition]
+  (defn processWaypointTrackedVisit [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
@@ -189,21 +191,21 @@
     (stringBuffer.append (self.stringUtil.toString geographicMapCellPosition))
     (self.logUtil.putF (str stringBuffer) self "selected: processWaypoint")
     None)
-  (defn processWaypointTrackedWithoutProgress [self associatedAdvancedRTSGameLayer reason]
+  (defn processWaypointTrackedWithoutProgress [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ str reason]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append reason))) self "turnTo")
     None)
-  (defn wander [self associatedAdvancedRTSGameLayer]
+  (defn wander [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (self.logUtil.putF (associatedAdvancedRTSGameLayer.getName) self "wander")
     None)
-  (defn targetDestroyed [self associatedAdvancedRTSGameLayer]
+  (defn targetDestroyed [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " Target Destroyed"))) self "selected: processTargeting")
     None)
-  (defn processTargeting [self associatedAdvancedRTSGameLayer dx dy]
+  (defn processTargeting [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ int dx #^ int dy]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -216,7 +218,7 @@
     (stringBuffer.appendint dy)
     (self.logUtil.putF (str stringBuffer) self "selected: processTargeting")
     None)
-  (defn processTargetingNonWayPoint [self associatedAdvancedRTSGameLayer dx dy]
+  (defn processTargetingNonWayPoint [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ int dx #^ int dy]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -229,7 +231,7 @@
     (stringBuffer.appendint dy)
     (self.logUtil.putF (str stringBuffer) self "selected: processTargeting")
     None)
-  (defn removeWaypoint [self associatedAdvancedRTSGameLayer unitWaypointBehavior2 waypointLayer reason]
+  (defn removeWaypoint [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase unitWaypointBehavior2 #^ PathFindingLayerInterface waypointLayer #^ str reason]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -243,7 +245,7 @@
     (stringBuffer.append reason)
     (self.logUtil.putF (str stringBuffer) self "selected: removeWaypoint")
     None)
-  (defn removeWaypointList [self associatedAdvancedRTSGameLayer unitWaypointBehavior2 list_]
+  (defn removeWaypointList [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase unitWaypointBehavior2 #^ BasicArrayList list_]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -256,17 +258,17 @@
     (stringBuffer.append (self.stringUtil.toString list_))
     (self.logUtil.putF (str stringBuffer) self "selected: removeWaypoint")
     None)
-  (defn removeWaypointClear [self associatedAdvancedRTSGameLayer]
+  (defn removeWaypointClear [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " Clearing removed waypoint"))) self "selected: removeWaypoint")
     None)
-  (defn clearTarget [self associatedAdvancedRTSGameLayer]
+  (defn clearTarget [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " Cleared Target"))) self "selected: clearTarget")
     None)
-  (defn addWaypointFromUser [self associatedAdvancedRTSGameLayer advancedRTSGameLayer]
+  (defn addWaypointFromUser [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ PathFindingLayerInterface advancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -278,7 +280,7 @@
       (stringBuffer.append (. (advancedRTSGameLayer.getParentLayer) (getName))))
     (self.logUtil.putF (str stringBuffer) self "selected: onWaypointEvent")
     None)
-  (defn targetMovedSoRetarget [self associatedAdvancedRTSGameLayer]
+  (defn targetMovedSoRetarget [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " - target moved so retargeting"))) self "turnTo")

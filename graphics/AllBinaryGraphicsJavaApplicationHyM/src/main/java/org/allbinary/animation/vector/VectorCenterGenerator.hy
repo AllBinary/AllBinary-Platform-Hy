@@ -14,6 +14,8 @@
 ; package org.allbinary.animation.vector
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass VectorCenterGenerator []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -34,7 +36,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn calculate [self hashMap]
+  (defn calculate [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem [LinesGraphicItem])
@@ -47,21 +49,21 @@
       (when (= (item.getName) (LinesGraphicItem.getStaticName))
         (self.getInstance (. (item.getPointsInterface) (getPoints)))))
     (self.logUtil.putF (+ "minX: " (str self.minX) " minY: " (str self.minY) " maxX: " (str self.maxX) " maxY: " (str self.maxY)) self self.commonStrings.GET_INSTANCE)
-    (self.setWidth (- self.maxX self.minX))
-    (self.setHeight (- self.maxY self.minY))
+    (self.setWidth (if (and (<= (setx _jw (- self.maxX self.minX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.setHeight (if (and (<= (setx _jw (- self.maxY self.minY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv max (self.getWidth))
     (when (> (self.getHeight) max)
       (setv max (self.getHeight)))
-    (setv middle (int (/ max 2)))
+    (setv middle (java_idiv max 2))
     (setv commonLabels (CommonLabels.getInstance))
     (setv s (str (. (StringMaker) (append commonLabels.WIDTH_LABEL) (appendint (self.getWidth)) (append commonLabels.HEIGHT_LABEL) (appendint (self.getHeight)) (append " max: ") (appendint max) (append " middle: ") (appendint middle))))
     (self.logUtil.putF s self self.commonStrings.GET_INSTANCE)
-    (setv currentMiddleX (+ self.minX (int (/ (self.getWidth) 2))))
-    (setv currentMiddleY (+ self.minY (int (/ (self.getHeight) 2))))
-    (setv self.dx (- middle currentMiddleX))
-    (setv self.dy (- middle currentMiddleY))
+    (setv currentMiddleX (if (and (<= (setx _jw (+ self.minX (java_idiv (self.getWidth) 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv currentMiddleY (if (and (<= (setx _jw (+ self.minY (java_idiv (self.getHeight) 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.dx (if (and (<= (setx _jw (- middle currentMiddleX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.dy (if (and (<= (setx _jw (- middle currentMiddleY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn transform [self hashMap]
+  (defn transform [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.Points [Points])
@@ -78,7 +80,7 @@
       (newPoints.addPoints list_)
       (item.setPointsInterface newPoints))
     None)
-  (defn getInstance [self pointVector]
+  (defn getInstance [self #^ BasicArrayList pointVector]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (try
@@ -97,7 +99,7 @@
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.GET_INSTANCE e)
         (raise e)))
     None)
-  (defn [staticmethod] translate [list_ x y]
+  (defn [staticmethod] translate [#^ BasicArrayList list_ #^ int x #^ int y]
     (import org.allbinary.graphics.pipeline.BasicGraphicsPipeline [BasicGraphicsPipeline])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv graphicsPipe (BasicGraphicsPipeline list_))
@@ -106,12 +108,12 @@
     (return (graphicsPipe.getMatrix)))
   (defn getWidth [self]
     (return self.width))
-  (defn setWidth [self width]
+  (defn setWidth [self #^ int width]
     (setv self.width width)
     None)
   (defn getHeight [self]
     (return self.height))
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     (setv self.height height)
     None))
 

@@ -16,6 +16,8 @@
 (import time)
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.canvas.AndroidGameStatistics [AndroidGameStatistics])
 (defclass [java_inherited_overloads] ProfilingRefreshHelper [AndroidGameStatistics]
@@ -42,7 +44,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn initView [self view]
+  (defn initView [self #^ View view]
     (import android.view.View [View])
     (java_super_call (super) "initView" view)
     (setv self.frameProcessingTimeElapsed (. (self.getTimeDelayHelper) (getStartTime)))
@@ -54,9 +56,9 @@
     (if (!= self.firstTime True)
       (do
         (when (> self.frameProcessingTimeElapsed self.worstFrameProcessingTime)
-          (setv self.worstFrameProcessingTime self.frameProcessingTimeElapsed))
+          (setv self.worstFrameProcessingTime (if (and (<= (setx _jw self.frameProcessingTimeElapsed) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
         (when (< self.frameProcessingTimeElapsed self.bestFrameProcessingTime)
-          (setv self.bestFrameProcessingTime self.frameProcessingTimeElapsed)))
+          (setv self.bestFrameProcessingTime (if (and (<= (setx _jw self.frameProcessingTimeElapsed) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
       (setv self.firstTime False))
     (java_super_call (super) "nextFrame")
     None)

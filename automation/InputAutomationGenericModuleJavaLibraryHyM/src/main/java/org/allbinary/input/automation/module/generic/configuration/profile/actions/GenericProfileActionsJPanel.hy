@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] GenericProfileActionsJPanel [JPanel]
   (defn _java_defaults [self]
@@ -89,18 +90,18 @@
     (self.okNewProfileActionJButton.setText "Ok")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66752 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "okNewProfileActionJButtonActionPerformed") self _java_listener_owner) (okNewProfileActionJButtonActionPerformed evt))
         None))
     (self.okNewProfileActionJButton.addActionListener (_JavaListenerN66752))
     (setv newProfileActionJDialogLayout (GroupLayout (self.newProfileActionJDialog.getContentPane)))
     (. (self.newProfileActionJDialog.getContentPane) (setLayout newProfileActionJDialogLayout))
-    (newProfileActionJDialogLayout.setHorizontalGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 93 93 93) (addComponent self.okNewProfileActionJButton))) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 75 75 75) (addComponent self.newProfileActionJLabel))) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 29 29 29) (addComponent self.newProfileActionJTextField GroupLayout.PREFERRED_SIZE 178 GroupLayout.PREFERRED_SIZE))))) (addContainerGap 34 Short.MAX_VALUE)))))
-    (newProfileActionJDialogLayout.setVerticalGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (newProfileActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.newProfileActionJLabel) (addGap 21 21 21) (addComponent self.newProfileActionJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 20 Short.MAX_VALUE) (addComponent self.okNewProfileActionJButton) (addContainerGap)))))
+    (newProfileActionJDialogLayout.setHorizontalGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 93 93 93) (addComponent self.okNewProfileActionJButton))) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 75 75 75) (addComponent self.newProfileActionJLabel))) (addGroup (. (newProfileActionJDialogLayout.createSequentialGroup) (addGap 29 29 29) (addComponent self.newProfileActionJTextField GroupLayout.PREFERRED_SIZE 178 GroupLayout.PREFERRED_SIZE))))) (addContainerGap 34 32767)))))
+    (newProfileActionJDialogLayout.setVerticalGroup (. (newProfileActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (newProfileActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.newProfileActionJLabel) (addGap 21 21 21) (addComponent self.newProfileActionJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 20 32767) (addComponent self.okNewProfileActionJButton) (addContainerGap)))))
     (self.genericProfileActionsJPanel.setPreferredSize (Dimension 10000 10000))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67750 [ListSelectionListener]
-      (defn valueChanged [self evt]
+      (defn valueChanged [self #^ ListSelectionEvent evt]
         (. (if (hasattr self "genericProfileActionsJListValueChanged") self _java_listener_owner) (genericProfileActionsJListValueChanged evt))
         None))
     (self.genericProfileActionsJList.addListSelectionListener (_JavaListenerN67750))
@@ -108,36 +109,36 @@
     (self.newActionJButton.setText "New")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67926 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "newActionJButtonActionPerformed") self _java_listener_owner) (newActionJButtonActionPerformed evt))
         None))
     (self.newActionJButton.addActionListener (_JavaListenerN67926))
     (self.deleteActionJButton.setText "Delete")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68065 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "deleteActionJButtonActionPerformed") self _java_listener_owner) (deleteActionJButtonActionPerformed evt))
         None))
     (self.deleteActionJButton.addActionListener (_JavaListenerN68065))
     (self.saveJButton.setText "Save")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68204 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "saveJButtonActionPerformed") self _java_listener_owner) (saveJButtonActionPerformed evt))
         None))
     (self.saveJButton.addActionListener (_JavaListenerN68204))
     (self.blankGenericProfileActionJPanel.setMinimumSize (Dimension 500 300))
     (setv blankGenericProfileActionJPanelLayout (GroupLayout self.blankGenericProfileActionJPanel))
     (self.blankGenericProfileActionJPanel.setLayout blankGenericProfileActionJPanelLayout)
-    (blankGenericProfileActionJPanelLayout.setHorizontalGroup (. (blankGenericProfileActionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 500 Short.MAX_VALUE)))
-    (blankGenericProfileActionJPanelLayout.setVerticalGroup (. (blankGenericProfileActionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 296 Short.MAX_VALUE)))
+    (blankGenericProfileActionJPanelLayout.setHorizontalGroup (. (blankGenericProfileActionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 500 32767)))
+    (blankGenericProfileActionJPanelLayout.setVerticalGroup (. (blankGenericProfileActionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 296 32767)))
     (setv genericProfileActionsJPanelLayout (GroupLayout self.genericProfileActionsJPanel))
     (self.genericProfileActionsJPanel.setLayout genericProfileActionsJPanelLayout)
-    (genericProfileActionsJPanelLayout.setHorizontalGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addComponent self.genericProfileActionsJScrollPane GroupLayout.PREFERRED_SIZE 95 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.blankGenericProfileActionJPanel GroupLayout.DEFAULT_SIZE GroupLayout.DEFAULT_SIZE Short.MAX_VALUE))) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addComponent self.newActionJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.deleteActionJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.saveJButton) (addContainerGap)))))
-    (genericProfileActionsJPanelLayout.setVerticalGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.newActionJButton) (addComponent self.deleteActionJButton) (addComponent self.saveJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING False) (addComponent self.blankGenericProfileActionJPanel 0 296 Short.MAX_VALUE) (addComponent self.genericProfileActionsJScrollPane GroupLayout.DEFAULT_SIZE 296 Short.MAX_VALUE))) (addContainerGap GroupLayout.DEFAULT_SIZE Short.MAX_VALUE)))))
+    (genericProfileActionsJPanelLayout.setHorizontalGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addComponent self.genericProfileActionsJScrollPane GroupLayout.PREFERRED_SIZE 95 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.blankGenericProfileActionJPanel GroupLayout.DEFAULT_SIZE GroupLayout.DEFAULT_SIZE 32767))) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addComponent self.newActionJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.deleteActionJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.saveJButton) (addContainerGap)))))
+    (genericProfileActionsJPanelLayout.setVerticalGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (genericProfileActionsJPanelLayout.createSequentialGroup) (addGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.newActionJButton) (addComponent self.deleteActionJButton) (addComponent self.saveJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (genericProfileActionsJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING False) (addComponent self.blankGenericProfileActionJPanel 0 296 32767) (addComponent self.genericProfileActionsJScrollPane GroupLayout.DEFAULT_SIZE 296 32767))) (addContainerGap GroupLayout.DEFAULT_SIZE 32767)))))
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.genericProfileActionsJPanel GroupLayout.PREFERRED_SIZE 596 GroupLayout.PREFERRED_SIZE) (addContainerGap GroupLayout.DEFAULT_SIZE Short.MAX_VALUE)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.genericProfileActionsJPanel GroupLayout.PREFERRED_SIZE 596 GroupLayout.PREFERRED_SIZE) (addContainerGap GroupLayout.DEFAULT_SIZE 32767)))))
     (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.genericProfileActionsJPanel GroupLayout.PREFERRED_SIZE 336 GroupLayout.PREFERRED_SIZE)))
     None)
   (defn setModel [self]
@@ -146,13 +147,13 @@
     (when (> (. (defaultListModelHelper.getListModel) (getSize)) 0)
       (self.genericProfileActionsJList.setModel (defaultListModelHelper.getListModel)))
     None)
-  (defn saveJButtonActionPerformed [self evt]
+  (defn saveJButtonActionPerformed [self #^ ActionEvent evt]
     (try
       (. (self.getGenericProfileActions) (save))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "saveJButtonActionPerformed" e)))
     None)
-  (defn updateProfileActionUI [self profileActionNameString]
+  (defn updateProfileActionUI [self #^ str profileActionNameString]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel [GenericProfileActionJPanel])
     (self.blankGenericProfileActionJPanel.removeAll)
     (when (is-not profileActionNameString None)
@@ -161,18 +162,18 @@
       (. (self.getGenericProfileActionJPanel) (setGenericProfileAction genericProfileAction))
       (. (self.getGenericProfileActionJPanel) (updateProfileActionUI))
       (setv layout (self.blankGenericProfileActionJPanel.getLayout))
-      (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 Short.MAX_VALUE) (addComponent (self.getGenericProfileActionJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
-      (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 Short.MAX_VALUE) (addComponent (self.getGenericProfileActionJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+      (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 32767) (addComponent (self.getGenericProfileActionJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+      (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 32767) (addComponent (self.getGenericProfileActionJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
       (self.logUtil.putF "Setting Configuration Profile Actions JPanel" self "genericProfileActionsJListValueChanged"))
     None)
-  (defn genericProfileActionsJListValueChanged [self evt]
+  (defn genericProfileActionsJListValueChanged [self #^ ListSelectionEvent evt]
     (try
       (setv profileActionNameString (self.genericProfileActionsJList.getSelectedValue))
       (self.updateProfileActionUI profileActionNameString)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "genericProfileActionsJListValueChanged" e)))
     None)
-  (defn okNewProfileActionJButtonActionPerformed [self evt]
+  (defn okNewProfileActionJButtonActionPerformed [self #^ ActionEvent evt]
     (try
       (setv newActionName (self.newProfileActionJTextField.getText))
       (. (self.getGenericProfileActions) (add newActionName))
@@ -183,7 +184,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "okNewProfileActionJButtonActionPerformed" e)))
     None)
-  (defn deleteActionJButtonActionPerformed [self evt]
+  (defn deleteActionJButtonActionPerformed [self #^ ActionEvent evt]
     (try
       (setv anyType (self.genericProfileActionsJList.getSelectedValues))
       (for [index (range 0 (len anyType))]
@@ -205,15 +206,15 @@
     None)
   (defn getGenericProfileActionJPanel [self]
     (return self.genericProfileActionJPanel))
-  (defn setGenericProfileActionJPanel [self genericProfileActionJPanel]
+  (defn setGenericProfileActionJPanel [self #^ GenericProfileActionJPanel genericProfileActionJPanel]
     (setv self.genericProfileActionJPanel genericProfileActionJPanel)
     None)
   (defn getGenericProfileActions [self]
     (return self.genericProfileActions))
-  (defn setGenericProfileActions [self genericProfileActions]
+  (defn setGenericProfileActions [self #^ GenericProfileActions genericProfileActions]
     (setv self.genericProfileActions genericProfileActions)
     None)
-  (defn newActionJButtonActionPerformed [self evt]
+  (defn newActionJButtonActionPerformed [self #^ ActionEvent evt]
     (self.newProfileActionJDialog.setVisible True)
     None))
 

@@ -13,12 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.android
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AndroidInfoFactory []
   (setv #^ AndroidInfoFactory instance None)
   (defn _init_fields [self]
     (import android.os.Build [Build])
-    (setv self.version (int Build.VERSION.SDK))
+    (setv self.version (java_parse_int Build.VERSION.SDK 10))
     None)
   (defn __init__ [self]
     (__class__._init_fields self)

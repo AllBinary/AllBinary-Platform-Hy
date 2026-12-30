@@ -15,7 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.address.StreetAddressesEntityInterface [StreetAddressesEntityInterface])
@@ -43,14 +46,14 @@
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self userName]
+  (defn _constructor1 [self #^ str userName]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
     (setv self.userName userName)
     None)
-  (defn remove [self index]
+  (defn remove [self #^ int index]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -68,12 +71,12 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "remove" e))))
     None)
-  (defn add_j1 [self address]
+  (defn add_j1 [self #^ StreetAddress address]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (import org.allbinary.data.tables.TableDataFactory [TableDataFactory])
     (self.add address (. (TableDataFactory.getInstance) INTEGER_MAX_VALUE_STRING))
     None)
-  (defn add_j2 [self address index]
+  (defn add_j2 [self #^ StreetAddress address #^ str index]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
@@ -91,8 +94,8 @@
       (values.add (address.getState))
       (values.add (address.getCode))
       (values.add (address.getCountry))
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (values.add time)
       (java_super_call (super) "insert" values)
       (self.setDefault (self.getLastId))
@@ -107,7 +110,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (add #* args))))
-  (defn update [self address]
+  (defn update [self #^ StreetAddress address]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
@@ -158,7 +161,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.GET e))
         (return None)))
     None)
-  (defn get_j1 [self index]
+  (defn get_j1 [self #^ int index]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
@@ -213,7 +216,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self "getDefault" e))
         (return None)))
     None)
-  (defn setDefault [self value]
+  (defn setDefault [self #^ str value]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])

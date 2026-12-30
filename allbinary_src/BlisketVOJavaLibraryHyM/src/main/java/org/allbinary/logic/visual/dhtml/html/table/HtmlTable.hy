@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.dhtml.html.table
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.dhtml.html.HtmlTag [HtmlTag])
 (defclass [java_inherited_overloads] HtmlTable [HtmlTag]
   (defn _java_defaults [self]
@@ -80,7 +82,7 @@
     (when (not-in "htmlRowsVector" (vars self))
       (setv self.htmlRowsVector None))
     None)
-  (defn __init__ [self before cellpadding cellspacing after]
+  (defn __init__ [self #^ str before #^ str cellpadding #^ str cellspacing #^ str after]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.string.CommonPhoneStrings [CommonPhoneStrings])
@@ -96,7 +98,7 @@
     (self.addAttribute self.CELLSPACING self.cellspacing)
     (self.addAttribute self.STYLE self.BORDERCOLLAPSE)
     None)
-  (defn addRow [self htmlRow]
+  (defn addRow [self #^ HtmlRow htmlRow]
     (when (< self.numberOfColumns (htmlRow.getNumberOfColumns))
       (setv self.numberOfColumns (htmlRow.getNumberOfColumns)))
     (self.htmlRowsVector.add htmlRow)
@@ -107,23 +109,34 @@
     (setv result stringUtil.EMPTY_STRING)
     (setv attributeKeys (. (self.otherAttributes.keySet) (toArray)))
     (setv result self.before)
-    (+= result (str self.START))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.START))
+    (setv result (if (is-not result None) result "null"))
     (+= result " ")
     (for [i (range 0 (len attributeKeys))]
       (setv key (get attributeKeys i))
       (setv value (self.otherAttributes.get key))
-      (when (and (is-not value None) (!= (- (> value stringUtil.EMPTY_STRING) (< value stringUtil.EMPTY_STRING)) 0))
-        (+= result (str key))
+      (when (and (is-not value None) (!= (java_compare_to value stringUtil.EMPTY_STRING) 0))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str key))
+        (setv result (if (is-not result None) result "null"))
         (+= result "=\"")
-        (+= result (str value))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str value))
+        (setv result (if (is-not result None) result "null"))
         (+= result "\" ")))
-    (+= result (str self.END))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.END))
     (setv size (self.htmlRowsVector.size))
     (for [i (range 0 size)]
-      (+= result (str (str (self.htmlRowsVector.get i))))
+      (setv result (if (is-not result None) result "null"))
+      (+= result (java_str (str (self.htmlRowsVector.get i))))
+      (setv result (if (is-not result None) result "null"))
       (+= result " "))
-    (+= result (str self.ENDTAG))
-    (+= result (str self.after))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.ENDTAG))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.after))
     (return result))
   (defn __str__ [self]
     (return (self.toString))))

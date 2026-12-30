@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.hardware.windows
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.system.hardware.HardwareInterface [HardwareInterface])
 (defclass WindowsHardware [HardwareInterface]
   (defn _init_fields [self]
@@ -66,7 +69,7 @@
       (except [e Exception]
         (raise e)))
     None)
-  (defn getComponentType [self component]
+  (defn getComponentType [self #^ str component]
     (cond
       (>= (component.find (str self.componentFactory.ETHERNET)) 0)
         (return (str self.componentFactory.ETHERNET))
@@ -85,40 +88,40 @@
       True
         (return None))
     None)
-  (defn getMultimedia [self index]
+  (defn getMultimedia [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface [MediaInterface])
     (return (self.multimediaInterfaceVector.get index)))
-  (defn getBridge [self index]
+  (defn getBridge [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface [BridgeInterface])
     (return (self.bridgeInterfaceVector.get index)))
-  (defn getCpu [self index]
+  (defn getCpu [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface [CpuInterface])
     (return (self.cpuInterfaceVector.get index)))
-  (defn getEthernet [self index]
+  (defn getEthernet [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface [EthernetInterface])
     (return (self.ethernetInterfaceVector.get index)))
-  (defn getFireWire [self index]
+  (defn getFireWire [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface [FireWireInterface])
     (return (self.fireWireInterfaceVector.get index)))
-  (defn getHardDriveController [self index]
+  (defn getHardDriveController [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface [HardDriveControllerInterface])
     (return (self.hardDriveControllerInterfaceVector.get index)))
-  (defn getHardDrive [self index]
+  (defn getHardDrive [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface [HardDriveInterface])
     (return (self.hardDriveInterfaceVector.get index)))
-  (defn getMachineAccessControlAddress [self index]
+  (defn getMachineAccessControlAddress [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface [MachineAccessControlAddressInterface])
     (return (self.macInterfaceVector.get index)))
-  (defn getMonitor [self index]
+  (defn getMonitor [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface [MonitorInterface])
     (return (self.monitorInterfaceVector.get index)))
-  (defn getUsb [self index]
+  (defn getUsb [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface [UsbInterface])
     (return (self.usbInterfaceVector.get index)))
-  (defn getVideo [self index]
+  (defn getVideo [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface [VideoInterface])
     (return (self.videoInterfaceVector.get index)))
-  (defn getComponent [self index]
+  (defn getComponent [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
     (return (self.componentInterfaceVector.get index)))
   (defn toString [self]
@@ -134,9 +137,9 @@
     (return (str hardwareBuffer)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn compareTo [self hardwareInterface]
+  (defn compareTo [self #^ HardwareInterface hardwareInterface]
     (return True))
-  (defn difference [self hardwareInterface]
+  (defn difference [self #^ HardwareInterface hardwareInterface]
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return (. (StdUtil.getInstance) NULL_TABLE))))

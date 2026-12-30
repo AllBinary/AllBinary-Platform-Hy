@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.rts.technology.event.TechEventListenerInterface [TechEventListenerInterface])
 (import org.allbinary.animation.Animation [Animation])
@@ -52,7 +53,7 @@
       (setv self.adjustedCostX 0))
     (setv self.fontHeight 0)
     None)
-  (defn __init__ [self image layerInterfaceFactoryInterface]
+  (defn __init__ [self #^ Image image #^ CostLayerInterfaceFactoryInterface layerInterfaceFactoryInterface]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.game.layer.CostLayerInterfaceFactoryInterface [CostLayerInterfaceFactoryInterface])
@@ -62,7 +63,7 @@
     (setv self.layerInterfaceFactoryInterface layerInterfaceFactoryInterface)
     (self.update)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -71,13 +72,13 @@
     (setv self.adjustedCostX (font.stringWidth self.DOLLAR))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn onEvent [self event]
+  (defn onEvent [self #^ AllBinaryEventObject event]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onTechEvent [self event]
+  (defn onTechEvent [self #^ AllBinaryEventObject event]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (try
@@ -91,14 +92,14 @@
     (setv self.costString (self.primitiveLongUtil.getCharArray (self.layerInterfaceFactoryInterface.getCost)))
     (setv self.len_ (self.primitiveLongUtil.getCurrentTotalDigits))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (java_super_call (super) "paintXY" graphics x y)
     (setv adjustedCostY (- (self.image.getHeight) self.fontHeight))
-    (setv xa (+ x 2))
-    (graphics.drawString self.DOLLAR xa (+ y adjustedCostY) 0)
-    (graphics.drawChars self.costString 0 self.len_ (+ x self.adjustedCostX) (+ y adjustedCostY) 0)
+    (setv xa (if (and (<= (setx _jw (+ x 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (graphics.drawString self.DOLLAR xa (if (and (<= (setx _jw (+ y adjustedCostY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
+    (graphics.drawChars self.costString 0 self.len_ (if (and (<= (setx _jw (+ x self.adjustedCostX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y adjustedCostY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
     None))
 
 ; from javax.microedition.lcdui.Font import Font

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement.area
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.advertisement.area.AdvertisementAreaConstraintsInterface [AdvertisementAreaConstraintsInterface])
 (defclass AdvertisementAreaConstraints [AdvertisementAreaConstraintsInterface]
   (defn _init_fields [self]
@@ -21,7 +22,7 @@
     (when (not-in "twoDimensionConstraintsInterface" (vars self))
       (setv self.twoDimensionConstraintsInterface None))
     None)
-  (defn __init__ [self document]
+  (defn __init__ [self #^ Document document]
     (import org.allbinary.business.advertisement.area.AdvertisementAreaData [AdvertisementAreaData])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
     (import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraints [DisplayInBrowserContraints])
@@ -33,11 +34,11 @@
     (setv self.displayInBrowserContraintsInterface (DisplayInBrowserContraints node))
     (setv self.twoDimensionConstraintsInterface (TwoDimensionalConstraint node))
     None)
-  (defn setDisplayInBrowserContraints [self displayInBrowserContraintsInterface]
+  (defn setDisplayInBrowserContraints [self #^ DisplayInBrowserContraintsInterface displayInBrowserContraintsInterface]
     (import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface [DisplayInBrowserContraintsInterface])
     (setv self.displayInBrowserContraintsInterface displayInBrowserContraintsInterface)
     None)
-  (defn getTwoDimensionContraints_j1 [self twoDimensionConstraintsInterface]
+  (defn getTwoDimensionContraints_j1 [self #^ TwoDimensionalConstraintInterface twoDimensionConstraintsInterface]
     (import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface [TwoDimensionalConstraintInterface])
     (setv self.twoDimensionConstraintsInterface twoDimensionConstraintsInterface)
     None)

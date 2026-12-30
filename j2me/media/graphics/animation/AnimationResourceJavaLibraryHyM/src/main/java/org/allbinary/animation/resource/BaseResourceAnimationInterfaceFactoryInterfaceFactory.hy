@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.resource
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface [FeatureResourceAnimationInterfaceFactoryInterface])
 (defclass BaseResourceAnimationInterfaceFactoryInterfaceFactory [FeatureResourceAnimationInterfaceFactoryInterface]
   (defn _init_fields [self]
@@ -31,7 +33,7 @@
     (when (not-in "initialized" (vars self))
       (setv self.initialized False))
     None)
-  (defn __init__ [self name hashtable rectangleHashtable rectangleArrayHashtable]
+  (defn __init__ [self #^ str name #^ (get ABHashtable #(object object)) hashtable #^ (get ABHashtable #(object object)) rectangleHashtable #^ (get ABHashtable #(object object)) rectangleArrayHashtable]
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (__class__._init_fields self)
     (setv self.hashtable hashtable)
@@ -41,42 +43,42 @@
     None)
   (defn getName [self]
     (return self.name))
-  (defn init [self level]
+  (defn init [self #^ int level]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
     (self.logUtil.putF (str (. (StringMaker) (append "Available List of Animations: ") (append (str self.hashtable)))) self commonStrings.INIT)
     (self.setInitialized True)
     None)
-  (defn initImageCache [self imageCache level]
+  (defn initImageCache [self #^ ImageCache imageCache #^ int level]
     (import org.allbinary.image.ImageCache [ImageCache])
     None)
-  (defn add [self resource animationInterfaceFactoryInterface]
+  (defn add [self #^ str resource #^ BasicAnimationInterfaceFactoryInterface animationInterfaceFactoryInterface]
     (import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface [BasicAnimationInterfaceFactoryInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (when (self.hashtable.containsKey resource)
       (raise (Exception (str (. (StringMaker) (append "Resource Already Created: ") (append resource))))))
     (self.hashtable.put resource animationInterfaceFactoryInterface)
     None)
-  (defn getBasicAnimationInterfaceFactoryInstance [self resource]
+  (defn getBasicAnimationInterfaceFactoryInstance [self #^ str resource]
     (import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface [BasicAnimationInterfaceFactoryInterface])
     (import org.allbinary.animation.NullAnimationFactory [NullAnimationFactory])
     (setv basicAnimationInterfaceFactoryInterfaceCanBeNull (self.hashtable.get resource))
     (when (is basicAnimationInterfaceFactoryInterfaceCanBeNull None)
       (return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY))
     (return basicAnimationInterfaceFactoryInterfaceCanBeNull))
-  (defn getRectangle [self resource]
+  (defn getRectangle [self #^ str resource]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.graphics.RectangleFactory [RectangleFactory])
     (setv rectangleCanBeNull (self.rectangleHashtable.get resource))
     (when (is rectangleCanBeNull None)
       (return RectangleFactory.SINGLETON))
     (return rectangleCanBeNull))
-  (defn addRectangle [self resource rectangle]
+  (defn addRectangle [self #^ str resource #^ Rectangle rectangle]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (self.rectangleHashtable.put resource rectangle)
     None)
-  (defn getRectangleArrayOfArrays [self resource]
+  (defn getRectangleArrayOfArrays [self #^ str resource]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.graphics.RectangleFactory [RectangleFactory])
     (setv valueCanBeNull (self.rectangleArrayOfArraysHashtable.get resource))
@@ -86,13 +88,13 @@
         (return rectangleArrayOfArrays))
       (return RectangleFactory.ARRAY_OF_ARRAYS))
     None)
-  (defn addRectangleArrayOfArrays [self resource rectangleArrayOfArrays]
+  (defn addRectangleArrayOfArrays [self #^ str resource #^ (get list (get list Rectangle)) rectangleArrayOfArrays]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (self.rectangleArrayOfArraysHashtable.put resource rectangleArrayOfArrays)
     None)
   (defn isFeature [self]
     (return False))
-  (defn isLoadingLevel [self level]
+  (defn isLoadingLevel [self #^ int level]
     (import org.allbinary.game.resource.ResourceLoadingLevelFactory [ResourceLoadingLevelFactory])
     (setv resourceLoadingLevelFactory (ResourceLoadingLevelFactory.getInstance))
     (if (= level (resourceLoadingLevelFactory.LOAD_ALL.getLevel))
@@ -114,7 +116,7 @@
   (defn getRectangleArrayOfArraysHashtable [self]
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return self.rectangleArrayOfArraysHashtable))
-  (defn setInitialized [self initialized]
+  (defn setInitialized [self #^ bool initialized]
     (setv self.initialized initialized)
     None)
   (defn isInitialized [self]

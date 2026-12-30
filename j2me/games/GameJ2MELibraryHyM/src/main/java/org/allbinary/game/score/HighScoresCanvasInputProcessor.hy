@@ -13,8 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
 (defclass [java_inherited_overloads] HighScoresCanvasInputProcessor [PlayerGameInput]
@@ -26,7 +28,7 @@
     (when (not-in "highScoresCanvas" (vars self))
       (setv self.highScoresCanvas None))
     None)
-  (defn __init__ [self highScoresCanvas]
+  (defn __init__ [self #^ HighScoresCanvas highScoresCanvas]
     (__class__._java_defaults self)
     (import org.allbinary.game.score.displayable.HighScoresCanvas [HighScoresCanvas])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -38,34 +40,25 @@
     None)
   (defn close [self]
     None)
-  (defn onPressGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onPressGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onPressGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onPressGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (java_super_call (super) "onPressGameKeyEvent" gameKeyEvent)
-    (self.update)
+    (with [(java_monitor self.lockObject)]
+      (java_super_call (super) "onPressGameKeyEvent" gameKeyEvent)
+      (self.update))
     None)
-  (defn onDownGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onDownGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onDownGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onDownGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (java_super_call (super) "onDownGameKeyEvent" gameKeyEvent)
-    (self.update)
+    (with [(java_monitor self.lockObject)]
+      (java_super_call (super) "onDownGameKeyEvent" gameKeyEvent)
+      (self.update))
     None)
-  (defn onUpGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onUpGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onUpGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onUpGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (java_super_call (super) "onUpGameKeyEvent" gameKeyEvent)
-    (self.update)
+    (with [(java_monitor self.lockObject)]
+      (java_super_call (super) "onUpGameKeyEvent" gameKeyEvent)
+      (self.update))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getHighScoresCanvas [self]

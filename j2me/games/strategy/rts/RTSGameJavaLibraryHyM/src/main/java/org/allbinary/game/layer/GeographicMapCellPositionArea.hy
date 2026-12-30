@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.GeographicMapCellPositionAreaBase [GeographicMapCellPositionAreaBase])
 (defclass [java_inherited_overloads] GeographicMapCellPositionArea [GeographicMapCellPositionAreaBase]
   (defn _java_defaults [self]
@@ -44,14 +45,14 @@
     (setv self.occupyingGeographicMapCellPositionList self.LIST)
     (setv self.surroundingGeographicMapCellPositionList self.LIST)
     None)
-  (defn __init__ [self layerInterface]
+  (defn __init__ [self #^ AllBinaryLayer layerInterface]
     (__class__._java_defaults self)
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.layerInterface layerInterface)
     None)
-  (defn update [self geographicMapInterface]
+  (defn update [self #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (setv self.occupyingGeographicMapCellPositionList (self.layerCoveringCellPositionsUtil.getAllXY geographicMapInterface self.layerInterface (self.layerInterface.getXP) (self.layerInterface.getYP) self.reusableOccupyingGeographicMapCellPositionList))
     (setv self.surroundingGeographicMapCellPositionList (self.cellPositionsUtil.getAllSurrounding geographicMapInterface self.occupyingGeographicMapCellPositionList self.reusableSurroundingGeographicMapCellPositionList))

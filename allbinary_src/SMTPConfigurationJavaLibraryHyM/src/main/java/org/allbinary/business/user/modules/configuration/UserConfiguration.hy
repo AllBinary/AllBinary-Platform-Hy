@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.modules.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.user.modules.configuration.UserConfigurationInterface [UserConfigurationInterface])
 (defclass UserConfiguration [UserConfigurationInterface]
   (defn _init_fields [self]
@@ -40,7 +41,7 @@
     (setv self.timeCreated (TimeCreated 0))
     (setv self.timeLastModified (TimeLastModified 0))
     None)
-  (defn _constructor1 [self hashMap]
+  (defn _constructor1 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.time.created.TimeCreated [TimeCreated])
@@ -55,7 +56,7 @@
   (defn getUserEmailConfigurationInterface [self]
     (import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface [UserEmailConfigurationInterface])
     (return self.userEmailConfigurationInterface))
-  (defn setUserEmailConfigurationInterface [self userEmailConfigurationInterface]
+  (defn setUserEmailConfigurationInterface [self #^ UserEmailConfigurationInterface userEmailConfigurationInterface]
     (import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface [UserEmailConfigurationInterface])
     (setv self.userEmailConfigurationInterface userEmailConfigurationInterface)
     None)
@@ -65,11 +66,11 @@
   (defn getTimeLastModified [self]
     (import org.allbinary.business.time.modified.TimeLastModified [TimeLastModified])
     (return self.timeLastModified))
-  (defn setTimeCreated [self timeCreated]
+  (defn setTimeCreated [self #^ TimeCreated timeCreated]
     (import org.allbinary.business.time.created.TimeCreated [TimeCreated])
     (setv self.timeCreated timeCreated)
     None)
-  (defn setTimeLastModified [self timeLastModified]
+  (defn setTimeLastModified [self #^ TimeLastModified timeLastModified]
     (import org.allbinary.business.time.modified.TimeLastModified [TimeLastModified])
     (setv self.timeLastModified timeLastModified)
     None))

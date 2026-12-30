@@ -13,18 +13,19 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.robot.osgi
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass InputAutomationRobotChangeEvent []
   (defn _init_fields [self]
     (when (not-in "inputAutomationRobotInterfaceWrapper" (vars self))
       (setv self.inputAutomationRobotInterfaceWrapper None))
     None)
-  (defn __init__ [self inputAutomationRobotInterfaceWrapper]
+  (defn __init__ [self #^ InputAutomationRobotInterfaceWrapper inputAutomationRobotInterfaceWrapper]
     (__class__._init_fields self)
     (self.setInputAutomationRobotInterfaceWrapper inputAutomationRobotInterfaceWrapper)
     None)
   (defn getInputAutomationRobotInterfaceWrapper [self]
     (return self.inputAutomationRobotInterfaceWrapper))
-  (defn setInputAutomationRobotInterfaceWrapper [self inputAutomationRobotInterfaceWrapper]
+  (defn setInputAutomationRobotInterfaceWrapper [self #^ InputAutomationRobotInterfaceWrapper inputAutomationRobotInterfaceWrapper]
     (setv self.inputAutomationRobotInterfaceWrapper inputAutomationRobotInterfaceWrapper)
     None))
 

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.gyro
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass SensorGameUpdateProcessor []
   (defn _init_fields [self]
     (import org.allbinary.input.NoAllBinarySensor [NoAllBinarySensor])
@@ -21,20 +22,20 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn setInputSensor [self inputSensor]
+  (defn setInputSensor [self #^ AllBinarySensor inputSensor]
     (import org.allbinary.input.AllBinarySensor [AllBinarySensor])
     (setv self.inputSensor inputSensor)
     None)
   (defn getInputSensor [self]
     (import org.allbinary.input.AllBinarySensor [AllBinarySensor])
     (return self.inputSensor))
-  (defn process [self anyType]
+  (defn process [self #^ object anyType]
     None)
-  (defn sendNotifications [self anyType]
+  (defn sendNotifications [self #^ object anyType]
     None)
   (defn isAnySensor [self]
     (import org.allbinary.input.NoAllBinarySensor [NoAllBinarySensor])
-    (if (= self.inputSensor (NoAllBinarySensor.getInstance))
+    (if (is self.inputSensor (NoAllBinarySensor.getInstance))
       (return False)
       (return True))
     None)

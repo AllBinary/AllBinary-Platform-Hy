@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.Validation [Validation])
@@ -48,7 +50,7 @@
     (__class__._init_fields self)
     (setv self.cssStyleElementVector (BasicArrayListD))
     None)
-  (defn _constructor1_1 [self document]
+  (defn _constructor1_1 [self #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.dhtml.style.StylesValidationFactory [StylesValidationFactory])
     (import org.w3c.dom.Document [Document])
@@ -56,13 +58,13 @@
     (__class__._init_fields self)
     (setv self.cssStyleElementVector (. (StylesValidationFactory.getInstance) (getInstance document)))
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.dhtml.style.StylesValidationFactory [StylesValidationFactory])
     (. (super) (__init__))
     (__class__._init_fields self)
-    (setv self.cssStyleElementVector (StylesValidationFactory.getInstance hashMap))
+    (setv self.cssStyleElementVector ((getattr StylesValidationFactory "getInstance_j1_2" StylesValidationFactory.getInstance) hashMap))
     None)
   (defn isValid [self]
     (import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
@@ -78,7 +80,7 @@
         (when (not (java_predicate styleValidationInterface "isValid"))
           (setv isValid False)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "End: " (str isValid)) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "End: " (java_str isValid)) self self.commonStrings.IS_VALID))
       (return isValid)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -100,11 +102,11 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.dhtml.style.StyleData [StyleData])
     (import org.allbinary.logic.visual.dhtml.style.StylesData [StylesData])
     (import org.w3c.dom.Document [Document])

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.advertisement.AdvertisementsEntityInterface [AdvertisementsEntityInterface])
@@ -37,7 +39,7 @@
     (__class__._init_fields self)
     (self.setTableName self.tableName)
     None)
-  (defn delete [self value]
+  (defn delete [self #^ str value]
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -49,7 +51,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.delete e))))
     None)
-  (defn get_j1 [self storeName]
+  (defn get_j1 [self #^ str storeName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -63,7 +65,7 @@
     (for [index (range 0 size)]
       (setv hashMap (hashMapVector.get index)))
     (return vector))
-  (defn get_j2 [self storeName advertismentName]
+  (defn get_j2 [self #^ str storeName #^ str advertismentName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.advertisement.AdvertisementData [AdvertisementData])
     (import org.allbinary.business.advertisement.AdvertisementInterface [AdvertisementInterface])
@@ -94,14 +96,14 @@
   (defn createTable [self]
     (setv returnStr (java_super_call (super) "createTable" (self.createTableStatement)))
     (return returnStr))
-  (defn update [self updatedValues]
+  (defn update [self #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (java_super_call (super) "updateWhere" (. (EntryData.getInstance) ID) (updatedValues.get (. (EntryData.getInstance) ID)) updatedValues)
     None)
   (defn dropTable [self]
     (return (java_super_call (super) "dropTable")))
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (java_super_call (super) "insert" values)
     None))

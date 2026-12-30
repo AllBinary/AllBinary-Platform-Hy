@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig.generator
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface [TransformInfoObjectConfigGeneratorFactoryInterface])
 (defclass TransformInfoObjectConfigGeneratorFactory [TransformInfoObjectConfigGeneratorFactoryInterface]
@@ -27,7 +28,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j1 [self transformInfoInterface]
+  (defn getInstance_j1 [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator [StoreFileGenerator])
     (import org.allbinary.logic.visual.transform.info.objectConfig.generator.BasicGenerator [BasicGenerator])
     (import org.allbinary.logic.io.InputOutputTypeData [InputOutputTypeData])
@@ -38,11 +39,11 @@
     (setv type_ (. (transformInfoInterface.getObjectConfigInterface) (getOutputTypeName)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
       (setv commonStrings (CommonStrings.getInstance))
-      (self.logUtil.putF (+ "Generating Instance for type: " type_) self commonStrings.GET_INSTANCE))
+      (self.logUtil.putF (+ "Generating Instance for type: " (if (is-not type_ None) type_ "null")) self commonStrings.GET_INSTANCE))
     (cond
-      (or (is type_ None) (= (- (> type_ (. (InputOutputTypeData.getInstance) RESPONSE)) (< type_ (. (InputOutputTypeData.getInstance) RESPONSE))) 0) (java_predicate transformInfoInterface "isChild"))
+      (or (is type_ None) (= (java_compare_to type_ (. (InputOutputTypeData.getInstance) RESPONSE)) 0) (java_predicate transformInfoInterface "isChild"))
         (return (BasicGenerator))
-      (= (- (> type_ (. (InputOutputTypeData.getInstance) FILE)) (< type_ (. (InputOutputTypeData.getInstance) FILE))) 0)
+      (= (java_compare_to type_ (. (InputOutputTypeData.getInstance) FILE)) 0)
         (return (StoreFileGenerator transformInfoInterface))
       True
         (raise (Exception "No Such TransformInfoObjectConfigGenerator Type")))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.template
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformTemplateFactory []
   (setv #^ TransformTemplateFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j4 [self abeClientInformation templateName propertiesHashMap pageContext]
+  (defn getInstance_j4 [self #^ AbeClientInformationInterface abeClientInformation #^ str templateName #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
@@ -41,7 +42,7 @@
       (except [e Exception]
         (setv error "Failed To Get Instance")
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
-          (self.logUtil.put (+ error templateName "->TemplateFactory") self "getInstance(viewName, HashMap, PageContext)" e))
+          (self.logUtil.put (+ (if (is-not error None) error "null") (if (is-not templateName None) templateName "null") "->TemplateFactory") self "getInstance(viewName, HashMap, PageContext)" e))
         (raise e)))
     None)
   (defn getInstance [[self None] #* args]

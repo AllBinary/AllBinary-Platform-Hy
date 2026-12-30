@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.configuration
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InputAutomationConfigurationFactory []
   (setv #^ InputAutomationConfigurationFactory instance None)
@@ -27,7 +28,9 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn init [self abeClientInformation]
+  (defn init [self #^ AbeClientInformationInterface abeClientInformation]
+    (import org.allbinary.input.automation.configuration.InputAutomationConfiguration [InputAutomationConfiguration])
+    (import org.allbinary.input.automation.configuration.InputAutomationConfiguration [InputAutomationConfiguration])
     (import org.allbinary.input.automation.configuration.InputAutomationConfiguration [InputAutomationConfiguration])
     (import org.allbinary.input.automation.configuration.InputAutomationConfiguration [InputAutomationConfiguration])
     (import java.io.File [File])
@@ -49,7 +52,7 @@
         (setv root (unmarshaller.unmarshal (StreamSource (FileInputStream file)) InputAutomationConfiguration))
         (setv self.inputAutomationConfiguration (root.getValue))
         (setv inputAutomationModuleConfigurationList (self.inputAutomationConfiguration.getInputAutomationModuleConfigurationList))
-        (logUtil.putF (+ "isInstalled: " (str (java_predicate self.inputAutomationConfiguration "isInstalled")) " inputAutomationModuleConfigurationList: " (str inputAutomationModuleConfigurationList)) INPUT_AUTOMATION_CONFIGURATION commonStrings.INIT)
+        (logUtil.putF (+ "isInstalled: " (java_str (java_predicate self.inputAutomationConfiguration "isInstalled")) " inputAutomationModuleConfigurationList: " (java_str inputAutomationModuleConfigurationList)) INPUT_AUTOMATION_CONFIGURATION commonStrings.INIT)
         (when (is-not inputAutomationModuleConfigurationList None)
           (setv size (inputAutomationModuleConfigurationList.size))
           (setv inputAutomationModuleConfiguration None)

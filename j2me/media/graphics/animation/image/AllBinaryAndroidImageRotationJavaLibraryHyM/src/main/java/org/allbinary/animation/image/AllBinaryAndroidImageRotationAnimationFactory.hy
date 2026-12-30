@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
 (defclass [java_inherited_overloads] AllBinaryAndroidImageRotationAnimationFactory [BaseImageAnimationFactory]
   (defn _java_defaults [self]
@@ -27,17 +28,17 @@
     (when (not-in "resizeCanvasForRotation" (vars self))
       (setv self.resizeCanvasForRotation False))
     None)
-  (defn [staticmethod] createFactory [image width height animationBehaviorFactory]
+  (defn [staticmethod] createFactory [#^ Image image #^ int width #^ int height #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (return (AllBinaryAndroidImageRotationAnimationFactory image width height (- (% (+ (int (java_divide (. (AngleFactory.getInstance) TOTAL_ANGLE) (. (GameConfigurationCentral.getInstance) (getGameControlFidelity)))) 32768) 65536) 32768) animationBehaviorFactory False)))
-  (defn [staticmethod] createFactoryA [image width height angleIncrement animationBehaviorFactory]
+  (defn [staticmethod] createFactoryA [#^ Image image #^ int width #^ int height #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (return (AllBinaryAndroidImageRotationAnimationFactory image width height angleIncrement animationBehaviorFactory False)))
-  (defn [staticmethod] createFactoryU [image animationBehaviorFactory]
+  (defn [staticmethod] createFactoryU [#^ Image image #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
@@ -45,7 +46,7 @@
     (setv androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory image (image.getWidth) (image.getHeight) (- (% (+ (int (java_divide (. (AngleFactory.getInstance) TOTAL_ANGLE) (. (GameConfigurationCentral.getInstance) (getGameControlFidelity)))) 32768) 65536) 32768) animationBehaviorFactory False))
     (androidImageRotationAnimationFactory.init (>> (- (image.getWidth)) 2) (>> (- (image.getHeight)) 2))
     (return androidImageRotationAnimationFactory))
-  (defn [staticmethod] createFactoryDXYU [image dx dy animationBehaviorFactory]
+  (defn [staticmethod] createFactoryDXYU [#^ Image image #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
@@ -53,19 +54,19 @@
     (setv androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory image (image.getWidth) (image.getHeight) (- (% (+ (int (java_divide (. (AngleFactory.getInstance) TOTAL_ANGLE) (. (GameConfigurationCentral.getInstance) (getGameControlFidelity)))) 32768) 65536) 32768) animationBehaviorFactory False))
     (androidImageRotationAnimationFactory.init dx dy)
     (return androidImageRotationAnimationFactory))
-  (defn [staticmethod] createFactoryADXY [image width height dx dy angleIncrement animationBehaviorFactory resizeCanvasForRotation]
+  (defn [staticmethod] createFactoryADXY [#^ Image image #^ int width #^ int height #^ int dx #^ int dy #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory #^ bool resizeCanvasForRotation]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (setv androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation))
     (androidImageRotationAnimationFactory.init dx dy)
     (return androidImageRotationAnimationFactory))
-  (defn init [self dx dy]
+  (defn init [self #^ int dx #^ int dy]
     (setv self.animationFactoryInitializationVisitor.dx dx)
     (setv self.animationFactoryInitializationVisitor.dy dy)
     (setv self.animationFactoryInitializationVisitor.originalDx dx)
     (setv self.animationFactoryInitializationVisitor.originalDy dy)
     None)
-  (defn __init__ [self image width height angleIncrement animationBehaviorFactory resizeCanvasForRotation]
+  (defn __init__ [self #^ Image image #^ int width #^ int height #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory #^ bool resizeCanvasForRotation]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
@@ -85,7 +86,7 @@
       (return (. (ImageCopyUtil.getInstance) (createImageScale (self.getImage) 1.44 False)))
       (return (self.getImage)))
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation [AllBinaryFlickerAndroidImageRotationAnimation])
     (import org.allbinary.animation.image.AllBinaryAdjustedAndroidImageRotationAnimation [AllBinaryAdjustedAndroidImageRotationAnimation])
     (import javax.microedition.lcdui.Image [Image])

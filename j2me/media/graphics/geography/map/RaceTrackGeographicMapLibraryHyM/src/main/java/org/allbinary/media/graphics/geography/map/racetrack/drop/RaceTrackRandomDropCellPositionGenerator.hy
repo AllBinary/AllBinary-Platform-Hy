@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator [RaceTrackDropCellPositionGenerator])
 (defclass [java_inherited_overloads] RaceTrackRandomDropCellPositionGenerator [RaceTrackDropCellPositionGenerator]
@@ -33,7 +34,7 @@
     (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
     (setv self.myRandomFactory (MyRandomFactory.getInstance))
     (setv self.cellsPerRowOrColumn 3)
-    (setv self.totalCells (* self.cellsPerRowOrColumn self.cellsPerRowOrColumn))
+    (setv self.totalCells (- (& (+ (* self.cellsPerRowOrColumn self.cellsPerRowOrColumn) 0x80000000) 0xffffffff) 0x80000000))
     (setv self.rowArray [0 1 2 0 1 2 0 1 2])
     (setv self.columnArray [0 0 0 1 1 1 2 2 2])
     (when (not-in "cellWidth" (vars self))
@@ -48,7 +49,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn update [self allBinaryGameLayerManager geographicMapInterface]
+  (defn update [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -57,7 +58,7 @@
     (setv self.cellWidth (java_divide (tiledLayer.getCellWidth) self.cellsPerRowOrColumn))
     (setv self.cellHeight (java_divide (tiledLayer.getCellHeight) self.cellsPerRowOrColumn))
     None)
-  (defn drop [self allBinaryLayerManager index]
+  (defn drop [self #^ AllBinaryLayerManager allBinaryLayerManager #^ int index]
     (import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface [PickedUpLayerInterfaceFactoryInterface])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.game.layer.drop.DropLayerFactory [DropLayerFactory])
@@ -71,8 +72,8 @@
     (setv randomCell (self.myRandomFactory.getAbsoluteNextInt self.totalCells))
     (setv row (get self.rowArray randomCell))
     (setv column (get self.columnArray randomCell))
-    (setv x (+ (point.getX) (* row self.cellWidth)))
-    (setv y (+ (point.getY) (* column self.cellHeight)))
+    (setv x (+ (point.getX) (if (and (<= (setx _jw (* row self.cellWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (setv y (+ (point.getY) (if (and (<= (setx _jw (* column self.cellHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv pickedUpLayerInterfaceFactory (. (DropLayerFactory.getInstance) (getRandomInstance)))
     (setv tiledLayer (self.raceTrackGeographicMap.getAllBinaryTiledLayer))
     (setv pickupLayer (. (PickupLayerCircularStaticPool.getInstance) (getInstanceXYZ pickedUpLayerInterfaceFactory x y (+ (tiledLayer.getZP) 3))))

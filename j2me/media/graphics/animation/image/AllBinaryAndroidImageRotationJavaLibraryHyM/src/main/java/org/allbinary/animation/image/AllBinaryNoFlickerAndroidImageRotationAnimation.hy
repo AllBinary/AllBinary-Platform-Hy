@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.ImageBaseRotationAnimation [ImageBaseRotationAnimation])
 (defclass [java_inherited_overloads] AllBinaryNoFlickerAndroidImageRotationAnimation [ImageBaseRotationAnimation]
   (defn _java_defaults [self]
@@ -51,7 +52,7 @@
     (when (not-in "bufferedImageIndex" (vars self))
       (setv self.bufferedImageIndex 0))
     None)
-  (defn __init__ [self originalImage image angleInfo totalAngle animationBehavior]
+  (defn __init__ [self #^ Image originalImage #^ Image image #^ AngleInfo angleInfo #^ int totalAngle #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.math.AngleInfo [AngleInfo])
@@ -65,9 +66,9 @@
     (setv self.increment (- (% (+ (int (. (self.angleInfo.getAngleIncrementInfo) (getAngleIncrement))) 32768) 65536) 32768))
     (setv self.imageToShow image)
     (setv (get self.twoImages 0) image)
-    (setv (get self.twoImages 1) (. (ImageCopyUtil.getInstance) (createImage image)))
+    (self.twoImages.__setitem__ 1 (. (ImageCopyUtil.getInstance) (createImage image)))
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
     (when (or (is (self.getBasicColorP) None) (!= (int (self.getBasicColorP)) (int basicColor)))
@@ -78,11 +79,11 @@
       (self.matrix.setRotate 0.0 (float self.halfWidth) (float self.halfHeight))
       (self.updateImage))
     None)
-  (defn changeBasicColor [self basicColor]
+  (defn changeBasicColor [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (self.setBasicColorP basicColor)
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (setv changed False)
     (when (!= self.alphaP alpha)
       (setv changed True))
@@ -106,12 +107,12 @@
     (self.androidImageUtil.rotate (get self.twoImages self.bufferedImageIndex) self.originalImage self.matrix self.imageModifierUtil.paint)
     (self.swap)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (setv currentFrame (self.circularIndexUtil.getIndex))
     (self.circularIndexUtil.setIndex index)
     (setv newFrame (self.circularIndexUtil.getIndex))
     (self.angleInfo.adjustAngle newFrame)
-    (self.matrix.setRotate (* (float (- newFrame currentFrame)) (float self.increment)) (float self.halfWidth) (float self.halfHeight))
+    (self.matrix.setRotate (* (float (if (and (<= (setx _jw (- newFrame currentFrame)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (float self.increment)) (float self.halfWidth) (float self.halfHeight))
     (self.updateImage)
     None)
   (defn swap [self]
@@ -120,7 +121,7 @@
       (setv self.bufferedImageIndex 1)
       (setv self.bufferedImageIndex 0))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawImage self.imageToShow x y self.anchor)
     None))

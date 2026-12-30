@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.media.image.ImageProcessorInputCompositeInterface [ImageProcessorInputCompositeInterface])
 ; from javax.swing.JPanel import JPanel
@@ -115,7 +118,7 @@
     (when (not-in "upJButton" (vars self))
       (setv self.upJButton None))
     None)
-  (defn __init__ [self imageProcessorInput]
+  (defn __init__ [self #^ ImageProcessorInput imageProcessorInput]
     (__class__._java_defaults self)
     (import org.allbinary.media.image.ImageProcessorInput [ImageProcessorInput])
     (. (super) (__init__))
@@ -136,10 +139,10 @@
         (setv width (. (get bufferedImageArray index) (getWidth)))
         (setv height (. (get bufferedImageArray index) (getHeight)))
         (setv newWidth 52)
-        (setv oldRatio (/ width height))
-        (setv newHeight (int (/ (float newWidth) oldRatio)))
+        (setv oldRatio (if height (/ width height) (java_fdiv width height)))
+        (setv newHeight (java_d2i (if oldRatio (/ (float newWidth) oldRatio) (java_fdiv (float newWidth) oldRatio))))
         (setv iconBufferedImage (. (ImageUtil.getInstance) (createBufferedImage (get bufferedImageArray index) newWidth newHeight True)))
-        (setv (get self.icon index) (ImageIconUnique iconBufferedImage index))
+        (self.icon.__setitem__ index (ImageIconUnique iconBufferedImage index))
         (defaultListModel.addElement (get self.icon index)))
       (self.imageJList.setModel defaultListModel)
       (self.updateOnPropertiesChange)
@@ -155,11 +158,11 @@
         (setv indexedImageIcon (. (self.imageJList.getModel) (getElementAt index)))
         (setv bufferedImage (. (ImageUtil.getInstance) (createBufferedImage (get bufferedImageArray (indexedImageIcon.getId)) (. (self.imageUnifierProperties.getImageUnifierCell) (getWidth)) (. (self.imageUnifierProperties.getImageUnifierCell) (getHeight)) False)))
         (setv (get tempBufferedImageArray index) bufferedImage))
-      (setv totalImages (* (self.imageUnifierProperties.getRows) (self.imageUnifierProperties.getColumns)))
+      (setv totalImages (if (and (<= (setx _jw (* (self.imageUnifierProperties.getRows) (self.imageUnifierProperties.getColumns))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv averageRatio (self.imagesRatioUtil.getAverage tempBufferedImageArray totalImages))
       (setv averageRatioString (str (float averageRatio)))
       (when (> (len averageRatioString) 4)
-        (setv averageRatioString (cut averageRatioString 0 4 None)))
+        (setv averageRatioString (java_substring averageRatioString 0 4)))
       (self.avgRatioJTextField.setText averageRatioString)
       (self.fudgeItJButton.setEnabled False)
       (when (not (self.imagesRatioUtil.isEqual tempBufferedImageArray totalImages))
@@ -178,14 +181,14 @@
         (setv indexedImageIcon (. (self.imageJList.getModel) (getElementAt index)))
         (setv bufferedImage (. (ImageUtil.getInstance) (createBufferedImage (get bufferedImageArray (indexedImageIcon.getId)) (. (self.imageUnifierProperties.getImageUnifierCell) (getWidth)) (. (self.imageUnifierProperties.getImageUnifierCell) (getHeight)) False)))
         (setv (get tempBufferedImageArray index) bufferedImage))
-      (setv totalImages (* (self.imageUnifierProperties.getRows) (self.imageUnifierProperties.getColumns)))
+      (setv totalImages (if (and (<= (setx _jw (* (self.imageUnifierProperties.getRows) (self.imageUnifierProperties.getColumns))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv averageRatio (self.imagesRatioUtil.getAverage tempBufferedImageArray totalImages))
       (setv fudgedBufferedImageArray (self.imagesRatioUtil.fudge tempBufferedImageArray totalImages averageRatio))
       (self.updateImage fudgedBufferedImageArray)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "updateImageWithFudgedImages" e)))
     None)
-  (defn updateImage_j1 [self tempBufferedImageArray]
+  (defn updateImage_j1 [self #^ (get list BufferedImage) tempBufferedImageArray]
     (import org.allbinary.media.image.ImageUnifierUtil [ImageUnifierUtil])
     (setv self.result (. (ImageUnifierUtil.getInstance) (getImage tempBufferedImageArray self.imageUnifierProperties)))
     (setv image (ImageIcon self.result))
@@ -207,10 +210,10 @@
       (self.imageUnifierProperties.setColumns (int (self.columnsJTextField.getText)))
       (setv imageUnifierCell (ImageUnifierCell (int (self.cellWidthJTextField.getText)) (int (self.cellHeightJTextField.getText))))
       (self.imageUnifierProperties.setImageUnifierCell imageUnifierCell)
-      (setv cellRatio (/ (float (imageUnifierCell.getWidth)) (imageUnifierCell.getHeight)))
+      (setv cellRatio (java_fdiv (float (imageUnifierCell.getWidth)) (float (imageUnifierCell.getHeight))))
       (setv cellRatioString (str (float cellRatio)))
       (when (> (len cellRatioString) 4)
-        (setv cellRatioString (cut cellRatioString 0 4 None)))
+        (setv cellRatioString (java_substring cellRatioString 0 4)))
       (self.cellRatioJTextField.setText cellRatioString)
       (self.updateImage))
     None)
@@ -246,28 +249,28 @@
     (self.jButton1.setText "Save")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71869 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jButton1ActionPerformed") self _java_listener_owner) (jButton1ActionPerformed evt))
         None))
     (self.jButton1.addActionListener (_JavaListenerN71869))
     (self.upJButton.setText "Up")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72008 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "upJButtonActionPerformed") self _java_listener_owner) (upJButtonActionPerformed evt))
         None))
     (self.upJButton.addActionListener (_JavaListenerN72008))
     (self.downJButton.setText "Down")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72147 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "downJButtonActionPerformed") self _java_listener_owner) (downJButtonActionPerformed evt))
         None))
     (self.downJButton.addActionListener (_JavaListenerN72147))
     (self.fudgeItJButton.setText "Fudge It!")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72286 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "fudgeItJButtonActionPerformed") self _java_listener_owner) (fudgeItJButtonActionPerformed evt))
         None))
     (self.fudgeItJButton.addActionListener (_JavaListenerN72286))
@@ -275,22 +278,22 @@
     (self.columnsJTextField.setText commonPhoneStrings.TWO)
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72467 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "columnsJTextFieldActionPerformed") self _java_listener_owner) (columnsJTextFieldActionPerformed evt))
         None))
     (self.columnsJTextField.addActionListener (_JavaListenerN72467))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72576 [PropertyChangeListener]
-      (defn propertyChange [self evt]
+      (defn propertyChange [self #^ PropertyChangeEvent evt]
         (. (if (hasattr self "columnsJTextFieldPropertyChange") self _java_listener_owner) (columnsJTextFieldPropertyChange evt))
         None))
     (self.columnsJTextField.addPropertyChangeListener (_JavaListenerN72576))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72685 [KeyAdapter]
-      (defn keyPressed [self evt]
+      (defn keyPressed [self #^ KeyEvent evt]
         (. (if (hasattr self "columnsJTextFieldKeyPressed") self _java_listener_owner) (columnsJTextFieldKeyPressed evt))
         None)
-      (defn keyTyped [self evt]
+      (defn keyTyped [self #^ KeyEvent evt]
         (. (if (hasattr self "columnsJTextFieldKeyTyped") self _java_listener_owner) (columnsJTextFieldKeyTyped evt))
         None))
     (self.columnsJTextField.addKeyListener (_JavaListenerN72685))
@@ -298,7 +301,7 @@
     (self.rowsJTextField.setText commonPhoneStrings.TWO)
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72934 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "rowsJTextFieldActionPerformed") self _java_listener_owner) (rowsJTextFieldActionPerformed evt))
         None))
     (self.rowsJTextField.addActionListener (_JavaListenerN72934))
@@ -306,7 +309,7 @@
     (self.cellWidthJTextField.setText "200")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73103 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "cellWidthJTextFieldActionPerformed") self _java_listener_owner) (cellWidthJTextFieldActionPerformed evt))
         None))
     (self.cellWidthJTextField.addActionListener (_JavaListenerN73103))
@@ -314,7 +317,7 @@
     (self.cellHeightJTextField.setText "150")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73272 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "cellHeightJTextFieldActionPerformed") self _java_listener_owner) (cellHeightJTextFieldActionPerformed evt))
         None))
     (self.cellHeightJTextField.addActionListener (_JavaListenerN73272))
@@ -325,51 +328,51 @@
     (self.jButton2.setText self.commonStrings.UPDATE)
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73546 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jButton2ActionPerformed") self _java_listener_owner) (jButton2ActionPerformed evt))
         None))
     (self.jButton2.addActionListener (_JavaListenerN73546))
     (self.jButtonOrder.setText "Order")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73685 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jButtonOrderActionPerformed") self _java_listener_owner) (jButtonOrderActionPerformed evt))
         None))
     (self.jButtonOrder.addActionListener (_JavaListenerN73685))
     (setv jPanel1Layout (GroupLayout self.jPanel1))
     (self.jPanel1.setLayout jPanel1Layout)
-    (jPanel1Layout.setHorizontalGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (jPanel1Layout.createSequentialGroup) (addContainerGap) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.TRAILING) (addComponent self.jButton1 GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addGroup (. (jPanel1Layout.createSequentialGroup) (addComponent self.upJButton GroupLayout.PREFERRED_SIZE 71 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 10 Short.MAX_VALUE) (addComponent self.downJButton GroupLayout.PREFERRED_SIZE 70 GroupLayout.PREFERRED_SIZE))) (addComponent self.fudgeItJButton GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addComponent self.jLabel3) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 99 GroupLayout.PREFERRED_SIZE))) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addComponent self.jLabel4) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 96 GroupLayout.PREFERRED_SIZE))) (addComponent self.avgRatioJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.jLabel6 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.cellRatioJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.jLabel5 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.cellHeightJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.cellWidthJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addComponent self.jButton2 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.jLabel2) (addComponent self.jLabel1))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.rowsJTextField GroupLayout.DEFAULT_SIZE 103 Short.MAX_VALUE) (addGroup (. (jPanel1Layout.createSequentialGroup) (addComponent self.columnsJTextField GroupLayout.DEFAULT_SIZE 102 Short.MAX_VALUE) (addGap 1 1 1))))))) (addComponent self.jButtonOrder GroupLayout.DEFAULT_SIZE 151 Short.MAX_VALUE))) (addContainerGap)))))
-    (jPanel1Layout.setVerticalGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (jPanel1Layout.createSequentialGroup) (addContainerGap) (addComponent self.jButton1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.upJButton) (addComponent self.downJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jButtonOrder) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.fudgeItJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel2) (addComponent self.columnsJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel1) (addComponent self.rowsJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel3) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.cellWidthJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel4) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.cellHeightJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jButton2) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel5) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE Short.MAX_VALUE) (addComponent self.cellRatioJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addGap 7 7 7) (addComponent self.jLabel6) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.avgRatioJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addGap 66 66 66)))))
+    (jPanel1Layout.setHorizontalGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (jPanel1Layout.createSequentialGroup) (addContainerGap) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.TRAILING) (addComponent self.jButton1 GroupLayout.DEFAULT_SIZE 151 32767) (addGroup (. (jPanel1Layout.createSequentialGroup) (addComponent self.upJButton GroupLayout.PREFERRED_SIZE 71 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 10 32767) (addComponent self.downJButton GroupLayout.PREFERRED_SIZE 70 GroupLayout.PREFERRED_SIZE))) (addComponent self.fudgeItJButton GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addComponent self.jLabel3) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 99 GroupLayout.PREFERRED_SIZE))) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addComponent self.jLabel4) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 96 GroupLayout.PREFERRED_SIZE))) (addComponent self.avgRatioJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.jLabel6 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.cellRatioJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.jLabel5 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.cellHeightJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.cellWidthJTextField GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addComponent self.jButton2 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 151 32767) (addGroup GroupLayout.Alignment.LEADING (. (jPanel1Layout.createSequentialGroup) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.jLabel2) (addComponent self.jLabel1))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.rowsJTextField GroupLayout.DEFAULT_SIZE 103 32767) (addGroup (. (jPanel1Layout.createSequentialGroup) (addComponent self.columnsJTextField GroupLayout.DEFAULT_SIZE 102 32767) (addGap 1 1 1))))))) (addComponent self.jButtonOrder GroupLayout.DEFAULT_SIZE 151 32767))) (addContainerGap)))))
+    (jPanel1Layout.setVerticalGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (jPanel1Layout.createSequentialGroup) (addContainerGap) (addComponent self.jButton1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.upJButton) (addComponent self.downJButton))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jButtonOrder) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.fudgeItJButton) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel2) (addComponent self.columnsJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addGroup (. (jPanel1Layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel1) (addComponent self.rowsJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel3) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.cellWidthJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel4) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.cellHeightJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jButton2) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jLabel5) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE 32767) (addComponent self.cellRatioJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addGap 7 7 7) (addComponent self.jLabel6) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.avgRatioJTextField GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addGap 66 66 66)))))
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 84 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jPanel1 GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jScrollPane2 GroupLayout.DEFAULT_SIZE 527 Short.MAX_VALUE)))))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.TRAILING) (addComponent self.jPanel1 GroupLayout.Alignment.LEADING 0 445 Short.MAX_VALUE) (addComponent self.jScrollPane2 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 445 Short.MAX_VALUE) (addComponent self.jScrollPane1 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 445 Short.MAX_VALUE))) (addContainerGap)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 84 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jPanel1 GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.jScrollPane2 GroupLayout.DEFAULT_SIZE 527 32767)))))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup GroupLayout.Alignment.TRAILING (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.TRAILING) (addComponent self.jPanel1 GroupLayout.Alignment.LEADING 0 445 32767) (addComponent self.jScrollPane2 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 445 32767) (addComponent self.jScrollPane1 GroupLayout.Alignment.LEADING GroupLayout.DEFAULT_SIZE 445 32767))) (addContainerGap)))))
     None)
-  (defn jButton2ActionPerformed [self evt]
+  (defn jButton2ActionPerformed [self #^ ActionEvent evt]
     (self.updateOnPropertiesChange)
     None)
-  (defn columnsJTextFieldKeyPressed [self evt]
+  (defn columnsJTextFieldKeyPressed [self #^ KeyEvent evt]
     None)
-  (defn columnsJTextFieldKeyTyped [self evt]
+  (defn columnsJTextFieldKeyTyped [self #^ KeyEvent evt]
     None)
-  (defn columnsJTextFieldPropertyChange [self evt]
+  (defn columnsJTextFieldPropertyChange [self #^ PropertyChangeEvent evt]
     None)
-  (defn fudgeItJButtonActionPerformed [self evt]
+  (defn fudgeItJButtonActionPerformed [self #^ ActionEvent evt]
     (self.updateImageWithFudgedImages)
     None)
-  (defn cellHeightJTextFieldActionPerformed [self evt]
+  (defn cellHeightJTextFieldActionPerformed [self #^ ActionEvent evt]
     (self.updateOnPropertiesChange)
     None)
-  (defn cellWidthJTextFieldActionPerformed [self evt]
+  (defn cellWidthJTextFieldActionPerformed [self #^ ActionEvent evt]
     (self.updateOnPropertiesChange)
     None)
-  (defn columnsJTextFieldActionPerformed [self evt]
+  (defn columnsJTextFieldActionPerformed [self #^ ActionEvent evt]
     (self.updateOnPropertiesChange)
     None)
-  (defn rowsJTextFieldActionPerformed [self evt]
+  (defn rowsJTextFieldActionPerformed [self #^ ActionEvent evt]
     (self.updateOnPropertiesChange)
     None)
-  (defn jButton1ActionPerformed [self evt]
+  (defn jButton1ActionPerformed [self #^ ActionEvent evt]
     (import java.io.File [File])
     (import org.allbinary.logic.io.file.FileWrapperUtil [FileWrapperUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -381,38 +384,38 @@
       (setv file (get fileArray 0))
       (setv filePath (file.getAbsolutePath))
       (setv extensionIndex (filePath.find self.imageStrings.PNG_EXTENSION))
-      (setv filePath (str (. (StringMaker) (append (cut filePath 0 extensionIndex None)) (append (. (CommonSeps.getInstance) UNDERSCORE)) (appendint (int (self.imageUnifierProperties.getColumns))) (append "_By_") (appendint (int (self.imageUnifierProperties.getRows))) (append "_Unified") (append self.imageStrings.PNG_EXTENSION))))
-      (self.logUtil.putF (+ "New File Path: " filePath) self (. (StringUtil.getInstance) EMPTY_STRING))
+      (setv filePath (str (. (StringMaker) (append (java_substring filePath 0 extensionIndex)) (append (. (CommonSeps.getInstance) UNDERSCORE)) (appendint (self.imageUnifierProperties.getColumns)) (append "_By_") (appendint (self.imageUnifierProperties.getRows)) (append "_Unified") (append self.imageStrings.PNG_EXTENSION))))
+      (self.logUtil.putF (+ "New File Path: " (if (is-not filePath None) filePath "null")) self (. (StringUtil.getInstance) EMPTY_STRING))
       (setv outputFile (File filePath))
       (. (ImagePersistanceUtil.getInstance) (saveWithBatik (FileWrapperUtil.wrapFile outputFile) self.result))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "jButton1ActionPerformed" e)))
     None)
-  (defn downJButtonActionPerformed [self evt]
+  (defn downJButtonActionPerformed [self #^ ActionEvent evt]
     (setv index (self.imageJList.getSelectedIndex))
     (setv defaultListModel (self.imageJList.getModel))
-    (when (and (>= index 0) (< (+ index 1) (defaultListModel.size)))
+    (when (and (>= index 0) (< (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (defaultListModel.size)))
       (setv indexedImageIcon (defaultListModel.remove index))
-      (defaultListModel.insertElementAt indexedImageIcon (+ index 1))
-      (self.imageJList.setSelectedIndex (+ index 1))
+      (defaultListModel.insertElementAt indexedImageIcon (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (self.imageJList.setSelectedIndex (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.updateImage))
     None)
-  (defn upJButtonActionPerformed [self evt]
+  (defn upJButtonActionPerformed [self #^ ActionEvent evt]
     (setv index (self.imageJList.getSelectedIndex))
     (when (> index 0)
       (setv defaultListModel (self.imageJList.getModel))
       (setv indexedImageIcon (defaultListModel.remove index))
-      (defaultListModel.insertElementAt indexedImageIcon (- index 1))
-      (self.imageJList.setSelectedIndex (- index 1))
+      (defaultListModel.insertElementAt indexedImageIcon (if (and (<= (setx _jw (- index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (self.imageJList.setSelectedIndex (if (and (<= (setx _jw (- index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.updateImage))
     None)
-  (defn jButtonOrderActionPerformed [self evt]
+  (defn jButtonOrderActionPerformed [self #^ ActionEvent evt]
     (setv defaultListModel (self.imageJList.getModel))
     (setv size (defaultListModel.size))
-    (setv last (- size 1))
+    (setv last (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (for [index (range last (- 0 1) (- 1))]
       (setv indexedImageIcon (defaultListModel.remove last))
-      (defaultListModel.insertElementAt indexedImageIcon (- last index)))
+      (defaultListModel.insertElementAt indexedImageIcon (if (and (<= (setx _jw (- last index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (when (> size 0)
       (self.imageJList.setSelectedIndex 0)
       (self.updateImage))
@@ -420,7 +423,7 @@
   (defn getImageProcessorInput [self]
     (import org.allbinary.media.image.ImageProcessorInput [ImageProcessorInput])
     (return self.imageProcessorInput))
-  (defn setImageProcessorInput [self imageProcessorInput]
+  (defn setImageProcessorInput [self #^ ImageProcessorInput imageProcessorInput]
     (import org.allbinary.media.image.ImageProcessorInput [ImageProcessorInput])
     (setv self.imageProcessorInput imageProcessorInput)
     (self.init)

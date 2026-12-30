@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.building
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BuildingPropertiesFactory []
   (setv #^ BuildingPropertiesFactory instance None)
@@ -26,9 +27,9 @@
     None)
   (defn [staticmethod] getInstance []
     (return BuildingPropertiesFactory.instance))
-  (defn getEfficiencyPerLevel [self buildingLayer]
+  (defn getEfficiencyPerLevel [self #^ BuildingLayer buildingLayer]
     (return (+ (java_divide 10000 (buildingLayer.getMaxLevel)) (% 10000 (buildingLayer.getMaxLevel)))))
-  (defn getDamageFloaters [self buildingLayer]
+  (defn getDamageFloaters [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.combat.damage.DamageFloaters [DamageFloaters])
     (import org.allbinary.game.combat.damage.PtsDamageFloaters [PtsDamageFloaters])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -40,7 +41,7 @@
         (setv self.damageFloatersPaintableInterface damageFloaters))
       (setv damageFloaters (DamageFloaters)))
     (return damageFloaters))
-  (defn getHealthBar [self buildingLayer]
+  (defn getHealthBar [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.GameFeatureFactory [GameFeatureFactory])
     (import org.allbinary.game.graphics.hud.BasicHudFactory [BasicHudFactory])
@@ -57,7 +58,7 @@
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return (. (StdUtil.getInstance) (createHashtable))))
-  (defn getTrackingEvent [self buildingLayer]
+  (defn getTrackingEvent [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (return (TrackingEvent buildingLayer))))
 

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category.properties
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
 (defclass CategoryPropertiesFactory [CategoryPropertiesFactoryInterface]
   (defn _init_fields [self]
@@ -34,18 +35,18 @@
       True
         (__class__._constructor1_3 self #* args))
     None)
-  (defn _constructor1_1 [self name]
+  (defn _constructor1_1 [self #^ str name]
     (import org.allbinary.business.category.properties.CategoryProperties [CategoryProperties])
     (__class__._init_fields self)
     (setv self.categoryPropertiesInterface (CategoryProperties name))
     None)
-  (defn _constructor1_2 [self node]
+  (defn _constructor1_2 [self #^ Node node]
     (import org.allbinary.business.category.properties.CategoryProperties [CategoryProperties])
     (import org.w3c.dom.Node [Node])
     (__class__._init_fields self)
     (setv self.categoryPropertiesInterface (CategoryProperties node))
     None)
-  (defn _constructor1_3 [self categoryPropertiesHashMap]
+  (defn _constructor1_3 [self #^ HashMap categoryPropertiesHashMap]
     (import org.allbinary.business.category.properties.CategoryProperties [CategoryProperties])
     (import java.util.HashMap [HashMap])
     (__class__._init_fields self)

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] BoundBounceAI [BasicAI]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (when (not-in "boundsVisitorInterface" (vars self))
       (setv self.boundsVisitorInterface None))
     None)
-  (defn __init__ [self ownerLayerInterface gameInput layerBounds boundsVisitorInterface]
+  (defn __init__ [self #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput #^ LayerBounds layerBounds #^ BoundsVisitorInterface boundsVisitorInterface]
     (__class__._java_defaults self)
     (import org.allbinary.bounds.BoundsVisitorInterface [BoundsVisitorInterface])
     (import org.allbinary.bounds.LayerBounds [LayerBounds])
@@ -39,13 +40,13 @@
     (setv self.layerBounds layerBounds)
     (setv self.boundsVisitorInterface boundsVisitorInterface)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (setv rectange (self.layerBounds.getRectangleP))
     (graphics.drawRect (. (rectange.getPoint) (getX)) (. (rectange.getPoint) (getY)) (rectange.getWidth) (rectange.getHeight))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (self.layerBounds.visit self.boundsVisitorInterface)
     None))

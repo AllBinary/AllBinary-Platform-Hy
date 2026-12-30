@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.map.topview
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass BasicTopViewGeographicMapCellType []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -24,13 +26,13 @@
     (when (not-in "types" (vars self))
       (setv self.types None))
     None)
-  (defn [staticmethod] createType [name type_ cost]
+  (defn [staticmethod] createType [#^ str name #^ int type_ #^ int cost]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListS [BasicArrayListS])
     (setv types (BasicArrayListS 1))
     (types.add type_)
     (return (BasicTopViewGeographicMapCellType name types cost)))
-  (defn __init__ [self name types cost]
+  (defn __init__ [self #^ str name #^ BasicArrayList types #^ int cost]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory [GeographicMapCellTypeFactory])
     (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType [RaceTrackGeographicMapCellType])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -50,10 +52,10 @@
     (setv self.cost cost)
     (setv self.types typeArray)
     None)
-  (defn isType [self type_]
+  (defn isType [self #^ GeographicMapCellType type_]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (return (self.hasType (type_.getType))))
-  (defn hasType [self type_]
+  (defn hasType [self #^ int type_]
     (setv size (len self.types))
     (for [index (range 0 size)]
       (when (= (get self.types index) type_)

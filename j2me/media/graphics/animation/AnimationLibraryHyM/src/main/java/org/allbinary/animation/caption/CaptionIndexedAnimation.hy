@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (defclass [java_inherited_overloads] CaptionIndexedAnimation [IndexedAnimation]
   (defn _java_defaults [self]
@@ -52,7 +53,7 @@
     (when (not-in "player" (vars self))
       (setv self.player None))
     None)
-  (defn __init__ [self animationInterface movieIndexedAnimationInterface player captionDx captionDy dx dy time animationBehavior]
+  (defn __init__ [self #^ Animation animationInterface #^ IndexedAnimation movieIndexedAnimationInterface #^ Player player #^ int captionDx #^ int captionDy #^ int dx #^ int dy #^ int time #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.media.Player [Player])
     (import org.allbinary.animation.Animation [Animation])
@@ -69,7 +70,7 @@
     (setv self.dy dy)
     (setv self.time time)
     (setv self.END_EVENT (AllBinaryEventObject self))
-    (setv timePerFrame (int (/ self.time (self.getSize))))
+    (setv timePerFrame (java_idiv self.time (self.getSize)))
     (setv self.timeDelayHelper (TimeDelayHelper timePerFrame))
     (setv self.player player)
     (self.player.start)
@@ -83,34 +84,34 @@
       (. (AnimationEventHandler.getInstance) (fireEvent self.END_EVENT)))
     None)
   (defn isLastFrame [self]
-    (if (= (self.movieIndexedAnimationInterface.getFrame) (- (self.getSize) 1))
+    (if (= (self.movieIndexedAnimationInterface.getFrame) (if (and (<= (setx _jw (- (self.getSize) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True)
       (return False))
     None)
   (defn previousFrame [self]
     (self.movieIndexedAnimationInterface.previousFrame)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.movieIndexedAnimationInterface.setFrame index)
     None)
   (defn getFrame [self]
     (return (self.movieIndexedAnimationInterface.getFrame)))
   (defn getSize [self]
     (return (self.movieIndexedAnimationInterface.getSize)))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (PrimitiveIntUtil.getArrayInstance)))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
-    (self.animationInterface.paintXY graphics (+ x self.captionDx) (+ y self.captionDy))
-    (self.movieIndexedAnimationInterface.paintXY graphics (+ x self.captionDx self.dx) (+ y self.captionDy self.dy))
+    (self.animationInterface.paintXY graphics (if (and (<= (setx _jw (+ x self.captionDx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.captionDy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.movieIndexedAnimationInterface.paintXY graphics (if (and (<= (setx _jw (+ x self.captionDx self.dx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.captionDy self.dy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn paintThreedXYZ [self graphics x y z]
+  (defn paintThreedXYZ [self #^ Graphics graphics #^ int x #^ int y #^ int z]
     (import javax.microedition.lcdui.Graphics [Graphics])
-    (self.animationInterface.paintThreedXYZ graphics (+ x self.captionDx) (+ y self.captionDy) z)
-    (self.movieIndexedAnimationInterface.paintThreedXYZ graphics (+ x self.captionDx self.dx) (+ y self.captionDy self.dy) z)
+    (self.animationInterface.paintThreedXYZ graphics (if (and (<= (setx _jw (+ x self.captionDx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.captionDy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) z)
+    (self.movieIndexedAnimationInterface.paintThreedXYZ graphics (if (and (<= (setx _jw (+ x self.captionDx self.dx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.captionDy self.dy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) z)
     None))
 
 ; from javax.microedition.lcdui.Graphics import Graphics

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.file.upload
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.apache.commons.fileupload.FileItem [FileItem])
 (defclass AbFileItem [FileItem]
   (defn _init_fields [self]
@@ -27,7 +29,7 @@
     (when (not-in "byteArray" (vars self))
       (setv self.byteArray None))
     None)
-  (defn __init__ [self name fieldName byteArray]
+  (defn __init__ [self #^ str name #^ str fieldName #^ (get list int) byteArray]
     (__class__._init_fields self)
     (setv self.name name)
     (setv self.fieldName fieldName)
@@ -46,8 +48,9 @@
     (return (len self.byteArray)))
   (defn get [self]
     (return self.byteArray))
-  (defn getString_j1 [self encoding]
-    (return (. (bytes self.byteArray encoding) (decode))))
+  (defn getString_j1 [self #^ str encoding]
+    (import java.io.UnsupportedEncodingException [UnsupportedEncodingException])
+    (return (java_new_string self.byteArray encoding)))
   (defn getString_j0 [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.apache.commons.fileupload.FileItemUtil [FileItemUtil])
@@ -65,10 +68,10 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getString #* args))))
-  (defn write_j1_1 [self file]
+  (defn write_j1_1 [self #^ File file]
     (import java.io.File [File])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn write_j1_2 [self file]
+  (defn write_j1_2 [self #^ AbFile file]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
   (defn write [self #* args]
@@ -86,7 +89,7 @@
     None)
   (defn getFieldName [self]
     (return self.fieldName))
-  (defn setFieldName [self name]
+  (defn setFieldName [self #^ str name]
     (setv self.fieldName name)
     None)
   (defn isFormField [self]
@@ -95,7 +98,7 @@
       (return False)
       (return True))
     None)
-  (defn setFormField [self state]
+  (defn setFormField [self #^ bool state]
     None)
   (defn getOutputStream [self]
     (import java.io.OutputStream [OutputStream])
@@ -103,7 +106,7 @@
   (defn getHeaders [self]
     (import org.apache.commons.fileupload.FileItemHeaders [FileItemHeaders])
     (raise (RuntimeError self.commonStrings.NOT_IMPLEMENTED)))
-  (defn setHeaders [self fih]
+  (defn setHeaders [self #^ FileItemHeaders fih]
     (import org.apache.commons.fileupload.FileItemHeaders [FileItemHeaders])
     (raise (RuntimeError self.commonStrings.NOT_IMPLEMENTED))))
 

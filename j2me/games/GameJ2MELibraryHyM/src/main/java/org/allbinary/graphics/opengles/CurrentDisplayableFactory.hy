@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CurrentDisplayableFactory []
@@ -55,7 +57,7 @@
     (self.DEFAULT_CHILD_NAME_LIST.add GameInputMappingInstructionsCanvas.NAME)
     (self.DEFAULT_CHILD_NAME_LIST.add HighScoresCanvas.NAME)
     None)
-  (defn setMyCanvas [self displayable]
+  (defn setMyCanvas [self #^ MyCanvas displayable]
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -65,12 +67,12 @@
         (return)))
     (self.setDisplayable displayable)
     None)
-  (defn setDisplayable [self displayable]
+  (defn setDisplayable [self #^ Displayable displayable]
     (import javax.microedition.lcdui.Displayable [Displayable])
     (setv self.displayable displayable)
     (self.setOpenGlReadydisplayable displayable)
     None)
-  (defn setOpenGlReadydisplayable [self openGlReadydisplayable]
+  (defn setOpenGlReadydisplayable [self #^ Displayable openGlReadydisplayable]
     (import javax.microedition.lcdui.Displayable [Displayable])
     (setv self.openGlReadydisplayable openGlReadydisplayable)
     (self.update)
@@ -78,13 +80,13 @@
   (defn getOpenGlReadydisplayable [self]
     (import javax.microedition.lcdui.Displayable [Displayable])
     (return self.openGlReadydisplayable))
-  (defn setRunnable [self runnable]
+  (defn setRunnable [self #^ GameRunnable runnable]
     (import org.allbinary.game.displayable.canvas.GameRunnable [GameRunnable])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (PreLogUtil.put (str (. (StringMaker) (append self.RUNNABLE) (append (self.stringUtil.toString runnable)))) self self.SET_RUNNABLE)
     (setv self.runnable runnable)
-    (if (!= self.usedRunnable self.runnable)
+    (if (is-not self.usedRunnable self.runnable)
       (self.update)
       (PreLogUtil.put (str (. (StringMaker) (append self.RUNNABLE_WAS_ALREADY_IN_USE) (append (self.stringUtil.toString runnable)))) self self.SET_RUNNABLE))
     None)
@@ -140,7 +142,7 @@
   (defn getUsedRunnable [self]
     (import org.allbinary.game.displayable.canvas.GameRunnable [GameRunnable])
     (return self.usedRunnable))
-  (defn setUsedRunnable [self usedRunnable]
+  (defn setUsedRunnable [self #^ GameRunnable usedRunnable]
     (import org.allbinary.game.displayable.canvas.GameRunnable [GameRunnable])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])

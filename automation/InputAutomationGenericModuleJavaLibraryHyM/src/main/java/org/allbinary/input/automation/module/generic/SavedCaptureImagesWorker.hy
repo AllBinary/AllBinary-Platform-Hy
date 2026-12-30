@@ -13,9 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.generic
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.media.image.capture.CaptureWorkerInterface [CaptureWorkerInterface])
@@ -42,7 +45,7 @@
     (when (not-in "savedCaptureGenericProfileDataWorkerType" (vars self))
       (setv self.savedCaptureGenericProfileDataWorkerType None))
     None)
-  (defn __init__ [self savedCaptureGenericProfileDataWorkerType]
+  (defn __init__ [self #^ SavedCaptureGenericProfileDataWorkerType savedCaptureGenericProfileDataWorkerType]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType [SavedCaptureGenericProfileDataWorkerType])
     (import org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory [ProcessingFrameIndexFactory])
@@ -53,20 +56,15 @@
     (setv self.screenScavangerRobot (ScreenScavangerRobot))
     (setv SavedCaptureImagesWorker.index (ProcessingFrameIndexFactory.next))
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn run [self]
     (import java.io.File [File])
@@ -90,17 +88,17 @@
         (filePathStringBuffer.append (LongUtil.fillIn (str frame)))
         (filePathStringBuffer.append (. (MediaDataFactory.getInstance) JPG (getExtension)))
         (setv filePath (str filePathStringBuffer))
-        (self.logUtil.putF (+ "Loading Image File Path: " filePath) self self.commonStrings.RUN)
+        (self.logUtil.putF (+ "Loading Image File Path: " (if (is-not filePath None) filePath "null")) self self.commonStrings.RUN)
         (setv file (File filePath))
         (if (java_predicate file "isFile")
           (do
             (setv bufferedImage (ImageIO.read file))
-            (+= SavedCaptureImagesWorker.index 1)
+            (setv SavedCaptureImagesWorker.index (if (!= SavedCaptureImagesWorker.index 9223372036854775807) (+ SavedCaptureImagesWorker.index 1) (- 9223372036854775808)))
             (. (CapturedBufferedImagesCacheSingleton.getInstance) (add (BufferedImageFrameCacheable bufferedImage frame)))
             (setv capturedImageEvent (CapturedImageWorkerResultsEvent self frame bufferedImage))
             (self.fireEvent capturedImageEvent))
-          (self.logUtil.putF (+ "Could Not Load File: " filePath) self self.commonStrings.RUN))
-        (self.logUtil.putF (+ (. (CommonLabels.getInstance) ELAPSED) (timeHelper.getElapsedTNT)) self self.commonStrings.RUN)
+          (self.logUtil.putF (+ "Could Not Load File: " (if (is-not filePath None) filePath "null")) self self.commonStrings.RUN))
+        (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) ELAPSED)) None) _js "null") (java_str (timeHelper.getElapsedTNT))) self self.commonStrings.RUN)
         (self.setRunning False))
       (self.logUtil.putF self.commonStrings.END self self.commonStrings.RUN)
       (except [e Exception]

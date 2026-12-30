@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] QuoteRequestTag [TableTag]
   (defn _java_defaults [self]
@@ -36,7 +37,7 @@
     (self.setTagHelperFactory (QuoteHelperFactory))
     (self.setTagRequestHelperFactory (QuoteRequestHelperFactory))
     None)
-  (defn setStoreName [self storeName]
+  (defn setStoreName [self #^ str storeName]
     (setv self.storeName storeName)
     None)
   (defn email [self]
@@ -65,7 +66,7 @@
     (try
       (when (is-not (self.getCommand) None)
         (. (self.getPropertiesHashMap) (put (. (StoreFrontData.getInstance) NAME) self.storeName))
-        (if (= (. (self.getCommand) (compareTo "EMAIL")) 0)
+        (if (= (java_compare_to (self.getCommand) "EMAIL") 0)
           (do
             (self.email)
             (return self.EVAL_BODY_INCLUDE))

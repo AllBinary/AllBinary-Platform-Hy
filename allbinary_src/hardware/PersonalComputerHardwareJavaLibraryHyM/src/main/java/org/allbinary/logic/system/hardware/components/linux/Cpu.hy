@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.system.hardware.components.linux
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface [CpuInterface])
 (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
@@ -34,7 +37,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self filePath]
+  (defn _constructor1 [self #^ str filePath]
     (__class__._init_fields self)
     (self.init filePath)
     None)
@@ -42,7 +45,7 @@
     (__class__._init_fields self)
     (self.init self.CPUFILE)
     None)
-  (defn init_j1 [self filePath]
+  (defn init_j1 [self #^ str filePath]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -54,7 +57,7 @@
           (self.logUtil.put (str (. (StringMaker) (append "Cpu Data: ") (append (str self)))) self self.commonStrings.CONSTRUCTOR e))
         (raise e)))
     None)
-  (defn init_j2 [self lineNumberReader filePath]
+  (defn init_j2 [self #^ LineNumberReader lineNumberReader #^ str filePath]
     (import org.allbinary.logic.system.hardware.components.linux.CpuInfo [CpuInfo])
     (import org.allbinary.logic.system.hardware.components.linux.CpuInfo [CpuInfo])
     (import org.allbinary.logic.system.hardware.components.linux.CpuInfo [CpuInfo])
@@ -95,9 +98,9 @@
         (while (is-not nextLine None)
           (setv index (nextLine.find ":"))
           (when (>= index 0)
-            (setv key (cut nextLine 0 index None))
-            (setv valueIndex (+ index 1))
-            (setv value (cut nextLine valueIndex (len nextLine) None))
+            (setv key (java_substring nextLine 0 index))
+            (setv valueIndex (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+            (setv value (java_substring nextLine valueIndex (len nextLine)))
             (when (>= (key.find (str CpuInfo.PROCESSOR)) 0)
               (self.cpuHashMap.put CpuInfo.PROCESSOR value))
             (when (>= (key.find (str CpuInfo.VENDORID)) 0)
@@ -148,9 +151,9 @@
   (defn getCacheSize [self]
     (import org.allbinary.logic.system.hardware.components.linux.CpuInfo [CpuInfo])
     (return (self.cpuHashMap.get CpuInfo.CACHESIZE)))
-  (defn compareTo_j1_1 [self cpuInterface]
+  (defn compareTo_j1_1 [self #^ CpuInterface cpuInterface]
     (return True))
-  (defn compareTo_j1_2 [self componentInterface]
+  (defn compareTo_j1_2 [self #^ HardwareComponentInterface componentInterface]
     (return True))
   (defn compareTo [self #* args]
     (when (and (= (len args) 1) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "CpuInterface")))))

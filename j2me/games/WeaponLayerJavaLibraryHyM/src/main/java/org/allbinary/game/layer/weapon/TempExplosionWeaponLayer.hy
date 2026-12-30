@@ -3,6 +3,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.weapon.SimpleWeaponLayer [SimpleWeaponLayer])
 (defclass [java_inherited_overloads] TempExplosionWeaponLayer [SimpleWeaponLayer]
   (defn _java_defaults [self]
@@ -15,7 +16,7 @@
     (setv self.weaponProperties (WeaponProperties (- 1) (- 1) 0 1000 (- (% (+ (int 0) 32768) 65536) 32768)))
     (setv self.timeDelayHelper (TimeDelayHelper 0))
     None)
-  (defn __init__ [self name movement animationInterface rectangle viewPosition timeDelay]
+  (defn __init__ [self #^ str name #^ Movement movement #^ Animation animationInterface #^ Rectangle rectangle #^ ViewPositionBase viewPosition #^ int timeDelay]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.weapon.SimpleWeaponLayer [SimpleWeaponLayer])
     (import org.allbinary.animation.Animation [Animation])
@@ -27,7 +28,7 @@
     (__class__._init_fields self)
     (setv self.timeDelayHelper.delay timeDelay)
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.time.GameTickTimeDelayHelperFactory [GameTickTimeDelayHelperFactory])
     (when (self.timeDelayHelper.isTime (. (GameTickTimeDelayHelperFactory.getInstance) startTime))

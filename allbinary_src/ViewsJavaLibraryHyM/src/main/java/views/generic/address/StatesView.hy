@@ -14,6 +14,7 @@
 ; package views.generic.address
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass StatesView [DomNodeInterface]
   (defn _init_fields [self]
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
@@ -37,11 +38,11 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv node (document.createElement StreetAddressData.STATES))
-      (setv statesFile (+ (str (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) LINEDATAPATH))) "states.txt"))
+      (setv statesFile (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) LINEDATAPATH)) None) _js "null") "states.txt"))
       (setv lineReader (LineReader statesFile))
       (while (java_predicate lineReader "hasNext")
         (setv option (lineReader.next))
-        (node.appendChild (ModDomHelper.createNameValueNodes document StreetAddressData.STATE option)))
+        (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document StreetAddressData.STATE option)))
       (return node)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))

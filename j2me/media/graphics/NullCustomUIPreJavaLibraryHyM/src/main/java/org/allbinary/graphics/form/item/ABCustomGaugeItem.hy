@@ -2,11 +2,12 @@
 ; package org.allbinary.graphics.form.item
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
 (defclass [java_inherited_overloads] ABCustomGaugeItem [ABCustomItem]
   (setv #^ ABCustomGaugeItem NULL_GAUGE_ITEM None)
-  (defn __init__ [self label maxValue initialValue backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str label #^ int maxValue #^ int initialValue #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ label backgroundBasicColor foregroundBasicColor))
     None))

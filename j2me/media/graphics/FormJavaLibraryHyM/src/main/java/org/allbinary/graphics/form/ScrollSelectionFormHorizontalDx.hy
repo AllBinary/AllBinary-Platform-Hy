@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.form
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.form.ItemIndexDx [ItemIndexDx])
 (defclass [java_inherited_overloads] ScrollSelectionFormHorizontalDx [ItemIndexDx]
   (defn _java_defaults [self]
@@ -23,13 +24,13 @@
     (when (not-in "scrollSelectionForm" (vars self))
       (setv self.scrollSelectionForm None))
     None)
-  (defn __init__ [self scrollSelectionForm]
+  (defn __init__ [self #^ ScrollSelectionForm scrollSelectionForm]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.scrollSelectionForm scrollSelectionForm)
     None)
-  (defn getDx [self index item dx dy]
+  (defn getDx [self #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (return (self.scrollSelectionForm.getSelectedIndexForPointHorizontalDx index item dx dy))))
 

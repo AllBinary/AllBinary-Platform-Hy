@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package views.business.context.modules.storefront.customizer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CustomizerUtil []
   (setv #^ CustomizerUtil instance None)
@@ -25,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getTransformInfoInterfaceToCustomize [self customizerTransformInfoInterface transformInfoInterface]
+  (defn getTransformInfoInterfaceToCustomize [self #^ TransformInfoInterface customizerTransformInfoInterface #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
     (import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface [TransformInfoHttpInterface])
@@ -33,13 +35,13 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (customizerTransformInfoInterface.getName)) self "getTransformInfoInterfaceToCustomize()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (customizerTransformInfoInterface.getName)) None) _js "null")) self "getTransformInfoInterfaceToCustomize()"))
     (setv transformInfoEntityInterface (TransformInfoEntityBuilder.getInstance))
     (setv viewName (transformInfoInterface.getName))
     (setv httpTransformInfoInterface customizerTransformInfoInterface)
     (setv customizedTransformInfoInterface (transformInfoEntityInterface.get viewName (httpTransformInfoInterface.getPropertiesHashMap) (httpTransformInfoInterface.getPageContext)))
     (return customizedTransformInfoInterface))
-  (defn getTransformInfoObjectConfigComponentNodesToCustomize [self customizerTransformInfoInterface transformInfoInterface]
+  (defn getTransformInfoObjectConfigComponentNodesToCustomize [self #^ TransformInfoInterface customizerTransformInfoInterface #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
@@ -48,33 +50,33 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (customizerTransformInfoInterface.getName)) self "getTransformInfoObjectConfigComponentNodesToCustomize()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (customizerTransformInfoInterface.getName)) None) _js "null")) self "getTransformInfoObjectConfigComponentNodesToCustomize()"))
     (setv transformInfoEntityInterface (TransformInfoEntityBuilder.getInstance))
     (setv viewName (transformInfoInterface.getName))
     (setv httpTransformInfoInterface customizerTransformInfoInterface)
     (setv customizedTransformInfoInterface (transformInfoEntityInterface.get viewName (httpTransformInfoInterface.getPropertiesHashMap) (httpTransformInfoInterface.getPageContext)))
     (return (self.getTransformInfoObjectConfigComponentNodes customizedTransformInfoInterface)))
-  (defn getTransformInfoObjectConfigComponentNodes [self transformInfoInterface]
+  (defn getTransformInfoObjectConfigComponentNodes [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "getTransformInfoObjectConfigComponentNodes()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "getTransformInfoObjectConfigComponentNodes()"))
     (setv transformInfoObjectConfigInterface (transformInfoInterface.getObjectConfigInterface))
     (return (transformInfoObjectConfigInterface.getTransforms)))
-  (defn getTransformInfoObjectConfigGroupComponentNodes [self transformInfoInterface]
+  (defn getTransformInfoObjectConfigGroupComponentNodes [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "getTransformInfoObjectConfigComponentNodes()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "getTransformInfoObjectConfigComponentNodes()"))
     (setv transformInfoObjectConfigInterface (transformInfoInterface.getObjectConfigInterface))
     (return (transformInfoObjectConfigInterface.getGroupTransforms)))
-  (defn insert [self transformInfoInterface domNodeInterface]
+  (defn insert [self #^ TransformInfoInterface transformInfoInterface #^ DomNodeInterface domNodeInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
@@ -89,7 +91,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "insert()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "insert()"))
     (setv transformInfoEntityInterface (TransformInfoEntityBuilder.getInstance))
     (setv allViewsToBeModified (self.getTransformInfoObjectConfigGroupComponentNodes transformInfoInterface))
     (setv document (DomDocumentHelper.create))
@@ -125,7 +127,7 @@
           (self.logUtil.putF (str stringBuffer) self "insert()"))
         (do
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-            (self.logUtil.putF (+ (transformInfoInterface.getName) " is adding data to view: " viewNameOfViewToBeModified) self "insert()"))
+            (self.logUtil.putF (+ (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null") " is adding data to view: " (if (is-not viewNameOfViewToBeModified None) viewNameOfViewToBeModified "null")) self "insert()"))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
             (stringBuffer.delete 0 (stringBuffer.length))
             (stringBuffer.append viewNameOfViewToBeModified)
@@ -136,19 +138,19 @@
             (self.logUtil.putF (str stringBuffer) self "insert()"))
           (self.write specifiedTransformInfoInterface documentString))))
     None)
-  (defn write [self specifiedTransformInfoInterface documentString]
+  (defn write [self #^ TransformInfoInterface specifiedTransformInfoInterface #^ str documentString]
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (specifiedTransformInfoInterface.getName)) self "write()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (specifiedTransformInfoInterface.getName)) None) _js "null")) self "write()"))
     (setv transformInfoEntityInterface (TransformInfoEntityBuilder.getInstance))
     (specifiedTransformInfoInterface.setData documentString)
     (transformInfoEntityInterface.update (specifiedTransformInfoInterface.toHashMap))
     None)
-  (defn getViewDataForComponentsInObjectConfig [self transformInfoInterface]
+  (defn getViewDataForComponentsInObjectConfig [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
@@ -160,7 +162,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "getViewDataForComponentsInObjectConfig()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "getViewDataForComponentsInObjectConfig()"))
     (setv transformInfoObjectConfigInterface (transformInfoInterface.getObjectConfigInterface))
     (setv allViewsToBeModified (transformInfoObjectConfigInterface.getGroupTransforms))
     (setv transformInfoEntityInterface (TransformInfoEntityBuilder.getInstance))

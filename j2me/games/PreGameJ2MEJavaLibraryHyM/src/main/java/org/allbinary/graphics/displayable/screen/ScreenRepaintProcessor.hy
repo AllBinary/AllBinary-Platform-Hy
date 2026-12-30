@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.displayable.screen
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.canvas.Processor [Processor])
 (defclass [java_inherited_overloads] ScreenRepaintProcessor [Processor]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (when (not-in "displayable" (vars self))
       (setv self.displayable None))
     None)
-  (defn __init__ [self displayable]
+  (defn __init__ [self #^ Displayable displayable]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Displayable [Displayable])
     (. (super) (__init__))

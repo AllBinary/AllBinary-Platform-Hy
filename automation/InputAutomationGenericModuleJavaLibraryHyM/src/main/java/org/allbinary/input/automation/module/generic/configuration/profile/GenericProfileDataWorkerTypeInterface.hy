@@ -12,18 +12,19 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.generic.configuration.profile
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass GenericProfileDataWorkerTypeInterface []
   (defn getName [self]
     (raise (NotImplementedError)))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (raise (NotImplementedError)))
   (defn toString [self]
     (raise (NotImplementedError)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (raise (NotImplementedError))))

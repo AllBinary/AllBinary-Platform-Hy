@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.TagHelper [TagHelper])
 (defclass [java_inherited_overloads] StoreFrontHelper [TagHelper]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
     (when (not-in "currentHomeLocation" (vars self))
       (setv self.currentHomeLocation None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFront [StoreFront])
@@ -44,8 +45,8 @@
     (if (is-not storeName None)
       (do
         (setv self.storeFrontInterface (StoreFrontFactory.getInstance storeName))
-        (setv self.currentLocation (. (Replace (. (CommonSeps.getInstance) SPACE) "%20") (all (+ (self.storeFrontInterface.getCurrentHostName) (self.storeFrontInterface.getCurrentHostNamePath)))))
-        (setv self.currentHomeLocation (. (Replace (. (CommonSeps.getInstance) SPACE) "%20") (all (+ (self.storeFrontInterface.getCurrentHomeHostName) (self.storeFrontInterface.getCurrentHomeHostNamePath))))))
+        (setv self.currentLocation (. (Replace (. (CommonSeps.getInstance) SPACE) "%20") (all (+ (if (is-not (setx _js (self.storeFrontInterface.getCurrentHostName)) None) _js "null") (if (is-not (setx _js (self.storeFrontInterface.getCurrentHostNamePath)) None) _js "null")))))
+        (setv self.currentHomeLocation (. (Replace (. (CommonSeps.getInstance) SPACE) "%20") (all (+ (if (is-not (setx _js (self.storeFrontInterface.getCurrentHomeHostName)) None) _js "null") (if (is-not (setx _js (self.storeFrontInterface.getCurrentHomeHostNamePath)) None) _js "null"))))))
       (do
         (setv stringUtil (StringUtil.getInstance))
         (setv self.storeFrontInterface (StoreFront))

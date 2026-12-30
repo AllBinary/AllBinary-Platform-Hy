@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] AlwaysActionScriptConditionJPanel [JPanel]
   (defn _java_defaults [self]
@@ -51,7 +52,7 @@
     (when (not-in "titleJLabel" (vars self))
       (setv self.titleJLabel None))
     None)
-  (defn __init__ [self alwaysActionScriptConditionInterface]
+  (defn __init__ [self #^ AlwaysActionScriptConditionInterface alwaysActionScriptConditionInterface]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -74,7 +75,7 @@
     None)
   (defn getAlwaysActionJDialog [self]
     (return self.alwaysActionJDialog))
-  (defn setAlwaysActionJDialog [self alwaysActionJDialog]
+  (defn setAlwaysActionJDialog [self #^ JDialog alwaysActionJDialog]
     (setv self.alwaysActionJDialog alwaysActionJDialog)
     None)
   (defn initComponents [self]
@@ -90,7 +91,7 @@
     (self.okJButton.setText "OK")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66985 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "okJButtonActionPerformed") self _java_listener_owner) (okJButtonActionPerformed evt))
         None))
     (self.okJButton.addActionListener (_JavaListenerN66985))
@@ -98,27 +99,27 @@
     (self.alwaysJComboBox.setModel (DefaultComboBoxModel ["true" "false"]))
     (setv alwaysActionJDialogLayout (GroupLayout (self.alwaysActionJDialog.getContentPane)))
     (. (self.alwaysActionJDialog.getContentPane) (setLayout alwaysActionJDialogLayout))
-    (alwaysActionJDialogLayout.setHorizontalGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGap 47 47 47) (addGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING False) (addGroup GroupLayout.Alignment.TRAILING (. (alwaysActionJDialogLayout.createSequentialGroup) (addComponent self.jLabel2) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE Short.MAX_VALUE) (addComponent self.alwaysJComboBox GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addComponent self.titleJLabel))))) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGap 79 79 79) (addComponent self.okJButton))))) (addContainerGap 45 Short.MAX_VALUE)))))
+    (alwaysActionJDialogLayout.setHorizontalGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGap 47 47 47) (addGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING False) (addGroup GroupLayout.Alignment.TRAILING (. (alwaysActionJDialogLayout.createSequentialGroup) (addComponent self.jLabel2) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE 32767) (addComponent self.alwaysJComboBox GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE))) (addComponent self.titleJLabel))))) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addGap 79 79 79) (addComponent self.okJButton))))) (addContainerGap 45 32767)))))
     (alwaysActionJDialogLayout.setVerticalGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (alwaysActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.titleJLabel) (addGap 20 20 20) (addGroup (. (alwaysActionJDialogLayout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.alwaysJComboBox GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addComponent self.jLabel2))) (addGap 15 15 15) (addComponent self.okJButton) (addContainerGap)))))
     (self.setMinimumSize (Dimension 100 0))
     (self.alwaysActionJButton.setText "Edit")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68280 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "alwaysActionJButtonActionPerformed") self _java_listener_owner) (alwaysActionJButtonActionPerformed evt))
         None))
     (self.alwaysActionJButton.addActionListener (_JavaListenerN68280))
     (self.jLabel1.setText "Always:")
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 33 Short.MAX_VALUE) (addComponent self.alwaysActionJButton)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED 33 32767) (addComponent self.alwaysActionJButton)))))
     (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel1) (addComponent self.alwaysActionJButton)))))
     None)
-  (defn okJButtonActionPerformed [self evt]
+  (defn okJButtonActionPerformed [self #^ ActionEvent evt]
     (self.update)
     (. (self.getAlwaysActionJDialog) (setVisible False))
     None)
-  (defn alwaysActionJButtonActionPerformed [self evt]
+  (defn alwaysActionJButtonActionPerformed [self #^ ActionEvent evt]
     (. (self.getAlwaysActionJDialog) (setVisible True))
     None))
 

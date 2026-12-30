@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase [TransformInfoObjectConfigAndManipulatorFactoryBase])
 (defclass [java_inherited_overloads] TransformInfoObjectConfigAndManipulatorFactory [TransformInfoObjectConfigAndManipulatorFactoryBase]
@@ -32,7 +33,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn getInstance_j3_1 [self abeClientInformation transformInfoInterface objectConfigFileAbPath]
+  (defn getInstance_j3_1 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ AbPath objectConfigFileAbPath]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -44,13 +45,13 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv data (. (CryptFileReader (. (TransformInfoObjectConfigData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoObjectConfigData.getInstance) ENCRYPTED_EXTENSION)) (get objectConfigFileAbPath)))
-      (return (self.getInstance abeClientInformation transformInfoInterface (DomDocumentHelper.create data)))
+      (return ((if (= (. (type self) __name__) "TransformInfoObjectConfigAndManipulatorFactory") (getattr self "getInstance_j3_2" self.getInstance) self.getInstance) abeClientInformation transformInfoInterface ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data)))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
           (self.logUtil.put "Could Not Load Object Config" (TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0) self.commonStrings.GET_INSTANCE e))
         (raise e)))
     None)
-  (defn getInstance_j2 [self abeClientInformation transformInfoInterface]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig [TransformInfoObjectConfig])
     (import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -66,12 +67,12 @@
       (except [e Exception]
         (setv error "Failed To Get Instance: ")
         (when (is-not transformInfoInterface None)
-          (setv error (+ error (transformInfoInterface.getName))))
+          (setv error (+ (if (is-not error None) error "null") (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null"))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION (TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0) self.commonStrings.GET_INSTANCE e))
         (raise e)))
     None)
-  (defn getInstance_j3_2 [self abeClientInformation transformInfoInterface document]
+  (defn getInstance_j3_2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig [TransformInfoObjectConfig])
     (import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig [GenericStoreTransformInfoObjectConfig])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -88,7 +89,7 @@
       (except [e Exception]
         (setv error "Failed To Get Instance: ")
         (when (is-not transformInfoInterface None)
-          (setv error (+ error (transformInfoInterface.getName))))
+          (setv error (+ (if (is-not error None) error "null") (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null"))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION (TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0) "getInstance(document)" e))
         (raise e)))

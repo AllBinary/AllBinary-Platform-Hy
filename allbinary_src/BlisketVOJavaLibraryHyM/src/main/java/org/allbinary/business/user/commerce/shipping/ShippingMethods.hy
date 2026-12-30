@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.shipping
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface [ShippingMethodsInterface])
 (defclass ShippingMethods [ShippingMethodsInterface]
   (defn _init_fields [self]
@@ -25,7 +26,7 @@
     (when (not-in "defaultShippingMethodInterface" (vars self))
       (setv self.defaultShippingMethodInterface None))
     None)
-  (defn __init__ [self abeClientInformation storeFrontInterface]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory [ShippingMethodsFactory])
     (import org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory [ShippingMethodsFactory])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
@@ -37,7 +38,7 @@
   (defn get [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.shippingVector))
-  (defn getShippingInterface [self name]
+  (defn getShippingInterface [self #^ str name]
     (import org.allbinary.business.user.commerce.shipping.modules.ShippingInterface [ShippingInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -45,9 +46,9 @@
     (setv size (self.shippingVector.size))
     (for [index (range 0 size)]
       (setv shipping (self.shippingVector.get index))
-      (when (= (- (> name (shipping.getName)) (< name (shipping.getName))) 0)
+      (when (= (java_compare_to name (shipping.getName)) 0)
         (return shipping)))
-    (setv error (+ "Error Finding Shipping: " name))
+    (setv error (+ "Error Finding Shipping: " (if (is-not name None) name "null")))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SHIPPINGERROR))
       (self.logUtil.putF self.commonStrings.EXCEPTION self "getShippingInterface(String name)"))
     (raise (Exception error)))

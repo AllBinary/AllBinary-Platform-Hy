@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.pipeline
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass RandomRotationFactory []
   (setv #^ RandomRotationFactory instance None)
@@ -27,15 +28,15 @@
     None)
   (defn [staticmethod] getInstance []
     (return RandomRotationFactory.instance))
-  (defn getInstanceList [self vector howMuch]
+  (defn getInstanceList [self #^ BasicArrayList vector #^ int howMuch]
     (import org.allbinary.graphics.pipeline.BasicGraphicsPipeline [BasicGraphicsPipeline])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv graphicsPipe (BasicGraphicsPipeline vector))
     (graphicsPipe.createMatrix)
     (graphicsPipe.rotateToAngle (self.angleFactory.getAt (self.getNextRandomAngle howMuch)))
     (return (graphicsPipe.getMatrix)))
-  (defn getNextRandomAngle [self howMuch]
-    (return (self.myRandomFactory.getNextInt (* howMuch 10)))))
+  (defn getNextRandomAngle [self #^ int howMuch]
+    (return (self.myRandomFactory.getNextInt (if (and (<= (setx _jw (* howMuch 10)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))))
 
 ; from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
 ; from org.allbinary.math.AngleFactory import AngleFactory

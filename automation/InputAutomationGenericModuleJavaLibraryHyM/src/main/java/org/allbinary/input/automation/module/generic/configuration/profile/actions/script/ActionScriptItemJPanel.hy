@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] ActionScriptItemJPanel [JPanel]
   (defn _java_defaults [self]
@@ -43,27 +44,27 @@
     None)
   (defn getNewActionScriptInputJPanel [self]
     (return self.newActionScriptInputJPanel))
-  (defn setNewActionScriptInputJPanel [self newActionScriptInputJPanel]
+  (defn setNewActionScriptInputJPanel [self #^ JPanel newActionScriptInputJPanel]
     (setv self.newActionScriptInputJPanel newActionScriptInputJPanel)
     None)
   (defn getRemoveJPanel [self]
     (return self.removeJPanel))
-  (defn setRemoveJPanel [self removeJPanel]
+  (defn setRemoveJPanel [self #^ JPanel removeJPanel]
     (setv self.removeJPanel removeJPanel)
     None)
   (defn getScriptItemJPanel [self]
     (return self.scriptItemJPanel))
-  (defn setScriptItemJPanel [self scriptItemJPanel]
+  (defn setScriptItemJPanel [self #^ JPanel scriptItemJPanel]
     (setv self.scriptItemJPanel scriptItemJPanel)
     None)
   (defn getNewActionScriptConditionJPanel [self]
     (return self.newActionScriptConditionJPanel))
-  (defn setNewActionScriptConditionJPanel [self newActionScriptConditionJPanel]
+  (defn setNewActionScriptConditionJPanel [self #^ JPanel newActionScriptConditionJPanel]
     (setv self.newActionScriptConditionJPanel newActionScriptConditionJPanel)
     None)
   (defn getChildActionScriptConditionJPanel [self]
     (return self.childActionScriptConditionJPanel))
-  (defn setChildActionScriptConditionJPanel [self childActionScriptConditionJPanel]
+  (defn setChildActionScriptConditionJPanel [self #^ JPanel childActionScriptConditionJPanel]
     (setv self.childActionScriptConditionJPanel childActionScriptConditionJPanel)
     None)
   (defn initComponents [self]
@@ -75,16 +76,16 @@
     (self.newActionScriptInputJPanel.setLayout (GridLayout 1 0))
     (setv childActionScriptConditionJPanelLayout (GroupLayout self.childActionScriptConditionJPanel))
     (self.childActionScriptConditionJPanel.setLayout childActionScriptConditionJPanelLayout)
-    (childActionScriptConditionJPanelLayout.setHorizontalGroup (. (childActionScriptConditionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 229 Short.MAX_VALUE)))
-    (childActionScriptConditionJPanelLayout.setVerticalGroup (. (childActionScriptConditionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 8 Short.MAX_VALUE)))
+    (childActionScriptConditionJPanelLayout.setHorizontalGroup (. (childActionScriptConditionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 229 32767)))
+    (childActionScriptConditionJPanelLayout.setVerticalGroup (. (childActionScriptConditionJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 8 32767)))
     (self.newActionScriptConditionJPanel.setLayout (GridLayout 1 0))
     (self.scriptItemJPanel.setLayout (GridLayout 1 1))
     (self.removeJPanel.setLayout (GridLayout 1 1))
     (self.removeJPanel.setMinimumSize (Dimension 30 20))
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.scriptItemJPanel GroupLayout.PREFERRED_SIZE 167 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.removeJPanel GroupLayout.DEFAULT_SIZE 56 Short.MAX_VALUE))) (addComponent self.newActionScriptInputJPanel GroupLayout.DEFAULT_SIZE 229 Short.MAX_VALUE) (addComponent self.newActionScriptConditionJPanel GroupLayout.DEFAULT_SIZE 229 Short.MAX_VALUE) (addComponent self.childActionScriptConditionJPanel GroupLayout.DEFAULT_SIZE GroupLayout.DEFAULT_SIZE Short.MAX_VALUE)))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.scriptItemJPanel GroupLayout.DEFAULT_SIZE 31 Short.MAX_VALUE) (addComponent self.removeJPanel GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 31 Short.MAX_VALUE))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.childActionScriptConditionJPanel GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newActionScriptConditionJPanel GroupLayout.PREFERRED_SIZE 28 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newActionScriptInputJPanel GroupLayout.PREFERRED_SIZE 30 GroupLayout.PREFERRED_SIZE)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.scriptItemJPanel GroupLayout.PREFERRED_SIZE 167 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.removeJPanel GroupLayout.DEFAULT_SIZE 56 32767))) (addComponent self.newActionScriptInputJPanel GroupLayout.DEFAULT_SIZE 229 32767) (addComponent self.newActionScriptConditionJPanel GroupLayout.DEFAULT_SIZE 229 32767) (addComponent self.childActionScriptConditionJPanel GroupLayout.DEFAULT_SIZE GroupLayout.DEFAULT_SIZE 32767)))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.scriptItemJPanel GroupLayout.DEFAULT_SIZE 31 32767) (addComponent self.removeJPanel GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 31 32767))) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.childActionScriptConditionJPanel GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newActionScriptConditionJPanel GroupLayout.PREFERRED_SIZE 28 GroupLayout.PREFERRED_SIZE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.newActionScriptInputJPanel GroupLayout.PREFERRED_SIZE 30 GroupLayout.PREFERRED_SIZE)))))
     None))
 
 ; from java.awt.Dimension import Dimension

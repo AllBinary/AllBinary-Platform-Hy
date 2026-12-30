@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture.observer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface [AllBinaryEventObjectFactoryInterface])
 (defclass MotionEventFactory [AllBinaryEventObjectFactoryInterface]
   (setv #^ int index 0)
@@ -22,7 +23,7 @@
     (when (not-in "id" (vars self))
       (setv self.id 0))
     None)
-  (defn __init__ [self source id]
+  (defn __init__ [self #^ object source #^ int id]
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (__class__._init_fields self)
     (setv self.source source)
@@ -38,8 +39,8 @@
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (setv inputFactory (InputFactory.getInstance))
-    (setv input (inputFactory.getInstanceById (- (or (setattr MotionEventFactory "index" (+ MotionEventFactory.index 1)) MotionEventFactory.index) 1)))
-    (if (= input inputFactory.NO_INPUT)
+    (setv input (inputFactory.getInstanceById (or (setattr MotionEventFactory "index" (if (< (setx _jo0 MotionEventFactory.index) 1073741823) (+ _jo0 1) (if (!= _jo0 2147483647) (+ _jo0 1) (- 2147483648)))) _jo0)))
+    (if (is input inputFactory.NO_INPUT)
       (return (MotionGestureEvent self.source self.id (. (TouchMotionGestureFactory.getInstance) NO_MOTION)))
       (return (MotionGestureEvent self.source self.id input)))
     None))

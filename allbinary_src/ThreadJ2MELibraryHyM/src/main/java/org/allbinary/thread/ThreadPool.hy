@@ -14,6 +14,9 @@
 ; package org.allbinary.thread
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ThreadPool []
@@ -24,6 +27,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.NULL_RUNNABLE (NullRunnable.getInstance))
@@ -42,7 +46,7 @@
     (when (not-in "runningTask" (vars self))
       (setv self.runningTask False))
     None)
-  (defn __init__ [self poolName numThreads priority]
+  (defn __init__ [self #^ str poolName #^ int numThreads #^ int priority]
     (__class__._init_fields self)
     (setv self.poolName poolName)
     (setv self.priority priority)
@@ -62,8 +66,8 @@
     None)
   (defn runAPriorityTask [self]
     (raise (RuntimeError)))
-  (defn runTaskWithPriority [self task]
-    (with [(java_monitor self)]
+  (defn runTaskWithPriority [self #^ PriorityRunnable task]
+    (with [(java_monitor self.lockObject)]
       (when (not self.isAlive)
         (self.init))
       (when (is-not task None)
@@ -75,46 +79,47 @@
           (when (> (runnable.getPriority) (task.getPriority))
             (setv lowerPriorityRunnable runnable)
             (break)))
-        (if (= lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
+        (if (is lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
           (self.taskQueue.add task)
           (do
             (setv index (self.taskQueue.indexOf lowerPriorityRunnable))
             (self.taskQueue.addAt index task)))
-        (. (java_monitor self) (notify))))
+        (. (java_monitor self.lockObject) (notify))))
     None)
-  (defn runTask [self task]
-    (with [(java_monitor self)]
+  (defn runTask [self #^ object task]
+    (with [(java_monitor self.lockObject)]
       (when (not self.isAlive)
         (self.init))
       (when (is-not task None)
         (self.taskQueue.add task)
-        (. (java_monitor self) (notify))))
+        (. (java_monitor self.lockObject) (notify))))
     None)
   (defn getTask [self]
-    (with [(java_monitor self)]
+    (with [(java_monitor self.lockObject)]
       (while (= (self.taskQueue.size) 0)
         (when (not self.isAlive)
           (return self.NULL_RUNNABLE))
-        (java_wait self))
+        (java_wait self.lockObject))
       (setv runnable (self.taskQueue.removeAt 0))
       (return runnable))
     None)
   (defn clear [self]
-    (with [(java_monitor self)]
+    (with [(java_monitor self.lockObject)]
       (when self.isAlive
         (self.taskQueue.clear)))
     None)
   (defn close [self]
-    (with [(java_monitor self)]
+    (with [(java_monitor self.lockObject)]
       (when self.isAlive
         (setv self.isAlive False)
-        (self.taskQueue.clear)))
+        (self.taskQueue.clear)
+        (. (java_monitor self.lockObject) (notify_all))))
     None)
   (defn join [self]
-    (with [(java_monitor self)]
+    (with [(java_monitor self.lockObject)]
       (setv self.isAlive False)
       (self.taskQueue.clear)
-      (. (java_monitor self) (notify_all)))
+      (. (java_monitor self.lockObject) (notify_all)))
     None)
   (defn isBusy [self]
     (when (not self.isAlive)
@@ -131,13 +136,13 @@
       (setv self.isAlive False)
       (self.taskQueue.clear))
     None)
-  (defn startTask [self task]
+  (defn startTask [self #^ object task]
     None)
-  (defn completedTask [self task]
+  (defn completedTask [self #^ object task]
     None)
   (defn createName [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (return (str (. (StringMaker) (append self.poolName) (append ThreadPool.ROOT_NAME) (appendint (- (or (setattr self "threadID" (+ self.threadID 1)) self.threadID) 1)))))))
+    (return (str (. (StringMaker) (append self.poolName) (append ThreadPool.ROOT_NAME) (appendint (or (setattr self "threadID" (if (< (setx _jo0 self.threadID) 1073741823) (+ _jo0 1) (if (!= _jo0 2147483647) (+ _jo0 1) (- 2147483648)))) _jo0)))))))
 
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil
 ; from org.allbinary.logic.string.StringMaker import StringMaker

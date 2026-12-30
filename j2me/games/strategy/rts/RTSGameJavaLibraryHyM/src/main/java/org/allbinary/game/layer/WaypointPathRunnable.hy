@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import time)
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.game.layer.WaypointPathRunnableBase [WaypointPathRunnableBase])
 (defclass [java_inherited_overloads] WaypointPathRunnable [WaypointPathRunnableBase]
@@ -41,7 +42,7 @@
         (raise (Exception "Should never be running here")))
       (waypointBehavior.setWaypointPathsList (. (self.targetPathFindingLayer.getWaypointBehavior) (getWaypoint) (getPathsListRunnable geographicMapCellPosition)))
       (. (self.pathFindingLayer.getWaypointRunnableLogHelper) (end self.pathFindingLayer))
-      (time.sleep (/ (+ 15 (* self.priorityP 2)) 1000))
+      (time.sleep (/ (if (and (<= (setx _jw (+ 15 (if (and (<= (setx _jw (* self.priorityP 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)) 1000))
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))
         (self.logUtil.put commonStrings.EXCEPTION self commonStrings.RUN e)

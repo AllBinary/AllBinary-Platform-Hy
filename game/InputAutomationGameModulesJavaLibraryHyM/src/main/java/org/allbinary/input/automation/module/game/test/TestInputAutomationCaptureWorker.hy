@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.game.test
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.automation.module.AbstractInputAutomationWorker [AbstractInputAutomationWorker])
 (defclass [java_inherited_overloads] TestInputAutomationCaptureWorker [AbstractInputAutomationWorker]
   (defn _java_defaults [self]
@@ -34,7 +35,7 @@
     (setv self.IMAGE_AVAILABLE_SO_PROCESSING "Image Available so processing")
     (setv self.IMAGE_NOT_AVAILABLE "Image Not Available")
     None)
-  (defn __init__ [self inputAutomationActionInterface genericProfileActions imageComparatorConstraintsInterface motionRectangleConstraintsInterface]
+  (defn __init__ [self #^ InputAutomationActionInterface inputAutomationActionInterface #^ GenericProfileActions genericProfileActions #^ ImageComparatorConstraintsInterface imageComparatorConstraintsInterface #^ MotionRectangleConstraintsInterface motionRectangleConstraintsInterface]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.module.InputAutomationActionInterface [InputAutomationActionInterface])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions [GenericProfileActions])
@@ -78,7 +79,7 @@
   (defn getGenericProfileActions [self]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions [GenericProfileActions])
     (return self.genericProfileActions))
-  (defn setGenericProfileActions [self genericProfileActions]
+  (defn setGenericProfileActions [self #^ GenericProfileActions genericProfileActions]
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions [GenericProfileActions])
     (setv self.genericProfileActions genericProfileActions)
     None))

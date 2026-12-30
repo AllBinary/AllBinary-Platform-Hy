@@ -15,11 +15,13 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.Input [Input])
 (defclass [java_inherited_overloads] GameKey [Input]
   (setv #^ GameKey NULL_GAME_KEY None)
-  (defn __init__ [self key name]
+  (defn __init__ [self #^ int key #^ str name]
     (. (super) (__init__ key name))
     None)
   (defn toString [self]

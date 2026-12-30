@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] UserTag [TableTag]
   (defn _java_defaults [self]
@@ -36,12 +37,12 @@
     (self.setTagHelperFactory (UserHelperFactory))
     (self.setTagRequestHelperFactory (UserHelperFactory))
     None)
-  (defn setRole [self value]
+  (defn setRole [self #^ str value]
     (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
     (setv self.role value)
     (. (self.getPropertiesHashMap) (put UserRoleData.NAME self.role))
     None)
-  (defn setEnable [self value]
+  (defn setEnable [self #^ str value]
     (import org.allbinary.business.entry.EntryData [EntryData])
     (setv self.enable value)
     (. (self.getPropertiesHashMap) (put (. (EntryData.getInstance) ENABLE) self.enable))

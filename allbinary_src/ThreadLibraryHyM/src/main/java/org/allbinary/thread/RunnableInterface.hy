@@ -15,14 +15,15 @@
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 ; Java interface
 (defclass [java_inherited_overloads] RunnableInterface [object]
   (defn isRunning [self]
     (raise (NotImplementedError)))
-  (defn setRunning [self isRunning]
+  (defn setRunning [self #^ bool isRunning]
     (raise (NotImplementedError)))
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     (raise (NotImplementedError))))
 
 

@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.system.loader
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.ClassLoader [ClassLoader])
 (defclass [java_inherited_overloads] NativeLibraryClassLoader [ClassLoader]
   (defn _java_defaults [self]
@@ -22,7 +23,7 @@
   (defn _init_fields [self]
     (setv self.message "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries")
     None)
-  (defn __init__ [self parent]
+  (defn __init__ [self #^ ClassLoader parent]
     (__class__._java_defaults self)
     (. (super) (__init__ parent))
     (__class__._init_fields self)

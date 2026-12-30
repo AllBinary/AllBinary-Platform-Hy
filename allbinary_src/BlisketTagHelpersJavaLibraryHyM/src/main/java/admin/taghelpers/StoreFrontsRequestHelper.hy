@@ -13,12 +13,16 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import admin.taghelpers.ModifyTable [ModifyTable])
 (defclass [java_inherited_overloads] StoreFrontsRequestHelper [ModifyTable]
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "abeClientInformation" None))
     (. (vars self) (setdefault "pageContext" None))
@@ -31,6 +35,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory [ServiceClientInformationInterfaceFactory])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.abeClientInformation (ServiceClientInformationInterfaceFactory.getInstance))
     (when (not-in "pageContext" (vars self))
@@ -46,7 +52,7 @@
     (when (not-in "portion" (vars self))
       (setv self.portion None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.installer.Portion [Portion])
@@ -93,8 +99,8 @@
     (import org.allbinary.logic.communication.smtp.info.EmailInfo [EmailInfo])
     (import org.allbinary.logic.communication.smtp.info.StoreEmailInfo [StoreEmailInfo])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (setv storeManagerEmailSubject (+ "Store Manager Nofification For Store: " (self.modifyingStoreFrontInterface.getName)))
-    (setv adminEmailSubject (+ "Admin Notification For Store: " (self.modifyingStoreFrontInterface.getName)))
+    (setv storeManagerEmailSubject (+ "Store Manager Nofification For Store: " (if (is-not (setx _js (self.modifyingStoreFrontInterface.getName)) None) _js "null")))
+    (setv adminEmailSubject (+ "Admin Notification For Store: " (if (is-not (setx _js (self.modifyingStoreFrontInterface.getName)) None) _js "null")))
     (setv stringBuffer (StringMaker))
     (stringBuffer.append "Store Created: ")
     (stringBuffer.append (self.modifyingStoreFrontInterface.getName))
@@ -120,51 +126,45 @@
     (adminUserEmailEventHandler.receiveEmailInfo UserEmailEventNameData.STORECREATED adminEmailInfo)
     None)
   (defn install [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_install_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _install_unlocked [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (try
-      (setv stringBuffer (StringMaker))
-      (stringBuffer.append "Intall StoreFront Successfully: ")
-      (stringBuffer.appendint (int (int (self.portion.getCurrent))))
-      (stringBuffer.append " of ")
-      (stringBuffer.appendint (int (int (self.portion.getTotal))))
-      (setv success (str stringBuffer))
-      (self.modifyingStoreFrontInterface.install (int (self.portion.getCurrent)) (int (self.portion.getTotal)))
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
-        (self.logUtil.putF success self "install()"))
-      (return success)
-      (except [e Exception]
-        (setv error "Failed to Install storefront")
-        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
-          (self.logUtil.put self.commonStrings.EXCEPTION self "install()" e))
-        (return error)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (setv stringBuffer (StringMaker))
+        (stringBuffer.append "Intall StoreFront Successfully: ")
+        (stringBuffer.appendint (int (self.portion.getCurrent)))
+        (stringBuffer.append " of ")
+        (stringBuffer.appendint (int (self.portion.getTotal)))
+        (setv success (str stringBuffer))
+        (self.modifyingStoreFrontInterface.install (int (self.portion.getCurrent)) (int (self.portion.getTotal)))
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
+          (self.logUtil.putF success self "install()"))
+        (return success)
+        (except [e Exception]
+          (setv error "Failed to Install storefront")
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
+            (self.logUtil.put self.commonStrings.EXCEPTION self "install()" e))
+          (return error))))
     None)
   (defn insert [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_insert_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _insert_unlocked [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory [StoreFrontsEntityFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (try
-      (setv success "Added Successfully")
-      (setv values (self.modifyingStoreFrontInterface.toVector))
-      (. (StoreFrontsEntityFactory.getInstance) (getStoreFrontsEntityInstance) (insert values))
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
-        (self.logUtil.putF success self "insert()"))
-      (return success)
-      (except [e Exception]
-        (setv error "Failed to add storefront")
-        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
-          (self.logUtil.put self.commonStrings.EXCEPTION self "insert()" e))
-        (return error)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (setv success "Added Successfully")
+        (setv values (self.modifyingStoreFrontInterface.toVector))
+        (. (StoreFrontsEntityFactory.getInstance) (getStoreFrontsEntityInstance) (insert values))
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
+          (self.logUtil.putF success self "insert()"))
+        (return success)
+        (except [e Exception]
+          (setv error "Failed to add storefront")
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
+            (self.logUtil.put self.commonStrings.EXCEPTION self "insert()" e))
+          (return error))))
     None)
   (defn delete [self]
     (import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory [StoreFrontsEntityFactory])
@@ -207,4 +207,5 @@
 ; from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+; from org.allbinary.thread.SynchObject import SynchObject
 

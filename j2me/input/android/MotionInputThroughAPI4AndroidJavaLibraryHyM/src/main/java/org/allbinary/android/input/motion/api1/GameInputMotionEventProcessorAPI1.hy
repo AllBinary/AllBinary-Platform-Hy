@@ -14,6 +14,7 @@
 ; package org.allbinary.android.input.motion.api1
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor [BaseGameInputMotionEventProcessor])
 (defclass [java_inherited_overloads] GameInputMotionEventProcessorAPI1 [BaseGameInputMotionEventProcessor]
@@ -30,7 +31,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= GameInputMotionEventProcessorAPI1.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is GameInputMotionEventProcessorAPI1.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv GameInputMotionEventProcessorAPI1.instance (GameInputMotionEventProcessorAPI1)))
     (return GameInputMotionEventProcessorAPI1.instance))
   (defn __init__ [self]
@@ -38,7 +39,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn process [self motionEvent]
+  (defn process [self #^ MotionEvent motionEvent]
     (import android.view.MotionEvent [MotionEvent])
     (try
       (setv x (int (motionEvent.getX)))

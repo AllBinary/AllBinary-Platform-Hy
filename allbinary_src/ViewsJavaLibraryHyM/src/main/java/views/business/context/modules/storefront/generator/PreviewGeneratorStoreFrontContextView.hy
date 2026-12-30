@@ -14,6 +14,7 @@
 ; package views.business.context.modules.storefront.generator
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView [GeneratorStoreFrontContextView])
 (defclass [java_inherited_overloads] PreviewGeneratorStoreFrontContextView [GeneratorStoreFrontContextView]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -38,7 +39,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv httpTransformInfoInterface (self.getTransformInfoInterface))
-      (. (httpTransformInfoInterface.getPropertiesHashMap) (put (. (TransformInfoData.getInstance) PARTIAL) (+ (. (CommonSeps.getInstance) SPACE) (. (TransformInfosData.getInstance) PREVIEW))))
+      (. (httpTransformInfoInterface.getPropertiesHashMap) (put (. (TransformInfoData.getInstance) PARTIAL) (+ (if (is-not (setx _js (. (CommonSeps.getInstance) SPACE)) None) _js "null") (if (is-not (setx _js (. (TransformInfosData.getInstance) PREVIEW)) None) _js "null"))))
       (return (self.view (. (TransformInfosData.getInstance) PREVIEW)))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))

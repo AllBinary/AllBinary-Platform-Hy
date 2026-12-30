@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package views
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
 (defclass BasicComponentView [TransformInterface]
   (defn _init_fields [self]
@@ -28,14 +30,14 @@
       (setv self.transformInfoInterface None))
     (setv self.NO_TYPE 0)
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentFactory [TransformDocumentFactory])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (self.setTransformInfoInterface transformInfoInterface)
     (self.setTransformDocumentInterface (TransformDocumentFactory.getInstance))
     None)
@@ -44,14 +46,14 @@
   (defn getTransformDocumentInterface [self]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (return self.transformDocumentInterface))
-  (defn setTransformDocumentInterface [self transformDocumentInterface]
+  (defn setTransformDocumentInterface [self #^ TransformDocumentInterface transformDocumentInterface]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (setv self.transformDocumentInterface transformDocumentInterface)
     None)
   (defn getTransformInfoInterface [self]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (return self.transformInfoInterface))
-  (defn setTransformInfoInterface [self transformInfoInterface]
+  (defn setTransformInfoInterface [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (setv self.transformInfoInterface transformInfoInterface)
     None)

@@ -2,6 +2,7 @@
 ; package org.allbinary.game.input
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.android.ActivityFractureUtil [ActivityFractureUtil])
 (defclass [java_inherited_overloads] AndroidKeyFactory [ActivityFractureUtil]
   (defn _java_defaults [self]
@@ -256,42 +257,42 @@
     (setv commonStrings (CommonStrings.getInstance))
     (self.logUtil.putF "Start/End" self commonStrings.INIT)
     None)
-  (defn isSubmission [self input]
+  (defn isSubmission [self #^ Input input]
     (cond
-      (= input self.ENTER)
+      (is input self.ENTER)
         (return True)
-      (= input self.DPAD_CENTER)
+      (is input self.DPAD_CENTER)
         (return True))
     (return False))
-  (defn isDelete [self input]
+  (defn isDelete [self #^ Input input]
     (return False))
-  (defn isBackSpace [self input]
-    (when (= input self.DEL)
+  (defn isBackSpace [self #^ Input input]
+    (when (is input self.DEL)
       (return True))
     (return False))
-  (defn isLeft [self input]
-    (when (= input self.DPAD_LEFT)
+  (defn isLeft [self #^ Input input]
+    (when (is input self.DPAD_LEFT)
       (return True))
     (return False))
-  (defn isRight [self input]
-    (when (= input self.DPAD_RIGHT)
+  (defn isRight [self #^ Input input]
+    (when (is input self.DPAD_RIGHT)
       (return True))
     (return False))
-  (defn isUp [self input]
-    (when (= input self.DPAD_UP)
+  (defn isUp [self #^ Input input]
+    (when (is input self.DPAD_UP)
       (return True))
     (return False))
-  (defn isDown [self input]
-    (when (= input self.DPAD_DOWN)
+  (defn isDown [self #^ Input input]
+    (when (is input self.DPAD_DOWN)
       (return True))
     (return False))
-  (defn isEnter [self input]
+  (defn isEnter [self #^ Input input]
     (cond
-      (= input self.DPAD_CENTER)
+      (is input self.DPAD_CENTER)
         (return True)
-      (= input self.ENTER)
+      (is input self.ENTER)
         (return True)
-      (= input self.CALL)
+      (is input self.CALL)
         (return True))
     (return False)))
 

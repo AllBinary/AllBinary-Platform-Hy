@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.midlet
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CreateGameRunnable [object]
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -26,7 +27,7 @@
     (when (not-in "startGameMidletEvent" (vars self))
       (setv self.startGameMidletEvent None))
     None)
-  (defn __init__ [self demoGameMidlet hashtable]
+  (defn __init__ [self #^ DemoGameMidlet demoGameMidlet #^ (get ABHashtable #(object object)) hashtable]
     (import org.allbinary.game.midlet.DemoGameMidletEvent [DemoGameMidletEvent])
     (import org.allbinary.game.midlet.DemoGameMidletStateFactory [DemoGameMidletStateFactory])
     (import org.allbinary.util.ABHashtable [ABHashtable])

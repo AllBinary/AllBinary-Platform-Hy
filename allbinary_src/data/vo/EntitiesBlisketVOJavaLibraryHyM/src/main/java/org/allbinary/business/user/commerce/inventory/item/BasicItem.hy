@@ -13,7 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import org.allbinary.business.user.commerce.inventory.item.ItemInterface [ItemInterface])
 (defclass BasicItem [ItemInterface]
   (defn _init_fields [self]
@@ -90,7 +94,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self itemHashMap]
+  (defn _constructor1 [self #^ HashMap itemHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.user.commerce.money.Money [Money])
@@ -171,97 +175,97 @@
     (setv self.permissions EMPTY)
     (setv self.specials EMPTY)
     None)
-  (defn setId [self itemId]
+  (defn setId [self #^ str itemId]
     (setv self.itemId itemId)
     None)
-  (defn setNumber [self number]
+  (defn setNumber [self #^ str number]
     (setv self.number number)
     None)
-  (defn setInBaskets [self value]
+  (defn setInBaskets [self #^ str value]
     (setv self.inBaskets value)
     None)
-  (defn setWeight [self value]
+  (defn setWeight [self #^ str value]
     (setv self.weight value)
     None)
-  (defn setNewOrUsed [self value]
+  (defn setNewOrUsed [self #^ str value]
     (setv self.newOrUsed value)
     None)
-  (defn setSummary [self value]
+  (defn setSummary [self #^ str value]
     (setv self.summary value)
     None)
-  (defn setDistributor [self value]
+  (defn setDistributor [self #^ str value]
     (setv self.distributor value)
     None)
-  (defn setIdUsedByDistributor [self value]
+  (defn setIdUsedByDistributor [self #^ str value]
     (setv self.idUsedByDistributor value)
     None)
-  (defn setProducedBy [self value]
+  (defn setProducedBy [self #^ str value]
     (setv self.producedBy value)
     None)
-  (defn setProductionDate [self value]
+  (defn setProductionDate [self #^ str value]
     (setv self.productionDate value)
     None)
-  (defn setStartProductionDate [self value]
+  (defn setStartProductionDate [self #^ str value]
     (setv self.startProductionDate value)
     None)
-  (defn setDescription [self value]
+  (defn setDescription [self #^ str value]
     (setv self.description value)
     None)
-  (defn setKeywords [self value]
+  (defn setKeywords [self #^ str value]
     (setv self.keywords value)
     None)
-  (defn setCategory [self value]
+  (defn setCategory [self #^ str value]
     (setv self.category value)
     None)
-  (defn setType [self value]
+  (defn setType [self #^ str value]
     (setv self.type_ value)
     None)
-  (defn setSmallImage [self value]
+  (defn setSmallImage [self #^ str value]
     (setv self.smallImage value)
     None)
-  (defn setMediumImage [self value]
+  (defn setMediumImage [self #^ str value]
     (setv self.mediumImage value)
     None)
-  (defn setLargeImage [self value]
+  (defn setLargeImage [self #^ str value]
     (setv self.largeImage value)
     None)
-  (defn setTimeEntered [self value]
+  (defn setTimeEntered [self #^ str value]
     (setv self.timeEntered value)
     None)
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (setv self.lastModified value)
     None)
-  (defn setPrice [self value]
+  (defn setPrice [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv self.price value)
     None)
-  (defn setComment [self value]
+  (defn setComment [self #^ str value]
     (setv self.comment value)
     None)
-  (defn setCustoms [self value]
+  (defn setCustoms [self #^ str value]
     (setv self.customs value)
     None)
-  (defn setDownloads [self value]
+  (defn setDownloads [self #^ str value]
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (setv self.downloads value)
     (when (not (. (StringValidationUtil.getInstance) (isEmpty self.downloads)))
-      (setv downloadInteger (str self.downloads))
+      (setv downloadInteger (int self.downloads))
       (when (!= (int downloadInteger) 0)
         (self.setDownloadable True)))
     None)
-  (defn setGroups [self value]
+  (defn setGroups [self #^ str value]
     (setv self.groups value)
     None)
-  (defn setOptions [self value]
+  (defn setOptions [self #^ str value]
     (setv self.options value)
     None)
-  (defn setPermissions [self value]
+  (defn setPermissions [self #^ str value]
     (setv self.permissions value)
     None)
-  (defn setSpecials [self value]
+  (defn setSpecials [self #^ str value]
     (setv self.specials value)
     None)
-  (defn setEnabled [self value]
+  (defn setEnabled [self #^ str value]
     (setv self.enabled value)
     None)
   (defn getId [self]
@@ -321,7 +325,7 @@
     (return self.permissions))
   (defn getSpecials [self]
     (return self.specials))
-  (defn setDownloadable [self downloadable]
+  (defn setDownloadable [self #^ bool downloadable]
     (setv self.downloadable downloadable)
     None)
   (defn isDownloadable [self]
@@ -331,7 +335,7 @@
   (defn getTotal [self]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv itemTotal (Money self.price))
-    (itemTotal.multiply (int (int self.number)))
+    ((if (= (. (type itemTotal) __name__) "Money") (getattr itemTotal "multiply_j1_2" itemTotal.multiply) itemTotal.multiply) (int (int self.number)))
     (return itemTotal))
   (defn toHashMap [self]
     (import java.util.HashMap [HashMap])
@@ -361,7 +365,7 @@
     (hashMap.put self.basicItemData.SMALLIMAGE self.smallImage)
     (hashMap.put self.basicItemData.MEDIUMIMAGE self.mediumImage)
     (hashMap.put self.basicItemData.LARGEIMAGE self.largeImage)
-    (setv calendar (datetime.datetime.now))
+    (setv calendar (Calendar.getInstance))
     (setv time (str (int (calendar.getTimeInMillis))))
     (hashMap.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (hashMap.put self.basicItemData.PRICE (str self.price))
@@ -400,7 +404,7 @@
     (values.add (self.getSmallImage))
     (values.add (self.getMediumImage))
     (values.add (self.getLargeImage))
-    (setv calendar (datetime.datetime.now))
+    (setv calendar (Calendar.getInstance))
     (setv time (str (int (calendar.getTimeInMillis))))
     (values.add time)
     (values.add time)

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.combat.damage
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.combat.damage.DamageFloaters [DamageFloaters])
 (defclass [java_inherited_overloads] PtsDamageFloaters [DamageFloaters]
@@ -43,7 +44,7 @@
       (setv self.primitiveLongUtil None))
     (setv self.myRandomFactory (MyRandomFactory.getInstance))
     None)
-  (defn __init__ [self layerInterface]
+  (defn __init__ [self #^ AllBinaryLayer layerInterface]
     (__class__._java_defaults self)
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.logic.java.character.CharArrayFactory [CharArrayFactory])
@@ -53,27 +54,27 @@
     (setv self.primitiveLongUtil (PrimitiveLongUtil.createPowerOfTen 100000))
     (setv self.layerInterface layerInterface)
     (setv CHAR_ARRAY (. (CharArrayFactory.getInstance) (getZeroCharArray)))
-    (for [index (range (- (len self.lastDamageString) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len self.lastDamageString) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv (get self.lastDamageString index) CHAR_ARRAY))
     None)
-  (defn add [self damage]
+  (defn add [self #^ int damage]
     (setv index (self.circularIndexUtil.getIndex))
     (setv (get self.lastDamage index) damage)
-    (setv (get self.lastDamageString index) (self.primitiveLongUtil.getCharArray (get self.lastDamage index)))
-    (setv (get self.lastDamageStringSizeArray index) (self.primitiveLongUtil.getCurrentTotalDigits))
+    (self.lastDamageString.__setitem__ index (self.primitiveLongUtil.getCharArray (get self.lastDamage index)))
+    (self.lastDamageStringSizeArray.__setitem__ index (self.primitiveLongUtil.getCurrentTotalDigits))
     (self.circularIndexUtil.next)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.layerInterface.getViewPosition))
     (setv x (viewPosition.getX))
     (setv y (viewPosition.getY))
-    (for [index (range (- (len self.lastDamage) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len self.lastDamage) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (when (!= (get self.lastDamage index) 0)
-        (setv delta (* 10 (+ index 2)))
+        (setv delta (if (and (<= (setx _jw (* 10 (+ index 2))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (self.basicSetColorUtil.setBasicColorP graphics (PtsDamageFloaters.basicColorArrayIndexer.get))
-        (graphics.drawChars (get self.lastDamageString index) 0 (get self.lastDamageStringSizeArray index) (- x (self.myRandomFactory.getNextInt delta)) (- y delta) 0)
+        (graphics.drawChars (get self.lastDamageString index) 0 (get self.lastDamageStringSizeArray index) (- x (self.myRandomFactory.getNextInt delta)) (if (and (<= (setx _jw (- y delta)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0)
         (PtsDamageFloaters.basicColorArrayIndexer.next))
       (setv (get self.lastDamage index) 0))
     None))

@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
 (defclass TransformInfo [TransformInfoInterface]
   (defn _init_fields [self]
@@ -57,11 +60,11 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self name]
+  (defn _constructor1 [self #^ str name]
     (__class__._init_fields self)
     (self.setName name)
     None)
-  (defn _constructor5 [self name objectFileName objectConfigFileName templateFileName dataFileName]
+  (defn _constructor5 [self #^ str name #^ str objectFileName #^ str objectConfigFileName #^ str templateFileName #^ str dataFileName]
     (__class__._init_fields self)
     (self.setName name)
     (self.setObjectFile objectFileName)
@@ -69,7 +72,7 @@
     (self.setTemplateFile templateFileName)
     (self.setDataFile dataFileName)
     None)
-  (defn override [self hashMap]
+  (defn override [self #^ HashMap hashMap]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -115,18 +118,18 @@
     (setv aObject (hashMap.get transformInfoData.OBJECT))
     (when (not (stringValidationUtil.isEmpty aObject))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "TransformInfo override view Object for: " (self.getName)) self "override(HashMap hashMap)"))
+        (self.logUtil.putF (+ "TransformInfo override view Object for: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "override(HashMap hashMap)"))
       (setv fileDataString (. (CryptFileReader (. (TransformInfoObjectData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoObjectData.getInstance) ENCRYPTED_EXTENSION)) (get (AbPath (str fileAbPath) aObject))))
       (when (is-not fileDataString None)
         (setv self.anyType fileDataString)))
     (when (not (stringValidationUtil.isEmpty (hashMap.get transformInfoData.OBJECTCONFIG)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "TransformInfo override ObjectConfig for: " (self.getName)) self "override(HashMap hashMap)"))
+        (self.logUtil.putF (+ "TransformInfo override ObjectConfig for: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "override(HashMap hashMap)"))
       (self.setObjectConfig (hashMap.get transformInfoData.OBJECTCONFIG)))
     (setv objectConfigFileName (hashMap.get transformInfoData.OBJECTCONFIGFILENAME))
     (when (not (stringValidationUtil.isEmpty objectConfigFileName))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "TransformInfo override ObjectConfig File for: " (self.getName)) self "override(HashMap hashMap)"))
+        (self.logUtil.putF (+ "TransformInfo override ObjectConfig File for: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "override(HashMap hashMap)"))
       (self.setObjectConfigFile objectConfigFileName))
     (setv type_ (hashMap.get (. (OutputTypeData.getInstance) NAME)))
     (when (not (stringValidationUtil.isEmpty type_))
@@ -139,7 +142,7 @@
     (setv aTemplate (hashMap.get transformInfoData.TEMPLATE))
     (when (not (stringValidationUtil.isEmpty aTemplate))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "TransformInfo override Template for: " (self.getName)) self "override(HashMap hashMap)"))
+        (self.logUtil.putF (+ "TransformInfo override Template for: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "override(HashMap hashMap)"))
       (setv fileDataString (. (CryptFileReader (. (TransformInfoTemplateData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoTemplateData.getInstance) ENCRYPTED_EXTENSION)) (get (AbPath (str fileAbPath) aTemplate))))
       (when (not (stringValidationUtil.isEmpty fileDataString))
         (setv self.template fileDataString)))
@@ -149,7 +152,7 @@
     (setv aData (hashMap.get transformInfoData.DATA))
     (when (not (stringValidationUtil.isEmpty aData))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "TransformInfo override Data for: " (self.getName)) self "override(HashMap hashMap)"))
+        (self.logUtil.putF (+ "TransformInfo override Data for: " (if (is-not (setx _js (self.getName)) None) _js "null")) self "override(HashMap hashMap)"))
       (setv fileDataString (. (CryptFileReader (. (TransformInfoDataData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoDataData.getInstance) ENCRYPTED_EXTENSION)) (get (AbPath (str fileAbPath) aData))))
       (when (not (stringValidationUtil.isEmpty fileDataString))
         (setv self.data fileDataString)))
@@ -195,45 +198,45 @@
     (stringBuffer.append "->TransformInfo")
     (stringBuffer.append "TransformInfoInterface(HashMap)")
     (return (str stringBuffer)))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
   (defn getStoreName [self]
     (return self.storeName))
-  (defn setObject [self anyType]
+  (defn setObject [self #^ object anyType]
     (setv self.anyType anyType)
     None)
-  (defn setObjectFile [self value]
+  (defn setObjectFile [self #^ str value]
     (setv self.objectFileName value)
     None)
-  (defn setTemplate [self value]
+  (defn setTemplate [self #^ str value]
     (setv self.template value)
     None)
-  (defn setTemplateFile [self value]
+  (defn setTemplateFile [self #^ str value]
     (setv self.templateFileName value)
     None)
-  (defn setObjectConfigFileName [self value]
+  (defn setObjectConfigFileName [self #^ str value]
     (setv self.objectConfigFileName value)
     None)
-  (defn setObjectConfigFile [self value]
+  (defn setObjectConfigFile [self #^ str value]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory [TransformInfoObjectConfigAndManipulatorFactory])
     (setv self.objectConfigFileName value)
     (self.setObjectConfigInterface (. (TransformInfoObjectConfigAndManipulatorFactory.getInstance) (getInstance self.abeClientInformation self (self.getObjectConfigFilePath))))
     None)
-  (defn setObjectConfig [self value]
+  (defn setObjectConfig [self #^ str value]
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory [TransformInfoObjectConfigAndManipulatorFactory])
     (import org.w3c.dom.Document [Document])
-    (setv document (DomDocumentHelper.create value))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) value))
     (self.setObjectConfigInterface (. (TransformInfoObjectConfigAndManipulatorFactory.getInstance) (getInstance self.abeClientInformation self document)))
     None)
-  (defn setDataFile [self value]
+  (defn setDataFile [self #^ str value]
     (setv self.dataFileName value)
     None)
-  (defn setData [self value]
+  (defn setData [self #^ str value]
     (setv self.data value)
     None)
   (defn getName [self]
@@ -276,15 +279,15 @@
         (setv fileData (. (CryptFileReader (. (TransformInfoDataData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoDataData.getInstance) ENCRYPTED_EXTENSION)) (get (self.getDataFilePath))))
         (when (not (stringValidationUtil.isEmpty self.data))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-            (self.logUtil.putF (+ "Data File overriding existing data: " (str (self.getDataFilePath))) self "getData()")))
+            (self.logUtil.putF (+ "Data File overriding existing data: " (java_str (self.getDataFilePath))) self "getData()")))
         (setv self.data fileData)
         (except [e Exception]
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-            (self.logUtil.put (+ "Could Not Load Data from: " (str (self.getDataFile))) self "getData()" e)))))
+            (self.logUtil.put (+ "Could Not Load Data from: " (if (is-not (setx _js (self.getDataFile)) None) _js "null")) self "getData()" e)))))
     (try
       (if (not (stringValidationUtil.isEmpty self.data))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-          (self.logUtil.putF (+ "Data: " (XmlDocumentHelper.toString (DomDocumentHelper.create self.data))) self "getData()"))
+          (self.logUtil.putF (+ "Data: " (if (is-not (setx _js (XmlDocumentHelper.toString ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) self.data))) None) _js "null")) self "getData()"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
           (setv stringBuffer (StringMaker))
           (stringBuffer.append "Name: ")
@@ -297,7 +300,7 @@
             (self.logUtil.putF (str stringBuffer) self "getData()"))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-          (self.logUtil.put (+ "Could Not Preview Data: " self.data) self "getData()" e))))
+          (self.logUtil.put (+ "Could Not Preview Data: " (if (is-not self.data None) self.data "null")) self "getData()" e))))
     (return self.data))
   (defn getDataDocument [self]
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -313,7 +316,7 @@
           (self.logUtil.putF "No Data So Creating New Document" self "getDataDocument()"))
         (return (DomDocumentHelper.create)))
       (do
-        (setv document (DomDocumentHelper.create localData))
+        (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) localData))
         (return document)))
     None)
   (defn getDataFile [self]
@@ -332,13 +335,13 @@
     (hashMap.put transformInfoData.OBJECTFILENAME self.objectFileName)
     (hashMap.put transformInfoData.OBJECT self.anyType)
     (hashMap.put transformInfoData.OBJECTCONFIGFILENAME (self.getObjectConfigFile))
-    (hashMap.put transformInfoData.OBJECTCONFIG (Encoder.encode (list (. (str (self.getObjectConfigInterface)) (encode)))))
+    (hashMap.put transformInfoData.OBJECTCONFIG (Encoder.encode (java_get_bytes (str (self.getObjectConfigInterface)))))
     (hashMap.put transformInfoData.TEMPLATEFILENAME self.templateFileName)
     (hashMap.put transformInfoData.TEMPLATE self.template)
     (hashMap.put transformInfoData.DATAFILENAME self.dataFileName)
-    (hashMap.put transformInfoData.DATA (Encoder.encode (list (self.data.encode))))
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (hashMap.put transformInfoData.DATA (Encoder.encode (java_get_bytes self.data)))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (hashMap.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return hashMap))
   (defn toVector [self]
@@ -351,13 +354,13 @@
     (vector.add self.objectFileName)
     (vector.add self.anyType)
     (vector.add (self.getObjectConfigFile))
-    (vector.add (Encoder.encode (list (. (str (self.getObjectConfigInterface)) (encode)))))
+    (vector.add (Encoder.encode (java_get_bytes (str (self.getObjectConfigInterface)))))
     (vector.add self.templateFileName)
     (vector.add self.template)
     (vector.add self.dataFileName)
-    (vector.add (Encoder.encode (list (self.data.encode))))
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (vector.add (Encoder.encode (java_get_bytes self.data)))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (vector.add time)
     (vector.add time)
     (return vector))
@@ -371,7 +374,7 @@
   (defn getObjectConfigInterface [self]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     (return self.objectConfigInterface))
-  (defn setObjectConfigInterface [self objectConfigInterface]
+  (defn setObjectConfigInterface [self #^ TransformInfoObjectConfigInterface objectConfigInterface]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     (setv self.objectConfigInterface objectConfigInterface)
     None))

@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.media.image.capture.CapturedImageWorkerResultsListener [CapturedImageWorkerResultsListener])
@@ -45,7 +48,7 @@
     (when (not-in "index2" (vars self))
       (setv self.index2 0))
     None)
-  (defn __init__ [self imageComparatorConstraintsInterface]
+  (defn __init__ [self #^ ImageComparatorConstraintsInterface imageComparatorConstraintsInterface]
     (__class__._java_defaults self)
     (import org.allbinary.media.image.comparison.ImageComparator [ImageComparator])
     (. (super) (__init__))
@@ -54,36 +57,25 @@
     (setv self.imageComparator (ImageComparator imageComparatorConstraintsInterface))
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
-    None)
-  (defn onCaptureEvent [self capturedImageWorkerResultsEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onCaptureEvent_unlocked") (__get__ self __class__)) capturedImageWorkerResultsEvent)))
-    None)
-  (defn _onCaptureEvent_unlocked [self capturedImageWorkerResultsEvent]
+  (defn onCaptureEvent [self #^ CapturedImageWorkerResultsEvent capturedImageWorkerResultsEvent]
     (import org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent [CapturedImageWorkerResultsEvent])
-    (self.bufferedImageVector.add capturedImageWorkerResultsEvent)
-    (when (> (self.bufferedImageVector.size) 1)
-      (self.run))
+    (with [(java_monitor self.lockObject)]
+      (self.bufferedImageVector.add capturedImageWorkerResultsEvent)
+      (when (> (self.bufferedImageVector.size) 1)
+        (self.run)))
     None)
-  (defn onEvent [self allBinaryEventObject]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onEvent_unlocked") (__get__ self __class__)) allBinaryEventObject)))
-    None)
-  (defn _onEvent_unlocked [self allBinaryEventObject]
+  (defn onEvent [self #^ AllBinaryEventObject allBinaryEventObject]
     (import org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent [CapturedImageWorkerResultsEvent])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
-    (self.onCaptureEvent allBinaryEventObject)
+    (with [(java_monitor self.lockObject)]
+      (self.onCaptureEvent allBinaryEventObject))
     None)
   (defn run [self]
     (import org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable [ImageComparisonResultFrameCacheable])
@@ -112,7 +104,7 @@
             (self.logUtil.putF (str (. (StringMaker) (append "Image Comparison Result: ") (append (str imageComparisonResult)) (append " for frame: ") (appendlong frame))) self self.commonStrings.RUN))
           (self.logUtil.putF "An Image Was Not Valid: Image Worker Event Processing terminated" self self.commonStrings.RUN)))
       (self.bufferedImageVector.remove 0)
-      (+= self.index2 1)
+      (setv self.index2 (if (!= self.index2 2147483647) (+ self.index2 1) (- 2147483648)))
       (setv message (str (. (StringMaker) (append "Frame: ") (appendint self.index2) (append (. (CommonLabels.getInstance) ELAPSED)) (appendlong (int (timeHelper.getElapsedTNT))))))
       (self.logUtil.putF message self self.commonStrings.RUN)
       (self.setRunning False)

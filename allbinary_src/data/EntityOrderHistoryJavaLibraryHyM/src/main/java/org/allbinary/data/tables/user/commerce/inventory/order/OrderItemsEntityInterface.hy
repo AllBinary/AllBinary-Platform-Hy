@@ -14,20 +14,21 @@
 ; package org.allbinary.data.tables.user.commerce.inventory.order
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.BasicDataTableInterface [BasicDataTableInterface])
 ; Java interface
 (defclass [java_inherited_overloads] OrderItemsEntityInterface [BasicDataTableInterface]
-  (defn setStatus [self orderId groupId status]
+  (defn setStatus [self #^ str orderId #^ str groupId #^ str status]
     (raise (NotImplementedError)))
-  (defn isEverythingShipped [self orderId]
+  (defn isEverythingShipped [self #^ str orderId]
     (raise (NotImplementedError)))
-  (defn getBasketReview [self orderId]
+  (defn getBasketReview [self #^ str orderId]
     (import org.allbinary.business.user.commerce.inventory.basket.BasketReview [BasketReview])
     (raise (NotImplementedError)))
-  (defn insert_j2 [self userName order]
+  (defn insert_j2 [self #^ str userName #^ OrderInterface order]
     (import org.allbinary.business.user.commerce.inventory.order.OrderInterface [OrderInterface])
     (raise (NotImplementedError)))
-  (defn insert_j1 [self values]
+  (defn insert_j1 [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
   (defn insert [self #* args]

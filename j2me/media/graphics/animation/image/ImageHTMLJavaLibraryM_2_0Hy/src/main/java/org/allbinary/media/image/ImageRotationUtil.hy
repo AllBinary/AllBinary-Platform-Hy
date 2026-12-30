@@ -16,6 +16,7 @@
 (import math)
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageRotationUtil []
   (setv #^ ImageRotationUtil instance None)
@@ -28,10 +29,10 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn rotateImage [self originalImage image totalAngle]
+  (defn rotateImage [self #^ Image originalImage #^ Image image #^ int totalAngle]
     (import javax.microedition.lcdui.Image [Image])
     (import org.microemu.device.playn.PlaynMutableImage [PlaynMutableImage])
-    (import playn.core.Canvas [Canvas])
+    (import playn.core.CoreCanvas [CoreCanvas])
     (import playn.core.ImageImpl [ImageImpl])
     (if (java_predicate image "isMutable")
       (do
@@ -47,9 +48,9 @@
         (return image2))
       (return None))
     None)
-  (defn rotateImageCanvasSurfaceClear [self originalImage image canvasSurface totalAngle]
+  (defn rotateImageCanvasSurfaceClear [self #^ Image originalImage #^ Image image #^ CoreCanvas canvasSurface #^ int totalAngle]
     (import javax.microedition.lcdui.Image [Image])
-    (import playn.core.Canvas [Canvas])
+    (import playn.core.CoreCanvas [CoreCanvas])
     (if (java_predicate image "isMutable")
       (do
         (canvasSurface.translate (java_divide (- (originalImage.getWidth)) 2) (java_divide (- (originalImage.getHeight)) 2))
@@ -58,20 +59,20 @@
         (return (self.rotateImageCanvasSurface originalImage image canvasSurface totalAngle)))
       (return None))
     None)
-  (defn rotateImageCanvasSurface [self originalImage image canvasSurface totalAngle]
+  (defn rotateImageCanvasSurface [self #^ Image originalImage #^ Image image #^ CoreCanvas canvasSurface #^ int totalAngle]
     (import javax.microedition.lcdui.Image [Image])
-    (import playn.core.Canvas [Canvas])
+    (import playn.core.CoreCanvas [CoreCanvas])
     (if (java_predicate image "isMutable")
       (do
-        (canvasSurface.rotate (float (math.radians totalAngle)))
+        (canvasSurface.rotate (math.radians totalAngle))
         (return image))
       (return None))
     None)
-  (defn drawImage [self originalImage image canvasSurface]
+  (defn drawImage [self #^ Image originalImage #^ Image image #^ CoreCanvas canvasSurface]
     (import javax.microedition.lcdui.Image [Image])
     (import org.microemu.device.playn.PlaynImmutableImage [PlaynImmutableImage])
     (import org.microemu.device.playn.PlaynMutableImage [PlaynMutableImage])
-    (import playn.core.Canvas [Canvas])
+    (import playn.core.CoreCanvas [CoreCanvas])
     (import playn.core.CoreImage [CoreImage])
     (setv originalPlayNImage None)
     (if (java_predicate originalImage "isMutable")
@@ -83,7 +84,7 @@
         (setv originalPlayNImage (originalHTMLImage.getImage))))
     (canvasSurface.draw originalPlayNImage (java_divide (- (originalImage.getWidth)) 2) (java_divide (- (originalImage.getHeight)) 2))
     None)
-  (defn createRotatedImage [self originalImage rotationInDegrees]
+  (defn createRotatedImage [self #^ Image originalImage #^ int rotationInDegrees]
     (import org.allbinary.media.image.ImageCreationUtil [ImageCreationUtil])
     (import javax.microedition.lcdui.Image [Image])
     (setv image (. (ImageCreationUtil.getInstance) (createImageWH (originalImage.getWidth) (originalImage.getHeight))))
@@ -95,7 +96,7 @@
 ; from javax.microedition.lcdui.Image import Image
 ; from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
 ; from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-; from playn.core.Canvas import Canvas
+; from playn.core.CoreCanvas import CoreCanvas
 ; from playn.core.CoreImage import CoreImage
 ; from playn.core.ImageImpl import ImageImpl
 ; from playn.html.HTMLPlaynUtil import HTMLPlaynUtil

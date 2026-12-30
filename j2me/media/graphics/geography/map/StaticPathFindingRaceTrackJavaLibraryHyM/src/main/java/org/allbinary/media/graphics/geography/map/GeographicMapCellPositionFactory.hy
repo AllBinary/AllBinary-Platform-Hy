@@ -14,6 +14,8 @@
 ; package org.allbinary.media.graphics.geography.map
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory [GeographicMapCellPositionBaseFactory])
 (defclass [java_inherited_overloads] GeographicMapCellPositionFactory [GeographicMapCellPositionBaseFactory]
@@ -30,7 +32,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn getInstance [self geographicMapInterface]
+  (defn getInstance [self #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory [BasicGeographicMapCellPositionFactory])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
@@ -40,12 +42,12 @@
     (setv geographicMapCellPositionFactoryCanBeNull (GeographicMapCellPositionFactory.hashtable.get (allBinaryTiledLayer.getDataId)))
     (if (is geographicMapCellPositionFactoryCanBeNull None)
       (do
-        (self.logUtil.putF (str (. (StringMaker) (append "Creating GeographicMapCellPositionFactory for TileLayer: ") (appendint (int (int (allBinaryTiledLayer.getDataId)))))) self commonStrings.GET_INSTANCE)
+        (self.logUtil.putF (str (. (StringMaker) (append "Creating GeographicMapCellPositionFactory for TileLayer: ") (appendint (int (allBinaryTiledLayer.getDataId))))) self commonStrings.GET_INSTANCE)
         (setv geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory geographicMapInterface))
         (GeographicMapCellPositionFactory.hashtable.put (allBinaryTiledLayer.getDataId) geographicMapCellPositionFactoryCanBeNull)
         (return geographicMapCellPositionFactoryCanBeNull))
       (do
-        (self.logUtil.putF (str (. (StringMaker) (append "Reusing GeographicMapCellPositionFactory for TileLayer: ") (appendint (int (int (allBinaryTiledLayer.getDataId)))))) self commonStrings.GET_INSTANCE)
+        (self.logUtil.putF (str (. (StringMaker) (append "Reusing GeographicMapCellPositionFactory for TileLayer: ") (appendint (int (allBinaryTiledLayer.getDataId))))) self commonStrings.GET_INSTANCE)
         (return geographicMapCellPositionFactoryCanBeNull)))
     None)
   (defn [staticmethod] getHashtable []

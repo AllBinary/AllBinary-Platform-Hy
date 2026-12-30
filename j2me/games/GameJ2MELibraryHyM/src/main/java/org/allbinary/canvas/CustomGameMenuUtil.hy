@@ -14,8 +14,9 @@
 ; package org.allbinary.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CustomGameMenuUtil []
-  (defn [staticmethod] add [canvas]
+  (defn [staticmethod] add [#^ MyCanvas canvas]
     (import org.allbinary.AppletUtil [AppletUtil])
     (import org.allbinary.J2MEUtil [J2MEUtil])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.types
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass PaymentType []
   (defn _init_fields [self]
     (when (not-in "basicPaymentType" (vars self))
@@ -29,7 +31,7 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self basicPaymentType]
+  (defn _constructor1 [self #^ BasicPaymentType basicPaymentType]
     (import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil [PaymentTypeUtil])
     (__class__._init_fields self)
     (setv self.basicPaymentType basicPaymentType)
@@ -37,7 +39,7 @@
     (setv self.paymentProcessorInterfaceFactoryInterface None)
     (. (PaymentTypeUtil.getInstance) (add self))
     None)
-  (defn _constructor3 [self basicPaymentType paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface]
+  (defn _constructor3 [self #^ BasicPaymentType basicPaymentType #^ PaymentTransactionInterfaceFactoryInterface paymentTransactionInterfaceFactoryInterface #^ PaymentProcessorInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface]
     (import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil [PaymentTypeUtil])
     (import org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface [PaymentProcessorInterfaceFactoryInterface])
     (import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface [PaymentTransactionInterfaceFactoryInterface])

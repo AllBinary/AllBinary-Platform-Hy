@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.map
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CellPositionsUtil []
   (setv #^ CellPositionsUtil instance None)
@@ -26,7 +27,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return CellPositionsUtil.instance))
-  (defn getAll [self geographicMapInterface topRightGeographicMapCellPosition columns rows reusableList]
+  (defn getAll [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellPosition topRightGeographicMapCellPosition #^ int columns #^ int rows #^ BasicArrayList reusableList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (reusableList.clear)
     (setv geographicMapCellPositionFactory (geographicMapInterface.getGeographicMapCellPositionFactory))
@@ -39,18 +40,18 @@
         (setv geographicMapCellPosition (geographicMapCellPositionFactory.getAt (+ (topRightGeographicMapCellPosition.getColumn) columnIndex) (+ (topRightGeographicMapCellPosition.getRow) rowIndex)))
         (reusableList.add geographicMapCellPosition)))
     (return reusableList))
-  (defn getAllSurrounding [self geographicMapInterface occupyList reusableList]
+  (defn getAllSurrounding [self #^ BasicGeographicMap geographicMapInterface #^ BasicArrayList occupyList #^ BasicArrayList reusableList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (reusableList.clear)
-    (for [index (range (- (occupyList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (occupyList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv layerGeographicMapCellPosition (occupyList.get index))
       (setv surroundingGeographicMapCellPositionList (self.getAllSurroundingAt geographicMapInterface layerGeographicMapCellPosition self.reusableSingleThreadedSurroundingList))
-      (for [index2 (range (- (surroundingGeographicMapCellPositionList.size) 1) (- 0 1) (- 1))]
+      (for [index2 (range (if (and (<= (setx _jw (- (surroundingGeographicMapCellPositionList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv geographicMapCellPosition (surroundingGeographicMapCellPositionList.get index2))
         (when (and (not (reusableList.contains geographicMapCellPosition)) (not (occupyList.contains geographicMapCellPosition)))
           (reusableList.add geographicMapCellPosition))))
     (return reusableList))
-  (defn getAllSurroundingAt [self geographicMapInterface layerGeographicMapCellPosition reusableSurroundingList]
+  (defn getAllSurroundingAt [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellPosition layerGeographicMapCellPosition #^ BasicArrayList reusableSurroundingList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (reusableSurroundingList.clear)

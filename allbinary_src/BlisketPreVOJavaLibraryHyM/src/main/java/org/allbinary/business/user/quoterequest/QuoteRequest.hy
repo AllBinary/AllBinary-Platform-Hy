@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.quoterequest
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (defclass QuoteRequest []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -42,7 +45,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor2 [self userName request]
+  (defn _constructor2 [self #^ str userName #^ HttpServletRequest request]
     (import org.allbinary.business.quoterequest.QuoteRequestData [QuoteRequestData])
     (import org.allbinary.data.generator.QuoteRequestIdGenerator [QuoteRequestIdGenerator])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -57,9 +60,9 @@
     (self.setTimeFrame (request.getParameter quoteRequestData.TIMEFRAME))
     (self.setComments (request.getParameter quoteRequestData.COMMENTS))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-      (self.logUtil.putF (+ "Created with: " (str (self.toHashMap))) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Created with: " (java_str (self.toHashMap))) self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn _constructor1 [self hashMap]
+  (defn _constructor1 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.quoterequest.QuoteRequestData [QuoteRequestData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -75,7 +78,7 @@
     (self.setTimeFrame (hashMap.get quoteRequestData.TIMEFRAME))
     (self.setComments (hashMap.get quoteRequestData.COMMENTS))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-      (self.logUtil.putF (+ "Created with: " (str (self.toHashMap))) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Created with: " (java_str (self.toHashMap))) self self.commonStrings.CONSTRUCTOR))
     None)
   (defn isValid [self]
     (import org.allbinary.logic.communication.sql.AbSqlData [AbSqlData])
@@ -137,8 +140,8 @@
     (values.add self.budget)
     (values.add self.timeFrame)
     (values.add self.comments)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.add time)
     (values.add time)
     (return values))
@@ -156,26 +159,26 @@
     (values.put quoteRequestData.BUDGET self.budget)
     (values.put quoteRequestData.TIMEFRAME self.timeFrame)
     (values.put quoteRequestData.COMMENTS self.comments)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return values))
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.userName value)
     None)
-  (defn setProjectInfo [self value]
+  (defn setProjectInfo [self #^ str value]
     (setv self.projectInfo value)
     None)
-  (defn setUserComments [self value]
+  (defn setUserComments [self #^ str value]
     (setv self.userComments value)
     None)
-  (defn setBudget [self value]
+  (defn setBudget [self #^ str value]
     (setv self.budget value)
     None)
-  (defn setTimeFrame [self value]
+  (defn setTimeFrame [self #^ str value]
     (setv self.timeFrame value)
     None)
-  (defn setComments [self value]
+  (defn setComments [self #^ str value]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.comments value)
     (setv stringUtil (StringUtil.getInstance))

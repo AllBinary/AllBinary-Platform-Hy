@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.tick.TickableInterface [TickableInterface])
 (defclass WaypointBehaviorBase [TickableInterface]
   (defn _init_fields [self]
@@ -33,7 +34,7 @@
     (return (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self)))))
   (defn isRunning [self]
     (return False))
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
   (defn getOwnedWaypointList [self]
@@ -42,7 +43,7 @@
   (defn getWaypoint [self]
     (import org.allbinary.game.layer.waypoint.WaypointBase [WaypointBase])
     (return self.waypoint))
-  (defn setWaypoint [self waypoint]
+  (defn setWaypoint [self #^ WaypointBase waypoint]
     (import org.allbinary.game.layer.waypoint.WaypointBase [WaypointBase])
     (setv self.waypoint waypoint)
     None)
@@ -53,7 +54,7 @@
     (raise (RuntimeError)))
   (defn isWaypointListEmptyOrOnlyTargets [self]
     (raise (RuntimeError)))
-  (defn isInSensorRange [self layerInterface targetDistance]
+  (defn isInSensorRange [self #^ CollidableDestroyableDamageableLayer layerInterface #^ int targetDistance]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (raise (RuntimeError)))
   (defn getCurrentTargetLayerInterface [self]
@@ -76,19 +77,19 @@
     (raise (RuntimeError)))
   (defn needToMove [self]
     (raise (RuntimeError)))
-  (defn setWaypointPathsList [self waypointPathsList]
+  (defn setWaypointPathsList [self #^ BasicArrayList waypointPathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
   (defn getWaypointPathsList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn setTarget [self layerInterface]
+  (defn setTarget [self #^ PathFindingLayerInterface layerInterface]
     (raise (RuntimeError)))
-  (defn setTargetWithDistance [self layerInterface anotherTargetDistance]
+  (defn setTargetWithDistance [self #^ PathFindingLayerInterface layerInterface #^ int anotherTargetDistance]
     (raise (RuntimeError)))
   (defn clearTarget [self]
     (raise (RuntimeError)))
-  (defn updatePathOnTargetMove [self reason]
+  (defn updatePathOnTargetMove [self #^ str reason]
     None))
 
 ; from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer

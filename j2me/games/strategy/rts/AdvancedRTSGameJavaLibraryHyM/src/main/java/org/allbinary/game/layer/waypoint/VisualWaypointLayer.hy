@@ -13,9 +13,10 @@
 ; package org.allbinary.game.layer.waypoint
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.waypoint.WaypointLayer [WaypointLayer])
 (defclass [java_inherited_overloads] VisualWaypointLayer [WaypointLayer]
-  (defn __init__ [self remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ PathFindingLayerInterface parentLayer #^ (get list Group) groupInterface #^ str rootName #^ str name #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ int x #^ int y]
     (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
     (import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface [ProceduralAnimationInterfaceFactoryInterface])
     (import org.allbinary.game.identification.Group [Group])

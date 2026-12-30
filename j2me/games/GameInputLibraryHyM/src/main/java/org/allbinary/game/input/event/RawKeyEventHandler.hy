@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.event
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass RawKeyEventHandler []
   (setv #^ RawKeyEventHandler instance None)
@@ -35,7 +37,7 @@
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv self.eventListenerInterfaceList (BasicArrayListD))
     None)
-  (defn addListeners [self vector]
+  (defn addListeners [self #^ BasicArrayList vector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv eventListenerInterface None)
     (setv size (vector.size))
@@ -43,21 +45,21 @@
       (setv eventListenerInterface (vector.get index))
       (self.addListener eventListenerInterface))
     None)
-  (defn addListenerSingleThreaded [self eventListenerInterface]
+  (defn addListenerSingleThreaded [self #^ RawKeyEventListener eventListenerInterface]
     (when (not (self.eventListenerInterfaceList.contains eventListenerInterface))
       (self.eventListenerInterfaceList.add eventListenerInterface))
     None)
-  (defn addListener [self eventListenerInterface]
+  (defn addListener [self #^ RawKeyEventListener eventListenerInterface]
     (when (not (self.eventListenerInterfaceList.contains eventListenerInterface))
       (self.eventListenerInterfaceList.add eventListenerInterface))
     None)
-  (defn removeListenerSingleThreaded [self eventListenerInterface]
+  (defn removeListenerSingleThreaded [self #^ RawKeyEventListener eventListenerInterface]
     (self.eventListenerInterfaceList.remove eventListenerInterface)
     None)
-  (defn removeListener [self eventListenerInterface]
+  (defn removeListener [self #^ RawKeyEventListener eventListenerInterface]
     (self.eventListenerInterfaceList.remove eventListenerInterface)
     None)
-  (defn fireEvent [self keyCode deviceId repeated]
+  (defn fireEvent [self #^ int keyCode #^ int deviceId #^ bool repeated]
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv eventListenerInterface None)
@@ -69,9 +71,9 @@
         (except [e Exception]
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put commonStrings.EXCEPTION self (. (EventStrings.getInstance) FIRE_EVENT) e)))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     None)
-  (defn process [self keyCode deviceId repeated eventListenerInterface]
+  (defn process [self #^ int keyCode #^ int deviceId #^ bool repeated #^ RawKeyEventListener eventListenerInterface]
     (eventListenerInterface.onEventRaw keyCode deviceId repeated)
     None)
   (defn getEventListenerInterfaceListP [self]
@@ -93,7 +95,7 @@
         (except [e Exception]
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put commonStrings.EXCEPTION self commonStrings.TOSTRING e)))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return (str stringBuffer)))
   (defn __str__ [self]
     (return (self.toString))))

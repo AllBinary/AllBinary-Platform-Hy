@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface [OpenGLSurfaceChangedInterface])
 (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -46,14 +47,14 @@
     (when SWTUtil.isSWT
       (return (SWTBlackPaintable)))
     (return (NullPaintable.getInstance)))
-  (defn __init__ [self name layerInfo viewPosition]
+  (defn __init__ [self #^ str name #^ Rectangle layerInfo #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (. (super) (__init__ name layerInfo viewPosition))
     (__class__._init_fields self)
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
   (defn move [self]
@@ -61,13 +62,13 @@
   (defn getGameKeyEventList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.gameKeyEventList))
-  (defn processInput [self allBinaryLayerManager]
+  (defn processInput [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
@@ -76,18 +77,18 @@
   (defn onViewPositionChangeEvent [self]
     (self.onChangeEvent self.viewPositionEvent)
     None)
-  (defn onChangeEvent [self layerManagerEvent]
+  (defn onChangeEvent [self #^ ViewPositionEvent layerManagerEvent]
     (import org.allbinary.game.layer.GameLayerUtil [GameLayerUtil])
     (import org.allbinary.view.event.ViewPositionEvent [ViewPositionEvent])
     (if (GameLayerUtil.isOnScreen self)
       (self.setVisible True)
       (self.setVisible False))
     None)
-  (defn paintFirst [self graphics]
+  (defn paintFirst [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.paintable.paint graphics)
     None)
-  (defn paintDebug [self graphics]
+  (defn paintDebug [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (self.getViewPosition))
@@ -96,11 +97,11 @@
     (self.basicSetColorUtil.setBasicColorP graphics self.RED)
     (graphics.drawRect viewX viewY (self.getWidth) (self.getHeight))
     None)
-  (defn setWidth [self width]
+  (defn setWidth [self #^ int width]
     (java_super_call (super) "setLayerWidth" width)
     (self.setHalfWidth (>> (int width) (& (int 1) 31)))
     None)
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     (java_super_call (super) "setLayerHeight" height)
     (self.setHalfHeight (>> (int height) (& (int 1) 31)))
     None))

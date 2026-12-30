@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.part.weapon
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.part.PartInterface [PartInterface])
@@ -31,14 +32,14 @@
     (setv self.scoreableInterface (NoScoreable.getInstance))
     (setv self.relativeRelationship RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)
     None)
-  (defn [staticmethod] createBasicWeaponPart [animationInterface]
+  (defn [staticmethod] createBasicWeaponPart [#^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.NoScoreable [NoScoreable])
     (import org.allbinary.graphics.RelativeRelationship [RelativeRelationship])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return (BasicWeaponPart animationInterface AllBinaryLayer.NULL_ALLBINARY_LAYER WeaponProperties.NULL_WEAPON_PROPERTIES (NoScoreable.getInstance) RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)))
-  (defn __init__ [self animationInterface sourceLayerInterface weaponProperties scoreableInterface relativeRelationship]
+  (defn __init__ [self #^ Animation animationInterface #^ AllBinaryLayer sourceLayerInterface #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface #^ RelativeRelationship relativeRelationship]
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
@@ -48,7 +49,7 @@
     (self.init sourceLayerInterface weaponProperties scoreableInterface relativeRelationship)
     (self.setAnimationInterface animationInterface)
     None)
-  (defn init [self sourceLayerInterface weaponProperties scoreableInterface relativeRelationship]
+  (defn init [self #^ AllBinaryLayer sourceLayerInterface #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface #^ RelativeRelationship relativeRelationship]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.graphics.RelativeRelationship [RelativeRelationship])
@@ -58,11 +59,11 @@
     (setv self.scoreableInterface scoreableInterface)
     (setv self.relativeRelationship relativeRelationship)
     None)
-  (defn process [self allbinaryLayerManager angle otherAngle]
+  (defn process [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (self.processScore allbinaryLayerManager angle otherAngle (self.getWeaponProperties) self.scoreableInterface)
     None)
-  (defn processScore [self allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface]
+  (defn processScore [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
@@ -71,18 +72,18 @@
   (defn getOwnerLayerInterface [self]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return self.ownerLayerInterface))
-  (defn setOwnerLayerInterface [self ownerLayerInterface]
+  (defn setOwnerLayerInterface [self #^ AllBinaryLayer ownerLayerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv self.ownerLayerInterface ownerLayerInterface)
     None)
   (defn getAnimationInterface [self]
     (import org.allbinary.animation.Animation [Animation])
     (return self.animationInterface))
-  (defn setAnimationInterface [self animationInterface]
+  (defn setAnimationInterface [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (setv self.animationInterface animationInterface)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (setv viewPosition (. (self.getOwnerLayerInterface) (getViewPosition)))
@@ -90,13 +91,13 @@
     (setv viewY (viewPosition.getY))
     (self.animationInterface.paintXY graphics viewX viewY)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getWeaponProperties [self]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (return self.weaponProperties))
-  (defn setWeaponProperties [self weaponProperties]
+  (defn setWeaponProperties [self #^ WeaponProperties weaponProperties]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (setv self.weaponProperties weaponProperties)
     None))

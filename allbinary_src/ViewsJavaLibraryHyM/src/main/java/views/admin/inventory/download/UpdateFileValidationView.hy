@@ -16,21 +16,23 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
 (import views.admin.inventory.download.DownloadableInventoryItemView [DownloadableInventoryItemView])
 (defclass [java_inherited_overloads] UpdateFileValidationView [#* (java_bases DownloadableInventoryItemView ValidationComponentInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "commonStrings" None))
+    (. (vars self) (setdefault "commonStrings_pUpdateFileValidationView" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.commonStrings (CommonStrings.getInstance))
+    (setv self.commonStrings_pUpdateFileValidationView (CommonStrings.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -59,30 +61,30 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv command (. (self.getRequestHashMap) (get GLOBALS2.ADMINCOMMAND)))
-      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (!= (- (> command self.commonStrings.UPDATE) (< command self.commonStrings.UPDATE)) 0))
+      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (!= (java_compare_to command self.commonStrings_pUpdateFileValidationView.UPDATE) 0))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF (+ "Invalid AdminCommand=" command) self self.commonStrings.IS_VALID))
+          (self.logUtil.putF (+ "Invalid AdminCommand=" (if (is-not command None) command "null")) self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False))
       (try
         (setv inventoryEntity (. (InventoryEntityFactory.getInstance) (getInventoryEntityInstance)))
         (setv self.itemInterface (inventoryEntity.getItem self.id))
         (except [e MoneyException]
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-            (self.logUtil.put "Existing Item With MoneyException" self self.commonStrings.IS_VALID e))))
+            (self.logUtil.put "Existing Item With MoneyException" self self.commonStrings_pUpdateFileValidationView.IS_VALID e))))
       (when (is self.itemInterface None)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF "Item Does Not Exist" self self.commonStrings.IS_VALID))
+          (self.logUtil.putF "Item Does Not Exist" self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False))
       (when (= (java_predicate (BasicItemValidation self.itemInterface) "isValid") False)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF "BasicItem is not valid" self self.commonStrings.IS_VALID))
+          (self.logUtil.putF "BasicItem is not valid" self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False))
       (setv storeFrontInterface (StoreFrontFactory.getInstance (. (self.getWeblisketSession) (getStoreName))))
       (setv fullCategory (str (. (StringMaker) (append (URLGLOBALS.getWebappPath)) (append (storeFrontInterface.getCurrentHostNamePath)) (append (self.itemInterface.getCategory)))))
       (setv categoryFile (AbFile.createAbFile fullCategory))
       (when (not (java_predicate categoryFile "isDirectory"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF (+ "Category Does Not Exist: " fullCategory) self self.commonStrings.IS_VALID))
+          (self.logUtil.putF (+ "Category Does Not Exist: " (if (is-not fullCategory None) fullCategory "null")) self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False))
       (setv downloadableFileObject (. (self.getRequestHashMap) (get DownloadItemData.FILE)))
       (if (. (HttpFileUploadUtil.getInstance) (isValid downloadableFileObject))
@@ -90,7 +92,7 @@
           (setv fileItem downloadableFileObject)
           (setv fileName (fileItem.getName))
           (setv size (fileItem.getSize))
-          (HttpFileUploadUtil.log fileItem)
+          ((getattr HttpFileUploadUtil "log_j1_2" HttpFileUploadUtil.log) fileItem)
           (if (= (self.isValid fileName size) False)
             (return False)
             (do
@@ -103,7 +105,7 @@
           (setv fileItem licenseFileObject)
           (setv fileName (fileItem.getName))
           (setv size (fileItem.getSize))
-          (HttpFileUploadUtil.log fileItem)
+          ((getattr HttpFileUploadUtil "log_j1_2" HttpFileUploadUtil.log) fileItem)
           (if (= (self.isValid fileName size) False)
             None
             (self.processFile fileItem)))
@@ -114,7 +116,7 @@
           (setv fileItem extraFilesObject)
           (setv fileName (fileItem.getName))
           (setv size (fileItem.getSize))
-          (HttpFileUploadUtil.log fileItem)
+          ((getattr HttpFileUploadUtil "log_j1_2" HttpFileUploadUtil.log) fileItem)
           (if (= (self.isValid fileName size) False)
             None
             (do
@@ -135,18 +137,18 @@
       (setv downloadableItemValidation (DownloadableItemValidation self.downloadableItem))
       (when (= (java_predicate downloadableItemValidation "isValid") False)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-          (self.logUtil.putF "DownloadableItem is not valid" self self.commonStrings.IS_VALID))
+          (self.logUtil.putF "DownloadableItem is not valid" self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False))
       (return True)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))
-          (self.logUtil.put "Exception in validation" self self.commonStrings.IS_VALID e))
+          (self.logUtil.put "Exception in validation" self self.commonStrings_pUpdateFileValidationView.IS_VALID e))
         (return False)))
     None)
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -169,7 +171,7 @@
     (try
       (setv stringBuffer (StringMaker))
       (setv command (. (self.getRequestHashMap) (get GLOBALS2.ADMINCOMMAND)))
-      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (!= (- (> command self.commonStrings.UPDATE) (< command self.commonStrings.UPDATE)) 0))
+      (when (or (. (StringValidationUtil.getInstance) (isEmpty command)) (!= (java_compare_to command self.commonStrings_pUpdateFileValidationView.UPDATE) 0))
         (return (. (StringUtil.getInstance) EMPTY_STRING)))
       (when (is self.itemInterface None)
         (setv ITEM_NOT_FOUND "Item Does Not Exist")
@@ -183,7 +185,7 @@
       (setv storeFrontInterface (StoreFrontFactory.getInstance (. (self.getWeblisketSession) (getStoreName))))
       (setv fullCategory (str (. (StringMaker) (append (URLGLOBALS.getWebappPath)) (append (storeFrontInterface.getCurrentHostNamePath)) (append (self.itemInterface.getCategory)))))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "Category: " fullCategory) self "validationInfo()"))
+        (self.logUtil.putF (+ "Category: " (if (is-not fullCategory None) fullCategory "null")) self "validationInfo()"))
       (setv categoryFile (AbFile.createAbFile fullCategory))
       (when (not (java_predicate categoryFile "isDirectory"))
         (stringBuffer.append "Category ")
@@ -221,7 +223,7 @@
         (when (= (java_predicate downloadableItemValidation "isValid") False)
           (setv log (downloadableItemValidation.validationInfo))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-            (self.logUtil.putF log self self.commonStrings.IS_VALID))
+            (self.logUtil.putF log self self.commonStrings_pUpdateFileValidationView.IS_VALID))
           (stringBuffer.append log)
           (stringBuffer.append "<br/>")))
       (return (str stringBuffer))
@@ -230,7 +232,7 @@
           (self.logUtil.put "Failed to generate validation error info" self "validationInfo()" e))
         (return "Error Getting Validation Info")))
     None)
-  (defn isValid_j2 [self fileName size]
+  (defn isValid_j2 [self #^ str fileName #^ long size]
     (import org.allbinary.logic.io.file.FileData [FileData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -245,7 +247,7 @@
               (setv stringBuffer (StringMaker))
               (stringBuffer.append "File name is not valid: ")
               (stringBuffer.append fileName)
-              (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
+              (self.logUtil.putF (str stringBuffer) self self.commonStrings_pUpdateFileValidationView.IS_VALID))
             (return False))
           None)
         (do
@@ -254,8 +256,8 @@
             (stringBuffer.append "File Size To Large: ")
             (stringBuffer.appendlong size)
             (stringBuffer.append ">")
-            (stringBuffer.appendint (int fileData.MAXDOWNLOADABLEFILESIZE))
-            (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
+            (stringBuffer.appendint fileData.MAXDOWNLOADABLEFILESIZE)
+            (self.logUtil.putF (str stringBuffer) self self.commonStrings_pUpdateFileValidationView.IS_VALID))
           (return False)))
       (do
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
@@ -263,8 +265,8 @@
           (stringBuffer.append "File Size To Small: ")
           (stringBuffer.appendlong size)
           (stringBuffer.append ">")
-          (stringBuffer.appendint (int fileData.MINDOWNLOADABLEFILESIZE))
-          (self.logUtil.putF (str stringBuffer) self self.commonStrings.IS_VALID))
+          (stringBuffer.appendint fileData.MINDOWNLOADABLEFILESIZE)
+          (self.logUtil.putF (str stringBuffer) self self.commonStrings_pUpdateFileValidationView.IS_VALID))
         (return False)))
     (return True))
   (defn isValid [self #* args]
@@ -272,7 +274,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (isValid #* args))))
-  (defn validationInfo_j3 [self stringBuffer fileName size]
+  (defn validationInfo_j3 [self #^ StringMaker stringBuffer #^ str fileName #^ long size]
     (import org.allbinary.logic.io.file.FileData [FileData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -282,18 +284,18 @@
         (if (not (. (StringValidationUtil.getInstance) (isValidRequired fileName fileData.MINLEN fileData.MAXLEN)))
           (do
             (stringBuffer.append "File Name must be more than ")
-            (stringBuffer.appendint (int fileData.MINLEN))
+            (stringBuffer.appendint fileData.MINLEN)
             (stringBuffer.append " and less than ")
-            (stringBuffer.appendint (int fileData.MAXLEN))
+            (stringBuffer.appendint fileData.MAXLEN)
             (stringBuffer.append " characters in length: ")
             (stringBuffer.append fileName)
             (stringBuffer.append "<br/>"))
           None)
         (do
           (stringBuffer.append "File Is Not The Right Size. ")
-          (stringBuffer.appendint (int fileData.MINDOWNLOADABLEFILESIZE))
+          (stringBuffer.appendint fileData.MINDOWNLOADABLEFILESIZE)
           (stringBuffer.append "< >")
-          (stringBuffer.appendint (int fileData.MAXDOWNLOADABLEFILESIZE))
+          (stringBuffer.appendint fileData.MAXDOWNLOADABLEFILESIZE)
           (stringBuffer.append "<br/>"))))
     None)
   (defn validationInfo [self #* args]

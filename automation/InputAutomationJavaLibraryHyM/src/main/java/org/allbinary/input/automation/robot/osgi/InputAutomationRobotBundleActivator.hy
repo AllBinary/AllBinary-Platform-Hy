@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.robot.osgi
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.osgi.framework.BundleActivator [BundleActivator])
 (defclass InputAutomationRobotBundleActivator [BundleActivator]
   (defn _init_fields [self]
@@ -31,13 +32,13 @@
     None)
   (defn init [self]
     (raise (RuntimeError)))
-  (defn registerAsService [self bundleContext]
+  (defn registerAsService [self #^ BundleContext bundleContext]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.robot.InputAutomationRobotServiceInterface [InputAutomationRobotServiceInterface])
     (import org.allbinary.osgi.OSGIActivatorUtil [OSGIActivatorUtil])
     (OSGIActivatorUtil.registerAsService bundleContext (self.getServiceFactory) (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationRobotServiceInterface)))
     None)
-  (defn getInputAutomationRobotChangeListener [self context]
+  (defn getInputAutomationRobotChangeListener [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (import org.osgi.framework.ServiceReference [ServiceReference])
     (import bundle.input.automation.robot.InputAutomationRobotChangeListener [InputAutomationRobotChangeListener])
@@ -49,10 +50,10 @@
           (raise (Exception "No Service For ServiceReference")))
         (return inputAutomationRobotChangeListener))
       (do
-        (self.logUtil.putF (+ "No ServiceReference: " (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationRobotChangeListener))) self "getInputAutomationRobotChangeListener")
+        (self.logUtil.putF (+ "No ServiceReference: " (if (is-not (setx _js (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name InputAutomationRobotChangeListener))) None) _js "null")) self "getInputAutomationRobotChangeListener")
         (return None)))
     None)
-  (defn addRobots [self context]
+  (defn addRobots [self #^ BundleContext context]
     (import org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil [InputAutomationRobotUtil])
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.robot.InputAutomationRobotChangeListener [InputAutomationRobotChangeListener])
@@ -66,7 +67,7 @@
       (except [e Exception]
         (self.logUtil.putF self.commonStrings.EXCEPTION self "addModules")))
     None)
-  (defn removeRobots [self context]
+  (defn removeRobots [self #^ BundleContext context]
     (import org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil [InputAutomationRobotUtil])
     (import org.osgi.framework.BundleContext [BundleContext])
     (import bundle.input.automation.robot.InputAutomationRobotChangeListener [InputAutomationRobotChangeListener])
@@ -80,27 +81,27 @@
       (except [e Exception]
         (self.logUtil.putF self.commonStrings.EXCEPTION self "removeRobots")))
     None)
-  (defn start [self context]
+  (defn start [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.START)
     (self.addRobots context)
     (self.registerAsService context)
     None)
-  (defn stop [self context]
+  (defn stop [self #^ BundleContext context]
     (import org.osgi.framework.BundleContext [BundleContext])
     (self.logUtil.putF "Stop" self self.commonStrings.START)
     (self.removeRobots context)
     None)
   (defn getServiceFactory [self]
     (return self.serviceFactory))
-  (defn setServiceFactory [self serviceObject]
+  (defn setServiceFactory [self #^ ServiceFactory serviceObject]
     (import org.osgi.framework.ServiceFactory [ServiceFactory])
     (setv self.serviceFactory serviceObject)
     None)
   (defn getInputRobotInterface [self]
     (import org.allbinary.input.automation.robot.InputRobotInterface [InputRobotInterface])
     (return self.inputRobotInterface))
-  (defn setInputRobotInterface [self inputRobotInterface]
+  (defn setInputRobotInterface [self #^ (get list InputRobotInterface) inputRobotInterface]
     (import org.allbinary.input.automation.robot.InputRobotInterface [InputRobotInterface])
     (setv self.inputRobotInterface inputRobotInterface)
     None))

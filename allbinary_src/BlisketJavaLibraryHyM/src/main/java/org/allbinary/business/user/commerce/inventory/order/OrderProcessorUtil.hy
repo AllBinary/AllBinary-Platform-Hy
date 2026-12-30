@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.order
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OrderProcessorUtil []
   (setv #^ OrderProcessorUtil instance None)
@@ -24,7 +25,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return OrderProcessorUtil.instance))
-  (defn process [self userName order]
+  (defn process [self #^ str userName #^ Order order]
     (import org.allbinary.data.generator.OrderIdGenerator [OrderIdGenerator])
     (import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity [OrderHistoryEntity])
     (import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity [OrderItemsEntity])

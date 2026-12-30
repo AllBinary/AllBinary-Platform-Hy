@@ -15,9 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation [HackRotationSpriteIndexedAnimation])
 (defclass [java_inherited_overloads] AllBinarySpriteRotationAnimation [HackRotationSpriteIndexedAnimation]
-  (defn __init__ [self sprite image animationBehavior]
+  (defn __init__ [self #^ Sprite sprite #^ Image image #^ AnimationBehavior animationBehavior]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -34,25 +35,25 @@
     (self.sprite.prevFrame)
     (self.angleInfo.adjustAngle (self.sprite.getFrame))
     None)
-  (defn setFrameByDirection [self direction]
+  (defn setFrameByDirection [self #^ Direction direction]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.math.Angle [Angle])
     (setv angle (self.directionUtil.getFrameAngle direction))
     (self.adjustFrameToAngle angle)
     None)
-  (defn setFrameToAngle [self angle]
+  (defn setFrameToAngle [self #^ Angle angle]
     (import org.allbinary.math.Angle [Angle])
     (self.adjustFrameToAngle angle)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.sprite.setFrame index)
     (self.angleInfo.adjustAngle (self.getFrame))
     None)
-  (defn adjustFrameToAngle [self angle]
+  (defn adjustFrameToAngle [self #^ Angle angle]
     (import org.allbinary.math.Angle [Angle])
     (self.adjustFrame (angle.getValue))
     None)
-  (defn adjustFrame [self angle]
+  (defn adjustFrame [self #^ int angle]
     (self.setFrame (self.frameUtil.getFrameForAngle angle (int (. (self.angleInfo.getAngleIncrementInfo) (getAngleIncrement)))))
     None))
 

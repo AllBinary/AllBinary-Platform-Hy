@@ -14,19 +14,20 @@
 ; package org.allbinary.game.tick
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.layer.LayerProcessor [LayerProcessor])
 (defclass [java_inherited_overloads] TickableLayerProcessor [LayerProcessor]
   (defn __init__ [self]
     (import org.allbinary.game.tick.TickableLayerManager [TickableLayerManager])
     (. (super) (__init__ (TickableLayerManager)))
     None)
-  (defn processAt [self allBinaryLayerManager layerInterface index]
+  (defn processAt [self #^ AllBinaryLayerManager allBinaryLayerManager #^ AllBinaryLayer layerInterface #^ int index]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (setv tickableInterface layerInterface)
     (tickableInterface.processTick allBinaryLayerManager)
     None)
-  (defn isProcessorLayer [self layerInterface]
+  (defn isProcessorLayer [self #^ AllBinaryLayer layerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (if (layerInterface.implmentsTickableInterface)
       (return True)

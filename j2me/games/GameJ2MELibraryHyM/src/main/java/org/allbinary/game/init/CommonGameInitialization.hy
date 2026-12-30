@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.init.BaseGameInitialization [BaseGameInitialization])
 (defclass [java_inherited_overloads] CommonGameInitialization [BaseGameInitialization]
   (defn _java_defaults [self]
@@ -25,13 +26,13 @@
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv self.commonStrings (CommonStrings.getInstance))
     None)
-  (defn __init__ [self resourceInitializationArray portion]
+  (defn __init__ [self #^ (get list ResourceInitialization) resourceInitializationArray #^ int portion]
     (__class__._java_defaults self)
     (import org.allbinary.game.resource.ResourceInitialization [ResourceInitialization])
     (. (super) (__init__ resourceInitializationArray portion))
     (__class__._init_fields self)
     None)
-  (defn init [self abeClientInformation commandListener level]
+  (defn init [self #^ AbeClientInformationInterface abeClientInformation #^ CommandListener commandListener #^ int level]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.resource.ResourceLoadingLevelFactory [ResourceLoadingLevelFactory])
     (import org.allbinary.graphics.PointFactory [PointFactory])

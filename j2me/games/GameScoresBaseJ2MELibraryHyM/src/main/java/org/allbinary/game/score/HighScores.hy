@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.score.HighScoresInterface [HighScoresInterface])
 (defclass HighScores [HighScoresInterface]
   (defn _init_fields [self]
@@ -26,13 +28,13 @@
     (when (not-in "columnTwoHeading" (vars self))
       (setv self.columnTwoHeading None))
     None)
-  (defn __init__ [self name heading columnTwoHeading]
+  (defn __init__ [self #^ str name #^ str heading #^ str columnTwoHeading]
     (__class__._init_fields self)
     (setv self.name name)
     (setv self.heading heading)
     (setv self.columnTwoHeading columnTwoHeading)
     None)
-  (defn setList [self orderedHighScoresList]
+  (defn setList [self #^ BasicArrayList orderedHighScoresList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.orderedHighScoresList orderedHighScoresList)
     None)
@@ -43,7 +45,7 @@
     (return self.name))
   (defn getTotal [self]
     (return (. (self.getList) (size))))
-  (defn addHighScore [self newHighScore]
+  (defn addHighScore [self #^ HighScore newHighScore]
     (self.orderedHighScoresList.add newHighScore)
     None)
   (defn getHeading [self]
@@ -52,7 +54,7 @@
     (return self.columnOneHeading))
   (defn getColumnTwoHeading [self]
     (return self.columnTwoHeading))
-  (defn isBestScore [self newHighScore]
+  (defn isBestScore [self #^ HighScore newHighScore]
     (return False))
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])

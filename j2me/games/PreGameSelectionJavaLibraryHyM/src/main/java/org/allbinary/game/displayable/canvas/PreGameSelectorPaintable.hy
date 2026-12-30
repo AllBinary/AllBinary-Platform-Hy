@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.paint.InitUpdatePaintable [InitUpdatePaintable])
 (defclass [java_inherited_overloads] PreGameSelectorPaintable [InitUpdatePaintable]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
     (when (not-in "preGameScrollSelectionForm" (vars self))
       (setv self.preGameScrollSelectionForm None))
     None)
-  (defn __init__ [self title preGameScrollSelectionForm]
+  (defn __init__ [self #^ str title #^ PreGameScrollSelectionForm preGameScrollSelectionForm]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.graphics.draw.CanvasDrawLineString [CanvasDrawLineString])
@@ -46,7 +47,7 @@
     (setv displayInfo (DisplayInfoSingleton.getInstance))
     (setv self.canvasDrawLineString (CanvasDrawLineString (displayInfo.getLastHalfWidth) 0))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (graphics.setColor (int (. (BasicColorFactory.getInstance) WHITE)))

@@ -15,6 +15,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.game.input.form.BuildingRTSFormInput [BuildingRTSFormInput])
 (defclass [java_inherited_overloads] BuildingAdvancedRTSFormInput [BuildingRTSFormInput]
   (defn _java_defaults [self]
@@ -28,7 +30,7 @@
       (setv self.atLeastOneHouseGameNotificationEvent None))
     (setv self.BUILD_BUILDING_RTS_LAYER_EVENT (RTSLayerEvent NullPathFindingLayer.NULL_PATH_FINDING_LAYER))
     None)
-  (defn __init__ [self groupInterface isUnitProducer]
+  (defn __init__ [self #^ (get list Group) groupInterface #^ bool isUnitProducer]
     (__class__._java_defaults self)
     (import org.allbinary.logic.java.bool.BooleanFactory [BooleanFactory])
     (import org.allbinary.game.identification.Group [Group])
@@ -40,7 +42,7 @@
     (setv basicColorFactory (BasicColorFactory.getInstance))
     (setv self.atLeastOneHouseGameNotificationEvent (GameNotificationEvent self "Build At Least One House First" (. (SmallIntegerSingletonFactory.getInstance) (getAt 2)) basicColorFactory.WHITE (. (BooleanFactory.getInstance) FALSE)))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface [GeographicMapCompositeInterface])
@@ -56,7 +58,7 @@
       (return True)
       (return False))
     None)
-  (defn isBuildAttemptValid [self rtsPlayerLayerInterface layerInterface]
+  (defn isBuildAttemptValid [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ RTSLayer layerInterface]
     (import org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers [AdvancedPlayerOwnedRTSLayers])
     (import org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface [AdvancedRTSPlayerLayerInterface])
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
@@ -66,13 +68,13 @@
     (setv advancedRTSPlayerLayerInterface rtsPlayerLayerInterface)
     (setv advancedPlayerOwnedRTSLayers (advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers))
     (setv totalHouses (. (advancedPlayerOwnedRTSLayers.getHouseList) (size)))
-    (when (and (< totalHouses 1) (< (. (layerInterface.getName) (indexOf " House")) 0))
+    (when (and (< totalHouses 1) (< (. (layerInterface.getName) (find " House")) 0))
       (rtsPlayerLayerInterface.add (ErrorSound.getInstance))
       (when (not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface))
         (. (GameNotificationEventHandler.getInstance) (fireEvent self.atLeastOneHouseGameNotificationEvent)))
       (return False))
     (return (java_super_call (super) "isBuildAttemptValid" rtsPlayerLayerInterface layerInterface)))
-  (defn add [self rtsPlayerLayerInterface layerManager layerInterface]
+  (defn add [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ RTSLayer layerInterface]
     (import org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface [AdvancedRTSPlayerLayerInterface])
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])

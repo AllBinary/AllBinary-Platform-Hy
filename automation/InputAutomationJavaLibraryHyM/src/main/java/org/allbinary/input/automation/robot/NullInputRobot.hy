@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.AbstractInputRobot [AbstractInputRobot])
 (import org.allbinary.input.automation.robot.InputRobotInterface [InputRobotInterface])
@@ -40,36 +41,36 @@
   (defn getMousePoint [self]
     (import org.allbinary.input.automation.PointFactory [PointFactory])
     (return (PointFactory.getInstance 0 0)))
-  (defn keyPress [self keycode]
-    (self.logUtil.putF (+ "KeyCode: " (str keycode)) self "keyPress")
+  (defn keyPress [self #^ int keycode]
+    (self.logUtil.putF (+ "KeyCode: " (java_str keycode)) self "keyPress")
     None)
-  (defn keyRelease [self keycode]
-    (self.logUtil.putF (+ "KeyCode: " (str keycode)) self "keyRelease")
+  (defn keyRelease [self #^ int keycode]
+    (self.logUtil.putF (+ "KeyCode: " (java_str keycode)) self "keyRelease")
     None)
-  (defn mouseMove_j2 [self x y]
-    (self.logUtil.putF (+ "X: " (str x) " Y: " (str y)) self "mouseMove")
+  (defn mouseMove_j2 [self #^ int x #^ int y]
+    (self.logUtil.putF (+ "X: " (java_str x) " Y: " (java_str y)) self "mouseMove")
     None)
-  (defn mousePress [self buttons]
-    (self.logUtil.putF (+ "Buttons: " (str buttons)) self "mousePress")
+  (defn mousePress [self #^ int buttons]
+    (self.logUtil.putF (+ "Buttons: " (java_str buttons)) self "mousePress")
     None)
-  (defn mouseRelease [self buttons]
-    (self.logUtil.putF (+ "Buttons: " (str buttons)) self "mouseRelease")
+  (defn mouseRelease [self #^ int buttons]
+    (self.logUtil.putF (+ "Buttons: " (java_str buttons)) self "mouseRelease")
     None)
-  (defn createScreenCapture [self screenRect]
+  (defn createScreenCapture [self #^ Rectangle screenRect]
     (return None))
-  (defn delay [self ms]
+  (defn delay [self #^ int ms]
     None)
   (defn getAutoDelay [self]
     (return (- 1)))
-  (defn getPixelColor [self x y]
+  (defn getPixelColor [self #^ int x #^ int y]
     (return None))
   (defn isAutoWaitForIdle [self]
     (return False))
-  (defn mouseWheel [self wheelAmt]
+  (defn mouseWheel [self #^ int wheelAmt]
     None)
-  (defn setAutoDelay [self ms]
+  (defn setAutoDelay [self #^ int ms]
     None)
-  (defn setAutoWaitForIdle [self isOn]
+  (defn setAutoWaitForIdle [self #^ bool isOn]
     None)
   (defn toString [self]
     (return "DirectXWindowsInputRobot"))
@@ -77,7 +78,7 @@
     (return (self.toString)))
   (defn waitForIdle [self]
     None)
-  (defn mouseMove_j1 [self point]
+  (defn mouseMove_j1 [self #^ Point point]
     (java_super_call (super) "mouseMove" point)
     None)
   (defn mouseMove [self #* args]
@@ -85,10 +86,10 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (mouseMove #* args))))
-  (defn mouseMoveToTarget_j1 [self rectangle]
+  (defn mouseMoveToTarget_j1 [self #^ Rectangle rectangle]
     (java_super_call (super) "mouseMoveToTarget" rectangle)
     None)
-  (defn mouseMoveToTarget_j3 [self rectangle x y]
+  (defn mouseMoveToTarget_j3 [self #^ Rectangle rectangle #^ int x #^ int y]
     (java_super_call (super) "mouseMoveToTarget" rectangle x y)
     None)
   (defn mouseMoveToTarget [self #* args]

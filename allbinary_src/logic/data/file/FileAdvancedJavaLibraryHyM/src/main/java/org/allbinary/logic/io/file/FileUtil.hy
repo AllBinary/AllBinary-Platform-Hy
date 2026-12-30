@@ -13,8 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.file
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import os)
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
@@ -28,6 +32,7 @@
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
     (import org.allbinary.logic.io.file.directory.Directory [Directory])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.directory (Directory.getInstance))
     (setv self.logConfigTypeFactory (LogConfigTypeFactory.getInstance))
@@ -42,14 +47,14 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn write_j2_1 [self inputStream file]
+  (defn write_j2_1 [self #^ InputStream inputStream #^ AbFile file]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.DataOutputStreamFactory [DataOutputStreamFactory])
     (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstanceForAbFile file)))
-    (self.write inputStream dataOutputStream)
+    ((if (= (. (type self) __name__) "FileUtil") (getattr self "write_j2_2" self.write) self.write) inputStream dataOutputStream)
     None)
-  (defn write_j2_2 [self inputStream dataOutputStream]
+  (defn write_j2_2 [self #^ InputStream inputStream #^ AbDataOutputStream dataOutputStream]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
@@ -59,7 +64,7 @@
       (finally
         (. (StreamUtil.getInstance) (close dataOutputStream))))
     None)
-  (defn write_j3 [self inputStream dataOutputStream buffer]
+  (defn write_j3 [self #^ InputStream inputStream #^ AbDataOutputStream dataOutputStream #^ (get list int) buffer]
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
@@ -69,7 +74,7 @@
       (finally
         (. (StreamUtil.getInstance) (close dataOutputStream))))
     None)
-  (defn copy_j2_1 [self dataInputStream dataOutputStream]
+  (defn copy_j2_1 [self #^ AbFileInputStream dataInputStream #^ AbDataOutputStream dataOutputStream]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
@@ -80,25 +85,25 @@
         (. (StreamUtil.getInstance) (close dataOutputStream))
         (. (StreamUtil.getInstance) (close dataInputStream))))
     None)
-  (defn fixPath [self file path realPath cloud]
+  (defn fixPath [self #^ AbFile file #^ AbPath path #^ AbPath realPath #^ str cloud]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (setv beginIndex (+ (. (file.getPath) (indexOf cloud)) (len cloud)))
-    (setv endIndex (. (file.getPath) (indexOf (file.getName))))
-    (setv fixedPathString (+ (str (realPath.toFileSystemString)) (. (file.getPath) (substring beginIndex endIndex))))
+    (setv beginIndex (+ (. (file.getPath) (find cloud)) (len cloud)))
+    (setv endIndex (. (file.getPath) (find (file.getName))))
+    (setv fixedPathString (+ (if (is-not (setx _js (realPath.toFileSystemString)) None) _js "null") (if (is-not (setx _js (java_substring (file.getPath) beginIndex endIndex)) None) _js "null")))
     (setv fixedPath (AbPath fixedPathString (. (StringUtil.getInstance) EMPTY_STRING)))
-    (self.directory.create fixedPath)
+    ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) fixedPath)
     (setv string (fixedPath.toFileSystemString))
     (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
       (self.logUtil.putF string self "fixPath"))
     (setv outPath (AbPath string (file.getName)))
     (return outPath))
-  (defn copyToCloud_j4_1 [self file path realPath cloud]
+  (defn copyToCloud_j4_1 [self #^ AbFile file #^ AbPath path #^ AbPath realPath #^ str cloud]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (self.copyToCloud file path realPath cloud False False)
     None)
-  (defn copyToCloud_j6 [self file path realPath cloud overwriteNewer overwriteAll]
+  (defn copyToCloud_j6 [self #^ AbFile file #^ AbPath path #^ AbPath realPath #^ str cloud #^ bool overwriteNewer #^ bool overwriteAll]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
@@ -122,7 +127,7 @@
           (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) "copyToCloud")))
       (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstanceForAbFile outFile)))
       (setv fileInputStream (AbFileLocalInputStream file))
-      (self.copy fileInputStream dataOutputStream)
+      ((if (= (. (type self) __name__) "FileUtil") (getattr self "copy_j2_1" self.copy) self.copy) fileInputStream dataOutputStream)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILEERROR)
           (setv stringBuffer (StringMaker))
@@ -132,10 +137,10 @@
           (self.logUtil.put (str stringBuffer) (FileUtil.getInstance) "copyToCloud" e))
         (raise e)))
     None)
-  (defn copyToCloud_j2 [self file outFile]
-    (self.copyToCloud file outFile False False)
+  (defn copyToCloud_j2 [self #^ AbFile file #^ AbFile outFile]
+    ((if (= (. (type self) __name__) "FileUtil") (getattr self "copyToCloud_j4_2" self.copyToCloud) self.copyToCloud) file outFile False False)
     None)
-  (defn copyToCloud_j4_2 [self file outFile overwriteNewer overwriteAll]
+  (defn copyToCloud_j4_2 [self #^ AbFile file #^ AbFile outFile #^ bool overwriteNewer #^ bool overwriteAll]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.AbFileLocalInputStream [AbFileLocalInputStream])
@@ -156,7 +161,7 @@
           (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) "copyToCloud")))
       (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstanceForAbFile outFile)))
       (setv fileInputStream (AbFileLocalInputStream file))
-      (self.copy fileInputStream dataOutputStream)
+      ((if (= (. (type self) __name__) "FileUtil") (getattr self "copy_j2_1" self.copy) self.copy) fileInputStream dataOutputStream)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILEERROR)
           (setv stringBuffer (StringMaker))
@@ -175,7 +180,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (copyToCloud #* args))))
-  (defn copyPrepare [self fromFile toFile overwriteNewer overwriteAll]
+  (defn copyPrepare [self #^ AbFile fromFile #^ AbFile toFile #^ bool overwriteNewer #^ bool overwriteAll]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -218,10 +223,10 @@
               (return False))))
       (toFile.createNewFile))
     (return True))
-  (defn copyFile_j2 [self fromFile toFile]
+  (defn copyFile_j2 [self #^ AbFile fromFile #^ AbFile toFile]
     (self.copyFile fromFile toFile False False)
     None)
-  (defn copyFile_j4 [self fromFile toFile overwriteNewer overwriteAll]
+  (defn copyFile_j4 [self #^ AbFile fromFile #^ AbFile toFile #^ bool overwriteNewer #^ bool overwriteAll]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.AbFileInputStream [AbFileInputStream])
     (import org.allbinary.logic.io.DataOutputStreamFactory [DataOutputStreamFactory])
@@ -241,7 +246,7 @@
         (return))
       (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstanceForAbFile toFile)))
       (setv fileInputStream (AbFileInputStream.createFromAbFile fromFile))
-      (self.copy fileInputStream dataOutputStream)
+      ((if (= (. (type self) __name__) "FileUtil") (getattr self "copy_j2_1" self.copy) self.copy) fileInputStream dataOutputStream)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILEERROR)
           (setv stringBuffer (StringMaker))
@@ -257,7 +262,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (copyFile #* args))))
-  (defn [staticmethod] getNewDirectory [fromFile]
+  (defn [staticmethod] getNewDirectory [#^ AbFile fromFile]
     (import org.allbinary.logic.io.file.FilePathData [FilePathData])
     (import org.allbinary.logic.io.AbIOSystem [AbIOSystem])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
@@ -267,10 +272,10 @@
       (setv separatorChar (. (AbPathData.getInstance) SEPARATOR)))
     (setv lastIndex (newDirectory.rfind separatorChar))
     (when (>= lastIndex (len newDirectory))
-      (setv newDirectory (cut newDirectory 0 (- (len newDirectory) 1) None))
+      (setv newDirectory (java_substring newDirectory 0 (if (and (<= (setx _jw (- (len newDirectory) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (setv lastIndex (newDirectory.rfind separatorChar)))
-    (return (cut newDirectory lastIndex (len newDirectory) None)))
-  (defn copyDirectoryPortion [self fromDirectoryAbPath toDirectoryAbPath overwriteNewer overwriteAll current total]
+    (return (java_substring newDirectory lastIndex (len newDirectory))))
+  (defn copyDirectoryPortion [self #^ AbPath fromDirectoryAbPath #^ AbPath toDirectoryAbPath #^ bool overwriteNewer #^ bool overwriteAll #^ int current #^ int total]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -281,17 +286,17 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv file (AbFile.createAbFileFromAbPath fromDirectoryAbPath))
     (when (not (java_predicate file "isDirectory"))
-      (raise (Exception (+ "Not a directory: " (str (file.getPath))))))
-    (setv fileList (self.directory.search file True))
+      (raise (Exception (+ "Not a directory: " (if (is-not (setx _js (file.getPath)) None) _js "null")))))
+    (setv fileList ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "search_j2_2" self.directory.search) self.directory.search) file True))
     (setv size (fileList.size))
     (setv stringBuffer (StringMaker))
     (stringBuffer.append "Searched: ")
     (stringBuffer.append (file.getPath))
     (stringBuffer.append " Total: ")
     (stringBuffer.appendint size)
-    (setv portion (+ (int (/ size total)) 1))
-    (setv start (* portion current))
-    (setv end (+ start portion))
+    (setv portion (if (and (<= (setx _jw (+ (java_idiv size total) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv start (if (and (<= (setx _jw (* portion current)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv end (if (and (<= (setx _jw (+ start portion)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (> end size)
       (setv end size))
     (stringBuffer.append " Section: ")
@@ -307,14 +312,14 @@
         None
         (do
           (setv path (. (AbPath (nextFile.getPath) (. (StringUtil.getInstance) EMPTY_STRING)) (getPath)))
-          (setv beginIndex (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (fromDirectoryAbPath.getPath))))
-          (when (< (path.indexOf (URLGLOBALS.getWebappPath)) 0)
-            (-= beginIndex (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (. (AbPath (URLGLOBALS.getWebappPath) (. (StringUtil.getInstance) EMPTY_STRING)) (getPath))))))
-          (setv newPath (+ (str (toDirectoryAbPath.toFileSystemString)) (path.substring beginIndex)))
+          (setv beginIndex (len (fromDirectoryAbPath.getPath)))
+          (when (< (path.find (URLGLOBALS.getWebappPath)) 0)
+            (setv beginIndex (if (and (<= (setx _jw (- beginIndex (len (. (AbPath (URLGLOBALS.getWebappPath) (. (StringUtil.getInstance) EMPTY_STRING)) (getPath))))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+          (setv newPath (+ (if (is-not (setx _js (toDirectoryAbPath.toFileSystemString)) None) _js "null") (if (is-not (setx _js (java_substring path beginIndex)) None) _js "null")))
           (setv toFile (AbFile.createAbFileFromAbPath (AbPath newPath (. (StringUtil.getInstance) EMPTY_STRING))))
           (self.copyFile nextFile toFile overwriteNewer overwriteAll))))
     None)
-  (defn copyDirectory [self fromFile to]
+  (defn copyDirectory [self #^ AbFile fromFile #^ AbFile to]
     (import org.allbinary.logic.io.file.FileWrapperUtil [FileWrapperUtil])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
@@ -332,9 +337,9 @@
         (stringBuffer.append (to.getPath))
         (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) "copyDirectory"))
       (setv newDirectory (FileUtil.getNewDirectory fromFile))
-      (setv newDirectoryAbPath (AbPath (+ (str (+ (to.getPath) (. (AbPathData.getInstance) SEPARATOR))) newDirectory) (. (StringUtil.getInstance) EMPTY_STRING)))
-      (when (not (self.directory.create newDirectoryAbPath))
-        (raise (Exception (+ "Failed to create directory: " (str newDirectoryAbPath)))))
+      (setv newDirectoryAbPath (AbPath (+ (if (is-not (setx _js (to.getPath)) None) _js "null") (if (is-not (setx _js (. (AbPathData.getInstance) SEPARATOR)) None) _js "null") (if (is-not newDirectory None) newDirectory "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+      (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) newDirectoryAbPath))
+        (raise (Exception (+ "Failed to create directory: " (java_str newDirectoryAbPath)))))
       (setv fileArray (FileWrapperUtil.wrapFiles (fromFile.listFiles)))
       (setv size (len fileArray))
       (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
@@ -366,11 +371,7 @@
           (self.logUtil.put (str stringBuffer) (FileUtil.getInstance) "copyDirectory" e))
         (raise e)))
     None)
-  (defn copy_j2_2 [self fromAbPath to]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_copy_j2_2_unlocked") (__get__ self __class__)) fromAbPath to)))
-    None)
-  (defn _copy_j2_2_unlocked [self fromAbPath to]
+  (defn copy_j2_2 [self #^ AbPath fromAbPath #^ AbPath to]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.FileWrapperUtil [FileWrapperUtil])
@@ -380,81 +381,82 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import java.io.File [File])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (setv COPY "copy")
-    (try
-      (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-        (setv stringBuffer (StringMaker))
-        (stringBuffer.append "Copying AbPaths from: ")
-        (stringBuffer.append (str fromAbPath))
-        (stringBuffer.append " to: ")
-        (stringBuffer.append (str to))
-        (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY))
-      (when (is fromAbPath None)
-        (raise (Exception "Cannot Copy From A Null Location")))
-      (when (is to None)
-        (raise (Exception "Cannot Copy To A Null Location")))
-      (setv fromLocationFile (AbFile.createAbFileFromAbPath fromAbPath))
-      (setv toLocationFile (AbFile.createAbFileFromAbPath to))
-      (cond
-        (java_predicate fromLocationFile "isFile")
-          (if (java_predicate toLocationFile "isDirectory")
-            (do
-              (setv file (AbFile.createAbFileWithChild toLocationFile (fromLocationFile.getName)))
-              (self.copyFile fromLocationFile file)
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (setv stringBuffer (StringMaker))
-                (stringBuffer.append "Copied file=")
-                (stringBuffer.append (fromLocationFile.getName))
-                (stringBuffer.append " from: ")
-                (stringBuffer.append (fromLocationFile.getPath))
-                (stringBuffer.append " to: ")
-                (stringBuffer.append (toLocationFile.getPath))
-                (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY)))
-            (do
-              (self.copyFile fromLocationFile toLocationFile)
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (setv stringBuffer (StringMaker))
-                (stringBuffer.append "Copied file with new name ")
-                (stringBuffer.append " from: ")
-                (stringBuffer.append (fromLocationFile.getPath))
-                (stringBuffer.append " to: ")
-                (stringBuffer.append (toLocationFile.getPath))
-                (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY))))
-        (and (java_predicate fromLocationFile "isDirectory") (java_predicate toLocationFile "isDirectory"))
-          (if (= (. (fromAbPath.toFileSystemString) (charAt (- (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (fromAbPath.toFileSystemString))) 1))) os.sep)
-            (do
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (self.logUtil.putF "Copying subdirectories" (FileUtil.getInstance) COPY))
-              (setv fileArray (FileWrapperUtil.wrapFiles (fromLocationFile.listFiles)))
-              (for [index (range 0 (len fileArray))]
-                (setv file (get fileArray index))
-                (cond
-                  (java_predicate file "isFile")
-                    (do
-                      (setv aFile (AbFile.createAbFileWithChild toLocationFile (file.getName)))
-                      (self.copyFile file aFile))
-                  (java_predicate file "isDirectory")
-                    (self.copyDirectory file toLocationFile)
-                  True
-                    (raise (Exception "File Copy Error"))))
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (self.logUtil.putF "Copied subdirectories" (FileUtil.getInstance) COPY)))
-            (do
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (self.logUtil.putF "Copyinhg directory" (FileUtil.getInstance) COPY))
-              (self.copyDirectory fromLocationFile toLocationFile)
-              (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
-                (self.logUtil.putF "Copied directory" (FileUtil.getInstance) COPY)))))
-      (return True)
-      (except [e Exception]
-        (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILEERROR)
+    (with [(java_monitor self.lockObject)]
+      (setv COPY "copy")
+      (try
+        (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
           (setv stringBuffer (StringMaker))
-          (stringBuffer.append "Error Copying fromAbPath: ")
+          (stringBuffer.append "Copying AbPaths from: ")
           (stringBuffer.append (str fromAbPath))
           (stringBuffer.append " to: ")
           (stringBuffer.append (str to))
-          (self.logUtil.put (str stringBuffer) (FileUtil.getInstance) COPY e))
-        (raise e)))
+          (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY))
+        (when (is fromAbPath None)
+          (raise (Exception "Cannot Copy From A Null Location")))
+        (when (is to None)
+          (raise (Exception "Cannot Copy To A Null Location")))
+        (setv fromLocationFile (AbFile.createAbFileFromAbPath fromAbPath))
+        (setv toLocationFile (AbFile.createAbFileFromAbPath to))
+        (cond
+          (java_predicate fromLocationFile "isFile")
+            (if (java_predicate toLocationFile "isDirectory")
+              (do
+                (setv file (AbFile.createAbFileWithChild toLocationFile (fromLocationFile.getName)))
+                (self.copyFile fromLocationFile file)
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (setv stringBuffer (StringMaker))
+                  (stringBuffer.append "Copied file=")
+                  (stringBuffer.append (fromLocationFile.getName))
+                  (stringBuffer.append " from: ")
+                  (stringBuffer.append (fromLocationFile.getPath))
+                  (stringBuffer.append " to: ")
+                  (stringBuffer.append (toLocationFile.getPath))
+                  (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY)))
+              (do
+                (self.copyFile fromLocationFile toLocationFile)
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (setv stringBuffer (StringMaker))
+                  (stringBuffer.append "Copied file with new name ")
+                  (stringBuffer.append " from: ")
+                  (stringBuffer.append (fromLocationFile.getPath))
+                  (stringBuffer.append " to: ")
+                  (stringBuffer.append (toLocationFile.getPath))
+                  (self.logUtil.putF (str stringBuffer) (FileUtil.getInstance) COPY))))
+          (and (java_predicate fromLocationFile "isDirectory") (java_predicate toLocationFile "isDirectory"))
+            (if (= (get (fromAbPath.toFileSystemString) (if (and (<= (setx _jw (- (len (fromAbPath.toFileSystemString)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) os.sep)
+              (do
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (self.logUtil.putF "Copying subdirectories" (FileUtil.getInstance) COPY))
+                (setv fileArray (FileWrapperUtil.wrapFiles (fromLocationFile.listFiles)))
+                (for [index (range 0 (len fileArray))]
+                  (setv file (get fileArray index))
+                  (cond
+                    (java_predicate file "isFile")
+                      (do
+                        (setv aFile (AbFile.createAbFileWithChild toLocationFile (file.getName)))
+                        (self.copyFile file aFile))
+                    (java_predicate file "isDirectory")
+                      (self.copyDirectory file toLocationFile)
+                    True
+                      (raise (Exception "File Copy Error"))))
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (self.logUtil.putF "Copied subdirectories" (FileUtil.getInstance) COPY)))
+              (do
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (self.logUtil.putF "Copyinhg directory" (FileUtil.getInstance) COPY))
+                (self.copyDirectory fromLocationFile toLocationFile)
+                (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILE)
+                  (self.logUtil.putF "Copied directory" (FileUtil.getInstance) COPY)))))
+        (return True)
+        (except [e Exception]
+          (when (LogConfigTypes.LOGGING.contains self.logConfigTypeFactory.FILEERROR)
+            (setv stringBuffer (StringMaker))
+            (stringBuffer.append "Error Copying fromAbPath: ")
+            (stringBuffer.append (str fromAbPath))
+            (stringBuffer.append " to: ")
+            (stringBuffer.append (str to))
+            (self.logUtil.put (str stringBuffer) (FileUtil.getInstance) COPY e))
+          (raise e))))
     None)
   (defn copy [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "AbFileInputStream")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "AbDataOutputStream")))))
@@ -465,15 +467,15 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (copy #* args))))
-  (defn shouldSkip [self file skipFiles]
+  (defn shouldSkip [self #^ AbFile file #^ (get list str) skipFiles]
     (setv size (len skipFiles))
     (setv skipFile None)
     (for [index (range 0 size)]
       (setv skipFile (get skipFiles index))
-      (when (= (. (file.getPath) (compareTo skipFile)) 0)
+      (when (= (java_compare_to (file.getPath) skipFile) 0)
         (return True)))
     (return False))
-  (defn write_j2_3 [self filePath string]
+  (defn write_j2_3 [self #^ str filePath #^ str string]
     (import java.io.OutputStream [OutputStream])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
@@ -487,7 +489,7 @@
       (setv fileInputStreamFactory (FileStreamFactory.getInstance))
       (setv fileOutputStream (fileInputStreamFactory.getFileOutputStreamInstance (. (StringUtil.getInstance) EMPTY_STRING) filePath))
       (setv dataOutputStream (AbDataOutputStream fileOutputStream))
-      (dataOutputStream.write (list (string.encode)) 0 (len string))
+      (dataOutputStream.write (java_get_bytes string) 0 (len string))
       (dataOutputStream.flush)
       (finally
         (. (StreamUtil.getInstance) (close dataOutputStream))))
@@ -503,7 +505,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (write #* args))))
-  (defn loadFileAsList [self file max byteArray1]
+  (defn loadFileAsList [self #^ AbFile file #^ int max #^ (get list int) byteArray1]
     (import org.allbinary.logic.io.file.FileUtil2 [FileUtil2])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return (. (FileUtil2.getInstance) (loadFileAsList file max byteArray1)))))

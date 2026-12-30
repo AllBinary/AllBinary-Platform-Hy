@@ -14,6 +14,8 @@
 ; package org.allbinary.math
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass AngleIncrementInfo []
   (setv #^ str INCREMENT "Inc: ")
   (defn _init_fields [self]
@@ -29,7 +31,7 @@
       (setv self.RIGHT_FRAME None))
     (setv self.frameUtil (FrameUtil.getInstance))
     None)
-  (defn __init__ [self angleIncrement]
+  (defn __init__ [self #^ int angleIncrement]
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
     (import jsinterop.annotations.JsConstructor [JsConstructor])
@@ -42,7 +44,7 @@
     (setv self.LEFT_FRAME (smallIntegerSingletonFactory.getAt (java_divide (angleFactory.LEFT.getValue) self.angleIncrement)))
     (setv self.RIGHT_FRAME (smallIntegerSingletonFactory.getAt (java_divide (angleFactory.RIGHT.getValue) self.angleIncrement)))
     None)
-  (defn getFrameAngle [self frame]
+  (defn getFrameAngle [self #^ int frame]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (self.frameUtil.getFrameAngle frame self.angleIncrement)))
   (defn getAngleIncrement [self]
@@ -54,17 +56,17 @@
     (return (str (. (StringMaker) (append AngleIncrementInfo.INCREMENT) (appendshort self.angleIncrement)))))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn getClosestGeneralDirection [self angle]
+  (defn getClosestGeneralDirection [self #^ int angle]
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv closestDirection (. (SmallIntegerSingletonFactory.getInstance) (getAt 360)))
-    (when (< (- (int self.UP_FRAME) angle) (- (int closestDirection) angle))
+    (when (< (if (and (<= (setx _jw (- (int self.UP_FRAME) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- (int closestDirection) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv closestDirection self.UP_FRAME))
-    (when (< (- (int self.DOWN_FRAME) angle) (- (int closestDirection) angle))
+    (when (< (if (and (<= (setx _jw (- (int self.DOWN_FRAME) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- (int closestDirection) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv closestDirection self.DOWN_FRAME))
-    (when (< (- (int self.LEFT_FRAME) angle) (- (int closestDirection) angle))
+    (when (< (if (and (<= (setx _jw (- (int self.LEFT_FRAME) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- (int closestDirection) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv closestDirection self.LEFT_FRAME))
-    (when (< (- (int self.RIGHT_FRAME) angle) (- (int closestDirection) angle))
+    (when (< (if (and (<= (setx _jw (- (int self.RIGHT_FRAME) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- (int closestDirection) angle)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv closestDirection self.RIGHT_FRAME))
     (return (int closestDirection))))
 

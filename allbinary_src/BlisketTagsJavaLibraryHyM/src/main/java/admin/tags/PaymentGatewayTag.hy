@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] PaymentGatewayTag [TableTag]
   (defn _java_defaults [self]
@@ -57,12 +58,12 @@
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
     (try
       (when (java_predicate self "isEnabled")
-        (if (or (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDERANDEVALBODY)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) 0))
+        (if (or (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) 0) (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDERANDEVALBODY) 0) (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) 0))
           (do
             (setv output (self.process))
             (when True
-              (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
-            (if (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0)
+              (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
+            (if (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) 0)
               (return self.SKIP_BODY)
               (return self.EVAL_BODY_INCLUDE)))
           (return (java_super_call (super) "doStartTag"))))

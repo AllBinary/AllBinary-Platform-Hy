@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io.file
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FileFactory []
   (setv #^ FileFactory SINGLETON None)
@@ -20,14 +21,14 @@
     (when (not-in "context" (vars self))
       (setv self.context None))
     None)
-  (defn __init__ [self context]
+  (defn __init__ [self #^ Context context]
     (import android.content.Context [Context])
     (__class__._init_fields self)
     (setv self.context context)
     None)
   (defn [staticmethod] getInstance_j0 []
     (return FileFactory.SINGLETON))
-  (defn isFile [self path]
+  (defn isFile [self #^ str path]
     (import java.io.FileNotFoundException [FileNotFoundException])
     (try
       (self.context.openFileInput path)
@@ -38,10 +39,10 @@
   (defn getContext [self]
     (import android.content.Context [Context])
     (return self.context))
-  (defn getFile [self filePath]
+  (defn getFile [self #^ str filePath]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (return (AbFile.createAbFileFromRawPath filePath)))
-  (defn getInstance_j2 [self file childFilePath]
+  (defn getInstance_j2 [self #^ AbFile file #^ str childFilePath]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (return (AbFile.createAbFileWithChild file childFilePath)))
   (defn getInstance [[self None] #* args]

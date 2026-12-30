@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformFactory []
   (setv #^ TransformFactory instance None)
@@ -27,7 +29,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j3_1 [self abeClientInformation viewName ownerTransformInfoInterface]
+  (defn getInstance_j3_1 [self #^ AbeClientInformationInterface abeClientInformation #^ str viewName #^ TransformInfoInterface ownerTransformInfoInterface]
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
@@ -38,23 +40,23 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Creating Transform: " viewName) self self.commonStrings.GET_INSTANCE))
+        (self.logUtil.putF (+ "Creating Transform: " (if (is-not viewName None) viewName "null")) self self.commonStrings.GET_INSTANCE))
       (setv ownerTransformInfoHttpInterface ownerTransformInfoInterface)
       (setv transformInfoEntity (TransformInfoEntityBuilder.getInstance))
       (setv transformInfoInterface (transformInfoEntity.get viewName (ownerTransformInfoHttpInterface.getPropertiesHashMap) (ownerTransformInfoHttpInterface.getPageContext)))
       (when (is transformInfoInterface None)
-        (raise (Exception (+ "No Such View In DB: " viewName))))
+        (raise (Exception (+ "No Such View In DB: " (if (is-not viewName None) viewName "null")))))
       (transformInfoInterface.setChild)
       (setv anyType (. (TransformInfoObjectFactory.getInstance) (getInstance abeClientInformation transformInfoInterface)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Created Transform: " viewName) self self.commonStrings.GET_INSTANCE))
+        (self.logUtil.putF (+ "Created Transform: " (if (is-not viewName None) viewName "null")) self self.commonStrings.GET_INSTANCE))
       (return anyType)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.GET_INSTANCE e))
         (raise e)))
     None)
-  (defn getInstance_j3_2 [self abeClientInformation propertiesHashMap pageContext]
+  (defn getInstance_j3_2 [self #^ AbeClientInformationInterface abeClientInformation #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntity [TransformInfoEntity])
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
@@ -69,7 +71,7 @@
     (try
       (setv transformInfoData (TransformInfoData.getInstance))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Creating Transform: " (str (propertiesHashMap.get transformInfoData.NAME))) self self.commonStrings.GET_INSTANCE))
+        (self.logUtil.putF (+ "Creating Transform: " (java_str (propertiesHashMap.get transformInfoData.NAME))) self self.commonStrings.GET_INSTANCE))
       (setv transformInfoEntity (TransformInfoEntityBuilder.getInstance))
       (setv transformInfoInterface (transformInfoEntity.get (propertiesHashMap.get transformInfoData.NAME) propertiesHashMap pageContext))
       (if (is-not transformInfoInterface None)
@@ -77,7 +79,7 @@
         (setv transformInfoInterface (TransformInfoHttpFactory.getInstance propertiesHashMap pageContext)))
       (setv anyType (. (TransformInfoObjectFactory.getInstance) (getInstance abeClientInformation transformInfoInterface)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Created Transform: " (str (propertiesHashMap.get transformInfoData.NAME))) self self.commonStrings.GET_INSTANCE))
+        (self.logUtil.putF (+ "Created Transform: " (java_str (propertiesHashMap.get transformInfoData.NAME))) self self.commonStrings.GET_INSTANCE))
       (return anyType)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
@@ -88,7 +90,7 @@
           (self.logUtil.put (str stringBuffer) self self.commonStrings.GET_INSTANCE e))
         (raise e)))
     None)
-  (defn getInstance_j2 [self abeClientInformation transformInfoInterface]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory [TransformInfoObjectFactory])
@@ -96,10 +98,10 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Creating Transform: " (transformInfoInterface.getName)) self "getInstance(TransformInfoInterface)"))
+        (self.logUtil.putF (+ "Creating Transform: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "getInstance(TransformInfoInterface)"))
       (setv anyType (. (TransformInfoObjectFactory.getInstance) (getInstance abeClientInformation transformInfoInterface)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
-        (self.logUtil.putF (+ "Created Transform: " (transformInfoInterface.getName)) self "getInstance(TransformInfoInterface)"))
+        (self.logUtil.putF (+ "Created Transform: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "getInstance(TransformInfoInterface)"))
       (return anyType)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))

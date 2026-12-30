@@ -14,30 +14,32 @@
 ; package org.allbinary.logic.communication.log
 (import __future__ [annotations])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 ;ActualPlatform
 (defclass PreLogUtil []
   (setv #^ str LOG_SUCCESS "org.allbinary: ")
   (defn __init__ [self]
     None)
-  (defn [staticmethod] put [specialMessage anyType functionName]
+  (defn [staticmethod] put [#^ str specialMessage #^ object anyType #^ str functionName]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (PreLogUtil.putOE specialMessage anyType functionName (. (NullUtil.getInstance) NULL_OBJECT))
     None)
-  (defn [staticmethod] putOE [specialMessage anyType functionName exception]
+  (defn [staticmethod] putOE [#^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv className (. (CommonStrings.getInstance) EMPTY))
     (when (is-not (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))) None)
-      (setv className (str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))))
+      (setv className (java_new_string (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))))
     (setv message (. (LogFormatUtil.getInstance) (get className functionName specialMessage exception)))
-    (print PreLogUtil.LOG_SUCCESS :end "")
-    (print message)
+    (print (if (is-not PreLogUtil.LOG_SUCCESS None) PreLogUtil.LOG_SUCCESS "null") :end "")
+    (print (if (is-not message None) message "null"))
     None)
-  (defn [staticmethod] putSE [specialMessage className functionName exception]
+  (defn [staticmethod] putSE [#^ str specialMessage #^ str className #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
     (setv message (. (LogFormatUtil.getInstance) (get className functionName specialMessage exception)))
-    (print PreLogUtil.LOG_SUCCESS :end "")
-    (print message)
+    (print (if (is-not PreLogUtil.LOG_SUCCESS None) PreLogUtil.LOG_SUCCESS "null") :end "")
+    (print (if (is-not message None) message "null"))
     None))
 
 ; from org.allbinary.logic.NullUtil import NullUtil

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.image.opengles.OpenGLESImage [OpenGLESImage])
 ;Many devices don't support this even though it is supposed to
 (defclass [java_inherited_overloads] OpenGLESGL11ExtImage [OpenGLESImage]
@@ -31,7 +32,7 @@
     (when (not-in "rectangle" (vars self))
       (setv self.rectangle None))
     None)
-  (defn __init__ [self image bitmapFactory textureFactory]
+  (defn __init__ [self #^ Image image #^ PlatformBitmapBaseFactory bitmapFactory #^ PlatformTextureBaseFactory textureFactory]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
@@ -42,7 +43,7 @@
     (self.onDisplayChangeEvent (. (DisplayInfoSingleton.getInstance) displayChangeEvent))
     (setv self.rectangle [0 (self.getHeight) (self.getWidth) (- (self.getHeight))])
     None)
-  (defn onDisplayChangeEvent [self displayChangeEvent]
+  (defn onDisplayChangeEvent [self #^ DisplayChangeEvent displayChangeEvent]
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEvent [DisplayChangeEvent])
     (try
@@ -51,7 +52,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onResize" e)))
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.khronos.opengles.GL11 [GL11])
@@ -66,13 +67,13 @@
       (gl11.glDisable GL10.GL_TEXTURE_2D)
       (. (OpenGLLogUtil.getInstance) (logError gl11 self)))
     None)
-  (defn draw [self gl x y z]
+  (defn draw [self #^ GL10 gl #^ int x #^ int y #^ int z]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import javax.microedition.khronos.opengles.GL11Ext [GL11Ext])
     (gl.glEnable GL10.GL_TEXTURE_2D)
     (gl.glBindTexture GL10.GL_TEXTURE_2D self.openGLESImageProperties.textureID)
     (setv gl11Ext gl)
-    (gl11Ext.glDrawTexfOES (float x) (float (- self.a y)) (float z) (float (self.getWidth)) (float (self.getHeight)))
+    (gl11Ext.glDrawTexfOES (float x) (float (if (and (<= (setx _jw (- self.a y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (float z) (float (self.getWidth)) (float (self.getHeight)))
     (gl.glDisable GL10.GL_TEXTURE_2D)
     None))
 

@@ -14,6 +14,8 @@
 ; package views.compound
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.AbTransformer [AbTransformer])
 (defclass [java_inherited_overloads] CompoundTransform [AbTransformer]
   (defn _java_defaults [self]
@@ -26,7 +28,7 @@
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.abeClientInformation (ServiceClientInformationInterfaceFactory.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import java.io.InputStream [InputStream])
     (import org.allbinary.data.tree.dom.BasicUriResolver [BasicUriResolver])
@@ -40,7 +42,7 @@
     (self.setURIResolver (StoreUriResolver (self.getTransformInfoInterface) (self.getURIResolver)))
     (setv objectConfig (CompoundContextTransformInfoObjectConfig self.abeClientInformation (self.getTransformInfoInterface) (. (self.getTransformInfoInterface) (getObjectConfigInterface) (toXmlDoc))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "\nObjectConfig: \n" (str objectConfig)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "\nObjectConfig: \n" (if (is-not (setx _js (str objectConfig)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (setv templateInputStream (objectConfig.createInputStream))
     (self.setInputStream templateInputStream)
     None))

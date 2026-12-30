@@ -12,35 +12,39 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log
-;ActualPlatform
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+;ActualPlatform
 (defclass PreLogUtil []
   (setv #^ str LABEL "org.allbinary")
   (defn __init__ [self]
     None)
-  (defn [staticmethod] put [specialMessage anyType functionName]
+  (defn [staticmethod] put [#^ str specialMessage #^ object anyType #^ str functionName]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (PreLogUtil.putOE specialMessage anyType functionName (. (NullUtil.getInstance) NULL_OBJECT))
     None)
-  (defn [staticmethod] putOE [specialMessage anyType functionName exception]
+  (defn [staticmethod] putOE [#^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
+    (import android.util.Log [Log])
     (setv className PreLogUtil.LABEL)
     (setv actualClassName (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type anyType))))
     (when (is-not actualClassName None)
       (setv className actualClassName))
     (setv message (. (LogFormatUtil.getInstance) (get className functionName specialMessage exception)))
-    (android.util.Log.i PreLogUtil.LABEL message)
+    (Log.i PreLogUtil.LABEL message)
     None)
-  (defn [staticmethod] putS [specialMessage className functionName]
+  (defn [staticmethod] putS [#^ str specialMessage #^ str className #^ str functionName]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (PreLogUtil.putSE specialMessage className functionName (. (NullUtil.getInstance) NULL_OBJECT))
     None)
-  (defn [staticmethod] putSE [specialMessage className functionName exception]
+  (defn [staticmethod] putSE [#^ str specialMessage #^ str className #^ str functionName #^ object exception]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
+    (import android.util.Log [Log])
     (setv message (. (LogFormatUtil.getInstance) (get className functionName specialMessage exception)))
-    (android.util.Log.i className message)
+    (Log.i className message)
     None))
 
 ; from org.allbinary.logic.NullUtil import NullUtil
 ; from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+; from android.util.Log import Log
 

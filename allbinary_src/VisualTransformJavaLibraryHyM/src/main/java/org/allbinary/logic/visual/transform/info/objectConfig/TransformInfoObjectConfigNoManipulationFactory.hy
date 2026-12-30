@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformInfoObjectConfigNoManipulationFactory []
   (setv #^ TransformInfoObjectConfigNoManipulationFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2 [self transformInfoInterface objectConfigFileAbPath]
+  (defn getInstance_j2 [self #^ TransformInfoInterface transformInfoInterface #^ AbPath objectConfigFileAbPath]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig [TransformInfoObjectConfig])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -38,7 +39,7 @@
     (try
       (setv transformInfoObjectConfigData (TransformInfoObjectConfigData.getInstance))
       (setv data (. (CryptFileReader transformInfoObjectConfigData.UNCRYPTED_EXTENSION (. (transformInfoObjectConfigData.getInstance) ENCRYPTED_EXTENSION)) (get objectConfigFileAbPath)))
-      (return (TransformInfoObjectConfig transformInfoInterface (DomDocumentHelper.create data)))
+      (return (TransformInfoObjectConfig transformInfoInterface ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data)))
       (except [e Exception]
         (setv commonStrings (CommonStrings.getInstance))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))

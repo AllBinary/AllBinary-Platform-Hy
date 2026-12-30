@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.health.HealthListenerInterface [HealthListenerInterface])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
@@ -35,12 +36,12 @@
     (when (not-in "allbinaryLayer" (vars self))
       (setv self.allbinaryLayer None))
     None)
-  (defn [staticmethod] createHealthIncludingLifeBar [layerInterface life healthInterface location direction]
+  (defn [staticmethod] createHealthIncludingLifeBar [#^ AllBinaryLayer layerInterface #^ Life life #^ Health healthInterface #^ int location #^ int direction]
     (import org.allbinary.game.health.Health [Health])
     (import org.allbinary.game.health.HealthBarTwodAnimation [HealthBarTwodAnimation])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return (HealthIncludingLifeBar layerInterface life healthInterface (HealthBarTwodAnimation layerInterface location) direction)))
-  (defn __init__ [self layerInterface life healthInterface animationInterface direction]
+  (defn __init__ [self #^ AllBinaryLayer layerInterface #^ Life life #^ Health healthInterface #^ HealthBarAnimation animationInterface #^ int direction]
     (__class__._java_defaults self)
     (import org.allbinary.game.health.Health [Health])
     (import org.allbinary.game.health.HealthBarAnimation [HealthBarAnimation])
@@ -57,11 +58,11 @@
   (defn onHealthChange [self]
     (self.animationInterface.onHealthChange (java_divide (* (+ (self.healthInterface.getHealth) (* (self.healthInterface.getMaxHealth) (self.life.get))) (self.allbinaryLayer.getWidth)) (+ (self.healthInterface.getMaxHealth) (* (self.healthInterface.getMaxHealth) (self.life.getStartLives)))))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animationInterface.paintXY graphics 0 0)
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animationInterface.paintThreedXYZ graphics 0 0 0)
     None))

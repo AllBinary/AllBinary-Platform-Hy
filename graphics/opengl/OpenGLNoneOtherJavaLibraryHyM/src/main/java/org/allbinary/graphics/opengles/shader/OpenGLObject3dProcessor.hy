@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.opengles.shader
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass OpenGLObject3dProcessor []
   (defn _init_fields [self]
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -9,10 +10,10 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn process_j2 [self gl object3d]
+  (defn process_j2 [self #^ GL10 gl #^ object object3d]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
-  (defn process_j3 [self gl object3d index]
+  (defn process_j3 [self #^ GL10 gl #^ object object3d #^ int index]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
   (defn process [self #* args]

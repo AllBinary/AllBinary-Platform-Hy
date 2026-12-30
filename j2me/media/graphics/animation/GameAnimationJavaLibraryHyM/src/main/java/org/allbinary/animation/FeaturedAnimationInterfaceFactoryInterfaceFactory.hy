@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.resource.FeaturedResourceFactory [FeaturedResourceFactory])
 (defclass [java_inherited_overloads] FeaturedAnimationInterfaceFactoryInterfaceFactory [FeaturedResourceFactory]
@@ -24,10 +26,10 @@
     None)
   (defn [staticmethod] getInstance []
     (return FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE))
-  (defn getRectangle [self resource]
+  (defn getRectangle [self #^ str resource]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (return (self.getRectangleXY resource 0 0)))
-  (defn getRectangleXY [self resource x y]
+  (defn getRectangleXY [self #^ str resource #^ int x #^ int y]
     (import org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface [FeatureResourceAnimationInterfaceFactoryInterface])
     (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
     (import org.allbinary.graphics.PointFactory [PointFactory])
@@ -43,14 +45,14 @@
       (setv featureInterface (get list_.objectArray index))
       (when (java_predicate featureInterface "isFeature")
         (setv rectangle (featureInterface.getRectangle resource))
-        (when (!= rectangle RectangleFactory.SINGLETON)
+        (when (is-not rectangle RectangleFactory.SINGLETON)
           (return (Rectangle (pointFactory.createXY x y) (>> (* (rectangle.getWidth) scale) 1) (>> (* (rectangle.getHeight) scale) 1))))))
     (raise (Exception (str (. (StringMaker) (append "No rectangle available for current feature selection or Resource: ") (append resource))))))
-  (defn getProcedural [self resource]
+  (defn getProcedural [self #^ str resource]
     (return (self.getBasicAnimationInterfaceFactoryInstance resource)))
-  (defn get [self resource]
+  (defn get [self #^ str resource]
     (return (self.getBasicAnimationInterfaceFactoryInstance resource)))
-  (defn getBasicAnimationInterfaceFactoryInstance [self resource]
+  (defn getBasicAnimationInterfaceFactoryInstance [self #^ str resource]
     (import org.allbinary.animation.NullAnimationFactory [NullAnimationFactory])
     (import org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface [FeatureResourceAnimationInterfaceFactoryInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -68,7 +70,7 @@
       (when (java_predicate featureInterface "isFeature")
         (resourceTypeAvailableList.add featureInterface)
         (setv animationInterfaceFactoryInterface (featureInterface.getBasicAnimationInterfaceFactoryInstance resource))
-        (when (!= animationInterfaceFactoryInterface NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY)
+        (when (is-not animationInterfaceFactoryInterface NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY)
           (return animationInterfaceFactoryInterface))))
     (if (> (resourceTypeAvailableList.size) 0)
       (do

@@ -13,44 +13,45 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.hardware.linux
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.system.hardware.HardwareInterface [HardwareInterface])
 (defclass LinuxHardware [HardwareInterface]
   (defn __init__ [self]
     None)
-  (defn getMultimedia [self index]
+  (defn getMultimedia [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface [MediaInterface])
     (raise (RuntimeError)))
-  (defn getBridge [self index]
+  (defn getBridge [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface [BridgeInterface])
     (raise (RuntimeError)))
-  (defn getCpu [self index]
+  (defn getCpu [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface [CpuInterface])
     (raise (RuntimeError)))
-  (defn getEthernet [self index]
+  (defn getEthernet [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface [EthernetInterface])
     (raise (RuntimeError)))
-  (defn getFireWire [self index]
+  (defn getFireWire [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface [FireWireInterface])
     (raise (RuntimeError)))
-  (defn getHardDriveController [self index]
+  (defn getHardDriveController [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface [HardDriveControllerInterface])
     (raise (RuntimeError)))
-  (defn getHardDrive [self index]
+  (defn getHardDrive [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface [HardDriveInterface])
     (raise (RuntimeError)))
-  (defn getMachineAccessControlAddress [self index]
+  (defn getMachineAccessControlAddress [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface [MachineAccessControlAddressInterface])
     (raise (RuntimeError)))
-  (defn getMonitor [self index]
+  (defn getMonitor [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface [MonitorInterface])
     (raise (RuntimeError)))
-  (defn getUsb [self index]
+  (defn getUsb [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface [UsbInterface])
     (raise (RuntimeError)))
-  (defn getVideo [self index]
+  (defn getVideo [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface [VideoInterface])
     (raise (RuntimeError)))
-  (defn getComponent [self index]
+  (defn getComponent [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
     (raise (RuntimeError)))
   (defn toString [self]
@@ -58,13 +59,13 @@
     (return (. (StringUtil.getInstance) EMPTY_STRING)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn compareTo [self hardwareInterface]
+  (defn compareTo [self #^ HardwareInterface hardwareInterface]
     (return True))
-  (defn difference [self hardwareInterface]
+  (defn difference [self #^ HardwareInterface hardwareInterface]
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return (. (StdUtil.getInstance) NULL_TABLE)))
-  (defn isNextHardware [self nextLine]
+  (defn isNextHardware [self #^ str nextLine]
     (return False)))
 
 ; from org.allbinary.logic.StdUtil import StdUtil

@@ -14,6 +14,7 @@
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.audio.BasicPlayer [BasicPlayer])
 (defclass [java_inherited_overloads] NoPlayer [BasicPlayer]
@@ -26,7 +27,7 @@
   (defn getContentType [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (. (StringUtil.getInstance) NULL_STRING)))
-  (defn getControl [self controlType]
+  (defn getControl [self #^ str controlType]
     (import org.allbinary.media.audio.NullControl [NullControl])
     (import javax.microedition.media.Control [Control])
     (return (NullControl)))

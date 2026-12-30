@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import javax.microedition.media.Controllable [Controllable])
@@ -25,6 +27,7 @@
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.time.GameTickTimeDelayHelperFactory [GameTickTimeDelayHelperFactory])
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "player" (vars self))
@@ -32,20 +35,17 @@
     (setv self.timeElapsedHelper (TimeDelayHelper 0))
     (setv self.gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory.getInstance))
     None)
-  (defn __init__ [self player repeatTime]
+  (defn __init__ [self #^ Player player #^ int repeatTime]
     (__class__._init_fields self)
     (setv self.player player)
     (setv self.timeElapsedHelper.delay repeatTime)
     None)
-  (defn addPlayerListener [self playerListener]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addPlayerListener_unlocked") (__get__ self __class__)) playerListener)))
-    None)
-  (defn _addPlayerListener_unlocked [self playerListener]
+  (defn addPlayerListener [self #^ PlayerListener playerListener]
     (import javax.microedition.media.PlayerListener [PlayerListener])
-    (self.player.addPlayerListener playerListener)
+    (with [(java_monitor self.lockObject)]
+      (self.player.addPlayerListener playerListener))
     None)
-  (defn removePlayerListener [self playerListener]
+  (defn removePlayerListener [self #^ PlayerListener playerListener]
     (import javax.microedition.media.PlayerListener [PlayerListener])
     (self.player.removePlayerListener playerListener)
     None)
@@ -64,14 +64,11 @@
   (defn getTimeBase [self]
     (import javax.microedition.media.TimeBase [TimeBase])
     (return (self.player.getTimeBase)))
-  (defn setTimeBase [self timeBase]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setTimeBase_unlocked") (__get__ self __class__)) timeBase)))
-    None)
-  (defn _setTimeBase_unlocked [self timeBase]
+  (defn setTimeBase [self #^ TimeBase timeBase]
     (import javax.microedition.media.MediaException [MediaException])
     (import javax.microedition.media.TimeBase [TimeBase])
-    (self.player.setTimeBase timeBase)
+    (with [(java_monitor self.lockObject)]
+      (self.player.setTimeBase timeBase))
     None)
   (defn prefetch [self]
     (try
@@ -87,10 +84,10 @@
     None)
   (defn getState [self]
     (return (self.player.getState)))
-  (defn setLoopCount [self count]
+  (defn setLoopCount [self #^ int count]
     (self.player.setLoopCount count)
     None)
-  (defn setMediaTime [self now]
+  (defn setMediaTime [self #^ long now]
     (try
       (return (self.player.setMediaTime now))
       (except [e Exception]
@@ -110,13 +107,13 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "stop" e)))
     None)
-  (defn getControl [self controlType]
+  (defn getControl [self #^ str controlType]
     (import javax.microedition.media.Control [Control])
     (return (self.player.getControl controlType)))
   (defn getControls [self]
     (import javax.microedition.media.Control [Control])
     (raise (RuntimeError)))
-  (defn setVolume [self leftVolume rightVolume]
+  (defn setVolume [self #^ int leftVolume #^ int rightVolume]
     (setv controllable2 self.player)
     (controllable2.setVolume leftVolume rightVolume)
     None)

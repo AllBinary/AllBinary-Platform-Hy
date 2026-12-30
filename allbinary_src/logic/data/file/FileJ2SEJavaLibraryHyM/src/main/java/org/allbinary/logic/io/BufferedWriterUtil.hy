@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BufferedWriterUtil []
   (setv #^ BufferedWriterUtil instance None)
@@ -30,14 +32,14 @@
     None)
   (defn [staticmethod] getInstance []
     (return BufferedWriterUtil.instance))
-  (defn overwrite_j2_1 [self path data]
+  (defn overwrite_j2_1 [self #^ str path #^ str data]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv abFile (AbFile.createAbFile path))
     (if (abFile.exists)
       (do
-        (self.logUtil.putF (+ self.REMOVING_OLD path) self self.commonStrings.CREATE)
+        (self.logUtil.putF (+ (if (is-not self.REMOVING_OLD None) self.REMOVING_OLD "null") (if (is-not path None) path "null")) self self.commonStrings.CREATE)
         (abFile.delete))
       (do
         (setv name (. (AbPathData.getInstance) (removeNameFromPath path)))
@@ -52,13 +54,13 @@
             (self.logUtil.putF (str (. (stringBuilder.append self.commonLabels.RESULT_) (appendboolean result))) self self.commonStrings.CREATE)))))
     (self.write abFile data)
     None)
-  (defn overwrite_j2_2 [self abFile data]
+  (defn overwrite_j2_2 [self #^ AbFile abFile #^ str data]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (if (abFile.exists)
       (do
-        (self.logUtil.putF (+ self.REMOVING_OLD (str (abFile.getPath))) self self.commonStrings.CREATE)
+        (self.logUtil.putF (+ (if (is-not self.REMOVING_OLD None) self.REMOVING_OLD "null") (if (is-not (setx _js (abFile.getPath)) None) _js "null")) self self.commonStrings.CREATE)
         (abFile.delete))
       (do
         (setv name (. (AbPathData.getInstance) (removeNameFromPath (abFile.getAbsolutePath))))
@@ -82,7 +84,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (overwrite #* args))))
-  (defn write [self abFile data]
+  (defn write [self #^ AbFile abFile #^ str data]
     (import java.io.FileWriter [FileWriter])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.file.AbFileNativeUtil [AbFileNativeUtil])

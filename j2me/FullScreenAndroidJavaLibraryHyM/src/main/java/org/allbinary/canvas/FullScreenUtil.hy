@@ -14,21 +14,22 @@
 ; package org.allbinary.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FullScreenUtil []
   (setv #^ FullScreenUtil instance None)
   (defn [staticmethod] getInstance []
     (return FullScreenUtil.instance))
-  (defn initOnRun [self fullScreenInterface commandListener]
+  (defn initOnRun [self #^ Canvas fullScreenInterface #^ CommandListener commandListener]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     None)
-  (defn init [self fullScreenInterface]
+  (defn init [self #^ Canvas fullScreenInterface]
     (import javax.microedition.lcdui.Canvas [Canvas])
     None)
-  (defn isScreenChange [self isFullScreen]
+  (defn isScreenChange [self #^ bool isFullScreen]
     (return False))
-  (defn isScreenChangeCanvas [self fullScreenInterface]
+  (defn isScreenChangeCanvas [self #^ Canvas fullScreenInterface]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (return (self.isScreenChange (java_predicate fullScreenInterface "isFullScreenMode")))))
 

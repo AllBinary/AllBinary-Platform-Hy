@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.Runtime [Runtime])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (defclass JvmStatistics []
   (defn _init_fields [self]
@@ -28,21 +30,21 @@
   (defn getFreeMemoryBytes [self]
     (return (self.runtime.freeMemory)))
   (defn getFreeMemoryKilobytes [self]
-    (return (int (/ (self.getFreeMemoryBytes) 1024))))
+    (return (java_ldiv (self.getFreeMemoryBytes) 1024)))
   (defn getFreeMemoryMegabytes [self]
-    (return (int (/ (self.getFreeMemoryKilobytes) 1024))))
+    (return (java_ldiv (self.getFreeMemoryKilobytes) 1024)))
   (defn getMaxMemoryBytes [self]
     (return (self.runtime.maxMemory)))
   (defn getMaxMemoryKilobytes [self]
-    (return (int (/ (self.getMaxMemoryBytes) 1024))))
+    (return (java_ldiv (self.getMaxMemoryBytes) 1024)))
   (defn getMaxMemoryMegabytes [self]
-    (return (int (/ (self.getMaxMemoryKilobytes) 1024))))
+    (return (java_ldiv (self.getMaxMemoryKilobytes) 1024)))
   (defn getTotalMemoryBytes [self]
     (return (self.runtime.totalMemory)))
   (defn getTotalMemoryKilobytes [self]
-    (return (int (/ (self.getTotalMemoryBytes) 1024))))
+    (return (java_ldiv (self.getTotalMemoryBytes) 1024)))
   (defn getTotalMemoryMegabytes [self]
-    (return (int (/ (self.getTotalMemoryKilobytes) 1024))))
+    (return (java_ldiv (self.getTotalMemoryKilobytes) 1024)))
   (defn getFreeMemoryBytesLong [self]
     (return (int (self.getFreeMemoryBytes))))
   (defn getFreeMemoryKilobytesLong [self]

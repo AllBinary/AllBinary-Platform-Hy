@@ -14,6 +14,7 @@
 ; package org.allbinary.util
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.util.Hashtable [Hashtable])
 (defclass [java_inherited_overloads] ABHashtable [Hashtable]
   (defn __init__ [self #* args]
@@ -23,7 +24,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self initialCapacity]
+  (defn _constructor1 [self #^ int initialCapacity]
     (. (super) (__init__ initialCapacity))
     None)
   (defn _constructor0 [self]

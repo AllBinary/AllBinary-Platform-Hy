@@ -19,6 +19,8 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.canvas.Processor [Processor])
@@ -56,11 +58,11 @@
           (do
             (setv progressCanvas (ProgressCanvasFactory.getInstance))
             (progressCanvas.endIfPaintedSinceStart))
-        (> self._java_outer.totalLoaded (int (/ size 12)))
+        (> self._java_outer.totalLoaded (java_idiv size 12))
           (do
             (setv progressCanvas (ProgressCanvasFactory.getInstance))
             (progressCanvas.endIfPaintedSinceStart)
-            (setv self._java_outer.endProcessor (java_new_inner self ImageCache.NotHTMLEndProcessor))))
+            (setv self._java_outer.endProcessor (java_new_inner self._java_outer ImageCache.NotHTMLEndProcessor))))
       None))
   (defclass [java_inherited_overloads] FirstProcessor [Processor]
     (defn __init__ [self]
@@ -84,7 +86,7 @@
     (. (vars self) (setdefault "lock" None))
     (. (vars self) (setdefault "firstTime" False))
     (. (vars self) (setdefault "totalLoaded" 0))
-    (. (vars self) (setdefault "progressEnded" False))
+    (. (vars self) (setdefault "progressEnded_field" False))
     (. (vars self) (setdefault "hasAnyLazyAnimationFactories" False))
     (. (vars self) (setdefault "processor" None))
     (. (vars self) (setdefault "endProcessor" None))
@@ -114,9 +116,9 @@
     (setv self.lock (SynchObject))
     (setv self.firstTime True)
     (setv self.totalLoaded 0)
-    (setv self.progressEnded False)
+    (setv self.progressEnded_field False)
     (setv self.hasAnyLazyAnimationFactories False)
-    (setv self.processor (java_new_inner self FirstProcessor))
+    (setv self.processor (java_new_inner self ImageCache.FirstProcessor))
     (setv self.endProcessor (Processor.getInstance))
     (setv self.LOAD_IMAGE_FOR_ANIMATION "Load Image Animation")
     None)
@@ -142,7 +144,7 @@
           (except [e Exception]
             (logUtil.putF self.commonStrings.EXCEPTION self self.commonStrings.END_METHOD_NAME)))))
     None)
-  (defn addListener [self renderer]
+  (defn addListener [self #^ object renderer]
     None)
   (defn waitForLoadNow [self]
     (import org.allbinary.game.canvas.ABToGBUtil [ABToGBUtil])
@@ -150,7 +152,7 @@
     (when self.firstTime
       (setv abToGBUtil (ABToGBUtil.getInstance))
       (setv abCanvas abToGBUtil.abCanvas)
-      (while (and (java_predicate self.loadNowList "isEmpty") (or (not (java_predicate abCanvas "isInitialized")) (and (java_predicate abCanvas "isInitialized") self.hasAnyLazyAnimationFactories)) (not self.progressEnded))
+      (while (and (java_predicate self.loadNowList "isEmpty") (or (not (java_predicate abCanvas "isInitialized")) (and (java_predicate abCanvas "isInitialized") self.hasAnyLazyAnimationFactories)) (not self.progressEnded_field))
         (time.sleep (/ 120 1000)))
       (setv self.firstTime False))
     None)
@@ -198,7 +200,7 @@
       (setv isHTML (java_predicate J2MEUtil "isHTML"))
       (if (and (java_predicate self.loadNowList "isEmpty") (or (not isHTML) self.firstTime))
         (progressCanvas.endFromInitialLazyLoadingComplete)
-        (when (= (% self.totalLoaded 10) 0)
+        (when (= (java_irem self.totalLoaded 10) 0)
           (progressCanvas.addNormalPortion 1 self.LOAD_IMAGE_FOR_ANIMATION))))
     None)
   (defn loadImages [self]
@@ -222,7 +224,7 @@
       (when (is-not lazyImageRotationAnimation None)
         (self.loadImageForLazyAnimation lazyImageRotationAnimation)))
     None)
-  (defn loadImageForLazyAnimation [self lazyImageRotationAnimation]
+  (defn loadImageForLazyAnimation [self #^ LazyImageRotationAnimation lazyImageRotationAnimation]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.image.LazyImageRotationAnimation [LazyImageRotationAnimation])
     (setv image (lazyImageRotationAnimation.animationInterfaceFactoryInterface.getImage))
@@ -239,14 +241,14 @@
       (setv image (self.loadList.removeAt 0)))
     (self.loadImage image)
     None)
-  (defn loadImage [self image]
+  (defn loadImage [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (if (java_predicate image "isReady")
       (return True)
       (if (is-not (image.getImage) None)
         (when (image.setReady)
           (when (java_predicate image "isReady")
-            (+= self.totalLoaded 1)
+            (setv self.totalLoaded (if (!= self.totalLoaded 2147483647) (+ self.totalLoaded 1) (- 2147483648)))
             (return True)))
         (do
           (setv key (image.getName))
@@ -257,11 +259,11 @@
               (return True))
             (image.setImage (image2.getImage))))))
     (return False))
-  (defn init [self image image2]
+  (defn init [self #^ Image image #^ Image image2]
     (import javax.microedition.lcdui.Image [Image])
     (image.init (image2.getImage))
     None)
-  (defn creatImage [self key]
+  (defn creatImage [self #^ str key]
     (import org.allbinary.image.ImageFactory [ImageFactory])
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
@@ -269,26 +271,26 @@
     (setv image (. (ImageFactory.getInstance) (createImageFromInputStream inputStream)))
     (image.setName key)
     (return image))
-  (defn get [self caller width height]
+  (defn get [self #^ str caller #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (setv foundIndex (self.getIndexWH width height))
     (setv image (self.getFromAvailable foundIndex width height))
-    (when (= image NullImage.NULL_IMAGE)
-      (+= self.volume (* width height))
+    (when (is image NullImage.NULL_IMAGE)
+      (setv self.volume (if (and (<= (setx _jw (+ self.volume (* width height))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (when (> self.volume 32000)
         (self.tsUtil.gc)
         (setv self.volume 0))
       (setv image (self.createImage caller width height))
-      (when (> self.nextIndex (- (len self.widths) 1))
+      (when (> self.nextIndex (if (and (<= (setx _jw (- (len self.widths) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (when (= foundIndex (- 1))
           (setv foundIndex self.nextIndex)
           (setv (get self.widths self.nextIndex) width)
           (setv (get self.heights self.nextIndex) height)
-          (+= self.nextIndex 1))
+          (setv self.nextIndex (if (!= self.nextIndex 2147483647) (+ self.nextIndex 1) (- 2147483648))))
         (. (get self.listOfList foundIndex) (add image))))
     (return image))
-  (defn getWithKey [self key]
+  (defn getWithKey [self #^ object key]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import javax.microedition.lcdui.NullImage [NullImage])
@@ -296,7 +298,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.system.Memory [Memory])
     (setv image (self.getImage key))
-    (when (= image NullImage.NULL_IMAGE)
+    (when (is image NullImage.NULL_IMAGE)
       (setv inputStream None)
       (try
         (setv image (self.createImageFromInputStream key inputStream))
@@ -310,7 +312,7 @@
           (setv image (self.createImageFromInputStream key inputStream))))
       (self.hashtable.put key image))
     (return image))
-  (defn getIndex [self key]
+  (defn getIndex [self #^ object key]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.game.gd.resource.GDResources [GDResources])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -322,7 +324,7 @@
         (return index)))
     (self.logUtil.putF (str (. (StringMaker) (append "unable to find key: ") (append (. (StringUtil.getInstance) (toString key))))) self self.commonStrings.RUN)
     (raise (RuntimeError)))
-  (defn createImageFromInputStream [self key inputStream]
+  (defn createImageFromInputStream [self #^ object key #^ InputStream inputStream]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.game.gd.resource.GDLazyResources [GDLazyResources])
@@ -340,10 +342,10 @@
     (with [(java_monitor self.lock)]
       (self.loadList.add image))
     (return image))
-  (defn createImageLater [self key width height]
+  (defn createImageLater [self #^ str key #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (return (Image.createImageLater key width height)))
-  (defn getAssociated [self lazyImageRotationAnimation]
+  (defn getAssociated [self #^ LazyImageRotationAnimation lazyImageRotationAnimation]
     (import org.allbinary.animation.image.LazyImageRotationAnimation [LazyImageRotationAnimation])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -359,12 +361,12 @@
       (for [index (range 0 size2)]
         (self.loadAfterList.remove (list_.get index))))
     (return list_))
-  (defn add [self lazyImageRotationAnimation]
+  (defn add [self #^ LazyImageRotationAnimation lazyImageRotationAnimation]
     (import org.allbinary.animation.image.LazyImageRotationAnimation [LazyImageRotationAnimation])
     (with [(java_monitor self.lock)]
       (self.loadAfterList.add lazyImageRotationAnimation))
     None)
-  (defn insertFirst [self lazyImageRotationAnimation]
+  (defn insertFirst [self #^ LazyImageRotationAnimation lazyImageRotationAnimation]
     (import org.allbinary.animation.image.LazyImageRotationAnimation [LazyImageRotationAnimation])
     (if (self.loadNowList.contains lazyImageRotationAnimation)
       None
@@ -374,7 +376,7 @@
     (self.runTask)
     None)
   (defn progressEnded [self]
-    (setv self.progressEnded True)
+    (setv self.progressEnded_field True)
     None)
   (defn runTask [self]
     (self.processor.process)

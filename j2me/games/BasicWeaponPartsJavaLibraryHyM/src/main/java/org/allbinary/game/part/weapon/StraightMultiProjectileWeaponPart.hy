@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.part.weapon.BasicWeaponPart [BasicWeaponPart])
 (defclass [java_inherited_overloads] StraightMultiProjectileWeaponPart [BasicWeaponPart]
   (defn _java_defaults [self]
@@ -30,7 +31,7 @@
       (setv self.total 0))
     (setv self.noDecimalTrigTable (NoDecimalTrigTable.getInstance))
     None)
-  (defn [staticmethod] createStraightMultiProjectileWeaponPart [animationInterface weaponLayerCircularStaticPool]
+  (defn [staticmethod] createStraightMultiProjectileWeaponPart [#^ Animation animationInterface #^ WeaponLayerCircularPool weaponLayerCircularStaticPool]
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.layer.weapon.WeaponLayerCircularPool [WeaponLayerCircularPool])
@@ -38,7 +39,7 @@
     (import org.allbinary.graphics.RelativeRelationship [RelativeRelationship])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (return (StraightMultiProjectileWeaponPart animationInterface AllBinaryLayer.NULL_ALLBINARY_LAYER weaponLayerCircularStaticPool 2 WeaponProperties.NULL_WEAPON_PROPERTIES (NoScoreable.getInstance) RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)))
-  (defn __init__ [self animationInterface sourceLayerInterface weaponLayerCircularStaticPool total weaponProperties scoreableInterface relativeRelationship]
+  (defn __init__ [self #^ Animation animationInterface #^ AllBinaryLayer sourceLayerInterface #^ WeaponLayerCircularPool weaponLayerCircularStaticPool #^ int total #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface #^ RelativeRelationship relativeRelationship]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
@@ -51,7 +52,7 @@
     (setv self.total total)
     (setv self.weaponLayerCircularStaticPool weaponLayerCircularStaticPool)
     None)
-  (defn processScore [self allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface]
+  (defn processScore [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.layer.weapon.WeaponLayer [WeaponLayer])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
@@ -67,16 +68,16 @@
     (setv cosine 0)
     (setv beamY 0)
     (setv weaponLayer None)
-    (setv increment (int (/ reducedWidth (- self.total 1))))
-    (setv next (- halfWidth))
+    (setv increment (java_idiv reducedWidth (if (and (<= (setx _jw (- self.total 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (setv next (if (and (<= (setx _jw (- halfWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (for [index (range 0 self.total)]
       (setv sine (int (* next (self.noDecimalTrigTable.sin angle))))
-      (setv beamX (int (java_divide sine self.noDecimalTrigTable.SCALE)))
+      (setv beamX (if (and (<= (setx _jw (java_ldiv sine self.noDecimalTrigTable.SCALE)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv cosine (int (* next (self.noDecimalTrigTable.cos angle))))
-      (setv beamY (- (int (java_divide cosine self.noDecimalTrigTable.SCALE))))
-      (setv weaponLayer (self.weaponLayerCircularStaticPool.getInstanceWeaponLayer sourceLayerInterface (+ x beamX) (+ y beamY) 0 angle otherAngle weaponProperties scoreableInterface))
+      (setv beamY (if (and (<= (setx _jw (- (if (and (<= (setx _jw (java_ldiv cosine self.noDecimalTrigTable.SCALE)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv weaponLayer (self.weaponLayerCircularStaticPool.getInstanceWeaponLayer sourceLayerInterface (if (and (<= (setx _jw (+ x beamX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y beamY)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 angle otherAngle weaponProperties scoreableInterface))
       (allbinaryLayerManager.append weaponLayer)
-      (+= next increment))
+      (setv next (if (and (<= (setx _jw (+ next increment)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None))
 
 ; from org.allbinary.animation.Animation import Animation

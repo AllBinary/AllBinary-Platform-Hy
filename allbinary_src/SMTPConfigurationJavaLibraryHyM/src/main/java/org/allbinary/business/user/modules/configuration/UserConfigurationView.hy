@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.modules.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass UserConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -28,7 +29,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.business.user.modules.configuration.UserConfiguration [UserConfiguration])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.time.created.TimeCreatedView [TimeCreatedView])
@@ -53,13 +54,13 @@
     (setv timeLastModifiedView (TimeLastModifiedView timeLastModifiedNode))
     (self.userConfigurationInterface.setTimeLastModified (timeLastModifiedView.getTimeLastModified))
     None)
-  (defn _constructor1_2 [self userConfigurationInterface]
+  (defn _constructor1_2 [self #^ UserConfigurationInterface userConfigurationInterface]
     (__class__._init_fields self)
     (setv self.userConfigurationInterface userConfigurationInterface)
     None)
   (defn getUserConfigurationInterface [self]
     (return self.userConfigurationInterface))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationData [UserConfigurationData])
     (import org.allbinary.business.time.created.TimeCreatedView [TimeCreatedView])
     (import org.allbinary.business.time.modified.TimeLastModifiedView [TimeLastModifiedView])

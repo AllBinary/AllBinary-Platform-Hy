@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.hardware.android
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.system.hardware.HardwareInterface [HardwareInterface])
 (defclass AndroidHardware [HardwareInterface]
   (defn _init_fields [self]
@@ -23,7 +25,7 @@
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.componentInterfaceVector (BasicArrayListD))
     (setv self.PROC_BUS_INPUT_DIRECTORY "/proc/bus/input/")
-    (setv self.DEVICES (+ self.PROC_BUS_INPUT_DIRECTORY "devices/"))
+    (setv self.DEVICES (+ (if (is-not self.PROC_BUS_INPUT_DIRECTORY None) self.PROC_BUS_INPUT_DIRECTORY "null") "devices/"))
     (setv self.MINHARDWARE 3)
     None)
   (defn __init__ [self]
@@ -33,20 +35,20 @@
     (when (< size self.MINHARDWARE)
       (raise (Exception "Not Enough Data For A Valid License On Linux")))
     None)
-  (defn init [self filePath]
+  (defn init [self #^ str filePath]
     (import java.io.Closeable [Closeable])
     (import org.allbinary.logic.io.NullCloseable [NullCloseable])
     (setv lineNumberReader NullCloseable.NULL_CLOSEABLE)
     (try
       (setv lineNumberReader (self.get filePath))
       (except [e Exception]
-        (self.logUtil.put (+ "Hardware Data: " (str self)) self self.commonStrings.INIT e)
+        (self.logUtil.put (+ "Hardware Data: " (if (is-not (setx _js (str self)) None) _js "null")) self self.commonStrings.INIT e)
         (raise e))
       (finally
         (when (is-not lineNumberReader None)
           (lineNumberReader.close))))
     None)
-  (defn get [self filePath]
+  (defn get [self #^ str filePath]
     (import org.allbinary.logic.system.hardware.components.android.UnknownHardware [UnknownHardware])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv self.componentInterfaceVector (BasicArrayListD))
@@ -56,9 +58,10 @@
     (setv nextLine (lineNumberReader.readLine))
     (while (is-not nextLine None)
       (setv nextLine (lineNumberReader.readLine))
-      (self.componentInterfaceVector.add (UnknownHardware nextLine)))
+      (when (is-not nextLine None)
+        (self.componentInterfaceVector.add (UnknownHardware nextLine))))
     (return lineNumberReader))
-  (defn getComponent [self index]
+  (defn getComponent [self #^ int index]
     (import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface [HardwareComponentInterface])
     (return (self.componentInterfaceVector.get index)))
   (defn toString [self]
@@ -74,9 +77,9 @@
     (return (str stringBuilder)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn compareTo [self hardwareInterface]
+  (defn compareTo [self #^ HardwareInterface hardwareInterface]
     (return True))
-  (defn difference [self hardwareInterface]
+  (defn difference [self #^ HardwareInterface hardwareInterface]
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (return (. (StdUtil.getInstance) NULL_TABLE))))

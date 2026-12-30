@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.form.item.ABCustomImageItem [ABCustomImageItem])
 (defclass [java_inherited_overloads] LayerInterfaceFactoryImageItem [ABCustomImageItem]
   (defn _java_defaults [self]
@@ -27,7 +28,7 @@
     (when (not-in "layerInterfaceFactoryInterface" (vars self))
       (setv self.layerInterfaceFactoryInterface None))
     None)
-  (defn __init__ [self label img layout altText basicColor animationArray layerInterfaceFactoryInterface]
+  (defn __init__ [self #^ str label #^ Image img #^ int layout #^ str altText #^ BasicColor basicColor #^ (get list Animation) animationArray #^ LayerInterfaceFactoryInterface layerInterfaceFactoryInterface]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.Animation [Animation])
@@ -41,11 +42,11 @@
   (defn getLayerInterfaceFactoryInterface [self]
     (import org.allbinary.layer.LayerInterfaceFactoryInterface [LayerInterfaceFactoryInterface])
     (return self.layerInterfaceFactoryInterface))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paintXY" graphics x y)
     (setv index (len self.animationArray))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (. (get self.animationArray index) (paintXY graphics x y)))
     None))
 

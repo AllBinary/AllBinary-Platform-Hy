@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.image.sprite
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface [ProceduralAnimationInterfaceFactoryInterface])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
@@ -28,7 +29,7 @@
     (when (not-in "basicColorArray" (vars self))
       (setv self.basicColorArray None))
     None)
-  (defn __init__ [self image basicColorArray width height animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ (get list BasicColor) basicColorArray #^ int width #^ int height #^ AnimationBehaviorFactory animationBehaviorFactory]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
@@ -38,13 +39,13 @@
     (__class__._init_fields self)
     (setv self.basicColorArray basicColorArray)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.sprite.SpriteIndexedAnimation [SpriteIndexedAnimation])
     (import javax.microedition.lcdui.game.Sprite [Sprite])
     (import org.allbinary.animation.Animation [Animation])
     (setv sprite (self.animationFactorySpriteScaleUtil.createImage (self.getImage) self.animationFactoryInitializationVisitor.width self.animationFactoryInitializationVisitor.height self.scaleProperties.scaleWidth self.scaleProperties.scaleHeight))
     (return (SpriteIndexedAnimation sprite (self.getImage) self.basicColorArray (self.animationBehaviorFactory.getOrCreateInstance))))
-  (defn getInstanceAnimation [self animationInterface]
+  (defn getInstanceAnimation [self #^ Animation animationInterface]
     (import org.allbinary.animation.Animation [Animation])
     (return (self.getInstance 0))))
 

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.paint.PaintableInterface [PaintableInterface])
 (import org.allbinary.layer.Layer [Layer])
@@ -45,7 +47,7 @@
     (when (not-in "dataId" (vars self))
       (setv self.dataId None))
     None)
-  (defn __init__ [self dataId width height cellWidth cellHeight]
+  (defn __init__ [self #^ int dataId #^ int width #^ int height #^ int cellWidth #^ int cellHeight]
     (__class__._java_defaults self)
     (. (super) (__init__ 0 0))
     (__class__._init_fields self)
@@ -60,7 +62,7 @@
     (setv self.halfCellWidth (>> (int cellWidth) (& (int 1) 31)))
     (setv self.halfCellHeight (>> (int cellHeight) (& (int 1) 31)))
     None)
-  (defn setCells [self mapTwoDArray]
+  (defn setCells [self #^ (get list (get list int)) mapTwoDArray]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
     (stringBuffer.append "Start: r: ")
@@ -78,7 +80,7 @@
       (for [row (range 0 rows)]
         (self.setCell col row (get (get mapTwoDArray row) col))))
     None)
-  (defn updateCells [self mapTwoDArray fromTileId toTileId]
+  (defn updateCells [self #^ (get list (get list int)) mapTwoDArray #^ int fromTileId #^ int toTileId]
     (setv rows (self.getRows))
     (setv columns (self.getColumns))
     (for [col (range 0 columns)]
@@ -89,10 +91,10 @@
     None)
   (defn getName [self]
     (return (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self)))))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getX2 [self]
@@ -105,13 +107,13 @@
     (return self.cellWidth))
   (defn getCellHeight [self]
     (return self.cellHeight))
-  (defn getCell [self col row]
+  (defn getCell [self #^ int col #^ int row]
     (return (- 1)))
   (defn getColumns [self]
     (return (- 1)))
   (defn getRows [self]
     (return (- 1)))
-  (defn setCell [self col row tileIndex]
+  (defn setCell [self #^ int col #^ int row #^ int tileIndex]
     None)
   (defn getHalfWidth [self]
     (return self.halfWidth))
@@ -123,12 +125,12 @@
     (return self.halfCellWidth))
   (defn getHalfCellHeight [self]
     (return self.halfCellHeight))
-  (defn isOnTileLayer [self column row]
+  (defn isOnTileLayer [self #^ int column #^ int row]
     (if (and (> (self.getColumns) column) (> (self.getRows) row) (>= row 0) (>= column 0))
       (return True)
       (return False))
     None)
-  (defn getAnimatedTile [self animationTileIndex]
+  (defn getAnimatedTile [self #^ int animationTileIndex]
     (return animationTileIndex)))
 
 ; from javax.microedition.lcdui.Graphics import Graphics

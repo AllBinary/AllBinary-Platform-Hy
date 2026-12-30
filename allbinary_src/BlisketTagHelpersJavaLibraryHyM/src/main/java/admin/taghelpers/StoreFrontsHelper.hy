@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.BasicTable [BasicTable])
 (defclass [java_inherited_overloads] StoreFrontsHelper [BasicTable]
   (setv #^ str CLASS "class")
@@ -31,7 +32,7 @@
       (setv self.portion None))
     (setv self.commonPhoneStrings (CommonPhoneStrings.getInstance))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.installer.Portion [Portion])
@@ -121,7 +122,8 @@
       (for [index (range 0 size)]
         (setv storeName (storeNamesVector.get index))
         (storeSelect.addOption storeName))
-      (+= success (str storeSelect))
+      (setv success (if (is-not success None) success "null"))
+      (+= success (java_str storeSelect))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF success self "generateSelect()"))
       (return success)

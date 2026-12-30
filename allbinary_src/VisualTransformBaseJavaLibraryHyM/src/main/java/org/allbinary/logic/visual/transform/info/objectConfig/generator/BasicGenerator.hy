@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig.generator
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator [TransformInfoObjectConfigGenerator])
 (defclass [java_inherited_overloads] BasicGenerator [TransformInfoObjectConfigGenerator]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn process [self input]
+  (defn process [self #^ str input]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))

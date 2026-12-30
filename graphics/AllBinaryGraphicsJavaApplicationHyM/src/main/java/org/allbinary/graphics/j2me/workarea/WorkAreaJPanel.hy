@@ -14,10 +14,12 @@
 ; package org.allbinary.graphics.j2me.workarea
 (import __future__ [annotations])
 (import time)
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import java.util.EventListener [EventListener])
@@ -28,6 +30,7 @@
   (setv #^ Document document None)
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
+    (. (vars self) (setdefault "lockObject" None))
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "canvasJPanelList" None))
     (. (vars self) (setdefault "canvasHolderJPanel" None))
@@ -40,6 +43,7 @@
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.lockObject (* [None] 0))
     (setv self.logUtil (LogUtil.getInstance))
     (when (not-in "canvasJPanelList" (vars self))
       (setv self.canvasJPanelList None))
@@ -64,7 +68,7 @@
       (= (len args) 2)
         (__class__._constructor2 self #* args))
     None)
-  (defn _constructor4 [self name dimension x y]
+  (defn _constructor4 [self #^ str name #^ Dimension dimension #^ int x #^ int y]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel [WorkAreaJTreeJPanel])
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
@@ -83,7 +87,7 @@
       (except [e Exception]
         (raise e)))
     None)
-  (defn _constructor2 [self workAreaDom dimension]
+  (defn _constructor2 [self #^ WorkAreaDom workAreaDom #^ Dimension dimension]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom [CanvasDom])
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
@@ -110,8 +114,9 @@
           (self.logUtil.put "Constructor Error" self "WorkAreaJPanel" e))
         (raise e)))
     None)
-  (defn initMyComponents [self dimension]
+  (defn initMyComponents [self #^ Dimension dimension]
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel [WorkAreaJTreeJPanel])
+    (import java.util.LinkedList [LinkedList])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
     (import org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel [PropertiesJPanel])
     (import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel [ToolJPanel])
@@ -165,28 +170,20 @@
       (canvasJPanelHashMap.put (canvasJPanel.getTreeNode) (int index)))
     (return canvasJPanelHashMap))
   (defn play [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_play_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _play_unlocked [self]
-    (setv self.isPlaying_field True)
+    (with [(java_monitor self.lockObject)]
+      (setv self.isPlaying_field True))
     None)
   (defn stop [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_stop_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _stop_unlocked [self]
-    (setv self.isPlaying_field False)
+    (with [(java_monitor self.lockObject)]
+      (setv self.isPlaying_field False))
     None)
   (defn isPlaying [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isPlaying_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.isPlaying_field))
     None)
-  (defn _isPlaying_unlocked [self]
-    (return self.isPlaying_field))
   (defn getName [self]
     (return self.name))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (setv self.name value)
     None)
   (defn disableCanvas [self]
@@ -205,7 +202,7 @@
       (when (is-not component None)
         (component.repaint)))
     None)
-  (defn changeZoom [self factor]
+  (defn changeZoom [self #^ int factor]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (setv size (self.canvasJPanelList.size))
     (for [index (range 0 size)]
@@ -215,13 +212,13 @@
   (defn getCurrentFrame [self]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (return (self.canvasJPanelList.get self.selectedFrame)))
-  (defn initDuplicate [self newCanvasJPanel]
+  (defn initDuplicate [self #^ CanvasJPanel newCanvasJPanel]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (when (is-not newCanvasJPanel None)
       (self.canvasJPanelList.add newCanvasJPanel)
-      (self.select (- (self.canvasJPanelList.size) 1)))
+      ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_1" self.select) self.select) (if (and (<= (setx _jw (- (self.canvasJPanelList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None)
-  (defn duplicate_j1_1 [self treeNode]
+  (defn duplicate_j1_1 [self #^ MutableTreeNode treeNode]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (setv canvasJPanelHashMap (self.getCanvasHashMap))
@@ -230,13 +227,13 @@
       (setv canvasJPanel (self.canvasJPanelList.get (int frameInteger)))
       (self.initDuplicate (canvasJPanel.duplicate)))
     None)
-  (defn autoRotate [self increments totalAngle]
+  (defn autoRotate [self #^ int increments #^ int totalAngle]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
-    (setv incrementAngle (int (/ totalAngle increments)))
+    (setv incrementAngle (java_idiv totalAngle increments))
     (for [index (range 1 increments)]
       (setv canvasJPanel (self.getCurrentFrame))
       (setv newCanvasJPanel (canvasJPanel.duplicate))
-      (newCanvasJPanel.setAngle (* incrementAngle index))
+      (newCanvasJPanel.setAngle (float (if (and (<= (setx _jw (* incrementAngle index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (self.initDuplicate newCanvasJPanel))
     None)
   (defn explodeAll [self]
@@ -244,12 +241,12 @@
     (setv canvasJPanel (self.getCurrentFrame))
     (canvasJPanel.explodeAll)
     None)
-  (defn autoExplode_j2 [self numberOfFrames explodeType]
+  (defn autoExplode_j2 [self #^ int numberOfFrames #^ int explodeType]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (for [index (range 1 numberOfFrames)]
       (setv canvasJPanel (self.getCurrentFrame))
       (setv newCanvasJPanel (canvasJPanel.duplicate))
-      (newCanvasJPanel.explode (+ index 1) explodeType)
+      (newCanvasJPanel.explode (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) explodeType)
       (self.initDuplicate newCanvasJPanel))
     None)
   (defn autoMirror [self]
@@ -259,28 +256,25 @@
     (newCanvasJPanel.mirror)
     (self.initDuplicate newCanvasJPanel)
     None)
-  (defn select_j1_1 [self index]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_select_j1_1_unlocked") (__get__ self __class__)) index)))
-    None)
-  (defn _select_j1_1_unlocked [self index]
+  (defn select_j1_1 [self #^ int index]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
-    (when (< index (self.canvasJPanelList.size))
-      (setv canvasJPanel (self.canvasJPanelList.get index))
-      (when (is-not canvasJPanel None)
-        (self.canvasHolderJPanel.removeAll)
-        (self.canvasHolderJPanel.add canvasJPanel)
-        (setv self.selectedFrame index)
-        (canvasJPanel.changed)
-        (self.canvasHolderJPanel.repaint)
-        (canvasJPanel.repaint)))
+    (with [(java_monitor self.lockObject)]
+      (when (< index (self.canvasJPanelList.size))
+        (setv canvasJPanel (self.canvasJPanelList.get index))
+        (when (is-not canvasJPanel None)
+          (self.canvasHolderJPanel.removeAll)
+          (self.canvasHolderJPanel.add canvasJPanel)
+          (setv self.selectedFrame index)
+          (canvasJPanel.changed)
+          (self.canvasHolderJPanel.repaint)
+          (canvasJPanel.repaint))))
     None)
-  (defn select_j1_2 [self treeNode]
+  (defn select_j1_2 [self #^ MutableTreeNode treeNode]
     (import java.util.HashMap [HashMap])
     (setv canvasJPanelHashMap (self.getCanvasHashMap))
     (setv frameInteger (canvasJPanelHashMap.get treeNode))
     (when (is-not frameInteger None)
-      (self.select (int frameInteger)))
+      ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_1" self.select) self.select) (int frameInteger)))
     None)
   (defn [staticmethod] getDocument []
     (import org.w3c.dom.Document [Document])
@@ -311,39 +305,39 @@
     (setv self.innerJPanel (JPanel))
     (self.setLayout (GridLayout 1 1))
     (setv _java_listener_owner self)
-    (defclass _JavaListenerN73513 [KeyAdapter]
-      (defn keyTyped [self evt]
+    (defclass _JavaListenerN73642 [KeyAdapter]
+      (defn keyTyped [self #^ KeyEvent evt]
         (. (if (hasattr self "innerJPanelKeyTyped") self _java_listener_owner) (innerJPanelKeyTyped evt))
         None)
-      (defn keyPressed [self evt]
+      (defn keyPressed [self #^ KeyEvent evt]
         (. (if (hasattr self "innerJPanelKeyPressed") self _java_listener_owner) (innerJPanelKeyPressed evt))
         None)
-      (defn keyReleased [self evt]
+      (defn keyReleased [self #^ KeyEvent evt]
         (. (if (hasattr self "innerJPanelKeyReleased") self _java_listener_owner) (innerJPanelKeyReleased evt))
         None))
-    (self.innerJPanel.addKeyListener (_JavaListenerN73513))
+    (self.innerJPanel.addKeyListener (_JavaListenerN73642))
     (self.add self.innerJPanel)
     None)
-  (defn innerJPanelKeyReleased [self evt]
+  (defn innerJPanelKeyReleased [self #^ KeyEvent evt]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (. (StatusFactory.getInstance) (setStatus "Key Pressed1"))
     None)
-  (defn innerJPanelKeyPressed [self evt]
+  (defn innerJPanelKeyPressed [self #^ KeyEvent evt]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (. (StatusFactory.getInstance) (setStatus "Key Pressed2"))
     None)
-  (defn innerJPanelKeyTyped [self evt]
+  (defn innerJPanelKeyTyped [self #^ KeyEvent evt]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (. (StatusFactory.getInstance) (setStatus "Key Pressed3"))
     None)
-  (defn keyPressed [self keyEvent]
+  (defn keyPressed [self #^ KeyEvent keyEvent]
     (. (self.getCurrentFrame) (keyPressed keyEvent))
     None)
-  (defn keyReleased [self keyEvent]
+  (defn keyReleased [self #^ KeyEvent keyEvent]
     None)
-  (defn keyTyped [self keyEvent]
+  (defn keyTyped [self #^ KeyEvent keyEvent]
     None)
-  (defn delete [self evt]
+  (defn delete [self #^ MyCanvasEvent evt]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (setv canvasJPanelHashMap (self.getCanvasHashMap))
@@ -351,11 +345,11 @@
       (self.canvasHolderJPanel.removeAll)
       (setv frameInt (canvasJPanelHashMap.get (evt.getTreeNode)))
       (self.canvasJPanelList.remove (int frameInt))
-      (self.select (int frameInt)))
+      ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_1" self.select) self.select) (int frameInt)))
     None)
-  (defn duplicate_j1_2 [self evt]
+  (defn duplicate_j1_2 [self #^ MyCanvasEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
-    (self.duplicate (evt.getTreeNode))
+    ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "duplicate_j1_1" self.duplicate) self.duplicate) (evt.getTreeNode))
     None)
   (defn duplicate [self #* args]
     (when (and (= (len args) 1) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "MutableTreeNode")))))
@@ -366,10 +360,10 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (duplicate #* args))))
-  (defn select_j1_3 [self evt]
+  (defn select_j1_3 [self #^ MyCanvasEvent evt]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
-    (self.select (evt.getTreeNode))
+    ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_2" self.select) self.select) (evt.getTreeNode))
     (. (StatusFactory.getInstance) (setStatus "Frame Selected"))
     None)
   (defn select [self #* args]
@@ -383,7 +377,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (select #* args))))
-  (defn rotate [self evt]
+  (defn rotate [self #^ MyCanvasEvent evt]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
@@ -394,14 +388,14 @@
     (setv canvasJPanel (self.canvasJPanelList.get (int frameInt)))
     (when (is-not canvasJPanel None)
       (canvasJPanel.addAngle (evt.getAngle))
-      (self.select (int frameInt)))
+      ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_1" self.select) self.select) (int frameInt)))
     (. (StatusFactory.getInstance) (setStatus "Canvas Rotated"))
     None)
-  (defn explode [self evt]
+  (defn explode [self #^ MyCanvasEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (self.explodeAll)
     None)
-  (defn autoExplode_j1 [self evt]
+  (defn autoExplode_j1 [self #^ MyCanvasEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (self.autoExplode 10 0)
     None)
@@ -415,7 +409,7 @@
     (setv canvasJPanel (self.getCurrentFrame))
     (canvasJPanel.center)
     None)
-  (defn center_j1 [self evt]
+  (defn center_j1 [self #^ MyCanvasEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (self.center)
     None)
@@ -433,7 +427,7 @@
             (for [index (range 0 size)]
               (when (not (java_predicate self "isPlaying"))
                 (break))
-              (self.select index)
+              ((if (= (. (type self) __name__) "WorkAreaJPanel") (getattr self "select_j1_1" self.select) self.select) index)
               (time.sleep (/ 100 1000))))
           (time.sleep (/ 500 1000)))
         (time.sleep (/ 250 1000)))

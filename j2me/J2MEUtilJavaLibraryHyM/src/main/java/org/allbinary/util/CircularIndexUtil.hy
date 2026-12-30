@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.util
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CircularIndexUtil []
   (setv #^ CircularIndexUtil NULL_CIRCULAR_INDEX_UTIL None)
@@ -21,7 +23,7 @@
     (setv self.lastIndex 0)
     (setv self.size 0)
     None)
-  (defn __init__ [self index size]
+  (defn __init__ [self #^ int index #^ int size]
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
     (self.setSize size)
@@ -31,15 +33,15 @@
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (>= self.index self.lastIndex)
       (setv self.index 0)
-      (+= self.index 1))
+      (setv self.index (if (!= self.index 2147483647) (+ self.index 1) (- 2147483648))))
     (return self.index))
   (defn previous [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (< self.index 1)
       (setv self.index self.lastIndex)
-      (-= self.index 1))
+      (setv self.index (if (!= self.index (- 2147483648)) (- self.index 1) 2147483647)))
     (return self.index))
-  (defn setIndex [self index]
+  (defn setIndex [self #^ int index]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (when (> index self.lastIndex)
       (return))
@@ -48,16 +50,16 @@
   (defn getIndex [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return self.index))
-  (defn [staticmethod] createInstance [max]
+  (defn [staticmethod] createInstance [#^ int max]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (CircularIndexUtil 0 max)))
-  (defn [staticmethod] createInstanceAt [index max]
+  (defn [staticmethod] createInstanceAt [#^ int index #^ int max]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (CircularIndexUtil index max)))
-  (defn setSize [self size]
+  (defn setSize [self #^ int size]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv self.size size)
-    (setv self.lastIndex (- size 1))
+    (setv self.lastIndex (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv self.index 0)
     None)
   (defn getSize [self]

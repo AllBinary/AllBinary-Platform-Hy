@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.combat.damage.DamageableInterface [DamageableInterface])
@@ -71,10 +73,10 @@
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
-    (when (= CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (. (NullUtil.getInstance) NULL_OBJECT))
       (setv CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (CollidableDestroyableDamageableLayer (. (BasicGroupFactory.getInstance) NONE_ARRAY) (. (StringUtil.getInstance) EMPTY_STRING) RectangleFactory.SINGLETON ViewPositionBase.NULL_VIEW_POSITION)))
     (return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER))
-  (defn __init__ [self groupInterface name layerInfo viewPosition]
+  (defn __init__ [self #^ (get list Group) groupInterface #^ str name #^ Rectangle layerInfo #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory [CollidableNeverCollideBehaviorFactory])
     (import org.allbinary.game.identification.Group [Group])
@@ -91,29 +93,29 @@
   (defn initPosition [self]
     (self.setPosition self.initX self.initY self.initZ)
     None)
-  (defn initPositionXYZ [self x y z]
+  (defn initPositionXYZ [self #^ int x #^ int y #^ int z]
     (setv self.initX x)
     (setv self.initY y)
     (setv self.initZ z)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     None)
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
   (defn isDestroyed [self]
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
   (defn getGroupInterface [self]
     (import org.allbinary.game.identification.Group [Group])
     (return self.groupInterface))
-  (defn setGroupInterface [self teamInterface]
+  (defn setGroupInterface [self #^ (get list Group) teamInterface]
     (import org.allbinary.game.identification.Group [Group])
     (setv self.groupInterface teamInterface)
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (setv self.allBinaryGameLayerManagerP allBinaryGameLayerManager)
     (when (is self.allBinaryGameLayerManagerP None)
@@ -121,7 +123,7 @@
     None)
   (defn isReadyForExplosion [self]
     (return self.readyForExplosion))
-  (defn setReadyForExplosion [self isReadyForExplosion]
+  (defn setReadyForExplosion [self #^ bool isReadyForExplosion]
     (setv self.readyForExplosion isReadyForExplosion)
     None)
   (defn getInitWidth [self]
@@ -144,67 +146,67 @@
     None)
   (defn strafeRight [self]
     None)
-  (defn fire [self layerManager gameKeyEvent]
+  (defn fire [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn special1 [self layerManager gameKeyEvent]
+  (defn special1 [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn special2 [self layerManager gameKeyEvent]
+  (defn special2 [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn special3 [self layerManager gameKeyEvent]
+  (defn special3 [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn special4 [self layerManager gameKeyEvent]
+  (defn special4 [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn special5 [self layerManager gameKeyEvent]
+  (defn special5 [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn upAnalog [self yAnalogValue]
+  (defn upAnalog [self #^ int yAnalogValue]
     None)
-  (defn downAnalog [self yAnalogValue]
+  (defn downAnalog [self #^ int yAnalogValue]
     None)
-  (defn rightAnalog [self xAnalogValue]
+  (defn rightAnalog [self #^ int xAnalogValue]
     None)
-  (defn leftAnalog [self xAnalogValue]
+  (defn leftAnalog [self #^ int xAnalogValue]
     None)
-  (defn rightTrigger [self layerManager gameKeyEvent xAnalogValue]
+  (defn rightTrigger [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent #^ int xAnalogValue]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn leftTrigger [self layerManager gameKeyEvent xAnalogValue]
+  (defn leftTrigger [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent #^ int xAnalogValue]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn onDestroyed [self destroyedEvent]
+  (defn onDestroyed [self #^ DestroyedEvent destroyedEvent]
     (import org.allbinary.game.combat.destroy.event.DestroyedEvent [DestroyedEvent])
     None)
   (defn getPickupBehavior [self]
     (import org.allbinary.game.layer.pickup.PickupBehavior [PickupBehavior])
     (return self.pickupBehavior))
-  (defn setPickupBehavior [self pickupBehavior]
+  (defn setPickupBehavior [self #^ PickupBehavior pickupBehavior]
     (import org.allbinary.game.layer.pickup.PickupBehavior [PickupBehavior])
     (setv self.pickupBehavior pickupBehavior)
     None)
-  (defn addPart [self pickedUpLayerInterfaceFactoryInterface]
+  (defn addPart [self #^ PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface]
     (import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface [PickedUpLayerInterfaceFactoryInterface])
     None)
-  (defn setPartInterfaceArray [self partInterfaceArray]
+  (defn setPartInterfaceArray [self #^ (get list PartInterface) partInterfaceArray]
     (import org.allbinary.game.part.PartInterface [PartInterface])
     (setv self.partInterfaceArrayP partInterfaceArray)
     None)
   (defn getPartInterfaceArray [self]
     (import org.allbinary.game.part.PartInterface [PartInterface])
     (return self.partInterfaceArrayP))
-  (defn toStringAppend [self stringBuffer]
+  (defn toStringAppend [self #^ StringMaker stringBuffer]
     (import org.allbinary.game.identification.Group [Group])
     (import org.allbinary.game.layer.pickup.PickupBehavior [PickupBehavior])
     (import org.allbinary.logic.string.StringMaker [StringMaker])

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageUtil []
   (setv #^ ImageUtil instance None)
@@ -35,10 +37,10 @@
     (setv ge (GraphicsEnvironment.getLocalGraphicsEnvironment))
     (setv gd (ge.getDefaultScreenDevice))
     (return (gd.getDefaultConfiguration)))
-  (defn create [self width height]
+  (defn create [self #^ int width #^ int height]
     (setv graphicsConfiguration (self.getDefaultConfiguration))
     (return (graphicsConfiguration.createCompatibleImage width height Transparency.TRANSLUCENT)))
-  (defn createBufferedImageForResize [self bufferedImageArray percent scale]
+  (defn createBufferedImageForResize [self #^ (get list BufferedImage) bufferedImageArray #^ int percent #^ bool scale]
     (setv size (len bufferedImageArray))
     (setv scaledBufferedImageArray (* [None] size))
     (setv bufferedImage None)
@@ -48,7 +50,7 @@
       (setv newHeight (int (java_divide (* (bufferedImage.getHeight) percent) 100)))
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage bufferedImage newWidth newHeight scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImage2 [self bufferedImageArray percent scale]
+  (defn createBufferedImage2 [self #^ (get list BufferedImage) bufferedImageArray #^ float percent #^ bool scale]
     (setv size (len bufferedImageArray))
     (setv scaledBufferedImageArray (* [None] size))
     (setv bufferedImage None)
@@ -58,23 +60,23 @@
       (setv newHeight (int (* (bufferedImage.getHeight) percent)))
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage bufferedImage newWidth newHeight scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImage3 [self bufferedImageArray width height scale]
+  (defn createBufferedImage3 [self #^ (get list BufferedImage) bufferedImageArray #^ int width #^ int height #^ bool scale]
     (setv size (len bufferedImageArray))
     (setv scaledBufferedImageArray (* [None] size))
     (for [index (range 0 size)]
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage (get bufferedImageArray index) width height scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImageForSave [self bufferedImage newWidth newHeight]
+  (defn createBufferedImageForSave [self #^ BufferedImage bufferedImage #^ int newWidth #^ int newHeight]
     (return (self.createBufferedImage bufferedImage newWidth newHeight True)))
-  (defn createBufferedImage [self bufferedImage newWidth newHeight scale]
+  (defn createBufferedImage [self #^ BufferedImage bufferedImage #^ int newWidth #^ int newHeight #^ bool scale]
     (return (self.createBufferedImageAllowTranslate bufferedImage newWidth newHeight scale False)))
-  (defn createBufferedImageAllowTranslate [self bufferedImage newWidth newHeight scale allowTranslate]
+  (defn createBufferedImageAllowTranslate [self #^ BufferedImage bufferedImage #^ int newWidth #^ int newHeight #^ bool scale #^ bool allowTranslate]
     (setv width (bufferedImage.getWidth))
     (setv height (bufferedImage.getHeight))
     (setv d_newWidth (float newWidth))
     (setv d_newHeight (float newHeight))
-    (setv widthRatio (/ d_newWidth width))
-    (setv heightRatio (/ d_newHeight height))
+    (setv widthRatio (if width (/ d_newWidth width) (java_fdiv d_newWidth width)))
+    (setv heightRatio (if height (/ d_newHeight height) (java_fdiv d_newHeight height)))
     (setv ratioX 1.0)
     (setv ratioY 1.0)
     (when scale
@@ -89,24 +91,24 @@
     (setv graphics (newBufferedImage.createGraphics))
     (graphics.drawRenderedImage bufferedImage affineTransform)
     (return newBufferedImage))
-  (defn createBufferedImageWithLargerCanvas [self bufferedImage newWidth newHeight]
+  (defn createBufferedImageWithLargerCanvas [self #^ BufferedImage bufferedImage #^ int newWidth #^ int newHeight]
     (setv width (bufferedImage.getWidth))
     (setv height (bufferedImage.getHeight))
     (setv d_newWidth (float newWidth))
     (setv d_newHeight (float newHeight))
-    (setv widthRatio (/ d_newWidth width))
-    (setv heightRatio (/ d_newHeight height))
-    (setv dx2 (int (- (float newWidth) width)))
-    (setv dy2 (int (- (float newHeight) height)))
-    (setv dx (int (/ dx2 2)))
-    (setv dy (int (/ dy2 2)))
-    (setv dx4 (int (/ dx2 4)))
-    (setv dy4 (int (/ dy2 4)))
+    (setv widthRatio (if width (/ d_newWidth width) (java_fdiv d_newWidth width)))
+    (setv heightRatio (if height (/ d_newHeight height) (java_fdiv d_newHeight height)))
+    (setv dx2 (java_d2i (- (float newWidth) width)))
+    (setv dy2 (java_d2i (- (float newHeight) height)))
+    (setv dx (java_idiv dx2 2))
+    (setv dy (java_idiv dy2 2))
+    (setv dx4 (java_idiv dx2 4))
+    (setv dy4 (java_idiv dy2 4))
     (setv newBufferedImage (BufferedImage newWidth newHeight BufferedImage.TYPE_INT_ARGB_PRE))
     (setv graphics (newBufferedImage.createGraphics))
     (graphics.drawImage bufferedImage dx4 dy4 None)
     (return newBufferedImage))
-  (defn convertToBufferedImage [self toolkitImage]
+  (defn convertToBufferedImage [self #^ Image toolkitImage]
     (import javax.microedition.lcdui.Image [Image])
     (when (is toolkitImage None)
       (return None))
@@ -115,7 +117,7 @@
     (g2d.drawImage toolkitImage 0 0 None)
     (g2d.dispose)
     (return bufferedImage))
-  (defn getBufferedImage [self image]
+  (defn getBufferedImage [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (import org.microemu.device.j2se.J2SEImmutableImage [J2SEImmutableImage])
     (import org.microemu.device.j2se.J2SEMutableImage [J2SEMutableImage])
@@ -128,7 +130,7 @@
         (setv j2seImage image)
         (setv bufferedImage (j2seImage.getImage))))
     (return bufferedImage))
-  (defn toString [self bufferedImage]
+  (defn toString [self #^ BufferedImage bufferedImage]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (setv commonLabels (CommonLabels.getInstance))

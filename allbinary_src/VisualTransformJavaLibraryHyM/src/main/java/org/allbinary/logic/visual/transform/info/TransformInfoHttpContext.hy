@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttp [TransformInfoHttp])
 (defclass [java_inherited_overloads] TransformInfoHttpContext [TransformInfoHttp]
   (defn _java_defaults [self]
@@ -30,7 +32,7 @@
       (= (len args) 2)
         (__class__._constructor2 self #* args))
     None)
-  (defn _constructor3 [self databaseHashMap propertiesHashMap pageContext]
+  (defn _constructor3 [self #^ HashMap databaseHashMap #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -48,7 +50,7 @@
       (self.logUtil.putF (str stringBuffer) self self.commonStrings.CONSTRUCTOR))
     (self.setStoreName (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn _constructor2 [self propertiesHashMap pageContext]
+  (defn _constructor2 [self #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -57,7 +59,7 @@
     (. (super) (__init__ propertiesHashMap pageContext))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (self.setStoreName (. (StringUtil.getInstance) EMPTY_STRING))
     None)
   (defn getPath [self]

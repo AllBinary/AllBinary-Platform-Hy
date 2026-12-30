@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.media.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InputImageType []
   (setv #^ HashMap hashMap None)
@@ -26,7 +27,7 @@
     (when (not-in "index" (vars self))
       (setv self.index 0))
     None)
-  (defn __init__ [self name index]
+  (defn __init__ [self #^ str name #^ int index]
     (__class__._init_fields self)
     (setv self.name name)
     (setv self.index index)
@@ -34,12 +35,12 @@
     (InputImageType.hashMap.put (self.getName) self)
     None)
   (defn toString [self]
-    (return (+ "ImageType: " (self.getName))))
+    (return (+ "ImageType: " (if (is-not (setx _js (self.getName)) None) _js "null"))))
   (defn __str__ [self]
     (return (self.toString)))
   (defn getName [self]
     (return self.name))
-  (defn [staticmethod] getInstance [imageTypeString]
+  (defn [staticmethod] getInstance [#^ str imageTypeString]
     (return (InputImageType.hashMap.get imageTypeString)))
   (defn [staticmethod] getAllAsVector []
     (import org.allbinary.util.BasicArrayList [BasicArrayList])

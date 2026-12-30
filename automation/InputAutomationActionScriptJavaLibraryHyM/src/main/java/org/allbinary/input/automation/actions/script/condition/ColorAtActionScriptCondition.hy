@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition [BasicProfileActionScriptCondition])
 (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionInterface [ColorAtActionScriptConditionInterface])
@@ -44,7 +47,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData [ColorAtActionScriptConditionData])
     (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData [ColorAtActionScriptConditionData])
@@ -69,38 +72,38 @@
         (for [index (range 0 (nodeList.getLength))]
           (setv childNode (nodeList.item index))
           (cond
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.LOCATION_X)) 0)
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.LOCATION_X) 0)
               (do
                 (setv locationX (DomNodeHelper.getTextNodeValue childNode))
-                (setv self.point.x (str locationX)))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.LOCATION_Y)) 0)
+                (setattr self.point "x" (int locationX)))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.LOCATION_Y) 0)
               (do
                 (setv locationY (DomNodeHelper.getTextNodeValue childNode))
-                (setv self.point.y (str locationY)))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MIN_RED)) 0)
+                (setattr self.point "y" (int locationY)))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MIN_RED) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMinRed (str string))))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MAX_RED)) 0)
+                (. (self.getColorRangeInterface) (setMinRed (int string))))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MAX_RED) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMaxRed (str string))))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MIN_GREEN)) 0)
+                (. (self.getColorRangeInterface) (setMaxRed (int string))))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MIN_GREEN) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMinGreen (str string))))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MAX_GREEN)) 0)
+                (. (self.getColorRangeInterface) (setMinGreen (int string))))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MAX_GREEN) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMaxGreen (str string))))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MIN_BLUE)) 0)
+                (. (self.getColorRangeInterface) (setMaxGreen (int string))))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MIN_BLUE) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMinBlue (str string))))
-            (= (. (childNode.getNodeName) (compareTo ColorAtActionScriptConditionData.MAX_BLUE)) 0)
+                (. (self.getColorRangeInterface) (setMinBlue (int string))))
+            (= (java_compare_to (childNode.getNodeName) ColorAtActionScriptConditionData.MAX_BLUE) 0)
               (do
                 (setv string (DomNodeHelper.getTextNodeValue childNode))
-                (. (self.getColorRangeInterface) (setMaxBlue (str string)))))))
+                (. (self.getColorRangeInterface) (setMaxBlue (int string)))))))
       (raise (Exception "Color At Action Script Condition Node Null")))
     (self.init)
     None)
@@ -117,7 +120,7 @@
     None)
   (defn getPoint [self]
     (return self.point))
-  (defn setPoint [self point]
+  (defn setPoint [self #^ Point point]
     (setv self.point point)
     None)
   (defn showDialog [self]
@@ -135,34 +138,34 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put ColorAtActionScriptConditionData.LOCATION_X (str (. (self.getPoint) x)))
-    (hashMap.put ColorAtActionScriptConditionData.LOCATION_Y (str (. (self.getPoint) y)))
-    (hashMap.put ColorAtActionScriptConditionData.MIN_RED (str (. (self.getColorRangeInterface) (getMinRed))))
-    (hashMap.put ColorAtActionScriptConditionData.MAX_RED (str (. (self.getColorRangeInterface) (getMaxRed))))
-    (hashMap.put ColorAtActionScriptConditionData.MIN_GREEN (str (. (self.getColorRangeInterface) (getMinGreen))))
-    (hashMap.put ColorAtActionScriptConditionData.MAX_GREEN (str (. (self.getColorRangeInterface) (getMaxGreen))))
-    (hashMap.put ColorAtActionScriptConditionData.MIN_BLUE (str (. (self.getColorRangeInterface) (getMinBlue))))
-    (hashMap.put ColorAtActionScriptConditionData.MAX_BLUE (str (. (self.getColorRangeInterface) (getMaxBlue))))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (hashMap.put ColorAtActionScriptConditionData.LOCATION_X (java_str (. (self.getPoint) x)))
+    (hashMap.put ColorAtActionScriptConditionData.LOCATION_Y (java_str (. (self.getPoint) y)))
+    (hashMap.put ColorAtActionScriptConditionData.MIN_RED (java_str (. (self.getColorRangeInterface) (getMinRed))))
+    (hashMap.put ColorAtActionScriptConditionData.MAX_RED (java_str (. (self.getColorRangeInterface) (getMaxRed))))
+    (hashMap.put ColorAtActionScriptConditionData.MIN_GREEN (java_str (. (self.getColorRangeInterface) (getMinGreen))))
+    (hashMap.put ColorAtActionScriptConditionData.MAX_GREEN (java_str (. (self.getColorRangeInterface) (getMaxGreen))))
+    (hashMap.put ColorAtActionScriptConditionData.MIN_BLUE (java_str (. (self.getColorRangeInterface) (getMinBlue))))
+    (hashMap.put ColorAtActionScriptConditionData.MAX_BLUE (java_str (. (self.getColorRangeInterface) (getMaxBlue))))
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData [ColorAtActionScriptConditionData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv node (java_super_call (super) "toXmlNode" document))
-    (node.appendChild (ModDomHelper.createNodeWithValueNodes document ColorAtActionScriptConditionData.NAME (self.toHashMap)))
+    (node.appendChild ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document ColorAtActionScriptConditionData.NAME (self.toHashMap)))
     (return node))
-  (defn shouldProcess [self frame]
+  (defn shouldProcess [self #^ long frame]
     (import org.allbinary.graphics.color.ColorCacheFactory [ColorCacheFactory])
     (import org.allbinary.graphics.color.ColorCacheable [ColorCacheable])
     (import org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton [CapturedBufferedImagesCacheSingleton])
     (import org.allbinary.logic.util.cache.AutomaticCacheInterface [AutomaticCacheInterface])
     (import org.allbinary.media.image.cache.BufferedImageFrameCacheable [BufferedImageFrameCacheable])
-    (setv capturedBufferedImageCacheable (. (CapturedBufferedImagesCacheSingleton.getInstance) (get (str frame))))
+    (setv capturedBufferedImageCacheable (. (CapturedBufferedImagesCacheSingleton.getInstance) (get frame)))
     (setv bufferedImage (capturedBufferedImageCacheable.getBufferedImage))
     (setv automaticCacheInterface (ColorCacheFactory.getInstance))
-    (setv colorInteger (str (bufferedImage.getRGB (. (self.getPoint) x) (. (self.getPoint) y))))
+    (setv colorInteger (int (bufferedImage.getRGB (. (self.getPoint) x) (. (self.getPoint) y))))
     (setv colorCacheable (automaticCacheInterface.get colorInteger))
     (setv color (colorCacheable.getColor))
     (when (self.colorRangeInterface.isInRange color)
@@ -177,7 +180,7 @@
   (defn getColorRangeInterface [self]
     (import org.allbinary.media.image.analysis.ColorRangeInterface [ColorRangeInterface])
     (return self.colorRangeInterface))
-  (defn setColorRangeInterface [self colorRangeInterface]
+  (defn setColorRangeInterface [self #^ ColorRangeInterface colorRangeInterface]
     (import org.allbinary.media.image.analysis.ColorRangeInterface [ColorRangeInterface])
     (setv self.colorRangeInterface colorRangeInterface)
     None))

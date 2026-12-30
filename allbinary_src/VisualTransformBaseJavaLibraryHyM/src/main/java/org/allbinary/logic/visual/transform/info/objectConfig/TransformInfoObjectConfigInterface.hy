@@ -14,15 +14,16 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface [DomDocumentMappingInterface])
 ; Java interface
 (defclass [java_inherited_overloads] TransformInfoObjectConfigInterface [DomDocumentMappingInterface]
-  (defn containsView [self transformInfoInterface]
+  (defn containsView [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (raise (NotImplementedError)))
   (defn getName [self]
     (raise (NotImplementedError)))
-  (defn getTransformsGroup [self group]
+  (defn getTransformsGroup [self #^ str group]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
   (defn getTransforms [self]
@@ -36,7 +37,7 @@
     (raise (NotImplementedError)))
   (defn getOutputTypeName [self]
     (raise (NotImplementedError)))
-  (defn setOutputTypeName [self value]
+  (defn setOutputTypeName [self #^ str value]
     (raise (NotImplementedError)))
   (defn getInputOutputTypeName [self]
     (raise (NotImplementedError)))

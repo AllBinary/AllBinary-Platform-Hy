@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.RotationAnimation [RotationAnimation])
 (defclass [java_inherited_overloads] ImageBaseRotationAnimation [RotationAnimation]
   (defn _java_defaults [self]
@@ -27,7 +28,7 @@
       (setv self.image None))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self image angleInfo totalAngle animationBehavior]
+  (defn __init__ [self #^ Image image #^ AngleInfo angleInfo #^ int totalAngle #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -39,12 +40,12 @@
     None)
   (defn getAnimationSize [self]
     (return (self.getSize)))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (PrimitiveIntUtil.getArrayInstance)))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawImage self.image x y self.anchor)
     None)

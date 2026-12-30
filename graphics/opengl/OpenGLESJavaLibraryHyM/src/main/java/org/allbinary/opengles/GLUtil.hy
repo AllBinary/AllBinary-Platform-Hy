@@ -16,10 +16,12 @@
 (import math)
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GLUtil []
   (setv #^ GLUtil instance None)
   (defn _init_fields [self]
+    (import java.nio.ByteBuffer [ByteBuffer])
     (setv self.BYTES_PER_FLOAT 4)
     (setv self.NULL_FLOAT_BUFFER (. (ByteBuffer.allocateDirect 0) (asFloatBuffer)))
     None)
@@ -28,8 +30,11 @@
     None)
   (defn [staticmethod] getInstance []
     (return GLUtil.instance))
-  (defn makeFloatBuffer3 [self p_a p_b p_c]
-    (setv b (ByteBuffer.allocateDirect (* 3 self.BYTES_PER_FLOAT)))
+  (defn makeFloatBuffer3 [self #^ float p_a #^ float p_b #^ float p_c]
+    (import java.nio.ByteBuffer [ByteBuffer])
+    (import java.nio.ByteOrder [ByteOrder])
+    (import java.nio.FloatBuffer [FloatBuffer])
+    (setv b (ByteBuffer.allocateDirect (if (and (<= (setx _jw (* 3 self.BYTES_PER_FLOAT)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (b.order (ByteOrder.nativeOrder))
     (setv buffer (b.asFloatBuffer))
     (buffer.put p_a)
@@ -37,8 +42,11 @@
     (buffer.put p_c)
     (self.position buffer 0)
     (return buffer))
-  (defn makeFloatBuffer4 [self p_a p_b p_c p_d]
-    (setv b (ByteBuffer.allocateDirect (* 4 self.BYTES_PER_FLOAT)))
+  (defn makeFloatBuffer4 [self #^ float p_a #^ float p_b #^ float p_c #^ float p_d]
+    (import java.nio.ByteBuffer [ByteBuffer])
+    (import java.nio.ByteOrder [ByteOrder])
+    (import java.nio.FloatBuffer [FloatBuffer])
+    (setv b (ByteBuffer.allocateDirect (if (and (<= (setx _jw (* 4 self.BYTES_PER_FLOAT)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (b.order (ByteOrder.nativeOrder))
     (setv buffer (b.asFloatBuffer))
     (buffer.put p_a)
@@ -47,7 +55,10 @@
     (buffer.put p_d)
     (self.position buffer 0)
     (return buffer))
-  (defn makeFloatBuffer [self byteBuffer]
+  (defn makeFloatBuffer [self #^ ByteBuffer byteBuffer]
+    (import java.nio.ByteBuffer [ByteBuffer])
+    (import java.nio.ByteOrder [ByteOrder])
+    (import java.nio.FloatBuffer [FloatBuffer])
     (setv b (ByteBuffer.allocateDirect (* (byteBuffer.limit) self.BYTES_PER_FLOAT)))
     (b.order (ByteOrder.nativeOrder))
     (setv buffer (b.asFloatBuffer))
@@ -59,9 +70,10 @@
       (buffer.put v))
     (self.position buffer 0)
     (return buffer))
-  (defn position [self buffer newPosition]
+  (defn position [self #^ Buffer buffer #^ int newPosition]
+    (import java.nio.Buffer [Buffer])
     (return (buffer.position newPosition)))
-  (defn rotateUVs [self uvs angleDegrees pivotU pivotV]
+  (defn rotateUVs [self #^ (get list float) uvs #^ float angleDegrees #^ float pivotU #^ float pivotV]
     (setv angleRad (math.radians angleDegrees))
     (setv cosA (math.cos angleRad))
     (setv sinA (math.sin angleRad))

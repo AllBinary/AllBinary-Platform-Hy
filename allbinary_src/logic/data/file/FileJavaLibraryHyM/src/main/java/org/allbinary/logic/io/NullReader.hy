@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.io
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.io.Reader [Reader])
 (defclass [java_inherited_overloads] NullReader [Reader]
@@ -23,7 +24,7 @@
     None)
   (defn read_j0 [self]
     (return (- 1)))
-  (defn read_j3 [self cbuf off len_]
+  (defn read_j3 [self #^ (get list str) cbuf #^ int off #^ int len_]
     (return (- 1)))
   (defn read [self #* args]
     (setv implementation (__class__.__dict__.get (+ "read_j" (str (len args)))))
@@ -32,7 +33,7 @@
     (return (. (super) (read #* args))))
   (defn ready [self]
     (return False))
-  (defn skip [self n]
+  (defn skip [self #^ long n]
     (return 0))
   (defn close [self]
     None))

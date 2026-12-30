@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition [BasicProfileActionScriptCondition])
 (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionInterface [AlwaysActionScriptConditionInterface])
@@ -41,7 +43,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData [AlwaysActionScriptConditionData])
     (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData [AlwaysActionScriptConditionData])
@@ -57,7 +59,7 @@
         (setv nodeList (actionNode.getChildNodes))
         (for [index (range 0 (nodeList.getLength))]
           (setv childNode (nodeList.item index))
-          (if (= (. (childNode.getNodeName) (compareTo AlwaysActionScriptConditionData.IS_ON)) 0)
+          (if (= (java_compare_to (childNode.getNodeName) AlwaysActionScriptConditionData.IS_ON) 0)
             (do
               (setv booleanString (DomNodeHelper.getTextNodeValue childNode))
               (self.setIsOn booleanString))
@@ -77,7 +79,7 @@
     None)
   (defn isIsOn [self]
     (return self.isOn))
-  (defn setIsOn [self isOn]
+  (defn setIsOn [self #^ bool isOn]
     (setv self.isOn isOn)
     None)
   (defn showDialog [self]
@@ -88,23 +90,23 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put AlwaysActionScriptConditionData.IS_ON (str (java_predicate self "isIsOn")))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (hashMap.put AlwaysActionScriptConditionData.IS_ON (java_str (java_predicate self "isIsOn")))
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData [AlwaysActionScriptConditionData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv node (java_super_call (super) "toXmlNode" document))
-    (node.appendChild (ModDomHelper.createNodeWithValueNodes document AlwaysActionScriptConditionData.NAME (self.toHashMap)))
+    (node.appendChild ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document AlwaysActionScriptConditionData.NAME (self.toHashMap)))
     (return node))
-  (defn shouldProcess [self frame]
+  (defn shouldProcess [self #^ int frame]
     (when (java_predicate self "isIsOn")
       (return (java_super_call (super) "shouldProcess" frame)))
     (return False))
   (defn log [self]
-    (self.logUtil.putF (+ "Is On: " (str (java_predicate self "isIsOn"))) self "log")
+    (self.logUtil.putF (+ "Is On: " (java_str (java_predicate self "isIsOn"))) self "log")
     None))
 
 ; from java.util.HashMap import HashMap

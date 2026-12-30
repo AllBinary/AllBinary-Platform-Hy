@@ -14,6 +14,7 @@
 ; package org.allbinary.math
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.math.Angle [Angle])
 (defclass [java_inherited_overloads] NamedAngle [Angle]
   (defn _java_defaults [self]
@@ -23,7 +24,7 @@
     (when (not-in "name" (vars self))
       (setv self.name None))
     None)
-  (defn __init__ [self angle name]
+  (defn __init__ [self #^ int angle #^ str name]
     (__class__._java_defaults self)
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (. (super) (__init__ angle))

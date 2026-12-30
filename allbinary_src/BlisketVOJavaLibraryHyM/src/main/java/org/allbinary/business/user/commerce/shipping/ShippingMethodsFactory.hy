@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.shipping
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static_block])
 (defclass ShippingMethodsFactory []
   (setv #^ str SHIPPINGMETHODSFILEPATHSTRING None)
@@ -37,7 +39,7 @@
     (stringBuffer.append sep)
     (setv ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING (str stringBuffer))
     None)
-  (defn __init__ [self abeClientInformation storeFrontInterface]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.user.commerce.shipping.ShippingMethodsData [ShippingMethodsData])
     (import org.allbinary.business.user.commerce.shipping.ShippingMethodData [ShippingMethodData])
     (import org.allbinary.business.user.commerce.shipping.ShippingMethodData [ShippingMethodData])
@@ -72,10 +74,11 @@
     (stringBuffer.append ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING)
     (setv abPath (AbPath (str stringBuffer) ShippingMethodsFactory.SHIPPINGMETHODSFILENAME))
     (setv data (. (CryptFileReader (. (TransformInfoObjectConfigData.getInstance) UNCRYPTED_EXTENSION) (. (TransformInfoObjectConfigData.getInstance) ENCRYPTED_EXTENSION)) (get abPath)))
-    (setv self.document (DomDocumentHelper.create data))
+    (setv self.document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) data))
     (setv self.shippingVector (BasicArrayListD))
     (setv nodeList (self.document.getElementsByTagName ShippingMethodsData.NAME))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv node (nodeList.item index))
       (setv shippingMethodNodeChildren (node.getChildNodes))
       (setv shippingMethodNameNode (DomSearchHelper.getNode ShippingMethodData.NAME shippingMethodNodeChildren))
@@ -85,8 +88,9 @@
       (self.shippingVector.add shippingMethodInterface)
       (setv defaultShippingMethodNameNode (DomSearchHelper.getNode ShippingMethodData.DEFAULT (shippingMethodNameNode.getChildNodes)))
       (setv defaultShippingMethodNameNodeValue (DomNodeHelper.getTextNodeValue defaultShippingMethodNameNode))
-      (when (and (is-not defaultShippingMethodNameNodeValue None) (= (- (> defaultShippingMethodNameNodeValue ShippingMethodData.DEFAULT) (< defaultShippingMethodNameNodeValue ShippingMethodData.DEFAULT)) 0))
-        (setv self.defaultShippingMethodInterface shippingMethodInterface)))
+      (when (and (is-not defaultShippingMethodNameNodeValue None) (= (java_compare_to defaultShippingMethodNameNodeValue ShippingMethodData.DEFAULT) 0))
+        (setv self.defaultShippingMethodInterface shippingMethodInterface))
+      (+= index 1))
     (when (< (self.shippingVector.size) 1)
       (setv self.defaultShippingMethodInterface (BasicWeightShippingModuleView))
       (self.shippingVector.add self.defaultShippingMethodInterface)

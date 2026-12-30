@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass ImageArrayRotationAnimationInfo []
   (defn _init_fields [self]
     (when (not-in "imageArray" (vars self))
@@ -26,7 +27,7 @@
     (when (not-in "dy" (vars self))
       (setv self.dy 0))
     None)
-  (defn __init__ [self imageArray angleIncrement totalAngle dx dy]
+  (defn __init__ [self #^ (get list Image) imageArray #^ int angleIncrement #^ int totalAngle #^ int dx #^ int dy]
     (import javax.microedition.lcdui.Image [Image])
     (__class__._init_fields self)
     (setv self.imageArray imageArray)
@@ -35,7 +36,7 @@
     (setv self.dx dx)
     (setv self.dy dy)
     None)
-  (defn setImageArray [self imageArray]
+  (defn setImageArray [self #^ (get list Image) imageArray]
     (import javax.microedition.lcdui.Image [Image])
     (setv self.imageArray imageArray)
     None)
@@ -45,17 +46,17 @@
   (defn getAngleInfoP [self]
     (import org.allbinary.math.AngleInfo [AngleInfo])
     (return (AngleInfo.getInstance (- (% (+ (int self.angleIncrement) 32768) 65536) 32768))))
-  (defn setTotalAngle [self totalAngle]
+  (defn setTotalAngle [self #^ int totalAngle]
     (setv self.totalAngle totalAngle)
     None)
   (defn getTotalAngle [self]
     (return self.totalAngle))
-  (defn setDx [self dx]
+  (defn setDx [self #^ int dx]
     (setv self.dx dx)
     None)
   (defn getDx [self]
     (return self.dx))
-  (defn setDy [self dy]
+  (defn setDy [self #^ int dy]
     (setv self.dy dy)
     None)
   (defn getDy [self]

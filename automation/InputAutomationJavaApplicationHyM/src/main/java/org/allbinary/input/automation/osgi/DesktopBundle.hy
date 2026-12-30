@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.osgi
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass DesktopBundle []
   (setv #^ str DESKTOP_SYMBOLIC_NAME "org.knopflerfish.bundle.desktop")
   (defn _init_fields [self]
@@ -32,7 +33,7 @@
         (for [index (range 0 (len bundleArray))]
           (setv bundle (get bundleArray index))
           (setv symbolicName (bundle.getSymbolicName))
-          (when (= (- (> symbolicName DesktopBundle.DESKTOP_SYMBOLIC_NAME) (< symbolicName DesktopBundle.DESKTOP_SYMBOLIC_NAME)) 0)
+          (when (= (java_compare_to symbolicName DesktopBundle.DESKTOP_SYMBOLIC_NAME) 0)
             (setv self.bundle bundle))))
       (do
         (setv textJDialog (BasicTextJDialog "BundlContext is Null"))

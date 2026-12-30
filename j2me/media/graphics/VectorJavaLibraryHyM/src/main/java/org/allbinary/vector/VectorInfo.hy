@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.vector
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass VectorInfo []
   (defn _init_fields [self]
     (when (not-in "width" (vars self))
@@ -24,7 +25,7 @@
     (when (not-in "totalFrames" (vars self))
       (setv self.totalFrames 0))
     None)
-  (defn __init__ [self width height points totalFrames]
+  (defn __init__ [self #^ int width #^ int height #^ (get list (get list int)) points #^ int totalFrames]
     (__class__._init_fields self)
     (setv self.width width)
     (setv self.height height)
@@ -33,22 +34,22 @@
     None)
   (defn getWidth [self]
     (return self.width))
-  (defn setWidth [self width]
+  (defn setWidth [self #^ int width]
     (setv self.width width)
     None)
   (defn getHeight [self]
     (return self.height))
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     (setv self.height height)
     None)
   (defn getPoints [self]
     (return self.points))
-  (defn setPoints [self points]
+  (defn setPoints [self #^ (get list (get list int)) points]
     (setv self.points points)
     None)
   (defn getTotalFrames [self]
     (return self.totalFrames))
-  (defn setTotalFrames [self totalFrames]
+  (defn setTotalFrames [self #^ int totalFrames]
     (setv self.totalFrames totalFrames)
     None))
 

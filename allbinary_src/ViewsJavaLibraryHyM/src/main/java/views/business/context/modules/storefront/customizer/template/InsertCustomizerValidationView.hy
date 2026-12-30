@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
@@ -30,7 +33,7 @@
     (when (not-in "viewName" (vars self))
       (setv self.viewName None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
@@ -41,7 +44,7 @@
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (setv requestHashMap (. (RequestParams (self.getPageContext)) (toHashMap)))
     (setv self.viewName (requestHashMap.get (. (TransformInfoData.getInstance) NAME)))
     None)
@@ -81,13 +84,13 @@
             (setv transformInfo (componentVector.get index))
             (setv transformInfoName (transformInfo.getName))
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-              (self.logUtil.putF (+ "Setting Template Component with ViewName: " transformInfoName) self self.commonStrings.IS_VALID))
+              (self.logUtil.putF (+ "Setting Template Component with ViewName: " (if (is-not transformInfoName None) transformInfoName "null")) self self.commonStrings.IS_VALID))
             (setv componentInterface (. (TransformFactory.getInstance) (getInstance self.abeClientInformation transformInfoName (self.getTransformInfoInterface))))
             (setv templateViewObjectConfig (InsertTemplateCustomizerTransformInfoObjectConfig (componentInterface.getTransformInfoInterface) (. (componentInterface.getTransformInfoInterface) (getObjectConfigInterface) (toXmlDoc))))
             (setv storeName (. (self.getTransformInfoInterface) (getStoreName)))
             (setv endIndex (+ (self.viewName.find storeName) (len storeName)))
-            (setv storePrepend (cut self.viewName 0 endIndex None))
-            (setv viewNamePostfix (cut self.viewName endIndex (len self.viewName) None))
+            (setv storePrepend (java_substring self.viewName 0 endIndex))
+            (setv viewNamePostfix (java_substring self.viewName endIndex (len self.viewName)))
             (setv newViewNameStringBuffer (StringMaker))
             (newViewNameStringBuffer.append storePrepend)
             (setv commonSeps (CommonSeps.getInstance))
@@ -147,7 +150,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

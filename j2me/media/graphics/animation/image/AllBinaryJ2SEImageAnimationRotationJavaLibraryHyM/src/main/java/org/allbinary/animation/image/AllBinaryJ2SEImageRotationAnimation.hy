@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.ImageBaseRotationAnimation [ImageBaseRotationAnimation])
 (defclass [java_inherited_overloads] AllBinaryJ2SEImageRotationAnimation [ImageBaseRotationAnimation]
   (defn _java_defaults [self]
@@ -63,7 +64,7 @@
     (setv self.changeColorProcessor (ModifierBaseProcessor.getInstance))
     (setv self.scaleProcessor (ScaleProcessor.getInstance))
     None)
-  (defn __init__ [self originalImage image angleInfo totalAngle animationBehavior]
+  (defn __init__ [self #^ Image originalImage #^ Image image #^ AngleInfo angleInfo #^ int totalAngle #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -75,9 +76,9 @@
     (setv (get self.originalImageArray 0) originalImage)
     (setv self.imageToShow image)
     (setv (get self.twoImages 0) image)
-    (setv (get self.twoImages 1) (. (ImageCopyUtil.getInstance) (createImageForRotation image)))
+    (self.twoImages.__setitem__ 1 (. (ImageCopyUtil.getInstance) (createImageForRotation image)))
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.animation.image.SetColorProcessor [SetColorProcessor])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
@@ -88,7 +89,7 @@
       (setv self.setColorProcessor (SetColorProcessor.getInstance))
       (self.updateImage))
     None)
-  (defn changeBasicColor [self basicColor]
+  (defn changeBasicColor [self #^ BasicColor basicColor]
     (import org.allbinary.animation.image.ChangeColorProcessor [ChangeColorProcessor])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
@@ -99,7 +100,7 @@
       (setv self.changeColorProcessor (ChangeColorProcessor.getInstance))
       (self.updateImage))
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (import org.allbinary.animation.image.AlphaProcessor [AlphaProcessor])
     (setv changed False)
     (when (!= self.alphaP alpha)
@@ -109,7 +110,7 @@
       (setv self.alphaProcessor (AlphaProcessor.getInstance))
       (self.updateImage))
     None)
-  (defn setScale [self scaleX scaleY]
+  (defn setScale [self #^ float scaleX #^ float scaleY]
     (setv self.scaleX scaleX)
     (setv self.scaleY scaleY)
     (when (or (!= self.scaleX self.lastScaleX) (!= self.scaleY self.lastScaleY))
@@ -118,7 +119,7 @@
     (setv self.lastScaleX self.scaleX)
     (setv self.lastScaleY self.scaleY)
     None)
-  (defn setMaxScale [self maxScaleX maxScaleY]
+  (defn setMaxScale [self #^ float maxScaleX #^ float maxScaleY]
     (setv self.maxScaleX maxScaleX)
     (setv self.maxScaleY maxScaleY)
     (self.scaleProcessor.update self.realOriginalImage self.originalImageArray self.twoImages self.bufferedImageIndex self.scaleX self.scaleY self.maxScaleX self.maxScaleY)
@@ -140,7 +141,7 @@
     (self.changeColorProcessor.updateColor self.imageModifierUtil NullImage.NULL_IMAGE (get self.twoImages self.bufferedImageIndex) 0 self.changeBasicColorP)
     (self.swap)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (java_super_call (super) "setFrame" index)
     (self.updateImage)
     None)
@@ -150,7 +151,7 @@
       (setv self.bufferedImageIndex 1)
       (setv self.bufferedImageIndex 0))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawImage self.imageToShow x y self.anchor)
     None)

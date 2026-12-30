@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass EndGameInfo []
   (defn _init_fields [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -26,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn update [self gameInfo myCanvas]
+  (defn update [self #^ GameInfo gameInfo #^ MyCanvas myCanvas]
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
     (if (java_predicate gameInfo "isLastLevel")
@@ -39,12 +40,12 @@
     None)
   (defn getGameOverStr [self]
     (return self.gameOverStr))
-  (defn setGameOverStr [self gameOverStr]
+  (defn setGameOverStr [self #^ str gameOverStr]
     (setv self.gameOverStr gameOverStr)
     None)
   (defn getWinStr [self]
     (return self.winStr))
-  (defn setWinStr [self winStr]
+  (defn setWinStr [self #^ str winStr]
     (setv self.winStr winStr)
     None))
 

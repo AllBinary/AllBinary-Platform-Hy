@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_equals])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import admin.taghelpers.TagHelper [TagHelper])
 (defclass [java_inherited_overloads] AuthenticationRequestHelper [TagHelper]
   (defn _java_defaults [self]
@@ -39,11 +41,11 @@
       (__class__.__jconstructor2 self #* args))
     None)
   (defn __jconstructor2 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))))
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor2_1 [self hashMap pageContext]
+  (defn _constructor2_1 [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.http.request.session.WeblisketSession [WeblisketSession])
@@ -52,7 +54,7 @@
     (setv self.weblisketSession (WeblisketSession hashMap pageContext))
     (setv self.request (pageContext.getRequest))
     None)
-  (defn _constructor2_2 [self hashMap httpServletRequest]
+  (defn _constructor2_2 [self #^ HashMap hashMap #^ HttpServletRequest httpServletRequest]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.http.request.session.WeblisketSession [WeblisketSession])
@@ -64,9 +66,9 @@
   (defn generateNewPassword [self]
     (if (and (is-not self.weblisketSession None) (is-not (self.weblisketSession.getId) None))
       (do
-        (setv startIndex (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (self.weblisketSession.getId))))
+        (setv startIndex (len (self.weblisketSession.getId)))
         (if (>= startIndex 8)
-          (return (. (self.weblisketSession.getId) (substring (- startIndex 8))))
+          (return (java_substring (self.weblisketSession.getId) (if (and (<= (setx _jw (- startIndex 8)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
           (raise (Exception "Error Generating New Password"))))
       (raise (Exception "No Session Available For Generating New Password")))
     None)
@@ -84,11 +86,11 @@
       (setv userName (self.request.getParameter WeblisketSessionData.REMOVABLEUSERNAME))
       (setv email (self.request.getParameter UserData.MAINEMAIL))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-        (self.logUtil.putF (+ "Generating New Password For: " userName) self "newPassword()"))
+        (self.logUtil.putF (+ "Generating New Password For: " (if (is-not userName None) userName "null")) self "newPassword()"))
       (setv userEntityInterface (UserEntityFactory.getInstance))
       (setv userInterface (userEntityInterface.getUser userName))
-      (when (!= (. (userInterface.getMainEmail) (compareTo email)) 0)
-        (when (and (is-not (userInterface.getSecondaryEmail) None) (!= (. (userInterface.getSecondaryEmail) (compareTo email)) 0))
+      (when (!= (java_compare_to (userInterface.getMainEmail) email) 0)
+        (when (and (is-not (userInterface.getSecondaryEmail) None) (!= (java_compare_to (userInterface.getSecondaryEmail) email) 0))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
             (self.logUtil.putF "Requested Email Is Not In User Profile" self "newPassword()"))
           (return False)))
@@ -98,7 +100,7 @@
       (. (UserEntityFactory.getInstance) (update userName newPasswordHashMap))
       (. (NewPasswordEmail self.abeClientInformation userInterface newPassword) (process))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-        (self.logUtil.putF (+ "Generated New Password For: " userName) self "newPassword()"))
+        (self.logUtil.putF (+ "Generated New Password For: " (if (is-not userName None) userName "null")) self "newPassword()"))
       (return True)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))
@@ -122,13 +124,13 @@
       (setv newPassword (self.request.getParameter WeblisketSessionData.REMOVABLENEWPASSWORD))
       (setv newReenteredPassword (self.request.getParameter WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-        (self.logUtil.putF (+ "Changing Password For User: " userName) self "changePassword()"))
+        (self.logUtil.putF (+ "Changing Password For User: " (if (is-not userName None) userName "null")) self "changePassword()"))
       (setv password (Password newPassword))
       (when (not (java_predicate password "isValid"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
           (self.logUtil.putF "New Password Is Not Valid" self "changePassword()"))
         (return False))
-      (when (!= (- (> newPassword newReenteredPassword) (< newPassword newReenteredPassword)) 0)
+      (when (!= (java_compare_to newPassword newReenteredPassword) 0)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
           (self.logUtil.putF "New Password Fields Do Not Match" self "changePassword()"))
         (return False))
@@ -136,7 +138,7 @@
       (setv userEntityInterface (UserEntityFactory.getInstance))
       (setv userInterface (userEntityInterface.getUser userName))
       (setv login (userEntityInterface.login userName passwordString))
-      (when (= (- (> login GLOBALS2.LOGINSUCCESS) (< login GLOBALS2.LOGINSUCCESS)) 0)
+      (when (= (java_compare_to login GLOBALS2.LOGINSUCCESS) 0)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
           (self.logUtil.putF "Authentication Successful" self "changePassword()"))
         (setv newPasswordHashMap (password.toHashMap None))
@@ -151,7 +153,7 @@
           (self.logUtil.put "Authentication Failed" self "changePassword()" e))
         (return False)))
     None)
-  (defn isRoleValid [self userName password roles]
+  (defn isRoleValid [self #^ str userName #^ str password #^ BasicArrayList roles]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.business.user.role.BasicUserRole [BasicUserRole])
@@ -167,7 +169,7 @@
       (setv userInterface (userEntityInterface.getUser userName))
       (when (is (userInterface.getRole) None)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
-          (self.logUtil.putF (+ "Role is null: " (str (userInterface.getRole)) " Valid Roles: " (str roles)) self "isRoleValid()"))
+          (self.logUtil.putF (+ "Role is null: " (java_str (userInterface.getRole)) " Valid Roles: " (if (is-not (setx _js (str roles)) None) _js "null")) self "isRoleValid()"))
         (return False))
       (setv basicUserRoleArray (roles.toArray))
       (setv size (len basicUserRoleArray))

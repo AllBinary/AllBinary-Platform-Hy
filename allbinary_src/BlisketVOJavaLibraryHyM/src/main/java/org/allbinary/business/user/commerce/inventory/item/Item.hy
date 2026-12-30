@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.user.commerce.inventory.item.BasicItem [BasicItem])
 (import org.allbinary.business.user.commerce.inventory.item.OrderItemInterface [OrderItemInterface])
@@ -51,7 +52,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self itemHashMap]
+  (defn _constructor1 [self #^ HashMap itemHashMap]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.money.MoneyException [MoneyException])
@@ -72,7 +73,7 @@
     (setv self.shippingCost EMPTY)
     (setv self.shippingAddress (StreetAddress))
     None)
-  (defn setData [self itemHashMap]
+  (defn setData [self #^ HashMap itemHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.address.ShippingAddressData [ShippingAddressData])
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
@@ -92,23 +93,23 @@
     (itemHashMap.put StreetAddressData.COUNTRY (itemHashMap.get ShippingAddressData.COUNTRY))
     (setv self.shippingAddress (StreetAddress itemHashMap))
     None)
-  (defn setGroup [self value]
+  (defn setGroup [self #^ str value]
     (setv self.group value)
     None)
-  (defn setTax [self value]
+  (defn setTax [self #^ str value]
     (setv self.tax value)
     None)
-  (defn setShippingType [self value]
+  (defn setShippingType [self #^ str value]
     (setv self.shippingType value)
     None)
-  (defn setShippingCost [self value]
+  (defn setShippingCost [self #^ str value]
     (setv self.shippingCost value)
     None)
-  (defn setShippingAddress [self value]
+  (defn setShippingAddress [self #^ StreetAddress value]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (setv self.shippingAddress value)
     None)
-  (defn setSpecial [self value]
+  (defn setSpecial [self #^ str value]
     (setv self.special value)
     None)
   (defn getGroup [self]

@@ -13,7 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
 (defclass Category [CategoryInterface]
@@ -23,6 +27,8 @@
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "categoryHierarchyInterface" (vars self))
@@ -43,7 +49,7 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self categoryPropertiesFactoryInterface]
+  (defn _constructor1 [self #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchy [CategoryHierarchy])
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
@@ -56,7 +62,7 @@
     (setv self.categoryHierarchyInterface (CategoryHierarchy self self))
     (self.log)
     None)
-  (defn _constructor2 [self categoryPropertiesFactoryInterface level]
+  (defn _constructor2 [self #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface #^ int level]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchy [CategoryHierarchy])
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
@@ -65,7 +71,7 @@
     (setv self.categoryHierarchyInterface (CategoryHierarchy self self level))
     (self.log)
     None)
-  (defn _constructor3 [self rootCategoryInterface parentCategoryInterface categoryPropertiesFactoryInterface]
+  (defn _constructor3 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ CategoryPropertiesFactoryInterface categoryPropertiesFactoryInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchy [CategoryHierarchy])
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface [CategoryPropertiesFactoryInterface])
@@ -89,7 +95,7 @@
     (return rootAbPath))
   (defn getFilePath [self]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (AbPath (+ (str (self.getRootFilePath)) (str (. (self.getProperties) (getPath (self.getHierarchy))))) (. (self.getProperties) (getFileName)))))
+    (return (AbPath (+ (if (is-not (setx _js (str (self.getRootFilePath))) None) _js "null") (if (is-not (setx _js (str (. (self.getProperties) (getPath (self.getHierarchy))))) None) _js "null")) (. (self.getProperties) (getFileName)))))
   (defn getWebAppPath [self]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (setv categoryInterface (self.categoryHierarchyInterface.getRoot))
@@ -97,54 +103,48 @@
   (defn getPath [self]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (return (self.categoryPropertiesInterface.getPath self.categoryHierarchyInterface)))
-  (defn addChildProperty [self categoryPropertiesInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addChildProperty_unlocked") (__get__ self __class__)) categoryPropertiesInterface)))
-    None)
-  (defn _addChildProperty_unlocked [self categoryPropertiesInterface]
+  (defn addChildProperty [self #^ CategoryPropertiesInterface categoryPropertiesInterface]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
-    (self.typeVector.add self.PROPERTIES)
-    (return (self.childCategoryVector.add categoryPropertiesInterface)))
-  (defn addChild [self categoryInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addChild_unlocked") (__get__ self __class__)) categoryInterface)))
+    (with [(java_monitor self.lockObject)]
+      (self.typeVector.add self.PROPERTIES)
+      (return (self.childCategoryVector.add categoryPropertiesInterface)))
     None)
-  (defn _addChild_unlocked [self categoryInterface]
+  (defn addChild [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (self.removeDuplicateChild categoryInterface)
-    (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-      (self.logUtil.putF "adding" self "addChild"))
-    (setv childCategoryHierarchyInterface (categoryInterface.getHierarchy))
-    (childCategoryHierarchyInterface.setParent self)
-    (childCategoryHierarchyInterface.setRoot (. (self.getHierarchy) (getRoot)))
-    (categoryInterface.setHierarchy childCategoryHierarchyInterface)
-    (self.typeVector.add self.CATEGORY)
-    (return (self.childCategoryVector.add categoryInterface)))
+    (with [(java_monitor self.lockObject)]
+      (self.removeDuplicateChild categoryInterface)
+      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
+        (self.logUtil.putF "adding" self "addChild"))
+      (setv childCategoryHierarchyInterface (categoryInterface.getHierarchy))
+      (childCategoryHierarchyInterface.setParent self)
+      (childCategoryHierarchyInterface.setRoot (. (self.getHierarchy) (getRoot)))
+      (categoryInterface.setHierarchy childCategoryHierarchyInterface)
+      (self.typeVector.add self.CATEGORY)
+      (return (self.childCategoryVector.add categoryInterface)))
+    None)
   (defn getChildNodes [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.childCategoryVector))
-  (defn removeChild [self categoryInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeChild_unlocked") (__get__ self __class__)) categoryInterface)))
-    None)
-  (defn _removeChild_unlocked [self categoryInterface]
+  (defn removeChild [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
-    (setv removalVector (BasicArrayListD))
-    (setv bool_return False)
-    (setv size (self.childCategoryVector.size))
-    (for [index (range 0 size)]
-      (when (= self.CATEGORY (self.typeVector.get index))
-        (setv anyType (self.childCategoryVector.get index))
-        (setv currentCategoryInterface anyType)
-        (when (= (. (currentCategoryInterface.getProperties) (getValue) (compareTo (. (categoryInterface.getProperties) (getValue)))) 0)
-          (removalVector.add currentCategoryInterface)
-          (setv bool_return True))))
-    (self.removal removalVector)
-    (return bool_return))
-  (defn removal [self removalVector]
+    (with [(java_monitor self.lockObject)]
+      (setv removalVector (BasicArrayListD))
+      (setv bool_return False)
+      (setv size (self.childCategoryVector.size))
+      (for [index (range 0 size)]
+        (when (= self.CATEGORY (self.typeVector.get index))
+          (setv anyType (self.childCategoryVector.get index))
+          (setv currentCategoryInterface anyType)
+          (when (= (java_compare_to (. (currentCategoryInterface.getProperties) (getValue)) (. (categoryInterface.getProperties) (getValue))) 0)
+            (removalVector.add currentCategoryInterface)
+            (setv bool_return True))))
+      (self.removal removalVector)
+      (return bool_return))
+    None)
+  (defn removal [self #^ BasicArrayList removalVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv removalSize (removalVector.size))
     (for [index (range 0 removalSize)]
@@ -153,37 +153,35 @@
       (self.typeVector.remove objectIndex)
       (self.childCategoryVector.remove objectIndex))
     None)
-  (defn removeDuplicateChild [self categoryInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeDuplicateChild_unlocked") (__get__ self __class__)) categoryInterface)))
-    None)
-  (defn _removeDuplicateChild_unlocked [self categoryInterface]
+  (defn removeDuplicateChild [self #^ CategoryInterface categoryInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
-    (setv removalVector (BasicArrayListD))
-    (setv bool_return False)
-    (setv size (self.childCategoryVector.size))
-    (for [index (range 0 size)]
-      (setv anyType (self.childCategoryVector.get index))
-      (cond
-        (= self.PROPERTIES (self.typeVector.get index))
-          (do
-            (setv categoryPropertiesInterface anyType)
-            (when (= (. (categoryInterface.getProperties) (getValue) (compareTo (categoryPropertiesInterface.getValue))) 0)
-              (removalVector.add categoryPropertiesInterface)
-              (setv bool_return True)
-              (break)))
-        (= self.CATEGORY (self.typeVector.get index))
-          (do
-            (setv existingCategoryInterface anyType)
-            (setv categoryPropertiesInterface (existingCategoryInterface.getProperties))
-            (when (= (. (categoryInterface.getProperties) (getValue) (compareTo (categoryPropertiesInterface.getValue))) 0)
-              (removalVector.add existingCategoryInterface)
-              (setv bool_return True)
-              (break)))))
-    (self.removal removalVector)
-    (return bool_return))
+    (with [(java_monitor self.lockObject)]
+      (setv removalVector (BasicArrayListD))
+      (setv bool_return False)
+      (setv size (self.childCategoryVector.size))
+      (for [index (range 0 size)]
+        (setv anyType (self.childCategoryVector.get index))
+        (cond
+          (= self.PROPERTIES (self.typeVector.get index))
+            (do
+              (setv categoryPropertiesInterface anyType)
+              (when (= (java_compare_to (. (categoryInterface.getProperties) (getValue)) (categoryPropertiesInterface.getValue)) 0)
+                (removalVector.add categoryPropertiesInterface)
+                (setv bool_return True)
+                (break)))
+          (= self.CATEGORY (self.typeVector.get index))
+            (do
+              (setv existingCategoryInterface anyType)
+              (setv categoryPropertiesInterface (existingCategoryInterface.getProperties))
+              (when (= (java_compare_to (. (categoryInterface.getProperties) (getValue)) (categoryPropertiesInterface.getValue)) 0)
+                (removalVector.add existingCategoryInterface)
+                (setv bool_return True)
+                (break)))))
+      (self.removal removalVector)
+      (return bool_return))
+    None)
   (defn isLeaf [self]
     (when (is self.childCategoryVector None)
       (raise (Exception "Category Error")))
@@ -194,44 +192,42 @@
   (defn getProperties [self]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
     (return self.categoryPropertiesInterface))
-  (defn setProperties [self categoryPropertiesInterface]
+  (defn setProperties [self #^ CategoryPropertiesInterface categoryPropertiesInterface]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
     (setv self.categoryPropertiesInterface categoryPropertiesInterface)
     None)
   (defn getHierarchy [self]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (return self.categoryHierarchyInterface))
-  (defn setHierarchy [self categoryHierarchyInterface]
+  (defn setHierarchy [self #^ CategoryHierarchyInterface categoryHierarchyInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (setv self.categoryHierarchyInterface categoryHierarchyInterface)
     None)
   (defn isValid [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isValid_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _isValid_unlocked [self]
     (import org.allbinary.business.category.properties.CategoryPropertiesInterface [CategoryPropertiesInterface])
-    (when (not (java_predicate self.categoryPropertiesInterface "isValid"))
-      (return False))
-    (setv size (self.childCategoryVector.size))
-    (for [index (range 0 size)]
-      (setv anyType (self.childCategoryVector.get index))
-      (cond
-        (= self.PROPERTIES (self.typeVector.get index))
-          (do
-            (setv categoryPropertiesInterface anyType)
-            (when (not (java_predicate categoryPropertiesInterface "isValid"))
-              (return False)))
-        (= self.CATEGORY (self.typeVector.get index))
-          (do
-            (setv categoryInterface anyType)
-            (when (not (java_predicate categoryInterface "isValid"))
-              (return False)))))
-    (return True))
+    (with [(java_monitor self.lockObject)]
+      (when (not (java_predicate self.categoryPropertiesInterface "isValid"))
+        (return False))
+      (setv size (self.childCategoryVector.size))
+      (for [index (range 0 size)]
+        (setv anyType (self.childCategoryVector.get index))
+        (cond
+          (= self.PROPERTIES (self.typeVector.get index))
+            (do
+              (setv categoryPropertiesInterface anyType)
+              (when (not (java_predicate categoryPropertiesInterface "isValid"))
+                (return False)))
+          (= self.CATEGORY (self.typeVector.get index))
+            (do
+              (setv categoryInterface anyType)
+              (when (not (java_predicate categoryInterface "isValid"))
+                (return False)))))
+      (return True))
+    None)
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -279,4 +275,5 @@
 ; from org.w3c.dom.Node import Node
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+; from org.allbinary.thread.SynchObject import SynchObject
 

@@ -14,6 +14,8 @@
 ; package org.allbinary.business.user.password
 (import __future__ [annotations])
 (import random)
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass Password []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -21,11 +23,11 @@
     (when (not-in "password" (vars self))
       (setv self.password None))
     None)
-  (defn __init__ [self password]
+  (defn __init__ [self #^ str password]
     (__class__._init_fields self)
     (setv self.password password)
     None)
-  (defn set [self value]
+  (defn set [self #^ str value]
     (setv self.password value)
     None)
   (defn get [self]
@@ -40,7 +42,7 @@
     (try
       (setv valid True)
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VALIDATION))
-        (self.logUtil.putF (+ "Password: " self.password) self commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "Password: " (if (is-not self.password None) self.password "null")) self commonStrings.IS_VALID))
       (when (not (. (StringValidationUtil.getInstance) (isValidRequired self.password 6 UserData.MAXLEN)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VALIDATION))
           (self.logUtil.putF "Password is invalid" self commonStrings.IS_VALID))
@@ -59,19 +61,19 @@
       (return "Please enter a Password with more than 6 characters.<br />"))
     (setv stringUtil (StringUtil.getInstance))
     (return stringUtil.EMPTY_STRING))
-  (defn toVector [self secret]
+  (defn toVector [self #^ str secret]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.control.crypt.SuperCrypt [SuperCrypt])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.password (. (StringUtil.getInstance) (getNonNull self.password)))
-    (setv random (. (random.Random) (nextInt SuperCrypt.KEYMAX)))
+    (setv random (. (random.Random) (randrange SuperCrypt.KEYMAX)))
     (setv vector (BasicArrayListD))
     (vector.add (str (int random)))
     (vector.add secret)
     (vector.add (. (SuperCrypt random) (encrypt self.password)))
     (return vector))
-  (defn toHashMap [self secret]
+  (defn toHashMap [self #^ str secret]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -80,7 +82,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv self.password (. (StringUtil.getInstance) (getNonNull self.password)))
     (setv values (. (StdUtil.getInstance) (createHashMap)))
-    (setv random (. (random.Random) (nextInt SuperCrypt.KEYMAX)))
+    (setv random (. (random.Random) (randrange SuperCrypt.KEYMAX)))
     (values.put (. (EntryData.getInstance) ENCRYPTION) (str (int random)))
     (values.put UserData.SECRET secret)
     (values.put UserData.PASSWORD (. (SuperCrypt random) (encrypt self.password)))

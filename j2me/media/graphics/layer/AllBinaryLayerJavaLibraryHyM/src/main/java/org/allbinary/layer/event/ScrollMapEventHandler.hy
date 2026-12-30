@@ -14,6 +14,7 @@
 ; package org.allbinary.layer.event
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.util.event.handler.BasicEventHandler [BasicEventHandler])
 (defclass [java_inherited_overloads] ScrollMapEventHandler [BasicEventHandler]
@@ -23,7 +24,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return ScrollMapEventHandler.SINGLETON))
-  (defn process [self eventObject eventListenerInterface]
+  (defn process [self #^ AllBinaryEventObject eventObject #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (setv scrollMapEventListenerInterface eventListenerInterface)

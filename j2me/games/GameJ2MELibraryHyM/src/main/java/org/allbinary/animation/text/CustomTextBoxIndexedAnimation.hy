@@ -13,8 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.text
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_equals])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (import org.allbinary.game.input.event.RawKeyEventListener [RawKeyEventListener])
@@ -35,7 +37,7 @@
     (setv self.hasChanged True)
     (setv self.textChangeListener (TextChangeListener.getInstance))
     None)
-  (defn __init__ [self customTextBox]
+  (defn __init__ [self #^ CustomTextBox customTextBox]
     (__class__._java_defaults self)
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (import org.allbinary.graphics.form.item.CustomTextBox [CustomTextBox])
@@ -43,19 +45,19 @@
     (__class__._init_fields self)
     (setv self.customTextBox customTextBox)
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (self.customTextBox.getTextFieldItem) (setForegroundBasicColorP basicColor))
     None)
-  (defn setBackgroundBasicColorP [self basicColor]
+  (defn setBackgroundBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (self.customTextBox.getTextFieldItem) (setBackgroundBasicColorP basicColor))
     None)
-  (defn setTextWithOnMeasure [self text textChangeListener]
+  (defn setTextWithOnMeasure [self #^ str text #^ TextChangeListener textChangeListener]
     (self.setText text)
     (setv self.textChangeListener textChangeListener)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import org.allbinary.animation.text.TextChangeListener [TextChangeListener])
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
@@ -63,24 +65,24 @@
     (self.textChangeListener.onMeasure)
     (setv self.textChangeListener (TextChangeListener.getInstance))
     None)
-  (defn setText [self text]
-    (when (!= self.lastText text)
+  (defn setText [self #^ str text]
+    (when (or (!= self.lastText text) (and (is-not text None) (not (java_equals text (self.getText)))))
       (setv self.hasChanged True)
       (setv self.lastText text)
       (. (self.customTextBox.getTextFieldItem) (setString text)))
     None)
   (defn getText [self]
     (return (. (self.customTextBox.getTextFieldItem) (getString))))
-  (defn onEventRaw [self keyCode deviceId repeated]
+  (defn onEventRaw [self #^ int keyCode #^ int deviceId #^ bool repeated]
     (self.customTextBox.onEventRaw keyCode deviceId repeated)
     None)
   (defn getFontHeight [self]
     (return (. (self.customTextBox.getTextFieldItem) (getFontHeight))))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.customTextBox.paintXY graphics x y)
     None)
-  (defn paintThreedXYZ [self graphics x y z]
+  (defn paintThreedXYZ [self #^ Graphics graphics #^ int x #^ int y #^ int z]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn getWidth [self]

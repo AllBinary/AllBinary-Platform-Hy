@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
@@ -29,7 +30,7 @@
     (when (not-in "advertisementAreaName" (vars self))
       (setv self.advertisementAreaName None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.advertisement.area.AdvertisementAreaData [AdvertisementAreaData])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -37,7 +38,7 @@
     (__class__._init_fields self)
     (setv self.advertisementAreaName (. (self.getPropertiesHashMap) (get (. (AdvertisementAreaData.getInstance) NAME))))
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.advertisement.area.AdvertisementAreaInterface [AdvertisementAreaInterface])
     (import org.allbinary.data.tables.advertisement.areas.AdvertisementAreasEntityFactory [AdvertisementAreasEntityFactory])
     (import org.allbinary.data.tables.advertisement.areas.AdvertisementAreasEntityInterface [AdvertisementAreasEntityInterface])

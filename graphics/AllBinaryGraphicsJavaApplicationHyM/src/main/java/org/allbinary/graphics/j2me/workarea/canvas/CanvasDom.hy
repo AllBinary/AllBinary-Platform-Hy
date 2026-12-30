@@ -14,6 +14,8 @@
 ; package org.allbinary.graphics.j2me.workarea.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass CanvasDom []
   (setv #^ str FRAME "frame")
   (setv #^ str ROTATE "rotate")
@@ -47,7 +49,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self canvasNode]
+  (defn _constructor1_1 [self #^ Node canvasNode]
     (import org.allbinary.graphics.j2me.workarea.canvas.Grid [Grid])
     (import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension [IntegerDimension])
     (import org.allbinary.dom.DomHelper [DomHelper])
@@ -58,10 +60,10 @@
     (import org.w3c.dom.Node [Node])
     (__class__._init_fields self)
     (setv self.grid (Grid))
-    (setv self.grid.grid (. (PointFactory.getInstance) (createXY 0 0)))
+    (setattr self.grid "grid" (. (PointFactory.getInstance) (createXY 0 0)))
     (setv self.dimension (IntegerDimension 0 0))
     (setv name (canvasNode.getNodeName))
-    (if (= (- (> name CanvasDom.FRAME) (< name CanvasDom.FRAME)) 0)
+    (if (= (java_compare_to name CanvasDom.FRAME) 0)
       (do
         (setv self.graphicItemHashMap (. (StdUtil.getInstance) (createHashMap)))
         (setv angleNode (. (DomHelper.getInstance) (searchNodeList CanvasDom.ROTATE (canvasNode.getChildNodes))))
@@ -93,13 +95,13 @@
         (self.grid.showGrid (enableTextNode.getNodeValue))
         (setv possibleNode (. (DomHelper.getInstance) (searchNodeList CanvasDom.POSSIBLE (gridNode.getChildNodes))))
         (setv possibleTextNode (possibleNode.getFirstChild))
-        (setv self.grid.isGridPossible (possibleTextNode.getNodeValue))
+        (setattr self.grid "isGridPossible_field" (possibleTextNode.getNodeValue))
         (setv graphicItemNodeList (. (DomHelper.getInstance) (getChildrenWithoutTextNodes CanvasDom.GRAPHICITEMS (canvasNode.getChildNodes))))
         (when (is-not graphicItemNodeList None)
           (setv self.graphicItemHashMap (. (GraphicItemFactory.getInstance) (getInstance graphicItemNodeList)))))
-      (raise (Exception (+ "Frame Element Not Found but Found: " name))))
+      (raise (Exception (+ "Frame Element Not Found but Found: " (if (is-not name None) name "null")))))
     None)
-  (defn _constructor1_2 [self canvasJPanel]
+  (defn _constructor1_2 [self #^ CanvasJPanel canvasJPanel]
     (import org.allbinary.graphics.j2me.workarea.canvas.Grid [Grid])
     (__class__._init_fields self)
     (setv self.angle (canvasJPanel.getAngle))
@@ -113,18 +115,18 @@
   (defn getGraphicItemHashMap [self]
     (import java.util.HashMap [HashMap])
     (return self.graphicItemHashMap))
-  (defn setAngle [self angle]
+  (defn setAngle [self #^ float angle]
     (setv self.angle angle)
     None)
-  (defn setWorkArea [self x y]
+  (defn setWorkArea [self #^ int x #^ int y]
     (import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension [IntegerDimension])
     (self.setDimension (IntegerDimension x y))
     None)
-  (defn setGrid [self gridX gridY]
+  (defn setGrid [self #^ int gridX #^ int gridY]
     (import org.allbinary.graphics.PointFactory [PointFactory])
-    (setv self.grid.grid (. (PointFactory.getInstance) (createXY gridX gridY)))
+    (setattr self.grid "grid" (. (PointFactory.getInstance) (createXY gridX gridY)))
     None)
-  (defn getPointNode [self point pointName]
+  (defn getPointNode [self #^ GPoint point #^ str pointName]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel [WorkAreaJPanel])
     (import org.w3c.dom.Node [Node])
@@ -132,10 +134,10 @@
     (setv document (WorkAreaJPanel.getDocument))
     (setv pointNode (document.createElement pointName))
     (setv xNode (document.createElement CanvasDom.X))
-    (setv xTextNode (document.createTextNode (str (point.getX))))
+    (setv xTextNode (document.createTextNode (java_str (point.getX))))
     (xNode.appendChild xTextNode)
     (setv yNode (document.createElement CanvasDom.Y))
-    (setv yTextNode (document.createTextNode (str (point.getY))))
+    (setv yTextNode (document.createTextNode (java_str (point.getY))))
     (yNode.appendChild yTextNode)
     (pointNode.appendChild xNode)
     (pointNode.appendChild yNode)
@@ -172,11 +174,11 @@
     (setv vectorCenterGenerator (VectorCenterGenerator))
     (vectorCenterGenerator.calculate (self.getGraphicItemHashMap))
     (setv widthNode (document.createElement self.graphicsStrings.WIDTH))
-    (setv widthTextNode (document.createTextNode (str (vectorCenterGenerator.getWidth))))
+    (setv widthTextNode (document.createTextNode (java_str (vectorCenterGenerator.getWidth))))
     (widthNode.appendChild widthTextNode)
     (realSizeNode.appendChild widthNode)
     (setv heightNode (document.createElement self.graphicsStrings.HEIGHT))
-    (setv heightTextNode (document.createTextNode (str (vectorCenterGenerator.getHeight))))
+    (setv heightTextNode (document.createTextNode (java_str (vectorCenterGenerator.getHeight))))
     (heightNode.appendChild heightTextNode)
     (realSizeNode.appendChild heightNode)
     (frameNode.appendChild angleNode)
@@ -196,7 +198,7 @@
     (return frameNode))
   (defn getDimension [self]
     (return self.dimension))
-  (defn setDimension [self dimension]
+  (defn setDimension [self #^ IntegerDimension dimension]
     (setv self.dimension dimension)
     None)
   (defn getGrid [self]

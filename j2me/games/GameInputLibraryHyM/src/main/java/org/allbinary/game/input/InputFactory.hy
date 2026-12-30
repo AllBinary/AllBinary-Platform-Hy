@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InputFactory []
   (setv #^ object instance None)
@@ -30,7 +32,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= InputFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is InputFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv InputFactory.instance (InputFactory)))
     (return InputFactory.instance))
   (defn __init__ [self]
@@ -39,13 +41,13 @@
     (for [index (range 0 size)]
       (setv (get self.inputIntegerArray index) self.NO_INPUT))
     None)
-  (defn add [self id input]
+  (defn add [self #^ int id #^ Input input]
     (setv (get self.inputIntegerArray id) input)
     None)
-  (defn getInstanceById [self id]
+  (defn getInstanceById [self #^ int id]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (when (< id 0)
-      (setv id (- id)))
+      (setv id (if (and (<= (setx _jw (- id)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (when (> id (len self.inputIntegerArray))
       (self.logUtil.putF (str (. (StringMaker) (append "Warning id: ") (appendint id))) self self.commonStrings.GET_INSTANCE)
       (return self.NO_INPUT))

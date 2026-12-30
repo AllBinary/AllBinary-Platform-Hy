@@ -13,26 +13,27 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ImageCacheBaseJavaLibrary - J2ME
 (defclass ImageFactory []
   (setv #^ ImageFactory instance None)
   (defn [staticmethod] getInstance []
     (return ImageFactory.instance))
-  (defn createImageUrl [self url]
+  (defn createImageUrl [self #^ str url]
     (import javax.microedition.lcdui.Image [Image])
     (return (Image.createImage url)))
-  (defn createImage [self caller width height]
+  (defn createImage [self #^ str caller #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.MIDPUtil [MIDPUtil])
     (return (. (MIDPUtil.getInstance) (createImageWH width height))))
-  (defn createImageFromInputStream_j2 [self key inputStream]
+  (defn createImageFromInputStream_j2 [self #^ object key #^ InputStream inputStream]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.MIDPUtil [MIDPUtil])
     (setv image (. (MIDPUtil.getInstance) (createImageFromInputStream inputStream)))
     (return image))
-  (defn createImageFromInputStream_j1 [self inputStream]
+  (defn createImageFromInputStream_j1 [self #^ InputStream inputStream]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.MIDPUtil [MIDPUtil])

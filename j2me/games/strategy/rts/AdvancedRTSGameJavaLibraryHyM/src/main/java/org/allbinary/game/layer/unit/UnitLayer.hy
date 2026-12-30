@@ -18,6 +18,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
@@ -31,7 +32,7 @@
     (. (vars self) (setdefault "basicColorFactory" None))
     (. (vars self) (setdefault "groupCommonFactory" None))
     (. (vars self) (setdefault "layerPartialCellPositionsUtil" None))
-    (. (vars self) (setdefault "layerDistanceUtil" None))
+    (. (vars self) (setdefault "layerDistanceUtil_pUnitLayer" None))
     (. (vars self) (setdefault "angleFactory" None))
     (. (vars self) (setdefault "cellPositionFactory" None))
     (. (vars self) (setdefault "maxResourceLoad" 0))
@@ -80,7 +81,7 @@
     (setv self.basicColorFactory (BasicColorFactory.getInstance))
     (setv self.groupCommonFactory (GroupCommonFactory.getInstance))
     (setv self.layerPartialCellPositionsUtil (LayerPartialCellPositionsUtil.getInstance))
-    (setv self.layerDistanceUtil (LayerDistanceUtil.getInstance))
+    (setv self.layerDistanceUtil_pUnitLayer (LayerDistanceUtil.getInstance))
     (setv self.angleFactory (AngleFactory.getInstance))
     (setv self.cellPositionFactory (CellPositionFactory.getInstance))
     (when (not-in "maxResourceLoad" (vars self))
@@ -121,7 +122,7 @@
     (setv self.sensorGeographicMapCellPositionList (BasicArrayListD))
     (setv self.CAPITAL_EVENT (CapitalEvent self))
     None)
-  (defn __init__ [self remoteInfo parentLayer advancedRTSProperties groupInterface rootName name vehicleProperties healthInterface maxResourceLoad moveSoundInterface waypointLayerInterfaceFactoryInterface animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface decalAnimationInterfaceFactoryInterface resourceAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle direction x y z viewPosition]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ PathFindingLayerInterface parentLayer #^ AdvancedRTSProperties advancedRTSProperties #^ (get list Group) groupInterface #^ str rootName #^ str name #^ VehicleProperties vehicleProperties #^ Health healthInterface #^ int maxResourceLoad #^ Sound moveSoundInterface #^ LayerInterfaceFactoryInterface waypointLayerInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface decalAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface resourceAnimationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ Direction direction #^ int x #^ int y #^ int z #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.unit.CollidableUnitBehavior [CollidableUnitBehavior])
     (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
@@ -178,12 +179,12 @@
     (setv self.trackingEvent (TrackingEvent self))
     (setv self.initPathAnimation (PathAnimation self (LinePathRelativeAnimation.getInstance)))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (java_super_call (super) "setAllBinaryGameLayerManager" allBinaryGameLayerManager)
     (self.initPathAnimation.setAllBinaryGameLayerManager allBinaryGameLayerManager)
     None)
-  (defn updateWaypointBehavior [self geographicMapInterface]
+  (defn updateWaypointBehavior [self #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.game.layer.unit.UnitWaypointBehavior2 [UnitWaypointBehavior2])
     (import org.allbinary.J2MEUtil [J2MEUtil])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -207,7 +208,7 @@
     (java_super_call (super) "updateWaypointBehavior" geographicMapInterface)
     (self.initRangeHack)
     None)
-  (defn construct [self rtsPlayerLayerInterface]
+  (defn construct [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.game.layer.building.event.BuildingEventHandler [BuildingEventHandler])
     (import org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory [WaypointEventHandlerFactory])
@@ -231,7 +232,7 @@
       (setv currentGeographicMapCellPosition (self.getCurrentGeographicMapCellPosition))
       (self.sensorGeographicMapCellPositionList.clear)
       (self.sensorGeographicMapCellPositionList.add currentGeographicMapCellPosition)
-      (setv sensorRange (* self.weaponRange UnitLayer.SENSOR_RANGE_MULTIPLIER))
+      (setv sensorRange (if (and (<= (setx _jw (* self.weaponRange UnitLayer.SENSOR_RANGE_MULTIPLIER)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv geographicMapCompositeInterface self.allBinaryGameLayerManagerP)
       (setv geographicMapInterface (get (geographicMapCompositeInterface.getGeographicMapInterface) 0))
       (setv tiledLayer (geographicMapInterface.getAllBinaryTiledLayer))
@@ -239,20 +240,20 @@
       (setv geographicMapCellPositionFactory (geographicMapInterface.getGeographicMapCellPositionFactory))
       (setv column (currentGeographicMapCellPosition.getColumn))
       (setv row (currentGeographicMapCellPosition.getRow))
-      (setv lastColumn (+ column totalCells))
-      (setv lastRow (+ row totalCells))
+      (setv lastColumn (if (and (<= (setx _jw (+ column totalCells)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv lastRow (if (and (<= (setx _jw (+ row totalCells)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (when (> lastColumn (tiledLayer.getColumns))
         (setv lastColumn (tiledLayer.getColumns)))
       (when (> lastRow (tiledLayer.getRows))
         (setv lastRow (tiledLayer.getRows)))
-      (setv firstColumn (- column totalCells))
-      (setv firstRow (- row totalCells))
+      (setv firstColumn (if (and (<= (setx _jw (- column totalCells)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv firstRow (if (and (<= (setx _jw (- row totalCells)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (when (< firstColumn 0)
         (setv firstColumn 0))
       (when (< firstRow 0)
         (setv firstRow 0))
-      (for [index (range (- lastColumn 1) (- firstColumn 1) (- 1))]
-        (for [index2 (range (- lastRow 1) (- firstRow 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- lastColumn 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- firstColumn 1) (- 1))]
+        (for [index2 (range (if (and (<= (setx _jw (- lastRow 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- firstRow 1) (- 1))]
           (setv geographicMapCellPosition (geographicMapCellPositionFactory.getAt index index2))
           (when (not (self.sensorGeographicMapCellPositionList.contains geographicMapCellPosition))
             (self.sensorGeographicMapCellPositionList.add geographicMapCellPosition)))))
@@ -269,7 +270,7 @@
     (setv self.pathAnimation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))
     (java_super_call (super) "deselect")
     None)
-  (defn setSelected [self selected]
+  (defn setSelected [self #^ bool selected]
     (import org.allbinary.game.layer.RTSLayer2LogHelper [RTSLayer2LogHelper])
     (import org.allbinary.game.layer.RTSLayer2SelectedLogHelper [RTSLayer2SelectedLogHelper])
     (import org.allbinary.game.layer.RTSLayerLogHelper [RTSLayerLogHelper])
@@ -285,17 +286,17 @@
           (setv self.rtsLogHelper (RTSLayerLogHelper.getInstance)))
         (setv self.rtsLayer2LogHelper (RTSLayer2LogHelper.getInstance))))
     None)
-  (defn setClosestGeographicMapCellHistory [self pathsList]
+  (defn setClosestGeographicMapCellHistory [self #^ BasicArrayList pathsList]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (self.rtsLogHelper.setClosestGeographicMapCellHistory self pathsList)
     (setv closestIndex (- 1))
     (setv shortestDistance 2147483647)
     (setv currentDistance 2147483647)
-    (for [index (range (- (pathsList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (pathsList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv geographicMapCellPositionBasicArrayList (pathsList.get index))
-      (setv geographicMapCellPosition (geographicMapCellPositionBasicArrayList.get (- (geographicMapCellPositionBasicArrayList.size) 1)))
-      (setv currentDistance (self.layerDistanceUtil.getDistanceAt self (geographicMapCellPosition.getMidPoint)))
+      (setv geographicMapCellPosition (geographicMapCellPositionBasicArrayList.get (if (and (<= (setx _jw (- (geographicMapCellPositionBasicArrayList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+      (setv currentDistance (self.layerDistanceUtil_pUnitLayer.getDistanceAt self (geographicMapCellPosition.getMidPoint)))
       (when (< currentDistance shortestDistance)
         (setv shortestDistance currentDistance)
         (setv closestIndex index)))
@@ -304,12 +305,12 @@
       (setv geographicMapCellPosition (geographicMapCellPositionBasicArrayList.get 0))
       (self.teleportTo geographicMapCellPosition))
     None)
-  (defn init [self geographicMapCellHistory geographicMapCellPositionBasicArrayList]
+  (defn init [self #^ GeographicMapCellHistory geographicMapCellHistory #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (geographicMapCellHistory.trackAll geographicMapCellPositionBasicArrayList)
     None)
-  (defn onMovement [self trackingEvent]
+  (defn onMovement [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (try
       (setv layerInterface (trackingEvent.getLayerInterface))
@@ -319,7 +320,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onMovement" e)))
     None)
-  (defn onMovementFound [self trackingEvent]
+  (defn onMovementFound [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (setv layerInterface (trackingEvent.getLayerInterface))
     (when (!= (get (layerInterface.getGroupInterface) 0) (get (self.getGroupInterface) 0))
@@ -333,12 +334,12 @@
     (setv weaponProperties (basicWeaponPart.getWeaponProperties))
     (setv self.weaponRange (weaponProperties.getRange))
     (setv self.initRangeAnimation (AdjustedCircleAnimation.createW self.weaponRange self.weaponRange (self.getWidth) self.basicColorFactory.GREEN))
-    (setv sensorRange (* self.weaponRange UnitLayer.SENSOR_RANGE_MULTIPLIER))
+    (setv sensorRange (if (and (<= (setx _jw (* self.weaponRange UnitLayer.SENSOR_RANGE_MULTIPLIER)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv self.initSensorRangeAnimation (AdjustedCircleAnimation.createW sensorRange sensorRange (self.getWidth) self.basicColorFactory.RED))
     (. (self.getUnitWaypointBehavior) (initRange self.weaponRange))
-    (setv self.fireTimeHelper.delay (int (weaponProperties.getReloadTime)))
+    (setattr self.fireTimeHelper "delay" (int (weaponProperties.getReloadTime)))
     None)
-  (defn processBuiltTick [self allBinaryLayerManager]
+  (defn processBuiltTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound [ExplosionBasicSound])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.media.audio.SecondaryPlayerQueueFactory [SecondaryPlayerQueueFactory])
@@ -361,7 +362,7 @@
     (self.captionAnimationHelper.tick)
     (. (self.getUnitWaypointBehavior) (processTick allBinaryLayerManager))
     None)
-  (defn teleportTo [self geographicMapCellPosition]
+  (defn teleportTo [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv point (geographicMapCellPosition.getMidPoint))
@@ -377,9 +378,9 @@
     (setv geographicMapCellPosition (geographicMapInterface.getCellPositionAtXY (+ self.x (self.getHalfWidth)) (+ self.y (self.getHalfHeight))))
     (setv raceTrackGeographicMap geographicMapInterface)
     (when (not (raceTrackGeographicMap.isValid geographicMapCellPosition))
-      (raise (Exception (+ "Position is not really on the map: " (str geographicMapCellPosition)))))
+      (raise (Exception (+ "Position is not really on the map: " (java_str geographicMapCellPosition)))))
     (return geographicMapCellPosition))
-  (defn fire [self layerManager gameKeyEvent]
+  (defn fire [self #^ AllBinaryLayerManager layerManager #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (if (java_predicate self.fireTimeHelper "isTimeTNT")
@@ -415,15 +416,15 @@
     (import org.allbinary.game.layer.special.SpecialLeftGameInputProcessor [SpecialLeftGameInputProcessor])
     (import org.allbinary.game.layer.special.SpecialRightGameInputProcessor [SpecialRightGameInputProcessor])
     (import org.allbinary.game.layer.special.SpecialUpGameInputProcessor [SpecialUpGameInputProcessor])
-    (setv (get self.inputProcessorArray Canvas.RIGHT) (SpecialRightGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.LEFT) (SpecialLeftGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM0) (SpecialFireGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.RIGHT (SpecialRightGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.LEFT (SpecialLeftGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM0 (SpecialFireGameInputProcessor self))
     (setv (get self.inputProcessorArray Canvas.KEY_POUND) (get self.inputProcessorArray Canvas.KEY_NUM0))
-    (setv (get self.inputProcessorArray Canvas.DOWN) (SpecialDownGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.UP) (SpecialUpGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.DOWN (SpecialDownGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.UP (SpecialUpGameInputProcessor self))
     (java_super_call (super) "initInputProcessors")
     None)
-  (defn processInput [self layerManager]
+  (defn processInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.game.input.event.GameKeyEventUtil [GameKeyEventUtil])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
@@ -438,11 +439,11 @@
     (self.groundFriction)
     (self.move)
     None)
-  (defn accelerate [self accelerate]
+  (defn accelerate [self #^ BasicDecimal accelerate]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (. (self.getVehicleProperties) (getVelocityProperties) (addVelocityi (accelerate.getUnscaled) (int (. (self.rotationAnimationInterfaceP.getAngleInfoP) (getAngle))) 90))
     None)
-  (defn fireAll [self layerManager]
+  (defn fireAll [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.part.weapon.SalvoInterface [SalvoInterface])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
@@ -467,7 +468,7 @@
     (setv vehicleFrictionProperties (. (self.getVehicleProperties) (getVehicleFrictionProperties)))
     (. (self.getVehicleProperties) (getVehicleFrictionProperties) (friction (. (self.getVehicleProperties) (getVelocityProperties)) (vehicleFrictionProperties.getTireFrictionNominator)))
     None)
-  (defn trackTo [self reason]
+  (defn trackTo [self #^ str reason]
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
@@ -479,11 +480,11 @@
     (self.rtsLogHelper.trackTo self nextUnvisitedPathGeographicMapCellPosition dx dy reason)
     (self.trackToDXY dx dy)
     None)
-  (defn trackToDXY [self dx dy]
+  (defn trackToDXY [self #^ int dx #^ int dy]
     (setv angleOfTarget 0)
     (self.trackToDXYTargetAngle dx dy angleOfTarget)
     None)
-  (defn turnTo [self dx dy targetAngle]
+  (defn turnTo [self #^ int dx #^ int dy #^ int targetAngle]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.input.event.GameKeyEventFactory [GameKeyEventFactory])
     (import org.allbinary.game.layer.SensorActionFactory [SensorActionFactory])
@@ -495,10 +496,10 @@
     (setv waypointBehaviorBase self.waypointBehaviorBase)
     (setv nextUnvisitedPathGeographicMapCellPosition (waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition))
     (setv evading False)
-    (when (= (. (self.getUnitWaypointBehavior) (getSensorAction)) (. (SensorActionFactory.getInstance) EVADE))
+    (when (is (. (self.getUnitWaypointBehavior) (getSensorAction)) (. (SensorActionFactory.getInstance) EVADE))
       (self.rtsLogHelper.evade self)
       (setv evading True)
-      (+= targetAngle 180))
+      (setv targetAngle (if (<= targetAngle 2147483467) (+ targetAngle 180) (- targetAngle 4294967116))))
     (setv angleInfo (self.rotationAnimationInterfaceP.getAngleInfoP))
     (setv angle (. (FrameUtil.getInstance) (adjustAngleToFrameAngle (- (angleInfo.getAngle) 270))))
     (self.rtsLogHelper.turnTo self dx dy angleInfo angle self.movementAngle evading targetAngle)
@@ -510,32 +511,32 @@
           (return True))
       (= (int (self.movementAngle.getValue)) angle)
         (do
-          (when (and (> dx 0) (= self.movementAngle self.angleFactory.LEFT))
+          (when (and (> dx 0) (is self.movementAngle self.angleFactory.LEFT))
             (self.rtsLogHelper.movingLeft self)
             (return False))
-          (when (and (< dx 0) (= self.movementAngle self.angleFactory.RIGHT))
+          (when (and (< dx 0) (is self.movementAngle self.angleFactory.RIGHT))
             (self.rtsLogHelper.movingRight self)
             (return False))
-          (when (and (> dy 0) (= self.movementAngle self.angleFactory.UP))
+          (when (and (> dy 0) (is self.movementAngle self.angleFactory.UP))
             (self.rtsLogHelper.movingUp self)
             (return False))
-          (when (and (< dy 0) (= self.movementAngle self.angleFactory.DOWN))
+          (when (and (< dy 0) (is self.movementAngle self.angleFactory.DOWN))
             (self.rtsLogHelper.movingDown self)
             (return False))
           (self.rtsLogHelper.currentMoveEnded self)
           (cond
-            (or (= self.movementAngle self.angleFactory.LEFT) (= self.movementAngle self.angleFactory.RIGHT))
+            (or (is self.movementAngle self.angleFactory.LEFT) (is self.movementAngle self.angleFactory.RIGHT))
               (self.handleDeltalY dx dy)
-            (or (= self.movementAngle self.angleFactory.UP) (= self.movementAngle self.angleFactory.DOWN))
+            (or (is self.movementAngle self.angleFactory.UP) (is self.movementAngle self.angleFactory.DOWN))
               (self.handleDeltalX dx dy))
           (return True))
       True
         (do
-          (if (!= nextUnvisitedPathGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+          (if (is-not nextUnvisitedPathGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
             (do
-              (when (!= self.steeringInsideGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)
+              (when (is-not self.steeringInsideGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)
                 (cond
-                  (and (> (abs dx) (abs dy)) (!= dy 0))
+                  (and (> (if (= dx (- 2147483648)) dx (abs dx)) (if (= dy (- 2147483648)) dy (abs dy))) (!= dy 0))
                     (self.handleDeltalY dx dy)
                   (!= dx 0)
                     (self.handleDeltalX dx dy)
@@ -553,7 +554,7 @@
             (self.rtsLogHelper.noRotation self))
           (return False)))
     None)
-  (defn handleDeltalX [self dx dy]
+  (defn handleDeltalX [self #^ int dx #^ int dy]
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv waypointBehaviorBase self.waypointBehaviorBase)
@@ -567,7 +568,7 @@
         (setv self.steeringInsideGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)))
     (self.rtsLogHelper.handle self self.movementAngle)
     None)
-  (defn handleDeltalY [self dx dy]
+  (defn handleDeltalY [self #^ int dx #^ int dy]
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv waypointBehaviorBase self.waypointBehaviorBase)
@@ -581,14 +582,14 @@
         (setv self.steeringInsideGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)))
     (self.rtsLogHelper.handle self self.movementAngle)
     None)
-  (defn trackToDXYTargetAngle [self dx dy targetAngle]
+  (defn trackToDXYTargetAngle [self #^ int dx #^ int dy #^ int targetAngle]
     (import org.allbinary.game.layer.SteeringVisitor [SteeringVisitor])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv list_ (. (self.getUnitWaypointBehavior) (getSteeringVisitorList)))
     (cond
       (> (list_.size) 0)
         (do
-          (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+          (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
             (setv steeringVisitor (list_.get index))
             (setv anyType (steeringVisitor.visit self))
             (when (is anyType None)
@@ -636,14 +637,14 @@
         (. (self.getUnitWaypointBehavior) (setMoving True))
         (setv geographicMapCompositeInterface self.allBinaryGameLayerManagerP)
         (setv geographicMapInterface (get (geographicMapCompositeInterface.getGeographicMapInterface) 0))
-        (self.layerPartialCellPositionsUtil.getAllDXY geographicMapInterface self velocityXScaled velocityYScaled (UnitLayer.getPartialpositionlist))
+        (self.layerPartialCellPositionsUtil.getAllDXY geographicMapInterface self (if (and (<= (setx _jw velocityXScaled) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw velocityYScaled) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (UnitLayer.getPartialpositionlist))
         (setv cellPosition (. (DropCellPositionHistory.getInstance) (getCellPositionWithDrop (UnitLayer.getPartialpositionlist))))
-        (if (= cellPosition self.cellPositionFactory.NONE)
+        (if (is cellPosition self.cellPositionFactory.NONE)
           (do
             (setv tiledLayer (geographicMapInterface.getAllBinaryTiledLayer))
             (setv tiledLayerUtil (TiledLayerUtil.getInstance))
-            (setv x (+ self.x velocityXScaled))
-            (setv y (+ self.y velocityYScaled))
+            (setv x (if (and (<= (setx _jw (+ self.x (if (and (<= (setx _jw velocityXScaled) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+            (setv y (if (and (<= (setx _jw (+ self.y (if (and (<= (setx _jw velocityYScaled) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
             (setv x (tiledLayerUtil.keepOnMapX tiledLayer x (self.getWidth)))
             (setv y (tiledLayerUtil.keepOnMapY tiledLayer y (self.getHeight)))
             (self.setPosition x y self.z))
@@ -665,7 +666,7 @@
     (. (velocityProperties.getVelocityXBasicDecimalP) (setint 0))
     (. (velocityProperties.getVelocityYBasicDecimalP) (setint 0))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.view.ViewPositionBase [ViewPositionBase])
     (when (java_predicate self "isVisible")
@@ -682,7 +683,7 @@
       (self.pathAnimation.paintXY graphics viewX viewY)
       (self.resourceAnimation.paintXY graphics viewX viewY))
     None)
-  (defn onBuildingEvent [self event]
+  (defn onBuildingEvent [self #^ RTSLayerEvent event]
     (import org.allbinary.game.layer.RTSLayerEvent [RTSLayerEvent])
     (import org.allbinary.game.layer.building.BuildingLayer [BuildingLayer])
     (setv buildingLayer (event.getRtsLayer))
@@ -691,15 +692,15 @@
   (defn getVehicleProperties [self]
     (import org.allbinary.game.layer.VehicleProperties [VehicleProperties])
     (return self.vehicleProperties))
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     (java_super_call (super) "damage" damage damageType)
     (self.damageFloaters.add damage)
     (when (> damage 0)
       (. (self.getHealthInterface) (damage damage)))
     None)
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (return 0))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound [ExplosionBasicSound])
     (import org.allbinary.game.layer.building.event.BuildingEventHandler [BuildingEventHandler])
     (import org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory [WaypointEventHandlerFactory])
@@ -723,11 +724,11 @@
             (< damage 1000)
               (do
                 (self.shakeListener.onMediumShakeEvent)
-                (self.vibration.vibrate (* self.duration 2) 0 0))
+                (self.vibration.vibrate (if (and (<= (setx _jw (* self.duration 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 0))
             (< damage 3000)
               (do
                 (self.shakeListener.onLargeShakeEvent)
-                (self.vibration.vibrate (* self.duration 4) 0 0))))))
+                (self.vibration.vibrate (if (and (<= (setx _jw (* self.duration 4)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 0))))))
     None)
   (defn getLoad [self]
     (return self.resourceLoad))
@@ -736,16 +737,16 @@
     (import org.allbinary.animation.NullIndexedAnimationFactory [NullIndexedAnimationFactory])
     (setv self.resourceAnimation (. (NullIndexedAnimationFactory.getFactoryInstance) (getInstance 0)))
     None)
-  (defn setLoad [self resource]
+  (defn setLoad [self #^ int resource]
     (if (> resource 0)
       (setv self.resourceAnimation self.initResourceAnimation)
       (self.clearResourceAnimation))
     (setv self.resourceLoad resource)
     None)
-  (defn addLoad [self resource]
-    (+= self.resourceLoad resource)
+  (defn addLoad [self #^ int resource]
+    (setv self.resourceLoad (if (and (<= (setx _jw (+ self.resourceLoad resource)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn handleCost [self ownerLayer]
+  (defn handleCost [self #^ PathFindingLayerInterface ownerLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory [CapitalEventHandlerFactory])
     (when (> (self.getLoad) 0)

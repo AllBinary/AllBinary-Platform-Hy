@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.configuration.user.event
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass UserEmailEventsConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -32,7 +33,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration [UserEmailEventsConfiguration])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationData [UserEmailEventConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView [UserEmailEventConfigurationView])
@@ -50,13 +51,13 @@
       (setv userEmailEventConfigurationView (UserEmailEventConfigurationView userEmailConfigurationNode))
       (self.userEmailEventsConfigurationInterface.addUserEmailEventConfiguration (userEmailEventConfigurationView.getUserEmailEventConfigurationInterface)))
     None)
-  (defn _constructor1_2 [self userEmailEventsConfigurationInterface]
+  (defn _constructor1_2 [self #^ UserEmailEventsConfigurationInterface userEmailEventsConfigurationInterface]
     (__class__._init_fields self)
     (setv self.userEmailEventsConfigurationInterface userEmailEventsConfigurationInterface)
     None)
   (defn getUserEmailEventsConfigurationInterface [self]
     (return self.userEmailEventsConfigurationInterface))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationMapping [UserEmailEventsConfigurationMapping])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData [UserEmailEventsConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView [UserEmailEventConfigurationView])

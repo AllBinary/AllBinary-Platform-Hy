@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass DemoGameBehavior []
   (setv #^ DemoGameBehavior instance None)
@@ -27,31 +29,31 @@
     (return DemoGameBehavior.instance))
   (defn init [self]
     None)
-  (defn pause [self allBinaryGameCanvas]
+  (defn pause [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn unPause [self allBinaryGameCanvas]
+  (defn unPause [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn updateTouch [self allBinaryGameCanvas]
+  (defn updateTouch [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn updateScreenButtonPaintable [self allBinaryGameCanvas]
+  (defn updateScreenButtonPaintable [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (import org.allbinary.graphics.paint.NullPaintable [NullPaintable])
     (allBinaryGameCanvas.setTouchPaintableP (NullPaintable.getInstance))
     None)
-  (defn setGameState [self allBinaryGameCanvas]
+  (defn setGameState [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn removeAllGameKeyInputListeners [self allBinaryGameCanvas]
+  (defn removeAllGameKeyInputListeners [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn updateEndGameProcessor [self allBinaryGameCanvas]
+  (defn updateEndGameProcessor [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn buildGame [self allBinaryGameCanvas]
+  (defn buildGame [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     None)
-  (defn run [self allBinaryGameCanvas]
+  (defn run [self #^ AllBinaryGameCanvas allBinaryGameCanvas]
     (import org.allbinary.game.GameTypeFactory [GameTypeFactory])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
     (self.logUtil.putF (str (. (GameTypeFactory.getInstance) BOT)) self commonStrings.RUN)
     None)
-  (defn setHighScore [self abeClientInformation allBinaryGameCanvas name score autoSubmit isLast]
+  (defn setHighScore [self #^ AbeClientInformationInterface abeClientInformation #^ AllBinaryGameCanvas allBinaryGameCanvas #^ str name #^ long score #^ bool autoSubmit #^ bool isLast]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     None))
 

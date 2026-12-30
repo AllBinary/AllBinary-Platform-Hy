@@ -13,10 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.audio.BasicPlayer [BasicPlayer])
@@ -40,7 +43,7 @@
       (except [e Exception]
         (raise (RuntimeError))))
     None)
-  (defn __init__ [self resource]
+  (defn __init__ [self #^ str resource]
     (__class__._java_defaults self)
     (import android.media.MediaPlayer [MediaPlayer])
     (import org.allbinary.data.resource.ResourceUtil [ResourceUtil])
@@ -59,26 +62,23 @@
           (self.setMediaPlayer mediaPlayer)
           (self.mediaPlayer.setLooping False)))
       (except [e Exception]
-        (self.logUtil.put (+ (str self.commonStrings.EXCEPTION_LABEL) resource) self self.commonStrings.CONSTRUCTOR e)
+        (self.logUtil.put (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not resource None) resource "null")) self self.commonStrings.CONSTRUCTOR e)
         (raise e)))
     None)
-  (defn setLoopCount [self count]
+  (defn setLoopCount [self #^ int count]
     (import org.allbinary.android.NullAndroidCanvas [NullAndroidCanvas])
     (java_super_call (super) "setLoopCount" count)
-    (when (and (!= self.mediaPlayer NullAndroidCanvas.NULL_MEDIA_PLAYER) (is-not self.mediaPlayer None))
+    (when (and (is-not self.mediaPlayer NullAndroidCanvas.NULL_MEDIA_PLAYER) (is-not self.mediaPlayer None))
       (if (= count 0)
         (self.mediaPlayer.setLooping False)
         None))
     None)
-  (defn addPlayerListener [self playerListener]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addPlayerListener_unlocked") (__get__ self __class__)) playerListener)))
-    None)
-  (defn _addPlayerListener_unlocked [self playerListener]
+  (defn addPlayerListener [self #^ PlayerListener playerListener]
     (import javax.microedition.media.PlayerListener [PlayerListener])
-    (java_super_call (super) "addPlayerListener" playerListener)
+    (with [(java_monitor self.lockObject)]
+      (java_super_call (super) "addPlayerListener" playerListener))
     None)
-  (defn removePlayerListener [self playerListener]
+  (defn removePlayerListener [self #^ PlayerListener playerListener]
     (import javax.microedition.media.PlayerListener [PlayerListener])
     (java_super_call (super) "removePlayerListener" playerListener)
     None)
@@ -97,48 +97,42 @@
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.CLOSE e)))
     None)
   (defn start [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_start_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _start_unlocked [self]
     (import javax.microedition.media.MediaException [MediaException])
-    (try
-      (when (java_predicate self.mediaPlayer "isPlaying")
-        (self.mediaPlayer.pause)
-        (self.mediaPlayer.seekTo 0))
-      (self.mediaPlayer.start)
-      (java_super_call (super) "start")
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.START_METHOD_NAME e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (when (java_predicate self.mediaPlayer "isPlaying")
+          (self.mediaPlayer.pause)
+          (self.mediaPlayer.seekTo 0))
+        (self.mediaPlayer.start)
+        (java_super_call (super) "start")
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.START_METHOD_NAME e))))
     None)
   (defn stop [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_stop_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _stop_unlocked [self]
     (import javax.microedition.media.MediaException [MediaException])
-    (try
-      (self.mediaPlayer.stop)
-      (self.mediaPlayer.prepare)
-      (java_super_call (super) "stop")
-      (except [e Exception]
-        (self.logUtil.put self.commonStrings.EXCEPTION self "stop" e)))
+    (with [(java_monitor self.lockObject)]
+      (try
+        (self.mediaPlayer.stop)
+        (self.mediaPlayer.prepare)
+        (java_super_call (super) "stop")
+        (except [e Exception]
+          (self.logUtil.put self.commonStrings.EXCEPTION self "stop" e))))
     None)
-  (defn update [self event]
+  (defn update [self #^ str event]
     (import javax.microedition.media.PlayerListener [PlayerListener])
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (self.logUtil.putF (+ "LineEvent: " event) self self.commonStrings.UPDATE)
+    (self.logUtil.putF (+ "LineEvent: " (if (is-not event None) event "null")) self self.commonStrings.UPDATE)
     (setv size (self.listenersList.size))
     (for [index (range 0 size)]
       (setv listener (get self.listenersList.objectArray index))
       (listener.playerUpdate self event (. (NullUtil.getInstance) NULL_OBJECT)))
     None)
-  (defn setVolume [self leftVolume rightVolume]
+  (defn setVolume [self #^ int leftVolume #^ int rightVolume]
     (self.mediaPlayer.setVolume (/ (float leftVolume) 100.0) (/ (float rightVolume) 100.0))
     None)
   (defn getDuration [self]
     (return (int (self.mediaPlayer.getDuration))))
-  (defn setMediaPlayer [self mediaPlayer]
+  (defn setMediaPlayer [self #^ MediaPlayer mediaPlayer]
     (import android.media.MediaPlayer [MediaPlayer])
     (setv self.mediaPlayer mediaPlayer)
     None)

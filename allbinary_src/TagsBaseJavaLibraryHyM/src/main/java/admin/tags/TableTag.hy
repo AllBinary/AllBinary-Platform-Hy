@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import tags.PropertiesTag [PropertiesTag])
 (defclass [java_inherited_overloads] TableTag [PropertiesTag]
   (defn _java_defaults [self]
@@ -51,36 +53,36 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
       (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn setIsSelected [self enabled]
+  (defn setIsSelected [self #^ str enabled]
     (setv self.enabled enabled)
     None)
   (defn isEnabled [self]
     (import org.allbinary.logic.java.bool.BooleanUtil [BooleanUtil])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (when (not (. (StringValidationUtil.getInstance) (isEmpty self.enabled)))
-      (when (or (. (BooleanUtil.getInstance) (getFromString self.enabled)) (= (- (> self.enabled "on") (< self.enabled "on")) 0))
+      (when (or (. (BooleanUtil.getInstance) (getFromString self.enabled)) (= (java_compare_to self.enabled "on") 0))
         (return True)))
     (return False))
-  (defn setTagHelperFactory [self tagHelperFactoryInterface]
+  (defn setTagHelperFactory [self #^ TagHelperFactoryInterface tagHelperFactoryInterface]
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (setv self.tagHelperFactoryInterface tagHelperFactoryInterface)
     None)
   (defn getTagHelperFactoryInterface [self]
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (return self.tagHelperFactoryInterface))
-  (defn setTagRequestHelperFactory [self tagHelperFactoryInterface]
+  (defn setTagRequestHelperFactory [self #^ TagHelperFactoryInterface tagHelperFactoryInterface]
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (setv self.tagRequestHelperFactoryInterface tagHelperFactoryInterface)
     None)
   (defn getTagRequestHelperFactoryInterface [self]
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (return self.tagRequestHelperFactoryInterface))
-  (defn setCurrent [self current]
+  (defn setCurrent [self #^ int current]
     (setv self.current current)
     None)
   (defn getCurrent [self]
     (return self.current))
-  (defn setTotal [self total]
+  (defn setTotal [self #^ int total]
     (setv self.total total)
     None)
   (defn getTotal [self]
@@ -213,64 +215,64 @@
         (self.logUtil.putF (str stringBuffer) self self.tagStrings.DO_START_TAG))
       (if (is-not (self.getTagRequestHelperFactoryInterface) None)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
-          (self.logUtil.putF (+ "TableTag RequestHelper: " (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type (self.getTagRequestHelperFactoryInterface))))) self self.tagStrings.DO_START_TAG))
+          (self.logUtil.putF (+ "TableTag RequestHelper: " (if (is-not (setx _js (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type (self.getTagRequestHelperFactoryInterface))))) None) _js "null")) self self.tagStrings.DO_START_TAG))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
           (self.logUtil.putF "TableTag RequestHelper: null" self self.tagStrings.DO_START_TAG)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
-        (self.logUtil.putF (+ "TableTag this.getCommand(): " (str (self.getCommand))) self self.tagStrings.DO_START_TAG))
+        (self.logUtil.putF (+ "TableTag this.getCommand(): " (if (is-not (setx _js (self.getCommand)) None) _js "null")) self self.tagStrings.DO_START_TAG))
       (when (java_predicate self "isEnabled")
         (when (is-not (self.getCommand) None)
-          (when (or (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0) (= (. (self.getCommand) (compareTo (. (SqlStrings.getInstance) INSERT_INTO))) 0) (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0) (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0) (= (. (self.getCommand) (compareTo (. (SqlStrings.getInstance) UPDATE))) 0))
+          (when (or (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0) (= (java_compare_to (self.getCommand) (. (SqlStrings.getInstance) INSERT_INTO)) 0) (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0) (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0) (= (java_compare_to (self.getCommand) (. (SqlStrings.getInstance) UPDATE)) 0))
             (setv self.requestObject (. (self.getTagRequestHelperFactoryInterface) (getInstance (self.getPropertiesHashMap) self.pageContext))))
           (cond
-            (or (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0) (= (. (self.getCommand) (compareTo (. (SqlStrings.getInstance) INSERT_INTO))) 0))
+            (or (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0) (= (java_compare_to (self.getCommand) (. (SqlStrings.getInstance) INSERT_INTO)) 0))
               (self.insert)
-            (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0)
+            (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0)
               (self.delete)
-            (or (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0) (= (. (self.getCommand) (compareTo (. (SqlStrings.getInstance) UPDATE))) 0))
+            (or (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0) (= (java_compare_to (self.getCommand) (. (SqlStrings.getInstance) UPDATE)) 0))
               (self.update))
           (cond
-            (= (. (self.getCommand) (compareTo GLOBALS2.BACKUP)) 0)
+            (= (java_compare_to (self.getCommand) GLOBALS2.BACKUP) 0)
               (do
                 (setv output (self.backup))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
                 (return self.SKIP_BODY))
-            (= (. (self.getCommand) (compareTo GLOBALS2.RESTORE)) 0)
+            (= (java_compare_to (self.getCommand) GLOBALS2.RESTORE) 0)
               (do
                 (. (self.getPropertiesHashMap) (put "current" (self.getCurrent)))
                 (. (self.getPropertiesHashMap) (put "total" (self.getTotal)))
                 (setv output (self.restore))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
                 (return self.SKIP_BODY))
-            (= (. (self.getCommand) (compareTo self.commonStrings.DROP)) 0)
+            (= (java_compare_to (self.getCommand) self.commonStrings.DROP) 0)
               (do
                 (setv output (self.drop))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
                 (return self.SKIP_BODY))
-            (= (. (self.getCommand) (compareTo self.commonStrings.CREATE)) 0)
+            (= (java_compare_to (self.getCommand) self.commonStrings.CREATE) 0)
               (do
                 (setv output (self.create))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
                 (return self.SKIP_BODY))
-            (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0)
+            (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0)
               (do
                 (setv output (self.insert))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />")))))
-            (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0)
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />")))))
+            (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0)
               (do
                 (setv output (self.delete))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />")))))
-            (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0)
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />")))))
+            (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0)
               (do
                 (setv output (self.update))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                  (. (self.pageContext.getOut) (print_ (+ output "<br />"))))))))
+                  (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))))))
       (return self.EVAL_BODY_INCLUDE)
       (except [e LicensingException]
         (AbResponseHandler.sendJspTagLicensingRedirect self.pageContext e)

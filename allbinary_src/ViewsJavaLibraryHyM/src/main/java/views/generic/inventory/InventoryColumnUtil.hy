@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package views.generic.inventory
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InventoryColumnUtil []
   (setv #^ InventoryColumnUtil instance None)
@@ -27,13 +29,13 @@
     None)
   (defn [staticmethod] getInstance []
     (return InventoryColumnUtil.instance))
-  (defn getColumnWhereLike [self inventoryEntity category column]
+  (defn getColumnWhereLike [self #^ InventoryEntity inventoryEntity #^ str category #^ str column]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity [InventoryEntity])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
-    (self.logUtil.putF (+ "Start Category: " category) self "getKeywords")
+    (self.logUtil.putF (+ "Start Category: " (if (is-not category None) category "null")) self "getKeywords")
     (setv keywords (BasicArrayListD))
     (setv vectorOfHashMaps (inventoryEntity.getAllRows))
     (setv size (vectorOfHashMaps.size))

@@ -12,18 +12,19 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.tools
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass GraphicItemInterface []
   (defn getName [self]
     (raise (NotImplementedError)))
-  (defn setColor [self color]
+  (defn setColor [self #^ Color color]
     (raise (NotImplementedError)))
   (defn getTreeNode [self]
     (raise (NotImplementedError)))
   (defn getPointsInterface [self]
     (raise (NotImplementedError)))
-  (defn setPointsInterface [self points]
+  (defn setPointsInterface [self #^ Points points]
     (raise (NotImplementedError)))
   (defn isValid [self]
     (raise (NotImplementedError)))
@@ -33,53 +34,53 @@
     (raise (NotImplementedError)))
   (defn activate [self]
     (raise (NotImplementedError)))
-  (defn setFulcrumPoint [self point]
+  (defn setFulcrumPoint [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (raise (NotImplementedError)))
-  (defn translate [self x y]
+  (defn translate [self #^ int x #^ int y]
     (raise (NotImplementedError)))
-  (defn setRotate [self theta]
+  (defn setRotate [self #^ float theta]
     (raise (NotImplementedError)))
-  (defn addRotate [self theta]
+  (defn addRotate [self #^ float theta]
     (raise (NotImplementedError)))
-  (defn setAngle [self angle]
+  (defn setAngle [self #^ float angle]
     (raise (NotImplementedError)))
-  (defn addAngle [self angle]
+  (defn addAngle [self #^ float angle]
     (raise (NotImplementedError)))
   (defn getAngle [self]
     (raise (NotImplementedError)))
-  (defn paint [self g canvasAngle dimension x y]
+  (defn paint [self #^ Graphics g #^ float canvasAngle #^ IntegerDimension dimension #^ int x #^ int y]
     (import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension [IntegerDimension])
     (raise (NotImplementedError)))
-  (defn toDom [self canvasDom]
+  (defn toDom [self #^ CanvasDom canvasDom]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom [CanvasDom])
     (import org.w3c.dom.Node [Node])
     (raise (NotImplementedError)))
   (defn removePoint [self]
     (import org.allbinary.graphics.GPoint [GPoint])
     (raise (NotImplementedError)))
-  (defn addPoint [self point]
+  (defn addPoint [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (raise (NotImplementedError)))
-  (defn mouseClicked [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseClicked [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (raise (NotImplementedError)))
-  (defn mouseEntered [self mouseEvent]
+  (defn mouseEntered [self #^ MouseEvent mouseEvent]
     (raise (NotImplementedError)))
-  (defn mouseExited [self mouseEvent]
+  (defn mouseExited [self #^ MouseEvent mouseEvent]
     (raise (NotImplementedError)))
-  (defn mousePressed [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mousePressed [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (raise (NotImplementedError)))
-  (defn mouseReleased [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseReleased [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (raise (NotImplementedError)))
-  (defn mouseDragged [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseDragged [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (raise (NotImplementedError)))
-  (defn mouseMoved [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseMoved [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (raise (NotImplementedError)))
-  (defn keyPressed [self keyEvent]
+  (defn keyPressed [self #^ KeyEvent keyEvent]
     (raise (NotImplementedError)))
-  (defn keyReleased [self keyEvent]
+  (defn keyReleased [self #^ KeyEvent keyEvent]
     (raise (NotImplementedError)))
-  (defn keyTyped [self keyEvent]
+  (defn keyTyped [self #^ KeyEvent keyEvent]
     (raise (NotImplementedError)))
   (defn duplicate [self]
     (raise (NotImplementedError))))

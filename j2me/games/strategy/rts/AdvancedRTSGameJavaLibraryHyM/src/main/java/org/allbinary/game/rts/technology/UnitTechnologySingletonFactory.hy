@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.rts.technology
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass UnitTechnologySingletonFactory []
   (setv #^ UnitTechnologySingletonFactory instance None)
@@ -42,27 +43,27 @@
     None)
   (defn getDamage [self]
     (return self.damage))
-  (defn setDamage [self damage]
+  (defn setDamage [self #^ int damage]
     (setv self.damage damage)
     None)
   (defn getHealth [self]
     (return self.health))
-  (defn setHealth [self health]
+  (defn setHealth [self #^ int health]
     (setv self.health health)
     None)
   (defn getReload [self]
     (return self.reload))
-  (defn setReload [self reload]
+  (defn setReload [self #^ int reload]
     (setv self.reload reload)
     None)
   (defn getRepair [self]
     (return self.repair))
-  (defn setRepair [self repair]
+  (defn setRepair [self #^ int repair]
     (setv self.repair repair)
     None)
   (defn getSpeed [self]
     (return self.speed))
-  (defn setSpeed [self speed]
+  (defn setSpeed [self #^ int speed]
     (setv self.speed speed)
     None))
 

@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.pickup
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory [PickedUpLayerInterfaceFactory])
@@ -27,7 +28,7 @@
     (when (not-in "id" (vars self))
       (setv self.id 0))
     None)
-  (defn __init__ [self pickeUpLayerType iconLayer animationInterface]
+  (defn __init__ [self #^ PickedUpLayerType pickeUpLayerType #^ IconLayer iconLayer #^ Animation animationInterface]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool [CountedPickedUpLayerInterfaceFactoryPool])
     (import org.allbinary.animation.Animation [Animation])
@@ -38,7 +39,7 @@
     (setv self.id (list_.size))
     (list_.add self)
     None)
-  (defn getNextInstance [self hashtable x y z]
+  (defn getNextInstance [self #^ (get ABHashtable #(object object)) hashtable #^ int x #^ int y #^ int z]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.util.ABHashtable [ABHashtable])

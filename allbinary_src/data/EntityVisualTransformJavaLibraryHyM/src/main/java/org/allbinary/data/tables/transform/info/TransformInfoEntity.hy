@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.transform.info.TransformInfoEntityInterface [TransformInfoEntityInterface])
@@ -40,7 +42,7 @@
     (when (not-in "transformInfoObjectConfigGeneratorFactoryInterface" (vars self))
       (setv self.transformInfoObjectConfigGeneratorFactoryInterface None))
     None)
-  (defn __init__ [self transformInfoObjectConfigGeneratorFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoFactoryInterface]
+  (defn __init__ [self #^ TransformInfoObjectConfigGeneratorFactoryInterface transformInfoObjectConfigGeneratorFactoryInterface #^ TransformInfoObjectConfigAndManipulatorFactoryBase transformInfoObjectConfigAndManipulatorFactoryInterface #^ TransformInfoFactoryInterface transformInfoFactoryInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (import org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface [TransformInfoFactoryInterface])
@@ -53,7 +55,7 @@
     (setv self.transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface)
     (setv self.transformInfoFactoryInterface transformInfoFactoryInterface)
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -65,7 +67,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.INSERT e))))
     None)
-  (defn delete [self value]
+  (defn delete [self #^ str value]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -77,7 +79,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.commonStrings.delete e))))
     None)
-  (defn get [self name propertiesHashMap pageContext]
+  (defn get [self #^ str name #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.logic.control.crypt.Encoder [Encoder])
@@ -92,15 +94,15 @@
         (setv anyType (hashMap.get transformInfoData.OBJECTCONFIG))
         (when (is-not anyType None)
           (setv string anyType)
-          (hashMap.put transformInfoData.OBJECTCONFIG (str (Encoder.decode string))))
+          (hashMap.put transformInfoData.OBJECTCONFIG (java_new_string (Encoder.decode string))))
         (setv objectData (hashMap.get transformInfoData.DATA))
         (when (is-not objectData None)
           (setv string objectData)
-          (hashMap.put transformInfoData.DATA (str (Encoder.decode string))))
+          (hashMap.put transformInfoData.DATA (java_new_string (Encoder.decode string))))
         (return (self.transformInfoFactoryInterface.getInstance hashMap propertiesHashMap pageContext)))
       (return None))
     None)
-  (defn getObjectConfigs [self storeName]
+  (defn getObjectConfigs [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -113,10 +115,10 @@
     (setv size (objectConfigColumnVector.size))
     (for [i (range 0 size)]
       (setv objectConfigString (objectConfigColumnVector.get i))
-      (setv objectConfigString (str (Encoder.decode objectConfigString)))
-      (objectConfigVector.add (self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance self.abeClientInformation self (DomDocumentHelper.create objectConfigString))))
+      (setv objectConfigString (java_new_string (Encoder.decode objectConfigString)))
+      (objectConfigVector.add ((if (= (. (type self.transformInfoObjectConfigAndManipulatorFactoryInterface) __name__) "TransformInfoObjectConfigAndManipulatorFactoryBase") (getattr self.transformInfoObjectConfigAndManipulatorFactoryInterface "getInstance_j3_2" self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance) self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance) self.abeClientInformation self ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) objectConfigString))))
     (return objectConfigVector))
-  (defn getNames [self storeName]
+  (defn getNames [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -167,7 +169,7 @@
     (return (str stringBuffer)))
   (defn createTable [self]
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
-  (defn update [self updatedValues]
+  (defn update [self #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (java_super_call (super) "updateWhere" (. (TransformInfoData.getInstance) NAME) (updatedValues.get (. (TransformInfoData.getInstance) NAME)) updatedValues)

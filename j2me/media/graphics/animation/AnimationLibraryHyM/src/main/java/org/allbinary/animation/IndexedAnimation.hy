@@ -14,6 +14,7 @@
 ; package org.allbinary.animation
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.Animation [Animation])
 (import org.allbinary.animation.IndexedAnimationInterface [IndexedAnimationInterface])
@@ -31,7 +32,7 @@
     (when (not-in "animationBehaviorP" (vars self))
       (setv self.animationBehaviorP None))
     None)
-  (defn __init__ [self animationBehavior]
+  (defn __init__ [self #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -43,7 +44,7 @@
     (self.animationBehaviorP.reset)
     (self.setFrame 0)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     None)
   (defn getFrame [self]
     (return 0))
@@ -54,16 +55,16 @@
   (defn previousFrame [self]
     None)
   (defn isLastFrame [self]
-    (if (= (self.getFrame) (- (self.getSize) 1))
+    (if (= (self.getFrame) (if (and (<= (setx _jw (- (self.getSize) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True)
       (return False))
     None)
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (PrimitiveIntUtil.getArrayInstance)))
-  (defn setState [self indexedAnimation]
+  (defn setState [self #^ IndexedAnimation indexedAnimation]
     (self.setFrame (indexedAnimation.getFrame))
     (self.setDx (indexedAnimation.getDx))
     (self.setDy (indexedAnimation.getDy))

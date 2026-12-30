@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput [BasicProfileActionScriptInput])
 (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface [MouseActionScriptInputInterface])
@@ -43,7 +46,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData [MouseActionScriptInputData])
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData [MouseActionScriptInputData])
@@ -66,18 +69,18 @@
         (for [index (range 0 (nodeList.getLength))]
           (setv childNode (nodeList.item index))
           (cond
-            (= (. (childNode.getNodeName) (compareTo MouseActionScriptInputData.BUTTONS)) 0)
+            (= (java_compare_to (childNode.getNodeName) MouseActionScriptInputData.BUTTONS) 0)
               (do
                 (setv buttons (DomNodeHelper.getTextNodeValue childNode))
-                (self.setButtonClicks (int (str buttons))))
-            (= (. (childNode.getNodeName) (compareTo MouseActionScriptInputData.MOVE)) 0)
+                (self.setButtonClicks (int (int buttons))))
+            (= (java_compare_to (childNode.getNodeName) MouseActionScriptInputData.MOVE) 0)
               (do
                 (setv mouseXNode (DomSearchHelper.getNode MouseActionScriptInputData.MOVE_X (childNode.getChildNodes)))
                 (setv mouseXString (DomNodeHelper.getTextNodeValue mouseXNode))
-                (setv mouseXInteger (str mouseXString))
+                (setv mouseXInteger (int mouseXString))
                 (setv mouseYNode (DomSearchHelper.getNode MouseActionScriptInputData.MOVE_Y (childNode.getChildNodes)))
                 (setv mouseYString (DomNodeHelper.getTextNodeValue mouseYNode))
-                (setv mouseYInteger (str mouseYString))
+                (setv mouseYInteger (int mouseYString))
                 (setv newPoint (Point (int mouseXInteger) (int mouseYInteger)))
                 (self.setPoint newPoint))
             True
@@ -95,14 +98,14 @@
     (self.setAllowsChildren False)
     (setv self.mouseActionScriptInputJPanel (MouseActionScriptInputJPanel self))
     None)
-  (defn setPoint [self point]
+  (defn setPoint [self #^ Point point]
     (setv self.point point)
     None)
   (defn getPoint [self]
     (return self.point))
   (defn getButtonClicks [self]
     (return self.buttons))
-  (defn setButtonClicks [self buttons]
+  (defn setButtonClicks [self #^ int buttons]
     (setv self.buttons buttons)
     None)
   (defn showDialog [self]
@@ -113,10 +116,10 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put MouseActionScriptInputData.BUTTONS (str (self.getButtonClicks)))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (hashMap.put MouseActionScriptInputData.BUTTONS (java_str (self.getButtonClicks)))
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData [MouseActionScriptInputData])
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData [MouseActionScriptInputData])
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData [MouseActionScriptInputData])
@@ -127,14 +130,14 @@
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv node (java_super_call (super) "toXmlNode" document))
-    (setv mouseNode (ModDomHelper.createNodeWithValueNodes document MouseActionScriptInputData.NAME (self.toHashMap)))
+    (setv mouseNode ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document MouseActionScriptInputData.NAME (self.toHashMap)))
     (node.appendChild mouseNode)
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put MouseActionScriptInputData.MOVE_X (str (. (self.getPoint) x)))
-    (hashMap.put MouseActionScriptInputData.MOVE_Y (str (. (self.getPoint) y)))
-    (mouseNode.appendChild (ModDomHelper.createNodeWithValueNodes document MouseActionScriptInputData.MOVE hashMap))
+    (hashMap.put MouseActionScriptInputData.MOVE_X (java_str (. (self.getPoint) x)))
+    (hashMap.put MouseActionScriptInputData.MOVE_Y (java_str (. (self.getPoint) y)))
+    (mouseNode.appendChild ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document MouseActionScriptInputData.MOVE hashMap))
     (return node))
-  (defn process [self frame]
+  (defn process [self #^ int frame]
     (import org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor [MouseInputAutomationProcessor])
     (MouseInputAutomationProcessor.process self)
     None)
@@ -155,7 +158,7 @@
     (if (!= (& (self.getButtonClicks) InputEvent.BUTTON3_MASK) 0)
       (buttonStringBuffer.append booleanFactory.TRUE_STRING)
       (buttonStringBuffer.append booleanFactory.FALSE_STRING))
-    (self.logUtil.putF (+ "Input Type: " (. (self.getInputRobotInterface) (getName)) " Point: " (str (self.getPoint)) " Buttons Clicked: " (str buttonStringBuffer)) self "log")
+    (self.logUtil.putF (+ "Input Type: " (if (is-not (setx _js (. (self.getInputRobotInterface) (getName))) None) _js "null") " Point: " (java_str (self.getPoint)) " Buttons Clicked: " (if (is-not (setx _js (str buttonStringBuffer)) None) _js "null")) self "log")
     None))
 
 ; from java.awt.Point import Point

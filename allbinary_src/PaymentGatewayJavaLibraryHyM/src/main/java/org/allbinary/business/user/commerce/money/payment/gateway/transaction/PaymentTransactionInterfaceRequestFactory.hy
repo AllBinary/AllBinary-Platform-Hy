@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PaymentTransactionInterfaceRequestFactory []
   (setv #^ PaymentTransactionInterfaceRequestFactory instance None)
@@ -27,7 +29,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j1 [self transformInfoInterface]
+  (defn getInstance_j1 [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory [PaymentTransactionInterfaceFactory])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
@@ -50,7 +52,7 @@
       (setv pageContext (httpTransformInfoInterface.getPageContext))
       (setv httpServletRequest (pageContext.getRequest))
       (setv command (httpServletRequest.getParameter GLOBALS2.ADMINCOMMAND))
-      (if (and (is-not command None) (= (- (> command GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) (< command GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) 0))
+      (if (and (is-not command None) (= (java_compare_to command GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) 0))
         (return (self.generateFromTestData transformInfoInterface))
         (do
           (setv propertiesHashMap (httpTransformInfoInterface.getPropertiesHashMap))
@@ -80,7 +82,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getInstance #* args))))
-  (defn generateFromTestData [self transformInfoInterface]
+  (defn generateFromTestData [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory [PaymentTransactionInterfaceFactory])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
@@ -120,7 +122,7 @@
       (orderReview.setPaymentMethod gatewayName)
       (orderReview.setUserName "testing")
       (setv orderId (httpServletRequest.getParameter "orderNumber"))
-      (if (or (is orderId None) (= (- (> orderId (. (StringUtil.getInstance) EMPTY_STRING)) (< orderId (. (StringUtil.getInstance) EMPTY_STRING))) 0))
+      (if (or (is orderId None) (= (java_compare_to orderId (. (StringUtil.getInstance) EMPTY_STRING)) 0))
         (do
           (setv orderId (. (OrderIdGenerator) (getNext)))
           (orderReview.setId orderId)

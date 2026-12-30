@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.canvas.BaseGameStatistics [BaseGameStatistics])
 (defclass [java_inherited_overloads] AndroidGameStatistics [BaseGameStatistics]
   (defn _java_defaults [self]
@@ -43,7 +45,7 @@
     (for [index (range 0 (len self.ANDROID_STRING_ARRAY))]
       (setv (get self.ANDROID_STRING_ARRAY index) stringUtil.EMPTY_STRING))
     None)
-  (defn initView [self view]
+  (defn initView [self #^ View view]
     (import android.view.View [View])
     (import org.allbinary.android.view.ViewWrapper [ViewWrapper])
     (java_super_call (super) "init")
@@ -54,23 +56,23 @@
     (self.view.postInvalidate)
     None)
   (defn nextOnDraw [self]
-    (+= self.totalOnDraws 1)
+    (setv self.totalOnDraws (if (!= self.totalOnDraws 9223372036854775807) (+ self.totalOnDraws 1) (- 9223372036854775808)))
     None)
   (defn toStringArray [self]
     (setv stringArray (java_super_call (super) "toStringArray"))
     (for [index (range 0 (len stringArray))]
       (setv (get self.ANDROID_STRING_ARRAY index) (get stringArray index)))
     (setv totalTime (. (self.getTimeDelayHelper) (getElapsed self.gameTickTimeDelayHelper.startTime)))
-    (setv totalTime (int (/ totalTime 10000)))
+    (setv totalTime (java_ldiv totalTime 10000))
     (setv (get self.ANDROID_STRING_ARRAY 10) self.TOTAL_ONDRAWS)
-    (setv (get self.ANDROID_STRING_ARRAY 11) (str self.totalOnDraws))
+    (self.ANDROID_STRING_ARRAY.__setitem__ 11 (str self.totalOnDraws))
     (setv (get self.ANDROID_STRING_ARRAY 12) self.ONDRAWS_RATE)
-    (setv (get self.ANDROID_STRING_ARRAY 13) (str (int (/ self.totalOnDraws totalTime))))
+    (self.ANDROID_STRING_ARRAY.__setitem__ 13 (str (java_ldiv self.totalOnDraws totalTime)))
     (return self.ANDROID_STRING_ARRAY))
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv totalTime (. (self.getTimeDelayHelper) (getElapsed self.gameTickTimeDelayHelper.startTime)))
-    (setv totalTime (int (/ totalTime 1000)))
+    (setv totalTime (java_ldiv totalTime 1000))
     (if (> totalTime 0)
       (do
         (setv stringBuffer (StringMaker))
@@ -79,7 +81,7 @@
           (stringBuffer.append self.TOTAL_ONDRAWS)
           (stringBuffer.append (str self.totalOnDraws))
           (stringBuffer.append self.ONDRAWS_RATE)
-          (setv drawsOverTime (str (int (/ self.totalOnDraws totalTime))))
+          (setv drawsOverTime (str (java_ldiv self.totalOnDraws totalTime)))
           (stringBuffer.append drawsOverTime))
         (return (str stringBuffer)))
       (return self.NOT))

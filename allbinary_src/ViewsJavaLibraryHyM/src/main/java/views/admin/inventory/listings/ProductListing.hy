@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package views.admin.inventory.listings
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import views.admin.inventory.listings.ProductListingInterface [ProductListingInterface])
 (defclass ProductListing [ProductListingInterface]
   (defn _init_fields [self]
@@ -32,7 +34,7 @@
       (setv self.searchRequest None))
     (setv self.INVENTORY ".InventoryView")
     None)
-  (defn __init__ [self searchRequest]
+  (defn __init__ [self #^ SearchRequest searchRequest]
     (import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity [StoreFrontsEntity])
     (import org.allbinary.data.tables.staticpages.StaticPagesEntity [StaticPagesEntity])
     (import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity [InventoryEntity])
@@ -43,7 +45,7 @@
     (setv self.staticPages (StaticPagesEntity))
     (setv self.inventory (InventoryEntity))
     None)
-  (defn getHashSet [self storeFront]
+  (defn getHashSet [self #^ StoreFrontInterface storeFront]
     (import java.util.HashSet [HashSet])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
@@ -57,12 +59,12 @@
     (setv size (subStoreVector.size))
     (for [index (range 0 size)]
       (setv subStore (subStoreVector.get index))
-      (setv substoreKeywords (inventoryColumnUtil.getColumnWhereLike self.inventory (+ (str (. (AbPathData.getInstance) SEPARATOR)) subStore) self.basicItemData.CATEGORY))
+      (setv substoreKeywords (inventoryColumnUtil.getColumnWhereLike self.inventory (+ (if (is-not (setx _js (. (AbPathData.getInstance) SEPARATOR)) None) _js "null") (if (is-not subStore None) subStore "null")) self.basicItemData.CATEGORY))
       (keywords.addAllList substoreKeywords))
     (setv uniqueTokens (UniqueTokens))
     (setv keywordHashSet (uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens keywords))
     (return keywordHashSet))
-  (defn savePage [self file data]
+  (defn savePage [self #^ str file #^ str data]
     (import org.allbinary.logic.io.AbDataOutputStream [AbDataOutputStream])
     (import org.allbinary.logic.io.DataOutputStreamFactory [DataOutputStreamFactory])
     (import org.allbinary.logic.io.StreamUtil [StreamUtil])
@@ -70,7 +72,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) STATICPAGEGENERATIONLOGGING))
-      (self.logUtil.putF (+ "Creating File: " file) self "generateAll()"))
+      (self.logUtil.putF (+ "Creating File: " (if (is-not file None) file "null")) self "generateAll()"))
     (setv newFile (AbFile.createAbFile file))
     (when (newFile.exists)
       (newFile.delete))
@@ -83,9 +85,9 @@
         (. (StreamUtil.getInstance) (close idOutData))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) STATICPAGEGENERATIONLOGGING))
           (self.logUtil.putF (+ "Wrote Total Bytes: " (str (newFile.length))) self "generateAll()")))
-      (raise (Exception (+ "Could Not Create: " file))))
+      (raise (Exception (+ "Could Not Create: " (if (is-not file None) file "null")))))
     None)
-  (defn create [self keywordData keywordFilenameHashMap vector staticPath]
+  (defn create [self #^ str keywordData #^ HashMap keywordFilenameHashMap #^ BasicArrayList vector #^ AbPath staticPath]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.control.search.SearchParams [SearchParams])
@@ -124,7 +126,7 @@
       (setv indexStr (. (StringUtil.getInstance) EMPTY_STRING))
       (when (> index 0)
         (setv indexStr (str (int index))))
-      (keywordFilenameHashMap.put keywordData (+ pageName indexStr))
+      (keywordFilenameHashMap.put keywordData (+ (if (is-not pageName None) pageName "null") (if (is-not indexStr None) indexStr "null")))
       (stringBuffer.delete 0 (stringBuffer.length))
       (stringBuffer.append (str staticPath))
       (stringBuffer.append pageName)
@@ -132,11 +134,11 @@
       (stringBuffer.append (. (AbPathData.getInstance) EXTENSION_SEP))
       (stringBuffer.append (. (InputOutputTypeData.getInstance) DEFAULT))
       (setv file (str stringBuffer))
-      (when (not (self.directory.create staticPath))
-        (raise (Exception (+ "Could Not Create Directory: " (str staticPath)))))
+      (when (not ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) staticPath))
+        (raise (Exception (+ "Could Not Create Directory: " (java_str staticPath)))))
       (self.savePage file (get productListingPages index)))
     None)
-  (defn addStaticPageInfoToDatabase [self storeFront keywordFilenameHashMap]
+  (defn addStaticPageInfoToDatabase [self #^ StoreFrontInterface storeFront #^ HashMap keywordFilenameHashMap]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -179,7 +181,7 @@
       (stringBuffer.append (storeFront.getStaticPath))
       (setv staticPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) STATICPAGEGENERATIONLOGGING))
-        (self.logUtil.putF (+ "Store Static Pages Path: " (str staticPath)) self "generateAll()"))
+        (self.logUtil.putF (+ "Store Static Pages Path: " (java_str staticPath)) self "generateAll()"))
       (setv keywordHashSet (self.getHashSet storeFront))
       (setv keywordArray (keywordHashSet.toArray))
       (setv size (len keywordArray))
@@ -207,7 +209,7 @@
       (except [e Exception]
         (raise e)))
     None)
-  (defn generateAll_j1 [self storeName]
+  (defn generateAll_j1 [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -215,7 +217,7 @@
     (try
       (setv stringBuffer (StringMaker))
       (if (is-not storeName None)
-        (if (!= (- (> storeName GLOBALS2.GENERATEALLSTORES) (< storeName GLOBALS2.GENERATEALLSTORES)) 0)
+        (if (!= (java_compare_to storeName GLOBALS2.GENERATEALLSTORES) 0)
           (do
             (self.searchRequest.setStoreFront (self.storeFronts.getStoreFrontInterface storeName))
             (stringBuffer.append (self.generateAll))

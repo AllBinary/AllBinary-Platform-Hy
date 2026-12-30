@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item.option
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass XmlOptionItemData []
   (setv #^ str XML_FILE_STATUS "XMLOPTIONITEM_XML_FILE_STATUS")
   (setv #^ str OPTION_XML_FILE "XMLOPTIONITEM_OPTION_XML_FILE"))

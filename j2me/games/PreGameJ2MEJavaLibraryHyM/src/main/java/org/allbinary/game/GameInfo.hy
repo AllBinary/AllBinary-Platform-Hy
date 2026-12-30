@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameInfo []
   (setv #^ GameInfo NONE None)
@@ -35,7 +37,7 @@
     (setv self.SET_CURRENT_LEVEL "setCurrentLevel")
     (setv self.NEXT_GAME_LEVEL "nextGameLevel")
     None)
-  (defn __init__ [self gameType gameMode playerType highestLevel currentLevel]
+  (defn __init__ [self #^ GameType gameType #^ GameMode gameMode #^ PlayerType playerType #^ int highestLevel #^ int currentLevel]
     (__class__._init_fields self)
     (setv self.gameType gameType)
     (setv self.gameMode gameMode)
@@ -51,12 +53,12 @@
     (return self.playerType))
   (defn getHighestLevel [self]
     (return self.highestLevel))
-  (defn setHighestLevel [self highestLevel]
+  (defn setHighestLevel [self #^ int highestLevel]
     (setv self.highestLevel highestLevel)
     None)
   (defn getCurrentLevel [self]
     (return self.currentLevel))
-  (defn setCurrentLevel [self currentLevel]
+  (defn setCurrentLevel [self #^ int currentLevel]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv self.currentLevel currentLevel)
     (self.logUtil.putF (str (. (StringMaker) (append self.NEW_LEVEL) (appendint (self.getCurrentLevel)))) self self.SET_CURRENT_LEVEL)
@@ -66,12 +68,12 @@
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (when (< (self.getCurrentLevel) (self.getHighestLevel))
-      (+= self.currentLevel 1))
+      (setv self.currentLevel (if (!= self.currentLevel 2147483647) (+ self.currentLevel 1) (- 2147483648))))
     (self.logUtil.putF (str (. (StringMaker) (append (. (CommonLabels.getInstance) NEXT)) (append (. (CommonSeps.getInstance) SPACE)) (append self.NEW_LEVEL) (appendint (self.getCurrentLevel)))) self self.NEXT_GAME_LEVEL)
     None)
   (defn previousGameLevel [self]
     (when (> (self.getCurrentLevel) 1)
-      (-= self.currentLevel 1))
+      (setv self.currentLevel (if (!= self.currentLevel (- 2147483648)) (- self.currentLevel 1) 2147483647)))
     None)
   (defn isLastLevel [self]
     (if (>= (self.getCurrentLevel) (self.getHighestLevel))
@@ -85,8 +87,8 @@
     (hashtable.put self.gameInfoData.GAME_TYPE (str (self.getGameType)))
     (hashtable.put self.gameInfoData.GAME_MODE (str self.gameMode))
     (hashtable.put self.gameInfoData.PLAYER_TYPE (str self.playerType))
-    (hashtable.put self.gameInfoData.HIGHEST_LEVEL (str (self.getHighestLevel)))
-    (hashtable.put self.gameInfoData.CURRENT_LEVEL (str self.currentLevel))
+    (hashtable.put self.gameInfoData.HIGHEST_LEVEL (java_str (self.getHighestLevel)))
+    (hashtable.put self.gameInfoData.CURRENT_LEVEL (java_str self.currentLevel))
     (return hashtable))
   (defn toString [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])

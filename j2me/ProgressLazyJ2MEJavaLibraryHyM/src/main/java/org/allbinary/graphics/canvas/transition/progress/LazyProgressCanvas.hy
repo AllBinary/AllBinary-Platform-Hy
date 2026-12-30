@@ -15,9 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
 (defclass [java_inherited_overloads] LazyProgressCanvas [ProgressCanvas]
-  (defn __init__ [self title backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ title backgroundBasicColor foregroundBasicColor))
     None)
@@ -46,7 +47,7 @@
     (setv self.paintable (NullPaintable.getInstance))
     None)
   (defn endIfPaintedSinceStart [self]
-    (when (and (= self.paintable self.GAUGE_PAINTABLE) self.hasPainted)
+    (when (and (is self.paintable self.GAUGE_PAINTABLE) self.hasPainted)
       (self.endFromInitialLazyLoadingComplete))
     None))
 

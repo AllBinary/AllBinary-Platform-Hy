@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison.motion
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.util.event.handler.BasicEventHandler [BasicEventHandler])
@@ -42,34 +45,29 @@
     (when (not-in "running" (vars self))
       (setv self.running False))
     None)
-  (defn __init__ [self motionRectangleConstraintsInterface]
+  (defn __init__ [self #^ MotionRectangleConstraintsInterface motionRectangleConstraintsInterface]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.motionRectangleConstraintsInterface motionRectangleConstraintsInterface)
     None)
-  (defn onImageComparisonResultsEvent [self imageComparisonResultsEvent]
+  (defn onImageComparisonResultsEvent [self #^ ImageComparisonResultsEvent imageComparisonResultsEvent]
     (import org.allbinary.media.image.comparison.ImageComparisonResultsEvent [ImageComparisonResultsEvent])
     (self.imageComparisonInfoVector.add imageComparisonResultsEvent)
     (self.run)
     None)
-  (defn onEvent [self allBinaryEventObject]
+  (defn onEvent [self #^ AllBinaryEventObject allBinaryEventObject]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.media.image.comparison.ImageComparisonResultsEvent [ImageComparisonResultsEvent])
     (self.onImageComparisonResultsEvent allBinaryEventObject)
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn run [self]
     (import org.allbinary.media.image.comparison.motion.AllMotionRectangles [AllMotionRectangles])
@@ -103,8 +101,8 @@
       (. (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance) (add (MotionRectanglesResultsFrameCacheable constrainedMotionRectangles (imageComparisonInfo.getFrameTwo))))
       (self.fireEvent (MotionRectanglesResultsEvent self (imageComparisonInfo.getFrameTwo) constrainedMotionRectangles))
       (self.imageComparisonInfoVector.remove imageComparisonResultsEvent)
-      (+= self.index 1)
-      (self.logUtil.putF (+ (. (CommonLabels.getInstance) ELAPSED) (timeHelper.getElapsedTNT)) self self.commonStrings.RUN)
+      (setv self.index (if (!= self.index 9223372036854775807) (+ self.index 1) (- 9223372036854775808)))
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) ELAPSED)) None) _js "null") (java_str (timeHelper.getElapsedTNT))) self self.commonStrings.RUN)
       (self.setRunning False)
       (self.logUtil.putF self.commonStrings.END self self.commonStrings.RUN)
       (except [e Exception]

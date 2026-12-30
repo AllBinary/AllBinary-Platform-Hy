@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.communication.sql
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.communication.sql.AbSqlRow [AbSqlRow])
 (defclass [java_inherited_overloads] AbSqlBean [AbSqlRow]
   (defn _java_defaults [self]
@@ -27,13 +29,13 @@
     (setv self.METHOD_GET_FIELD "getField")
     (setv self.METHOD_IS_SUBSET_OF_ENTRY "isSubsetOfEntry")
     None)
-  (defn __init__ [self databaseConnectionInfoInterface]
+  (defn __init__ [self #^ DbConnectionInfo databaseConnectionInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.DbConnectionInfo [DbConnectionInfo])
     (. (super) (__init__ databaseConnectionInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn getField_j3 [self key value requestedField]
+  (defn getField_j3 [self #^ str key #^ str value #^ str requestedField]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -64,10 +66,10 @@
       (return None)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_GET_FIELD e))
-        (return (+ (str self.FAILED_SQL_STATEMENT) sqlStatement))))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_GET_FIELD e))
+        (return (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")))))
     None)
-  (defn getField_j2 [self keysAndValues requestedField]
+  (defn getField_j2 [self #^ HashMap keysAndValues #^ str requestedField]
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -88,12 +90,12 @@
       (setv value None)
       (for [i (range 0 size)]
         (setv key (get keyArray i))
-        (setv value (str (keysAndValues.get key)))
+        (setv value (java_new_string (keysAndValues.get key)))
         (stringBuffer.append key)
         (stringBuffer.append self.sqlStrings.EQUAL_QUOTE)
         (stringBuffer.append value)
         (stringBuffer.append self.sqlStrings.CLOSE_QUOTE)
-        (when (< i (- size 1))
+        (when (< i (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
           (stringBuffer.append self.sqlStrings.AND)))
       (setv sqlStatement (str stringBuffer))
       (setv rset (self.executeSQLStatement sqlStatement))
@@ -111,15 +113,15 @@
       (except [e Exception]
         (setv sqlStatement (str stringBuffer))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_GET_FIELD e))
-        (return (+ (str self.FAILED_SQL_STATEMENT) sqlStatement))))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_GET_FIELD e))
+        (return (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")))))
     None)
   (defn getField [self #* args]
     (setv implementation (__class__.__dict__.get (+ "getField_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getField #* args))))
-  (defn isSubsetOfEntry [self key value columnsAndValues]
+  (defn isSubsetOfEntry [self #^ str key #^ str value #^ HashMap columnsAndValues]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
@@ -152,7 +154,7 @@
         (for [i (range 0 size2)]
           (setv columnName (str (get keyArray2 i)))
           (setv field (str (rset.getObject columnName)))
-          (when (!= (- (> field (columnsAndValues.get columnName)) (< field (columnsAndValues.get columnName))) 0)
+          (when (!= (java_compare_to field (columnsAndValues.get columnName)) 0)
             (return GLOBALS2.NOTASUBSET))))
       (if (!= (rset.getRow) 1)
         (return GLOBALS2.NOTASUBSET)
@@ -160,8 +162,8 @@
       (except [e Exception]
         (setv sqlStatement (str stringBuffer))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGINGERROR))
-          (self.logUtil.put (+ (str self.FAILED_SQL_STATEMENT) sqlStatement) self self.METHOD_IS_SUBSET_OF_ENTRY e))
-        (return (+ (str self.FAILED_SQL_STATEMENT) sqlStatement))))
+          (self.logUtil.put (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")) self self.METHOD_IS_SUBSET_OF_ENTRY e))
+        (return (+ (if (is-not self.FAILED_SQL_STATEMENT None) self.FAILED_SQL_STATEMENT "null") (if (is-not sqlStatement None) sqlStatement "null")))))
     None))
 
 ; from java.sql.ResultSet import ResultSet

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.SteeringVisitor [SteeringVisitor])
 (import org.allbinary.game.layer.CollidableRTSBehavior [CollidableRTSBehavior])
 (defclass [java_inherited_overloads] CollidableUnitBehavior [CollidableRTSBehavior]
@@ -22,7 +23,7 @@
     (defn __init__ [self]
       (. (super) (__init__))
       None)
-    (defn visit [self anyType]
+    (defn visit [self #^ object anyType]
       (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
       (import org.allbinary.logic.NullUtil [NullUtil])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -51,14 +52,14 @@
   (defn _init_fields [self]
     (import org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil [LayerPartialCellPositionsUtil])
     (setv self.layerPartialCellPositionsUtil (LayerPartialCellPositionsUtil.getInstance))
-    (setv self.simpleSteeringVisitor (java_new_inner self SimpleSteeringVisitor))
+    (setv self.simpleSteeringVisitor (java_new_inner self CollidableUnitBehavior.SimpleSteeringVisitor))
     None)
-  (defn __init__ [self collidable]
+  (defn __init__ [self #^ bool collidable]
     (__class__._java_defaults self)
     (. (super) (__init__ collidable))
     (__class__._init_fields self)
     None)
-  (defn collideNone [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn collideNone [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import org.allbinary.game.layer.unit.UnitLayer [UnitLayer])
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
@@ -67,7 +68,7 @@
     (when (= (rtsLayer.getType) (UnitLayer.getStaticType))
       (self.collideUnit ownerLayer rtsLayer))
     None)
-  (defn steer [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn steer [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.game.input.event.GameKeyEventFactory [GameKeyEventFactory])
@@ -85,7 +86,7 @@
           (. (ownerUnitLayer.getGameKeyEventList) (add (. (GameKeyEventFactory.getInstance) (getInstanceForKey ownerUnitLayer Canvas.RIGHT))))
           (return False)))
     (raise (Exception "Error")))
-  (defn chase [self ownerLayer collidableInterfaceCompositeInterface]
+  (defn chase [self #^ CollidableCompositeLayer ownerLayer #^ CollidableCompositeLayer collidableInterfaceCompositeInterface]
     (import org.allbinary.game.layer.unit.UnitLayer [UnitLayer])
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
@@ -99,7 +100,7 @@
       (when (not (list_.contains self.simpleSteeringVisitor))
         (list_.add self.simpleSteeringVisitor)))
     None)
-  (defn collideUnit [self ownerLayer unitLayer]
+  (defn collideUnit [self #^ CollidableCompositeLayer ownerLayer #^ UnitLayer unitLayer]
     (import org.allbinary.game.layer.unit.UnitLayer [UnitLayer])
     (import org.allbinary.game.layer.CollidableCompositeLayer [CollidableCompositeLayer])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -118,7 +119,7 @@
     (setv tiledLayer (basicGeographicMap.getAllBinaryTiledLayer))
     (when (and (< (ownerLayer.getXP) (unitLayer.getXP)) (> (ownerLayer.getX2) (unitLayer.getXP)))
       (setv diff (+ (ownerLayer.getWidth) 1))
-      (self.layerPartialCellPositionsUtil.getAllDXY basicGeographicMap ownerLayer (- diff) 0 partialPositionList)
+      (self.layerPartialCellPositionsUtil.getAllDXY basicGeographicMap ownerLayer (if (and (<= (setx _jw (- diff)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0 partialPositionList)
       (when (not (dropCellPositionHistory.anyCellPositionWithDrop partialPositionList))
         (setv x (- (unitLayer.getXP) diff))
         (setv y (ownerLayer.getYP))
@@ -134,7 +135,7 @@
         (unitLayer.setPosition x y (unitLayer.getZP))))
     (when (and (< (ownerLayer.getYP) (unitLayer.getYP)) (> (ownerLayer.getY2) (unitLayer.getYP)))
       (setv diff (+ (ownerLayer.getHeight) 1))
-      (self.layerPartialCellPositionsUtil.getAllDXY basicGeographicMap ownerLayer 0 (- diff) partialPositionList)
+      (self.layerPartialCellPositionsUtil.getAllDXY basicGeographicMap ownerLayer 0 (if (and (<= (setx _jw (- diff)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) partialPositionList)
       (when (not (dropCellPositionHistory.anyCellPositionWithDrop partialPositionList))
         (setv x (ownerLayer.getXP))
         (setv y (- (unitLayer.getYP) diff))

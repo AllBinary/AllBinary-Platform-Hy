@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.form.item.CustomTextBox [CustomTextBox])
 (defclass [java_inherited_overloads] HighScoreTextBox [CustomTextBox]
   (defn _java_defaults [self]
@@ -37,7 +38,7 @@
     (setv self.paintable (NullPaintable.getInstance))
     (setv self.submitted False)
     None)
-  (defn __init__ [self highScoresFactoryInterface highScoresHelper abeClientInformation gameInfo cmdListener name highScore backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ HighScoresFactoryInterface highScoresFactoryInterface #^ HighScoresHelperBaseInterface highScoresHelper #^ AbeClientInformationInterface abeClientInformation #^ GameInfo gameInfo #^ CommandListener cmdListener #^ str name #^ HighScore highScore #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import org.allbinary.game.score.displayable.HighScoreUtil [HighScoreUtil])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -60,7 +61,7 @@
       (setv username (. (InApplicationPurchaseFactory.getInstance) (getUserName)))
       (. (self.getTextFieldItem) (setString username)))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import org.allbinary.game.score.displayable.HighScoreUtil [HighScoreUtil])
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.PostGameCommandFactory [PostGameCommandFactory])
@@ -95,7 +96,7 @@
     (self.highScoreUtil.update name)
     (java_super_call (super) "update")
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     (self.paintable.paint graphics)

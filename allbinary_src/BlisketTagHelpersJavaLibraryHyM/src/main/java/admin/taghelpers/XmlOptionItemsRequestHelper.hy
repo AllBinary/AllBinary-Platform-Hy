@@ -14,7 +14,10 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import admin.taghelpers.ModifyTable [ModifyTable])
 (defclass [java_inherited_overloads] XmlOptionItemsRequestHelper [ModifyTable]
   (defn _java_defaults [self]
@@ -45,7 +48,7 @@
     (when (not-in "lastModified" (vars self))
       (setv self.lastModified None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (. (super) (__init__))
@@ -71,8 +74,8 @@
     (values.put self.basicItemData.ID self.id)
     (values.put XmlOptionItemData.XML_FILE_STATUS self.xmlFileStatus)
     (values.put XmlOptionItemData.OPTION_XML_FILE self.optionXmlFile)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return values))
   (defn insert [self]
@@ -82,8 +85,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (setv values (BasicArrayListD))
       (values.add self.id)
       (values.add self.xmlFileStatus)
@@ -91,12 +94,12 @@
       (values.add time)
       (values.add time)
       (. (XmlOptionItemsEntityFactory.getInstance) (getXmlOptionItemsEntityInstance) (insert values))
-      (setv success (+ "Successfully inserted " self.id " into items table"))
+      (setv success (+ "Successfully inserted " (if (is-not self.id None) self.id "null") " into items table"))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF success self "insert()"))
       (return success)
       (except [e Exception]
-        (setv error (+ "Failed to insert " self.id " into items table"))
+        (setv error (+ "Failed to insert " (if (is-not self.id None) self.id "null") " into items table"))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "inserts()" e))
         (return error)))
@@ -132,7 +135,7 @@
         (self.logUtil.putF (str (. (StringMaker) (append self.id) (append (. (CommonSeps.getInstance) SPACE)) (append success))) self "update()"))
       (return success)
       (except [e Exception]
-        (setv error (+ "Failed to update: " self.id))
+        (setv error (+ "Failed to update: " (if (is-not self.id None) self.id "null")))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "update()" e))
         (return error)))

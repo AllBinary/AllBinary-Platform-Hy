@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
 (defclass [java_inherited_overloads] ScrollMapPlayerGameInput [PlayerGameInput]
   (defn _java_defaults [self]
@@ -44,7 +45,7 @@
       (setv self.maxRight 0))
     (setv self.scrollMapEvent (ScrollMapEvent self))
     None)
-  (defn __init__ [self geographicMapInterface list_ playerInputId]
+  (defn __init__ [self #^ BasicGeographicMap geographicMapInterface #^ BasicArrayList list_ #^ int playerInputId]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -56,12 +57,12 @@
     (setv self.inputList list_)
     (self.init)
     None)
-  (defn move [self dx dy]
+  (defn move [self #^ int dx #^ int dy]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.layer.event.ScrollMapEventHandler [ScrollMapEventHandler])
     (setv terrainTiledLayer (self.geographicMapInterface.getAllBinaryTiledLayer))
-    (terrainTiledLayer.moveDXY (- dx) (- dy))
-    (self.scrollMapEvent.setDxDy (- dx) (- dy))
+    (terrainTiledLayer.moveDXY (if (and (<= (setx _jw (- dx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- dy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.scrollMapEvent.setDxDy (if (and (<= (setx _jw (- dx)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- dy)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (. (ScrollMapEventHandler.getInstance) (fireEvent self.scrollMapEvent))
     None)
   (defn init [self]
@@ -77,12 +78,12 @@
     (if (< (terrainTiledLayer.getWidth) (displayInfo.getLastWidth))
       (do
         (setv diffX (>> (- (displayInfo.getLastWidth) (terrainTiledLayer.getWidth)) 1))
-        (self.move (- diffX) 0))
+        (self.move (if (and (<= (setx _jw (- diffX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 0))
       (do
         (setv diffX (>> (- (terrainTiledLayer.getWidth) (displayInfo.getLastWidth)) 1))
         (self.move diffX 0)))
     None)
-  (defn scrollY [self anchor]
+  (defn scrollY [self #^ int anchor]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
@@ -131,18 +132,18 @@
     (import org.allbinary.game.input.ScrollMapLeftGameInputProcessor [ScrollMapLeftGameInputProcessor])
     (import org.allbinary.game.input.GameInputProcessorUtil [GameInputProcessorUtil])
     (import javax.microedition.lcdui.Canvas [Canvas])
-    (setv (get self.inputProcessorArray Canvas.UP) (ScrollMapUpGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.DOWN) (ScrollMapDownGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM9) (ScrollMapRightGameInputProcessor self))
-    (setv (get self.inputProcessorArray Canvas.KEY_NUM7) (ScrollMapLeftGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.UP (ScrollMapUpGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.DOWN (ScrollMapDownGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM9 (ScrollMapRightGameInputProcessor self))
+    (self.inputProcessorArray.__setitem__ Canvas.KEY_NUM7 (ScrollMapLeftGameInputProcessor self))
     (GameInputProcessorUtil.init self.inputProcessorArray)
     None)
-  (defn processInputKey [self key]
+  (defn processInputKey [self #^ int key]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (. (get self.inputProcessorArray key) (processEvent (AllBinaryGameLayerManager.getNullInstance) GameKeyEvent.NONE))
     None)
-  (defn processInput [self layerManager]
+  (defn processInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (try
@@ -176,25 +177,25 @@
       (return (- (terrainTiledLayer.getWidth) (displayInfo.getLastWidth)))
       (return (+ (- (displayInfo.getLastWidth) (terrainTiledLayer.getWidth)) (terrainTiledLayer.getCellWidth))))
     None)
-  (defn keepOnMapMaxY [self newY]
+  (defn keepOnMapMaxY [self #^ int newY]
     (setv y (. (self.geographicMapInterface.getAllBinaryTiledLayer) (getYP)))
-    (if (> y (+ self.maxBottom self.border))
+    (if (> y (if (and (<= (setx _jw (+ self.maxBottom self.border)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return False)
       (return True))
     None)
-  (defn keepOnMapMinY [self newY]
+  (defn keepOnMapMinY [self #^ int newY]
     (setv y (. (self.geographicMapInterface.getAllBinaryTiledLayer) (getYP)))
-    (if (< y (- self.border))
+    (if (< y (if (and (<= (setx _jw (- self.border)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return False)
       (return True))
     None)
-  (defn keepOnMapMaxX [self newX]
+  (defn keepOnMapMaxX [self #^ int newX]
     (setv x (. (self.geographicMapInterface.getAllBinaryTiledLayer) (getXP)))
-    (if (< x (- (- self.maxRight) self.border))
+    (if (< x (if (and (<= (setx _jw (- (if (and (<= (setx _jw (- self.maxRight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.border)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return False)
       (return True))
     None)
-  (defn keepOnMapMinX [self newX]
+  (defn keepOnMapMinX [self #^ int newX]
     (setv x (. (self.geographicMapInterface.getAllBinaryTiledLayer) (getXP)))
     (if (> x self.border)
       (return False)

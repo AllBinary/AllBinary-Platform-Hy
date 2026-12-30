@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration.feature
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameFeatureUtil []
   (setv #^ GameFeatureUtil instance None)
@@ -31,7 +34,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return GameFeatureUtil.instance))
-  (defn setDefault [self choiceGroup]
+  (defn setDefault [self #^ ChoiceGroup choiceGroup]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
@@ -64,7 +67,7 @@
           (features.remove gameFeature)
           (choiceGroup.setSelectedIndex index False))))
     None)
-  (defn updateMultiple [self choiceGroup]
+  (defn updateMultiple [self #^ ChoiceGroup choiceGroup]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
@@ -95,7 +98,7 @@
         (and isSelected (not (features.isFeature gameFeature)))
           (features.add gameFeature)))
     None)
-  (defn updateExclusiveForChoiceGroup [self choiceGroup]
+  (defn updateExclusiveForChoiceGroup [self #^ ChoiceGroup choiceGroup]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -119,7 +122,7 @@
         (setv selectedChoiceLabel (choiceGroup.getString index))
         (self.updateExclusive selectedChoiceLabel)))
     None)
-  (defn isExclusive [self itemLabel]
+  (defn isExclusive [self #^ str itemLabel]
     (import org.allbinary.game.configuration.feature.GameFeatureChoiceGroups [GameFeatureChoiceGroups])
     (import java.util.Enumeration [Enumeration])
     (setv enumeration (. (GameFeatureChoiceGroups.getExclusiveInstance) (get) (keys)))
@@ -129,7 +132,7 @@
       (when (= (- (> itemLabel name) (< itemLabel name)) 0)
         (return True)))
     (return False))
-  (defn updateExclusive [self selectedChoiceLabel]
+  (defn updateExclusive [self #^ str selectedChoiceLabel]
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (import org.allbinary.game.configuration.feature.GameFeatureChoiceGroups [GameFeatureChoiceGroups])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -149,7 +152,7 @@
       (setv basicArrayList (hashtable.get anyType))
       (self.updateExclusiveList gameFeature basicArrayList))
     None)
-  (defn updateExclusiveList [self gameFeature list_]
+  (defn updateExclusiveList [self #^ Feature gameFeature #^ BasicArrayList list_]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (when (list_.contains gameFeature)

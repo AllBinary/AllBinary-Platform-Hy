@@ -12,14 +12,15 @@
 ;   
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.text
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass TextInterface []
-  (defn setTextWithOnMeasure [self text textChangeListener]
+  (defn setTextWithOnMeasure [self #^ str text #^ TextChangeListener textChangeListener]
     (raise (NotImplementedError)))
   (defn getText [self]
     (raise (NotImplementedError)))
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (raise (NotImplementedError)))
   (defn getFontHeight [self]
     (raise (NotImplementedError)))

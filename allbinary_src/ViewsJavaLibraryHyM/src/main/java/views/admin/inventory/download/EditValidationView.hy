@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
 (import views.admin.inventory.download.DownloadableInventoryItemView [DownloadableInventoryItemView])
@@ -26,7 +29,7 @@
     (when (not-in "downloadItemId" (vars self))
       (setv self.downloadItemId None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -56,7 +59,7 @@
     (setv self.itemInterface (. (InventoryEntityFactory.getInstance) (getInventoryEntityInstance) (getItem self.id)))
     (when (is self.itemInterface None)
       (return False))
-    (setv downloadable (int (self.itemInterface.getDownloads)))
+    (setv downloadable (java_parse_int (self.itemInterface.getDownloads) 10))
     (if (!= downloadable 0)
       (do
         (setv downloadItemsEntity (. (DownloadItemsEntityFactory.getInstance) (getDownloadItemsEntityInstance)))
@@ -69,7 +72,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -83,7 +86,7 @@
       (stringBuffer.append "Id is not valid.<br />"))
     (when (is (. (InventoryEntityFactory.getInstance) (getInventoryEntityInstance) (getItem self.id)) None)
       (stringBuffer.append "Item does not exist.<br />"))
-    (setv downloadable (int (self.itemInterface.getDownloads)))
+    (setv downloadable (java_parse_int (self.itemInterface.getDownloads) 10))
     (if (!= downloadable 0)
       (when (is self.downloadableItem None)
         (stringBuffer.append "DownloadableItem does not exist for item.<br />"))

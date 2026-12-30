@@ -13,13 +13,14 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
 (defclass PaymentTransactionResultHelperFactory [TagHelperFactoryInterface]
   (setv #^ str CLASSNAME "admin.taghelpers.PaymentTransactionResultHelper")
   (setv #^ str FACTORYNAME "PaymentTransactionResultFactory")
   (defn __init__ [self]
     None)
-  (defn getInstance [self hashMap pageContext]
+  (defn getInstance [self #^ HashMap hashMap #^ PageContext pageContext]
     (import admin.taghelpers.HelperFactory [HelperFactory])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.system.security.licensing.LicensingException [LicensingException])

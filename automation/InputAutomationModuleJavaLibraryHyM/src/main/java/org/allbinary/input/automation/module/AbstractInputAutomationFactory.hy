@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface [InputAutomationModuleFactoryInterface])
 (defclass [java_inherited_overloads] AbstractInputAutomationFactory [InputAutomationModuleFactoryInterface]
   (defn _java_defaults [self]
@@ -36,7 +37,7 @@
       (= (len args) 2)
         (__class__._constructor2 self #* args))
     None)
-  (defn _constructor3 [self name jPanel helpSet]
+  (defn _constructor3 [self #^ str name #^ JPanel jPanel #^ HelpSet helpSet]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -44,7 +45,7 @@
     (setv self.jPanel jPanel)
     (setv self.helpSet helpSet)
     None)
-  (defn _constructor2 [self name jPanel]
+  (defn _constructor2 [self #^ str name #^ JPanel jPanel]
     (__class__._java_defaults self)
     (import java.net.URL [URL])
     (import org.allbinary.logic.java.help.JavaHelpUtil [JavaHelpUtil])

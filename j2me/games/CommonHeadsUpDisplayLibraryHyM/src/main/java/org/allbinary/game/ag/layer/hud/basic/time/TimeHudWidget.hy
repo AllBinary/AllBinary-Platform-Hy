@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.graphics.hud.BasicHud [BasicHud])
 (defclass [java_inherited_overloads] TimeHudWidget [BasicHud]
   (defn _java_defaults [self]
@@ -36,10 +37,10 @@
     (when (not-in "timer" (vars self))
       (setv self.timer None))
     None)
-  (defn [staticmethod] getInstance [location direction basicColor timer]
+  (defn [staticmethod] getInstance [#^ int location #^ int direction #^ BasicColor basicColor #^ HudTimer timer]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return (TimeHudWidget location direction 2 basicColor timer)))
-  (defn __init__ [self location direction bufferZone basicColor timer]
+  (defn __init__ [self #^ int location #^ int direction #^ int bufferZone #^ BasicColor basicColor #^ HudTimer timer]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ location direction bufferZone basicColor))
@@ -48,7 +49,7 @@
     (self.set)
     (setv self.updateMaxHeight 14)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -67,7 +68,7 @@
     None)
   (defn getTimer [self]
     (return self.timer))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paintDX" graphics self.TIME_CHAR_ARRAY 0 (len self.TIME_CHAR_ARRAY) self.string 0 self.totalDigits self.offset)
     None))

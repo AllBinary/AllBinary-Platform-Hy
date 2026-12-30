@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.image.opengles.OpenGLESImage [OpenGLESImage])
 ;This is not actually VBO impl
 (defclass [java_inherited_overloads] OpenGLESGL11VBOImage [OpenGLESImage]
@@ -28,6 +29,8 @@
     (. (vars self) (setdefault "regionTextureVertexFloatBuffer" None))
     None)
   (defn _init_fields [self]
+    (import java.nio.ByteBuffer [ByteBuffer])
+    (import java.nio.ByteOrder [ByteOrder])
     (import org.allbinary.opengles.GLUtil [GLUtil])
     (setv self.glUtil (GLUtil.getInstance))
     (setv self.textureVertexFloatBuffer (. (ByteBuffer.allocateDirect (* 4 4 2)) (order (ByteOrder.nativeOrder)) (asFloatBuffer)))
@@ -36,8 +39,9 @@
     (setv self.regionTextureRectangleFloatArray (* [0.0] 8))
     (setv self.regionTextureVertexFloatBuffer (. (ByteBuffer.allocateDirect (* 4 4 2)) (order (ByteOrder.nativeOrder)) (asFloatBuffer)))
     None)
-  (defn __init__ [self image bitmapFactory textureFactory]
+  (defn __init__ [self #^ Image image #^ PlatformBitmapBaseFactory bitmapFactory #^ PlatformTextureBaseFactory textureFactory]
     (__class__._java_defaults self)
+    (import java.nio.FloatBuffer [FloatBuffer])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.platform.graphics.PlatformBitmapBaseFactory [PlatformBitmapBaseFactory])
     (import org.allbinary.platform.opengles.PlatformTextureBaseFactory [PlatformTextureBaseFactory])
@@ -58,7 +62,7 @@
     (self.textureVertexFloatBuffer.put 0.0)
     (self.textureVertexFloatBuffer.rewind)
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.graphics.opengles.OpenGLLogUtil [OpenGLLogUtil])
@@ -68,22 +72,22 @@
       (gl10.glDisable GL10.GL_TEXTURE_2D)
       (. (OpenGLLogUtil.getInstance) (logError gl10 self)))
     None)
-  (defn drawRegion [self gl viewHeight x_src y_src width height x y z]
+  (defn drawRegion [self #^ GL10 gl #^ int viewHeight #^ float x_src #^ float y_src #^ float width #^ float height #^ int x #^ int y #^ int z]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (setv (get self.regionRectangleFloatArray 0) (float x))
-    (setv (get self.regionRectangleFloatArray 7) (float (- viewHeight y)))
+    (setv (get self.regionRectangleFloatArray 7) (float (if (and (<= (setx _jw (- viewHeight y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv (get self.regionRectangleFloatArray 1) (- (get self.regionRectangleFloatArray 7) height))
     (setv (get self.regionRectangleFloatArray 3) (+ (float x) width))
     (setv (get self.regionRectangleFloatArray 4) (get self.regionRectangleFloatArray 1))
     (setv (get self.regionRectangleFloatArray 6) (float x))
     (setv (get self.regionRectangleFloatArray 9) (get self.regionRectangleFloatArray 3))
     (setv (get self.regionRectangleFloatArray 10) (get self.regionRectangleFloatArray 7))
-    (setv (get self.regionTextureRectangleFloatArray 0) (/ x_src (self.getWidth)))
-    (setv (get self.regionTextureRectangleFloatArray 1) (/ (+ y_src height) (self.getHeight)))
-    (setv (get self.regionTextureRectangleFloatArray 2) (/ (+ x_src width) (self.getWidth)))
+    (self.regionTextureRectangleFloatArray.__setitem__ 0 (java_fdiv x_src (self.getWidth)))
+    (self.regionTextureRectangleFloatArray.__setitem__ 1 (java_fdiv (+ y_src height) (self.getHeight)))
+    (self.regionTextureRectangleFloatArray.__setitem__ 2 (java_fdiv (+ x_src width) (self.getWidth)))
     (setv (get self.regionTextureRectangleFloatArray 3) (get self.regionTextureRectangleFloatArray 1))
     (setv (get self.regionTextureRectangleFloatArray 4) (get self.regionTextureRectangleFloatArray 0))
-    (setv (get self.regionTextureRectangleFloatArray 5) (/ y_src (self.getHeight)))
+    (self.regionTextureRectangleFloatArray.__setitem__ 5 (java_fdiv y_src (self.getHeight)))
     (setv (get self.regionTextureRectangleFloatArray 6) (get self.regionTextureRectangleFloatArray 2))
     (setv (get self.regionTextureRectangleFloatArray 7) (get self.regionTextureRectangleFloatArray 5))
     (self.glUtil.position self.regionRectangleVertexFloatBuffer 0)
@@ -99,13 +103,13 @@
     (gl.glDisableClientState GL10.GL_TEXTURE_COORD_ARRAY)
     (gl.glDisable GL10.GL_TEXTURE_2D)
     None)
-  (defn draw [self gl x y z]
+  (defn draw [self #^ GL10 gl #^ int x #^ int y #^ int z]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.graphics.displayable.DisplayInfoSingleton [DisplayInfoSingleton])
     (setv (get self.regionRectangleFloatArray 0) (float x))
-    (setv (get self.regionRectangleFloatArray 7) (float (- (. (DisplayInfoSingleton.getInstance) (getLastHeight)) y)))
-    (setv (get self.regionRectangleFloatArray 1) (- (get self.regionRectangleFloatArray 7) (self.getHeight)))
-    (setv (get self.regionRectangleFloatArray 3) (float (+ x (self.getWidth))))
+    (self.regionRectangleFloatArray.__setitem__ 7 (float (- (. (DisplayInfoSingleton.getInstance) (getLastHeight)) y)))
+    (self.regionRectangleFloatArray.__setitem__ 1 (- (get self.regionRectangleFloatArray 7) (self.getHeight)))
+    (self.regionRectangleFloatArray.__setitem__ 3 (float (+ x (self.getWidth))))
     (setv (get self.regionRectangleFloatArray 4) (get self.regionRectangleFloatArray 1))
     (setv (get self.regionRectangleFloatArray 6) (float x))
     (setv (get self.regionRectangleFloatArray 9) (get self.regionRectangleFloatArray 3))

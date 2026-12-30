@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.mapping
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;GameInputPersistanceLibrary
 (defclass PersistentInputMapping []
@@ -35,10 +37,10 @@
   (defn [staticmethod] getNullInstance []
     (import org.allbinary.game.configuration.persistance.GamePersistanceStrings [GamePersistanceStrings])
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= PersistentInputMapping.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is PersistentInputMapping.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv PersistentInputMapping.instance (PersistentInputMapping (. (GamePersistanceStrings.getInstance) SAVED_INPUT_CONFIGURATION_RECORD_ID))))
     (return PersistentInputMapping.instance))
-  (defn __init__ [self name]
+  (defn __init__ [self #^ str name]
     (import org.allbinary.game.input.InputPersistance [InputPersistance])
     (__class__._init_fields self)
     (setv self.inputPersistance (InputPersistance name))
@@ -50,25 +52,25 @@
   (defn getDefault [self]
     (import org.allbinary.game.input.mapping.InputToGameKeyMapping [InputToGameKeyMapping])
     (return (InputToGameKeyMapping.getNullInstance)))
-  (defn setDefault [self abeClientInformation]
+  (defn setDefault [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (. (self.getInputMapping) (removeAll))
     (. (self.getInputMapping) (addMapping (self.getDefault)))
     (self.save abeClientInformation)
     None)
-  (defn update [self abeClientInformation]
+  (defn update [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (self.inputPersistance.deleteAll abeClientInformation)
     (self.save abeClientInformation)
     None)
-  (defn save [self abeClientInformation]
+  (defn save [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (self.inputPersistance.save abeClientInformation (. (self.getInputMapping) (getHashtable)))
     (self.inputMappingEvent.setInputToGameKeyMapping (self.getInputMapping))
     (when (is-not (self.getInputMappingEventListenerInterface) None)
       (. (self.getInputMappingEventListenerInterface) (onInputMappingEvent self.inputMappingEvent)))
     None)
-  (defn init [self abeClientInformation]
+  (defn init [self #^ AbeClientInformationInterface abeClientInformation]
     (import java.util.Enumeration [Enumeration])
     (import org.allbinary.game.input.Input [Input])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -97,7 +99,7 @@
       (while (self.enumerationUtil.hasMoreElements enumeration)
         (setv mappedToInput (self.enumerationUtil.nextElement enumeration))
         (setv gameActionInput (hashtable.get mappedToInput))
-        (+= totalMappedTo 1)
+        (setv totalMappedTo (if (!= totalMappedTo 2147483647) (+ totalMappedTo 1) (- 2147483648)))
         (. (self.getInputMapping) (add gameActionInput mappedToInput))))
     (setv stringBuffer (StringMaker))
     (stringBuffer.append "End - Total Loaded Keys Mapped: ")
@@ -106,7 +108,7 @@
     (stringBuffer.appendint totalMappedTo)
     (self.logUtil.putF (str stringBuffer) self self.commonStrings.INIT)
     None)
-  (defn setInputMappingEventListenerInterface [self inputMappingEventListenerInterface]
+  (defn setInputMappingEventListenerInterface [self #^ InputMappingEventListenerInterface inputMappingEventListenerInterface]
     (import org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface [InputMappingEventListenerInterface])
     (setv self.inputMappingEventListenerInterface inputMappingEventListenerInterface)
     None)
@@ -115,10 +117,10 @@
     (return self.inputMappingEventListenerInterface))
   (defn getInputMapping [self]
     (return self.inputMapping))
-  (defn isDelete [self input]
+  (defn isDelete [self #^ Input input]
     (import org.allbinary.game.input.Input [Input])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn isSystemInput [self input]
+  (defn isSystemInput [self #^ Input input]
     (import org.allbinary.game.input.Input [Input])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED))))
 

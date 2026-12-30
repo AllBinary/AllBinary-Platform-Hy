@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.resources.BasicGameResources [BasicGameResources])
 (defclass [java_inherited_overloads] UnitGameResources [BasicGameResources]
@@ -43,27 +45,27 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn append [self ROOT sizeString]
+  (defn append [self #^ str ROOT #^ str sizeString]
     (import org.allbinary.game.layer.resources.GameGraphicsResourceUtil [GameGraphicsResourceUtil])
     (java_super_call (super) "append" ROOT sizeString)
     (setv string (. (GameGraphicsResourceUtil.getInstance) (getName)))
-    (BasicGameResources.stringBuffer.delete 0 (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length BasicGameResources.stringBuffer)))
+    (BasicGameResources.stringBuffer.delete 0 (BasicGameResources.stringBuffer.length))
     (BasicGameResources.stringBuffer.append ROOT)
     (BasicGameResources.stringBuffer.append UnitGameResources.DESTROY)
     (BasicGameResources.stringBuffer.append string)
     (BasicGameResources.stringBuffer.append sizeString)
     (setv self.RESOURCE_DESTROY (str BasicGameResources.stringBuffer))
-    (BasicGameResources.stringBuffer.delete 0 (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length BasicGameResources.stringBuffer)))
+    (BasicGameResources.stringBuffer.delete 0 (BasicGameResources.stringBuffer.length))
     (BasicGameResources.stringBuffer.append UnitGameResources.ICON)
     (BasicGameResources.stringBuffer.append ROOT)
     (setv self.RESOURCE_ICON_ANIMATION (str BasicGameResources.stringBuffer))
-    (BasicGameResources.stringBuffer.delete 0 (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length BasicGameResources.stringBuffer)))
+    (BasicGameResources.stringBuffer.delete 0 (BasicGameResources.stringBuffer.length))
     (BasicGameResources.stringBuffer.append ROOT)
     (BasicGameResources.stringBuffer.append UnitGameResources.ICON)
     (BasicGameResources.stringBuffer.append string)
     (BasicGameResources.stringBuffer.append self.ICON_SIZE)
     (setv self.RESOURCE_ICON (str BasicGameResources.stringBuffer))
-    (BasicGameResources.stringBuffer.delete 0 (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length BasicGameResources.stringBuffer)))
+    (BasicGameResources.stringBuffer.delete 0 (BasicGameResources.stringBuffer.length))
     (BasicGameResources.stringBuffer.append ROOT)
     (BasicGameResources.stringBuffer.append UnitGameResources.ICON_BUILD)
     (BasicGameResources.stringBuffer.append string)
@@ -84,7 +86,7 @@
 ; from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
 ; from org.allbinary.logic.string.StringUtil import StringUtil
 (defn _UnitGameResources_ICON_BUILD []
-  (return (+ "_icon" (str UnitGameResources.BUILD))))
+  (return (+ "_icon" (if (is-not UnitGameResources.BUILD None) UnitGameResources.BUILD "null"))))
 
 (lazy_static UnitGameResources "ICON_BUILD" _UnitGameResources_ICON_BUILD)
 

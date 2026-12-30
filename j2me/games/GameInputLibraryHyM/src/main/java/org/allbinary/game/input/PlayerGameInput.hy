@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.event.GameKeyEventListenerInterface [GameKeyEventListenerInterface])
@@ -29,64 +32,47 @@
     (when (not-in "playerInputId" (vars self))
       (setv self.playerInputId 0))
     None)
-  (defn __init__ [self gameKeyEventList removalGameKeyEventList playerInputId]
+  (defn __init__ [self #^ BasicArrayList gameKeyEventList #^ BasicArrayList removalGameKeyEventList #^ int playerInputId]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (. (super) (__init__ gameKeyEventList removalGameKeyEventList))
     (__class__._init_fields self)
     (setv self.playerInputId playerInputId)
     None)
-  (defn onPressGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onPressGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onPressGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onPressGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (self.add gameKeyEvent)
-    (self.addForRemoval gameKeyEvent)
+    (with [(java_monitor self.lockObject)]
+      (self.add gameKeyEvent)
+      (self.addForRemoval gameKeyEvent))
     None)
-  (defn onDownGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onDownGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onDownGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onDownGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (self.add gameKeyEvent)
+    (with [(java_monitor self.lockObject)]
+      (self.add gameKeyEvent))
     None)
-  (defn onDownKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onDownKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onDownKeyEvent_unlocked [self gameKeyEvent]
+  (defn onDownKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (self.add gameKeyEvent)
-    (self.addForRemoval gameKeyEvent)
+    (with [(java_monitor self.lockObject)]
+      (self.add gameKeyEvent)
+      (self.addForRemoval gameKeyEvent))
     None)
-  (defn onDownKey [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onDownKey_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onDownKey_unlocked [self gameKeyEvent]
+  (defn onDownKey [self #^ int gameKeyEvent]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (PreLogUtil.put (str (. (StringMaker) (append (. (CommonLabels.getInstance) START_LABEL)) (append (str gameKeyEvent)))) self self.gameInputStrings.ON_DOWN_GAME_KEY)
+    (with [(java_monitor self.lockObject)]
+      (PreLogUtil.put (str (. (StringMaker) (append (. (CommonLabels.getInstance) START_LABEL)) (append (str gameKeyEvent)))) self self.gameInputStrings.ON_DOWN_GAME_KEY))
     None)
-  (defn onUpGameKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onUpGameKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
-    None)
-  (defn _onUpGameKeyEvent_unlocked [self gameKeyEvent]
+  (defn onUpGameKeyEvent [self #^ GameKeyEvent gameKeyEvent]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
-    (self.addForRemoval gameKeyEvent)
+    (with [(java_monitor self.lockObject)]
+      (self.addForRemoval gameKeyEvent))
     None)
-  (defn onUpKeyEvent [self gameKeyEvent]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_onUpKeyEvent_unlocked") (__get__ self __class__)) gameKeyEvent)))
+  (defn onUpKeyEvent [self #^ int gameKeyEvent]
+    (with [(java_monitor self.lockObject)]
+      None)
     None)
-  (defn _onUpKeyEvent_unlocked [self gameKeyEvent]
-    None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])

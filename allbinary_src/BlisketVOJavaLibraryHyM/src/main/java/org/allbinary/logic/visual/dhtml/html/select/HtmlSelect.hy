@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.dhtml.html.HtmlTag [HtmlTag])
 (defclass [java_inherited_overloads] HtmlSelect [HtmlTag]
   (defn _java_defaults [self]
@@ -59,7 +60,7 @@
     (setv self.multiple "multiple")
     (setv self.isMultipleSelect False)
     None)
-  (defn __init__ [self before size name after]
+  (defn __init__ [self #^ str before #^ str size #^ str name #^ str after]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (. (super) (__init__))
@@ -70,10 +71,10 @@
     (setv self.after after)
     (setv self.options (BasicArrayListD))
     None)
-  (defn addOption [self key]
+  (defn addOption [self #^ str key]
     (self.options.add key)
     None)
-  (defn addOptions [self fileName]
+  (defn addOptions [self #^ str fileName]
     (import org.allbinary.logic.io.LineReader [LineReader])
     (try
       (setv lineReader (LineReader fileName))
@@ -83,12 +84,12 @@
       (except [e Exception]
         (self.addOption "Error")))
     None)
-  (defn setSelected [self selected]
+  (defn setSelected [self #^ str selected]
     (setv self.selected selected)
     None)
   (defn isMultiple [self]
     (return self.isMultipleSelect))
-  (defn setMultiple [self value]
+  (defn setMultiple [self #^ bool value]
     (setv self.isMultipleSelect value)
     None)
   (defn getOptions [self]
@@ -99,11 +100,15 @@
     (setv optionsSize (len optionsArray))
     (for [i (range 0 optionsSize)]
       (setv value (get optionsArray i))
-      (when (and (is-not value None) (!= (value.compareTo stringUtil.EMPTY_STRING) 0))
-        (+= result (str self.STARTOPTION))
-        (+= result (str self.END))
-        (+= result (str value))
-        (+= result (str self.ENDOPTION))))
+      (when (and (is-not value None) (!= (java_compare_to value stringUtil.EMPTY_STRING) 0))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str self.STARTOPTION))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str self.END))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str value))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str self.ENDOPTION))))
     (return result))
   (defn toString [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -112,27 +117,42 @@
     (setv attributeKeys (. (self.otherAttributes.keySet) (toArray)))
     (setv attributeSize (len attributeKeys))
     (setv result self.before)
-    (+= result (str self.STARTSELECT))
-    (+= result (str self.NAME))
-    (+= result (str self.name))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.STARTSELECT))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.NAME))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.name))
+    (setv result (if (is-not result None) result "null"))
     (+= result "\" ")
-    (+= result (str self.SIZE))
-    (+= result (str self.size))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.SIZE))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.size))
+    (setv result (if (is-not result None) result "null"))
     (+= result "\" ")
     (for [i (range 0 attributeSize)]
       (setv key (get attributeKeys i))
       (setv value (self.otherAttributes.get key))
-      (when (and (is-not value None) (!= (value.compareTo stringUtil.EMPTY_STRING) 0))
-        (+= result (str key))
+      (when (and (is-not value None) (!= (java_compare_to value stringUtil.EMPTY_STRING) 0))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str key))
+        (setv result (if (is-not result None) result "null"))
         (+= result "=\"")
-        (+= result (str value))
+        (setv result (if (is-not result None) result "null"))
+        (+= result (java_str value))
+        (setv result (if (is-not result None) result "null"))
         (+= result "\" ")))
     (when (java_predicate self "isMultiple")
-      (+= result (+ " " self.multiple " ")))
-    (+= result (str self.END))
-    (+= result (str (self.getOptions)))
-    (+= result (str self.ENDSELECT))
-    (+= result (str self.after))
+      (+= result (+ " " (if (is-not self.multiple None) self.multiple "null") " ")))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.END))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str (self.getOptions)))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.ENDSELECT))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.after))
     (return result))
   (defn __str__ [self]
     (return (self.toString))))

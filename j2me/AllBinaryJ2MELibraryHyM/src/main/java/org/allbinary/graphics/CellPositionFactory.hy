@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CellPositionFactory []
   (setv #^ CellPositionFactory SINGLETON None)
@@ -31,7 +33,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn init [self columns rows]
+  (defn init [self #^ int columns #^ int rows]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv commonStrings (CommonStrings.getInstance))
@@ -48,7 +50,7 @@
       (for [row (range 0 rows)]
         (self.createInstance column row)))
     None)
-  (defn getInstanceColRow [self i_column i_row]
+  (defn getInstanceColRow [self #^ int i_column #^ int i_row]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (try
@@ -58,7 +60,7 @@
         (self.logUtil.put (str (. (StringMaker) (append "columns: ") (appendint (self.getColumns)) (append " rows: ") (appendint (self.getRows)) (append " col: ") (appendint i_column) (append " row: ") (appendint i_row))) self commonStrings.GET_INSTANCE e)
         (return self.NONE)))
     None)
-  (defn createInstance [self i_column i_row]
+  (defn createInstance [self #^ int i_column #^ int i_row]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (setv cellPositionCanBeNull (get (get self.cellPositionArray i_column) i_row))
     (when (is cellPositionCanBeNull None)

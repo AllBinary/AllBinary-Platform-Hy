@@ -14,6 +14,7 @@
 ; package org.allbinary.business.user.role
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_equals])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from java.io.Serializable import Serializable
 (defclass BasicUserRole [object]
   (defn _init_fields [self]
@@ -35,10 +36,10 @@
       (= (len args) 5)
         (__class__._constructor5 self #* args))
     None)
-  (defn _constructor4 [self aRole a_int_RoleId aSessionTimeout aSessionInactivityTimeout]
+  (defn _constructor4 [self #^ str aRole #^ int a_int_RoleId #^ long aSessionTimeout #^ long aSessionInactivityTimeout]
     (__class__._constructor5 self aRole aRole a_int_RoleId aSessionTimeout aSessionInactivityTimeout)
     None)
-  (defn _constructor5 [self aRole aDisplayValue a_int_RoleId aSessionTimeout aSessionInactivityTimeout]
+  (defn _constructor5 [self #^ str aRole #^ str aDisplayValue #^ int a_int_RoleId #^ long aSessionTimeout #^ long aSessionInactivityTimeout]
     (import org.allbinary.business.user.role.BasicUserRoles [BasicUserRoles])
     (__class__._init_fields self)
     (setv self.m_int_RoleId a_int_RoleId)
@@ -56,11 +57,11 @@
     (return self.sessionTimeout))
   (defn getSessionInactivityTimeout [self]
     (return self.sessionInactivityTimeout))
-  (defn equals [self basicUserRole]
+  (defn equals [self #^ BasicUserRole basicUserRole]
     (when (= (self.getRoleId) (basicUserRole.getRoleId))
       (return True))
     (return False))
-  (defn __eq__ [self other]
+  (defn __eq__ [self #^ object other]
     (return (self.equals other)))
   (setv __hash__ object.__hash__)
   (defn toString [self]

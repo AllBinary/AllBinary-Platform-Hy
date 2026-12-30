@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.java.help
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass JavaHelpUtil []
   (setv #^ JavaHelpUtil instance None)
@@ -30,18 +31,18 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getHelpSet_j1_1 [self filePath]
+  (defn getHelpSet_j1_1 [self #^ str filePath]
     (import java.io.File [File])
     (import java.net.URL [URL])
     (try
       (setv helpSetURI (. (File filePath) (toURI)))
       (setv helpSetURL (helpSetURI.toURL))
-      (return (self.getHelpSet helpSetURL))
+      (return ((if (= (. (type self) __name__) "JavaHelpUtil") (getattr self "getHelpSet_j1_2" self.getHelpSet) self.getHelpSet) helpSetURL))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION (JavaHelpUtil.getInstance) "set" e)
         (return None)))
     None)
-  (defn getHelpSet_j1_2 [self url]
+  (defn getHelpSet_j1_2 [self #^ URL url]
     (import java.net.URL [URL])
     (try
       (return (HelpSet None url))
@@ -58,20 +59,20 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getHelpSet #* args))))
-  (defn show [self helpSet]
+  (defn show [self #^ HelpSet helpSet]
     (try
       (setv helpBroker (helpSet.createHelpBroker))
       (helpBroker.setLocation self.point)
       (helpBroker.setSize self.dimension)
-      (. (DisplayHelpFromSource helpBroker) (actionPerformed self.contextSensitiveHelpActionEvent))
+      (. (CSH.DisplayHelpFromSource helpBroker) (actionPerformed self.contextSensitiveHelpActionEvent))
       (self.logUtil.putF "CSH Action" (JavaHelpUtil.getInstance) "show")
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION (JavaHelpUtil.getInstance) "show" e)))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (try
       (setv javaHelpUtil (JavaHelpUtil.getInstance))
-      (javaHelpUtil.show (javaHelpUtil.getHelpSet "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+      (javaHelpUtil.show ((if (= (. (type javaHelpUtil) __name__) "JavaHelpUtil") (getattr javaHelpUtil "getHelpSet_j1_1" javaHelpUtil.getHelpSet) javaHelpUtil.getHelpSet) "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
       (except [e Exception]
         None))
     None))

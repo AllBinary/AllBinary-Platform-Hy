@@ -14,6 +14,7 @@
 ; package org.allbinary.business.context.modules.storefronts
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface [BasicStoreFrontInterface])
 (defclass BasicStoreFront [BasicStoreFrontInterface]
   (defn _init_fields [self]
@@ -84,7 +85,7 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self storeHashMap]
+  (defn _constructor1 [self #^ HashMap storeHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.entry.EntryData [EntryData])
@@ -122,7 +123,7 @@
     None)
   (defn getTestHtmlPath [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
-    (return (+ (URLGLOBALS.getTestHtmlPath) (self.getCurrentHostNamePath))))
+    (return (+ (if (is-not (setx _js (URLGLOBALS.getTestHtmlPath)) None) _js "null") (if (is-not (setx _js (self.getCurrentHostNamePath)) None) _js "null"))))
   (defn getCurrentHostName [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (setv location None)

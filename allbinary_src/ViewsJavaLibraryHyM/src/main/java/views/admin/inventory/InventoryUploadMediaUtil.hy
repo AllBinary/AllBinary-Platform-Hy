@@ -14,6 +14,8 @@
 ; package views.admin.inventory
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass InventoryUploadMediaUtil []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -34,14 +36,14 @@
     (when (not-in "itemInterface" (vars self))
       (setv self.itemInterface None))
     None)
-  (defn __init__ [self storeFrontInterface itemInterface]
+  (defn __init__ [self #^ StoreFrontInterface storeFrontInterface #^ ItemInterface itemInterface]
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (import org.allbinary.business.user.commerce.inventory.item.ItemInterface [ItemInterface])
     (__class__._init_fields self)
     (setv self.storeFrontInterface storeFrontInterface)
     (setv self.itemInterface itemInterface)
     None)
-  (defn saveFiles [self byteArray fileName mediaData]
+  (defn saveFiles [self #^ (get list int) byteArray #^ str fileName #^ MediaData mediaData]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import org.allbinary.business.user.commerce.inventory.item.ItemInterface [ItemInterface])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -57,7 +59,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-      (self.logUtil.putF (+ "Start FileName: " fileName) self "saveFiles()"))
+      (self.logUtil.putF (+ "Start FileName: " (if (is-not fileName None) fileName "null")) self "saveFiles()"))
     (when (. (StringValidationUtil.getInstance) (isEmpty fileName))
       (raise (Exception "Image File Name Was Null")))
     (setv fileUtil (FileUtil.getInstance))
@@ -76,9 +78,9 @@
     (stringBuffer.append (mediaData.getName))
     (setv originalImageFile (AbFile.createAbFile (str stringBuffer)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-      (self.logUtil.putF (+ "Saving Original Image: " (str originalImageFile)) self "saveFiles()"))
+      (self.logUtil.putF (+ "Saving Original Image: " (java_str originalImageFile)) self "saveFiles()"))
     (originalImageFile.createNewFile)
-    (fileUtil.write (ByteArrayInputStream byteArray) originalImageFile)
+    ((if (= (. (type fileUtil) __name__) "FileUtil") (getattr fileUtil "write_j2_1" fileUtil.write) fileUtil.write) (ByteArrayInputStream byteArray) originalImageFile)
     (setv uploadMedia (UploadMediaSingleton.getInstance))
     (setv isMediaSupported (or (uploadMedia.isWriterSupported (mediaData.getName)) (uploadMedia.isReaderSupported (mediaData.getName))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
@@ -104,7 +106,7 @@
       (if isMediaResizable
         (do
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-            (self.logUtil.putF (+ "Saving Small Image: " (str (self.itemInterface.getSmallImage))) self "saveFiles()"))
+            (self.logUtil.putF (+ "Saving Small Image: " (if (is-not (setx _js (self.itemInterface.getSmallImage)) None) _js "null")) self "saveFiles()"))
           (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getSmallImage) fullPath mediaData self.SMALLWIDTH self.SMALLHEIGHT)
           (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getMediumImage) fullPath mediaData self.MEDIUMWIDTH self.MEDIUMHEIGHT)
           (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getLargeImage) fullPath mediaData self.LARGEWIDTH self.LARGEHEIGHT))
@@ -122,25 +124,25 @@
           (if isConvertable
             (do
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
-                (self.logUtil.putF (+ "Saving Small Image: " (str (self.itemInterface.getSmallImage))) self "saveFiles()"))
+                (self.logUtil.putF (+ "Saving Small Image: " (if (is-not (setx _js (self.itemInterface.getSmallImage)) None) _js "null")) self "saveFiles()"))
               (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getSmallImage) fullPath defaultMediaData self.SMALLWIDTH self.SMALLHEIGHT)
               (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getMediumImage) fullPath defaultMediaData self.MEDIUMWIDTH self.MEDIUMHEIGHT)
               (self.mediaUtil.saveImageFile originalImageFile (self.itemInterface.getLargeImage) fullPath defaultMediaData self.LARGEWIDTH self.LARGEHEIGHT))
             (do
               (setv smallImageFile (AbFile.createAbFile (self.itemInterface.getSmallImage)))
               (smallImageFile.createNewFile)
-              (fileUtil.write (ByteArrayInputStream byteArray) smallImageFile)
+              ((if (= (. (type fileUtil) __name__) "FileUtil") (getattr fileUtil "write_j2_1" fileUtil.write) fileUtil.write) (ByteArrayInputStream byteArray) smallImageFile)
               (setv mediumImageFile (AbFile.createAbFile (self.itemInterface.getMediumImage)))
               (smallImageFile.createNewFile)
-              (fileUtil.write (ByteArrayInputStream byteArray) mediumImageFile)
+              ((if (= (. (type fileUtil) __name__) "FileUtil") (getattr fileUtil "write_j2_1" fileUtil.write) fileUtil.write) (ByteArrayInputStream byteArray) mediumImageFile)
               (setv largeImageFile (AbFile.createAbFile (self.itemInterface.getSmallImage)))
               (largeImageFile.createNewFile)
-              (fileUtil.write (ByteArrayInputStream byteArray) largeImageFile))))))
+              ((if (= (. (type fileUtil) __name__) "FileUtil") (getattr fileUtil "write_j2_1" fileUtil.write) fileUtil.write) (ByteArrayInputStream byteArray) largeImageFile))))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) CATEGORY))
       (setv commonStrings (CommonStrings.getInstance))
       (self.logUtil.putF commonStrings.END self "saveFiles()"))
     (return self.itemInterface))
-  (defn setFileNames [self fileName]
+  (defn setFileNames [self #^ str fileName]
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.visual.media.MediaData [MediaData])

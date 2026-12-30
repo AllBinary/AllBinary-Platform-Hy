@@ -14,57 +14,58 @@
 ; package org.allbinary.business.user
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
 (import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
 ; Java interface
 (defclass [java_inherited_overloads] UserInterface [#* (java_bases TableMappingInterface ValidationInterface)]
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPrefixName [self value]
+  (defn setPrefixName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFirstName [self value]
+  (defn setFirstName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setLastName [self value]
+  (defn setLastName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setMiddleName [self value]
+  (defn setMiddleName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSuffixName [self value]
+  (defn setSuffixName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCompany [self value]
+  (defn setCompany [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPositionAtCompany [self value]
+  (defn setPositionAtCompany [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setMainEmail [self value]
+  (defn setMainEmail [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSecondaryEmail [self value]
+  (defn setSecondaryEmail [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setHomePhone [self value]
+  (defn setHomePhone [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCellPhone [self value]
+  (defn setCellPhone [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setWorkPhone [self value]
+  (defn setWorkPhone [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setOtherContact [self value]
+  (defn setOtherContact [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setElectronicContact [self value]
+  (defn setElectronicContact [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFax [self value]
+  (defn setFax [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setRole [self aRole]
+  (defn setRole [self #^ UserRole aRole]
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (raise (NotImplementedError)))
-  (defn setEncryption [self value]
+  (defn setEncryption [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSecret [self value]
+  (defn setSecret [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPermissions [self value]
+  (defn setPermissions [self #^ str value]
     (raise (NotImplementedError)))
   (defn enable [self]
     (raise (NotImplementedError)))
-  (defn setEnable [self enable]
+  (defn setEnable [self #^ str enable]
     (raise (NotImplementedError)))
   (defn getUserName [self]
     (raise (NotImplementedError)))
@@ -112,16 +113,16 @@
   (defn getUserConfigurationInterface [self]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterface [UserConfigurationInterface])
     (raise (NotImplementedError)))
-  (defn setUserConfigurationInterface [self userConfigurationInterface]
+  (defn setUserConfigurationInterface [self #^ UserConfigurationInterface userConfigurationInterface]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterface [UserConfigurationInterface])
     (raise (NotImplementedError)))
   (defn toPasswordHashMap [self]
     (import java.util.HashMap [HashMap])
     (raise (NotImplementedError)))
-  (defn validateSession [self weblisketSession]
+  (defn validateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (raise (NotImplementedError)))
-  (defn updateSession [self weblisketSession]
+  (defn updateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (raise (NotImplementedError)))
   (defn isSessionValid [self]

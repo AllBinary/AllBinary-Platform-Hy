@@ -14,6 +14,7 @@
 ; package org.allbinary.game.behavior.topview
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.behavior.topview.TopViewCharacterBehavior [TopViewCharacterBehavior])
 (defclass [java_inherited_overloads] NonPlayerTopViewCharacterBehavior [TopViewCharacterBehavior]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn terrainEvent [self layer direction x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition]
+  (defn terrainEvent [self #^ AllBinaryLayer layer #^ Direction direction #^ int x #^ int y #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.direction.DirectionFactory [DirectionFactory])
     (import org.allbinary.game.terrain.TerrainEvent [TerrainEvent])
@@ -49,9 +50,9 @@
       (setv nextTerrainGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (setv geographicMapCellPositionFactory (. (get geographicMapInterfaceArray 0) (getGeographicMapCellPositionFactory)))
       (cond
-        (= direction (. (DirectionFactory.getInstance) LEFT))
+        (is direction (. (DirectionFactory.getInstance) LEFT))
           (setv nextTerrainGeographicMapCellPosition (geographicMapCellPositionFactory.getAt (- (geographicMapCellPosition.getColumn) 1) (geographicMapCellPosition.getRow)))
-        (= direction (. (DirectionFactory.getInstance) RIGHT))
+        (is direction (. (DirectionFactory.getInstance) RIGHT))
           (setv nextTerrainGeographicMapCellPosition (geographicMapCellPositionFactory.getAt (+ (geographicMapCellPosition.getColumn) 1) (geographicMapCellPosition.getRow))))
       (self.geographicMapBehavior.getCellTypeAt geographicMapInterfaceArray geographicMapCellTypeArray nextTerrainGeographicMapCellPosition)
       (setv hasSolidBlock (self.hasSolidBlock geographicMapInterfaceArray geographicMapCellTypeArray))
@@ -59,7 +60,7 @@
         (setv terrainEvent (. (TerrainEventCircularStaticPool.getInstance) (getNext self.CLIFF)))
         (. (TerrainEventHandler.getInstance layer) (fireEvent terrainEvent))))
     None)
-  (defn terrainMove [self layer geographicMapInterfaceArray x y]
+  (defn terrainMove [self #^ AllBinaryLayer layer #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ int x #^ int y]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (layer.moveDXY x y)

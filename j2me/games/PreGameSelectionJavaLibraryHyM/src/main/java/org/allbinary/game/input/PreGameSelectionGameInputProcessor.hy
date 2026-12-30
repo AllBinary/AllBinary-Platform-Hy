@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.canvas.Processor [Processor])
 (import org.allbinary.thread.ABRunnable [ABRunnable])
@@ -30,7 +32,7 @@
       (when (not-in "inputProcessor" (vars self))
         (setv self.inputProcessor None))
       None)
-    (defn __init__ [self inputProcessor]
+    (defn __init__ [self #^ PreGameSelectionGameInputProcessor inputProcessor]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
@@ -79,9 +81,9 @@
       (setv self.playerGameInput None))
     (when (not-in "lockedIndex" (vars self))
       (setv self.lockedIndex 0))
-    (setv self.abRunnable (java_new_inner self PreGameSelectionRunnable self))
+    (setv self.abRunnable (java_new_inner self PreGameSelectionGameInputProcessor.PreGameSelectionRunnable self))
     None)
-  (defn __init__ [self gameCanvas preGameSelectorPaintable nextGameState lockedIndex]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas #^ PreGameSelectorPaintable preGameSelectorPaintable #^ GameState nextGameState #^ int lockedIndex]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInputProcessorComposite [GameInputProcessorComposite])
     (import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas [AllBinaryGameCanvas])
@@ -98,7 +100,7 @@
   (defn process [self]
     (. (self.getPlayerGameInput) (update))
     None)
-  (defn onInput [self list_]
+  (defn onInput [self #^ BasicArrayList list_]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil [LockedFeatureNotificationUtil])
@@ -132,7 +134,7 @@
   (defn getPreGameSelectorPaintable [self]
     (import org.allbinary.game.displayable.canvas.PreGameSelectorPaintable [PreGameSelectorPaintable])
     (return self.preGameSelectorPaintable))
-  (defn processInput [self layerManager]
+  (defn processInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
   (defn initInputProcessors [self]

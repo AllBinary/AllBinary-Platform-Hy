@@ -12,25 +12,26 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.util.event.handler
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass BasicEventHandlerInterface []
-  (defn addListenerInterface [self eventListenerInterface]
+  (defn addListenerInterface [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (raise (NotImplementedError)))
-  (defn addListeners [self basicArrayList]
+  (defn addListeners [self #^ BasicArrayList basicArrayList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (raise (NotImplementedError)))
-  (defn fireEvent [self eventObject]
+  (defn fireEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (raise (NotImplementedError)))
   (defn removeAllListeners [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (raise (NotImplementedError)))
-  (defn removeListener [self eventListenerInterface]
+  (defn removeListener [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (raise (NotImplementedError))))

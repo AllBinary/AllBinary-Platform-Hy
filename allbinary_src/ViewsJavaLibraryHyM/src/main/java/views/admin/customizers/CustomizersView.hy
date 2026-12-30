@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
@@ -32,7 +34,7 @@
     (when (not-in "customizersVector" (vars self))
       (setv self.customizersVector None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder [TransformInfoEntityBuilder])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -40,7 +42,7 @@
     (__class__._init_fields self)
     (setv self.customizersVector (. (TransformInfoEntityBuilder.getInstance) (getNames (. (self.getWeblisketSession) (getStoreName)))))
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -68,7 +70,7 @@
       (Arrays.sort objectArray (StringComparator))
       (for [index (range 0 (len objectArray))]
         (setv viewName (get objectArray index))
-        (setv viewNameNode (ModDomHelper.createNameValueNodes document TransformTemplateCustomizerData.NAME viewName (. (TransformTemplateCustomizerUtil.getInstance) (getPageNameHack viewName (. (self.getWeblisketSession) (getStoreName))))))
+        (setv viewNameNode ((getattr ModDomHelper "createNameValueNodes_j4_1" ModDomHelper.createNameValueNodes) document TransformTemplateCustomizerData.NAME viewName (. (TransformTemplateCustomizerUtil.getInstance) (getPageNameHack viewName (. (self.getWeblisketSession) (getStoreName))))))
         (node.appendChild viewNameNode))
       (return node)
       (except [e Exception]

@@ -14,14 +14,15 @@
 ; package org.allbinary.input.automation.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 ; from javax.swing.tree.MutableTreeNode import MutableTreeNode
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 ; Java interface
 (defclass [java_inherited_overloads] ProfileActionScriptNodeInterface [#* (java_bases DomNodeInterface MutableTreeNode)]
-  (defn addCondition [self profileActionConditionInterface]
+  (defn addCondition [self #^ ProfileActionScriptNodeInterface profileActionConditionInterface]
     (raise (NotImplementedError)))
-  (defn removeCondition [self profileActionConditionInterface]
+  (defn removeCondition [self #^ ProfileActionScriptNodeInterface profileActionConditionInterface]
     (raise (NotImplementedError))))
 
 

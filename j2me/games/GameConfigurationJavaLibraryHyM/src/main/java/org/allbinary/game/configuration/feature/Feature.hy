@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration.feature
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass Feature []
   (setv #^ (get ABHashtable #(object object)) hashtable None)
@@ -20,16 +21,16 @@
     (when (not-in "name" (vars self))
       (setv self.name None))
     None)
-  (defn __init__ [self name]
+  (defn __init__ [self #^ str name]
     (import org.allbinary.game.configuration.event.ChangedGameFeatureListener [ChangedGameFeatureListener])
     (__class__._init_fields self)
     (setv self.name name)
     (Feature.add name self)
     (. (ChangedGameFeatureListener.getInstance) (add self))
     None)
-  (defn [staticmethod] getInstance [name]
+  (defn [staticmethod] getInstance [#^ str name]
     (return (Feature.hashtable.get name)))
-  (defn [staticmethod] add [name gameFeature]
+  (defn [staticmethod] add [#^ str name #^ Feature gameFeature]
     (Feature.hashtable.put name gameFeature)
     None)
   (defn toString [self]

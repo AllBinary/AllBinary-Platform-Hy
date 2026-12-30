@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.actions.script.condition.processors.output
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass ImageActionScriptOutputProcessor []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -21,7 +23,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn [staticmethod] process [imageActionScriptOutputInterface frame]
+  (defn [staticmethod] process [#^ ImageActionScriptOutputInterface imageActionScriptOutputInterface #^ int frame]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.media.image.InputImageIOInterfaceFactory [InputImageIOInterfaceFactory])
     (import org.allbinary.input.media.image.InputImageType [InputImageType])
@@ -30,7 +32,7 @@
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (setv logUtil (LogUtil.getInstance))
     (setv commonStrings (CommonStrings.getInstance))
-    (logUtil.putF (+ "Start - Processing at: " (str imageActionScriptOutputInterface)) "ImageActionScriptOutputProcessor" commonStrings.PROCESS)
+    (logUtil.putF (+ "Start - Processing at: " (if (is-not (setx _js (str imageActionScriptOutputInterface)) None) _js "null")) "ImageActionScriptOutputProcessor" commonStrings.PROCESS)
     (setv imageTypes (imageActionScriptOutputInterface.getImageTypes))
     (setv vector (imageTypes.getVector))
     (setv size (vector.size))

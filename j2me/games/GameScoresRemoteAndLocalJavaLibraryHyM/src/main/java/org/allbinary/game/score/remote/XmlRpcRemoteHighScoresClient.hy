@@ -14,6 +14,9 @@
 ; package org.allbinary.game.score.remote
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient [XmlRpcAbeClient])
 (defclass [java_inherited_overloads] XmlRpcRemoteHighScoresClient [XmlRpcAbeClient]
   (defn _java_defaults [self]
@@ -26,7 +29,7 @@
     (when (not-in "page" (vars self))
       (setv self.page None))
     None)
-  (defn __init__ [self clientInfo page remoteMethod]
+  (defn __init__ [self #^ AbeClientInformationInterface clientInfo #^ str page #^ str remoteMethod]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (. (super) (__init__ clientInfo remoteMethod))
@@ -34,7 +37,7 @@
     (setv self.page page)
     (self.setServer 0)
     None)
-  (defn get [self anyType cryptInterface]
+  (defn get [self #^ object anyType #^ CryptInterface cryptInterface]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -48,7 +51,7 @@
       (setv param (BasicArrayListD))
       (setv serverUrl (. (self.getClientInfo) (getLicenseServer (self.getServer))))
       (setv index (serverUrl.rfind "/"))
-      (setv serverUrl (+ (cut serverUrl 0 (+ index 1) None) self.page))
+      (setv serverUrl (+ (if (is-not (setx _js (java_substring serverUrl 0 (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))) None) _js "null") (if (is-not self.page None) self.page "null")))
       (setv stringBuffer (StringMaker))
       (stringBuffer.append self.TRYING)
       (stringBuffer.appendint (int (self.getServer)))
@@ -59,15 +62,15 @@
       (self.setClient xmlRpcClient)
       (xmlRpcClient.setBasicAuthentication (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING))
       (setv hashtable anyType)
-      (self.logUtil.putF (+ (str self.CLIENT_INFO) (str hashtable)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not self.CLIENT_INFO None) self.CLIENT_INFO "null") (if (is-not (setx _js (str hashtable)) None) _js "null")) self self.commonStrings.GET)
       (param.add hashtable)
       (setv result (xmlRpcClient.executeWithCrypt (self.getRemoteMethod) param cryptInterface))
-      (self.logUtil.putF (+ (str self.RESULT) (str result)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not self.RESULT None) self.RESULT "null") (if (is-not (setx _js (str result)) None) _js "null")) self self.commonStrings.GET)
       (setv self.isOnline True)
       (return result)
       (except [e OSError]
-        (self.logUtil.put (+ self.TRYING_OTHER_SERVERS (. (ExceptionUtil.getInstance) (getStackTrace e))) self self.commonStrings.GET e)
-        (if (not (. (str e) (startsWith self.HOST_NOT_RESOLVED)))
+        (self.logUtil.put (+ (if (is-not self.TRYING_OTHER_SERVERS None) self.TRYING_OTHER_SERVERS "null") (if (is-not (setx _js (. (ExceptionUtil.getInstance) (getStackTrace e))) None) _js "null")) self self.commonStrings.GET e)
+        (if (not (. (str e) (startswith self.HOST_NOT_RESOLVED)))
           (return (self.tryAnother anyType))
           (raise (Exception self.HOST_NOT_RESOLVED_MSG))))
       (except [e XmlRpcException]

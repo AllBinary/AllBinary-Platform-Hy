@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.graphics.form.item.CustomTextBox [CustomTextBox])
 (defclass [java_inherited_overloads] LicenseRegistrationTextBox [CustomTextBox]
@@ -34,7 +35,7 @@
     (setv self.pleaseWaitPaintable (SimpleTextPaintable self.commonStrings.PLEASE_WAIT (. (BasicColorFactory.getInstance) WHITE)))
     (setv self.paintable (NullPaintable.getInstance))
     None)
-  (defn __init__ [self cmdListener backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener cmdListener #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import javax.microedition.lcdui.Font [Font])
@@ -44,7 +45,7 @@
     (. (super) (__init__ cmdListener "Enter Registration Code:" (. (StringUtil.getInstance) EMPTY_STRING) 60 TextField.ANY (Font.getDefaultFont) backgrounBasicColor foregroundBasicColor))
     (__class__._init_fields self)
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (self.removeAllCommands)
@@ -76,7 +77,7 @@
     (self.repaint)
     (java_super_call (super) "close")
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paint" graphics)
     (self.paintable.paint graphics)

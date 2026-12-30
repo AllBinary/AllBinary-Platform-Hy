@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.java.byteutil
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ByteUtil []
   (setv #^ ByteUtil instance None)
@@ -20,7 +21,7 @@
     (return ByteUtil.instance))
   (defn __init__ [self]
     None)
-  (defn xor [self array mask]
+  (defn xor [self #^ (get list int) array #^ int mask]
     (setv bytes (* [0] (len array)))
     (setv size (len array))
     (setv index 0)
@@ -28,17 +29,17 @@
     (while (< index size)
       (setv currentByte (get array index))
       (setv (get bytes index) (- (% (+ (int (^ currentByte mask)) 128) 256) 128))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return bytes))
-  (defn not_ [self array]
+  (defn not_ [self #^ (get list int) array]
     (setv bytes (* [0] (len array)))
     (setv size (len array))
     (setv index 0)
     (while (< index size)
       (setv (get bytes index) (- (% (+ (int (bnot (get array index))) 128) 256) 128))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return bytes))
-  (defn xorByte [self array index]
+  (defn xorByte [self #^ (get list int) array #^ int index]
     (setv mask 0)
     (when (= index 0)
       (setv mask 1))
@@ -57,7 +58,7 @@
     (when (= index 7)
       (setv mask (- (% (+ (int (- 127)) 128) 256) 128)))
     (return (self.xor array mask)))
-  (defn compare [self newByteArray oldByteArray]
+  (defn compare [self #^ (get list int) newByteArray #^ (get list int) oldByteArray]
     (if (!= (len newByteArray) (len oldByteArray))
       (return False)
       None)
@@ -66,7 +67,7 @@
       (when (!= (get newByteArray index) (get oldByteArray index))
         (return False)))
     (return True))
-  (defn compareWithStats [self newByteArray newSize oldByteArray stats]
+  (defn compareWithStats [self #^ (get list int) newByteArray #^ int newSize #^ (get list int) oldByteArray #^ (get list int) stats]
     (if (!= newSize (len oldByteArray))
       (do
         (setv (get stats 0) (- 1))
@@ -79,7 +80,7 @@
     (for [index (range 0 size)]
       (when (!= (get newByteArray index) (get oldByteArray index))
         (return False))
-      (+= (get stats 1) 1))
+      (setv (get stats 1) (if (!= (get stats 1) 2147483647) (+ (get stats 1) 1) (- 2147483648))))
     (return True)))
 
 (defn _ByteUtil_instance []

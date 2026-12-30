@@ -13,13 +13,16 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.queue
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.util.queue.BasicQueue [BasicQueue])
 (import org.allbinary.logic.communication.smtp.queue.EmailQueueInterface [EmailQueueInterface])
 (defclass [java_inherited_overloads] BasicEmailQueue [#* (java_bases BasicQueue EmailQueueInterface)]
+  (setv #^ SynchObject CLASS_LOCK_OBJECT None)
   (setv #^ BasicEmailQueue instance None)
   (setv #^ BasicEmailQueue basicEmailQueue None)
   (setv _lock (threading.RLock))
@@ -36,84 +39,66 @@
     (__class__._init_fields self)
     None)
   (defn [staticmethod] getInstance []
-    (with [BasicEmailQueue._lock]
-      (return (BasicEmailQueue._getInstance_unlocked)))
+    (with [(java_monitor BasicEmailQueue.CLASS_LOCK_OBJECT)]
+      (when (is BasicEmailQueue.basicEmailQueue None)
+        (setv BasicEmailQueue.basicEmailQueue (BasicEmailQueue)))
+      (return BasicEmailQueue.basicEmailQueue))
     None)
-  (defn [staticmethod] _getInstance_unlocked []
-    (when (is BasicEmailQueue.basicEmailQueue None)
-      (setv BasicEmailQueue.basicEmailQueue (BasicEmailQueue)))
-    (return BasicEmailQueue.basicEmailQueue))
-  (defn offer [self emailInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_offer_unlocked") (__get__ self __class__)) emailInterface)))
-    None)
-  (defn _offer_unlocked [self emailInterface]
+  (defn offer [self #^ EmailInterface emailInterface]
     (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
-    (self.offer emailInterface)
-    (self.post emailInterface)
-    (return True))
-  (defn remove_j1 [self emailInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_remove_j1_unlocked") (__get__ self __class__)) emailInterface)))
+    (with [(java_monitor self.lockObject)]
+      ((getattr self "offer_jsig_object" self.offer) emailInterface)
+      (self.post emailInterface)
+      (return True))
     None)
-  (defn _remove_j1_unlocked [self emailInterface]
+  (defn remove_j1 [self #^ EmailInterface emailInterface]
     (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
-    (self.remove emailInterface)
+    (with [(java_monitor self.lockObject)]
+      (self.remove emailInterface))
     None)
   (defn remove_j0 [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_remove_j0_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _remove_j0_unlocked [self]
     (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
-    (return None))
+    (with [(java_monitor self.lockObject)]
+      (return None))
+    None)
   (defn remove [self #* args]
     (setv implementation (__class__.__dict__.get (+ "remove_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (remove #* args))))
-  (defn post [self emailInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_post_unlocked") (__get__ self __class__)) emailInterface)))
-    None)
-  (defn _post_unlocked [self emailInterface]
+  (defn post [self #^ EmailInterface emailInterface]
     (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
-    (when (self.send emailInterface)
-      (self.remove emailInterface)
-      (self.processAllUnsent))
-    None)
-  (defn processAllUnsent [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_processAllUnsent_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _processAllUnsent_unlocked [self]
-    (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
-    (setv size (self.queueVector.size))
-    (for [index (range 0 size)]
-      (setv emailInterface (self.queueVector.get index))
+    (with [(java_monitor self.lockObject)]
       (when (self.send emailInterface)
-        (self.remove emailInterface)
+        ((if (= (. (type self) __name__) "BasicEmailQueue") (getattr self "remove_j1" self.remove) self.remove) emailInterface)
         (self.processAllUnsent)))
     None)
-  (defn send [self emailInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_send_unlocked") (__get__ self __class__)) emailInterface)))
+  (defn processAllUnsent [self]
+    (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
+    (with [(java_monitor self.lockObject)]
+      (setv size (self.queueVector.size))
+      (for [index (range 0 size)]
+        (setv emailInterface (self.queueVector.get index))
+        (when (self.send emailInterface)
+          ((if (= (. (type self) __name__) "BasicEmailQueue") (getattr self "remove_j1" self.remove) self.remove) emailInterface)
+          (self.processAllUnsent))))
     None)
-  (defn _send_unlocked [self emailInterface]
+  (defn send [self #^ EmailInterface emailInterface]
     (import org.allbinary.logic.communication.smtp.EmailInterface [EmailInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
-    (try
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
-        (self.logUtil.putF (+ "Sending: " (str (emailInterface.log))) self "send"))
-      (Transport.send (emailInterface.getMimeMessage))
-      (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
-        (self.logUtil.putF (+ "Email Send Debug: " (str (emailInterface.getDebugInfo))) self "send"))
-      (return True)
-      (except [e Exception]
+    (with [(java_monitor self.lockObject)]
+      (try
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
-          (self.logUtil.put (+ "Failed Email Send Debug: " (str (emailInterface.getDebugInfo))) self "send" e))
-        (return False)))
+          (self.logUtil.putF (+ "Sending: " (if (is-not (setx _js (emailInterface.log)) None) _js "null")) self "send"))
+        (Transport.send (emailInterface.getMimeMessage))
+        (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
+          (self.logUtil.putF (+ "Email Send Debug: " (if (is-not (setx _js (emailInterface.getDebugInfo)) None) _js "null")) self "send"))
+        (return True)
+        (except [e Exception]
+          (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
+            (self.logUtil.put (+ "Failed Email Send Debug: " (if (is-not (setx _js (emailInterface.getDebugInfo)) None) _js "null")) self "send" e))
+          (return False))))
     None))
 
 ; from javax.mail.Transport import Transport
@@ -121,6 +106,12 @@
 ; from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+; from org.allbinary.thread.SynchObject import SynchObject
+(defn _BasicEmailQueue_CLASS_LOCK_OBJECT []
+  (import org.allbinary.thread.SynchObject [SynchObject])
+  (return (SynchObject)))
+
+(lazy_static BasicEmailQueue "CLASS_LOCK_OBJECT" _BasicEmailQueue_CLASS_LOCK_OBJECT)
 (defn _BasicEmailQueue_instance []
   (return (BasicEmailQueue)))
 

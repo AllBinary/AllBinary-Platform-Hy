@@ -14,6 +14,7 @@
 ; package org.allbinary.time
 (import __future__ [annotations])
 (import time)
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass GameTickTimeDelayHelper []
   (defn _init_fields [self]
     (when (not-in "timeDelta" (vars self))
@@ -23,7 +24,7 @@
     (when (not-in "lastStartTime" (vars self))
       (setv self.lastStartTime 0))
     None)
-  (defn __init__ [self startTime]
+  (defn __init__ [self #^ long startTime]
     (__class__._init_fields self)
     (setv self.startTime startTime)
     (setv self.lastStartTime 0)
@@ -37,6 +38,6 @@
       (setv self.timeDelta (- (int (* (time.time) 1000)) self.lastStartTime)))
     None)
   (defn getTimeFromStart [self]
-    (return (- self.startTime self.lastStartTime))))
+    (return (if (and (<= (setx _jw (- self.startTime self.lastStartTime)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))))
 
 

@@ -2,6 +2,8 @@
 ; package org.allbinary.graphics.opengles
 (import __future__ [annotations])
 (import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OpenGLUtil []
@@ -34,7 +36,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return OpenGLUtil.instance))
-  (defn onSurfaceCreated_j1 [self gl]
+  (defn onSurfaceCreated_j1 [self #^ GL10 gl]
     (import org.allbinary.graphics.opengles.OpenGLCapabilities [OpenGLCapabilities])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -42,11 +44,11 @@
     (try
       (when (not self.created)
         (setv self.created True)
-        (PreLogUtil.put (+ (str (. (CommonLabels.getInstance) START_LABEL)) (str (OpenGLCapabilities.getInstance))) self self.renderStrings.ON_SURFACE_CREATED))
+        (PreLogUtil.put (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START_LABEL)) None) _js "null") (if (is-not (setx _js (str (OpenGLCapabilities.getInstance))) None) _js "null")) self self.renderStrings.ON_SURFACE_CREATED))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.renderStrings.ON_SURFACE_CREATED e)))
     None)
-  (defn onSurfaceCreated_j2 [self gl loadTextures]
+  (defn onSurfaceCreated_j2 [self #^ GL10 gl #^ LoadTextures loadTextures]
     (import org.allbinary.graphics.opengles.OpenGLLogUtil [OpenGLLogUtil])
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.device.LoadTextures [LoadTextures])
@@ -61,7 +63,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (onSurfaceCreated #* args))))
-  (defn onSurfaceChanged [self gl graphics]
+  (defn onSurfaceChanged [self #^ GL10 gl #^ OpenGLESGraphics graphics]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.device.OpenGLESGraphics [OpenGLESGraphics])
     (import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas [ProgressCanvas])
@@ -78,10 +80,10 @@
     (self.processRunnables)
     (self.set gl)
     None)
-  (defn addImage [self image]
+  (defn addImage [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (setv encapsulateImage (self.preResourceImageUtil.encapsulate image))
-    (when (!= encapsulateImage image)
+    (when (is-not encapsulateImage image)
       (with [(java_monitor self.anyType)]
         (self.list_.add encapsulateImage))
       (return encapsulateImage))
@@ -90,7 +92,7 @@
     (with [(java_monitor self.anyType)]
       (self.list_.clear))
     None)
-  (defn addRunnable [self runnable]
+  (defn addRunnable [self #^ object runnable]
     (with [(java_monitor self.lockObject)]
       (when (not (self.runnableList.contains runnable))
         (self.runnableList.add runnable)
@@ -105,7 +107,7 @@
         (runnable.run))
       (self.runnableList.clear))
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL10 gl]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (import org.allbinary.image.opengles.OpenGLESImage [OpenGLESImage])
     (setv size (self.list_.size))

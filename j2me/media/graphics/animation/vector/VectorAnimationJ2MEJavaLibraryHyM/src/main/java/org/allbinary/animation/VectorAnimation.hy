@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (import org.allbinary.animation.VectorAnimationInterface [VectorAnimationInterface])
@@ -29,7 +30,7 @@
     (setv self.currentPoints (. (NullUtil.getInstance) NULL_INT_ARRAY_ARRAY_ARRAY))
     (setv self.circularIndexUtil (CircularIndexUtil.createInstance 0))
     None)
-  (defn [staticmethod] createVectorAnimation [currentPoints2 basicColor animationBehavior]
+  (defn [staticmethod] createVectorAnimation [#^ (get list (get list int)) currentPoints2 #^ BasicColor basicColor #^ AnimationBehavior animationBehavior]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv currentPoints (lfor _ (range 1) (lfor _ (range (len currentPoints2)) (* [0] 2))))
     (setv size (len currentPoints2))
@@ -37,7 +38,7 @@
       (setv (get (get (get currentPoints 0) index) 0) (get (get currentPoints2 index) 0))
       (setv (get (get (get currentPoints 0) index) 1) (get (get currentPoints2 index) 1)))
     (return (VectorAnimation currentPoints basicColor animationBehavior)))
-  (defn __init__ [self currentPoints basicColor animationBehavior]
+  (defn __init__ [self #^ (get list (get list (get list int))) currentPoints #^ BasicColor basicColor #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ animationBehavior))
@@ -45,7 +46,7 @@
     (self.setPoints currentPoints)
     (self.setBasicColorP basicColor)
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
     (when (or (is (self.getBasicColorP) None) (!= (int (self.getBasicColorP)) (int basicColor)))
@@ -54,7 +55,7 @@
     (when changed
       (self.updateModifiers))
     None)
-  (defn changeBasicColor [self basicColor]
+  (defn changeBasicColor [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv changed False)
     (when (or (is (self.getChangeBasicColor) None) (!= (int (self.getChangeBasicColor)) (int basicColor)))
@@ -63,7 +64,7 @@
     (when changed
       (self.updateModifiers))
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (setv changed False)
     (when (!= self.alphaP alpha)
       (setv changed True))
@@ -71,9 +72,9 @@
     (when changed
       (self.updateModifiers))
     None)
-  (defn setScale [self scaleX scaleY]
+  (defn setScale [self #^ float scaleX #^ float scaleY]
     None)
-  (defn setMaxScale [self maxScaleX maxScaleY]
+  (defn setMaxScale [self #^ float maxScaleX #^ float maxScaleY]
     None)
   (defn updateModifiers [self]
     None)
@@ -81,7 +82,7 @@
     (return (self.getSize)))
   (defn getSize [self]
     (return (len self.currentPoints)))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
@@ -92,7 +93,7 @@
   (defn previousFrame [self]
     (self.circularIndexUtil.previous)
     None)
-  (defn paintVectors [self graphics x y]
+  (defn paintVectors [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (try
       (setv nextPointX 0)
@@ -101,31 +102,31 @@
       (setv point None)
       (setv currentPointsFrame (get self.currentPoints (self.circularIndexUtil.getIndex)))
       (setv size (len currentPointsFrame))
-      (setv index (- size 2))
-      (while (>= (setx index (- index 1)) 0)
+      (setv index (if (and (<= (setx _jw (- size 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
         (setv nextPoint (get currentPointsFrame index))
         (setv point (get currentPointsFrame (+ index 1)))
         (setv nextPointX (get nextPoint 0))
         (setv nextPointY (get nextPoint 1))
         (if (!= nextPointX 1000)
-          (graphics.drawLine (+ (get point 0) x) (+ (get point 1) y) (+ nextPointX x) (+ nextPointY y))
-          (-= index 1)))
+          (graphics.drawLine (if (and (<= (setx _jw (+ (get point 0) x)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ (get point 1) y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ nextPointX x)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ nextPointY y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+          (setv index (if (!= index (- 2147483648)) (- index 1) 2147483647))))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "paintVectors" e)))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.basicSetColorUtil.setBasicColorP graphics self.basicColor)
     (self.paintVectors graphics x y)
     None)
   (defn getFrame [self]
     (return (self.circularIndexUtil.getIndex)))
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.circularIndexUtil.setIndex index)
     None)
-  (defn getPoints [self frame]
+  (defn getPoints [self #^ int frame]
     (return (get self.currentPoints frame)))
-  (defn setPoints [self currentPoints]
+  (defn setPoints [self #^ (get list (get list (get list int))) currentPoints]
     (import org.allbinary.util.CircularIndexUtil [CircularIndexUtil])
     (setv self.currentPoints currentPoints)
     (setv self.circularIndexUtil (CircularIndexUtil.createInstance (len currentPoints)))

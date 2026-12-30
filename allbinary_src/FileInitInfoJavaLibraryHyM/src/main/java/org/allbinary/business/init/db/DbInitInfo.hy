@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.business.init.db.DbConnectionInfo [DbConnectionInfo])
 (defclass [java_inherited_overloads] DbInitInfo [DbConnectionInfo]
   (defn _java_defaults [self]
@@ -41,7 +43,7 @@
       (setv self.initFileName None))
     (setv self.hasRead False)
     None)
-  (defn __init__ [self initFileName read]
+  (defn __init__ [self #^ str initFileName #^ bool read]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -56,7 +58,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv url (java_super_call (super) "getUrl"))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADER))
-      (PreLogUtil.put (+ (str self.httpData.URL_LABEL) url) self self.GET_URL))
+      (PreLogUtil.put (+ (if (is-not self.httpData.URL_LABEL None) self.httpData.URL_LABEL "null") (if (is-not url None) url "null")) self self.GET_URL))
     (return url))
   (defn write [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -71,21 +73,21 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.system.security.crypt.DatabaseEncoder [DatabaseEncoder])
     (import org.allbinary.logic.system.security.crypt.WeakCrypt [WeakCrypt])
-    (setv PATH (AbPath (+ (str (URLGLOBALS.getWebappPath)) self.PACKAGE) (. (StringUtil.getInstance) EMPTY_STRING)))
-    (self.directory.create PATH)
-    (setv FILEABPATH (AbPath (+ (str (URLGLOBALS.getWebappPath)) self.PACKAGE) self.initFileName))
+    (setv PATH (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not self.PACKAGE None) self.PACKAGE "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+    ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "create_j1_1" self.directory.create) self.directory.create) PATH)
+    (setv FILEABPATH (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not self.PACKAGE None) self.PACKAGE "null")) self.initFileName))
     (try
       (setv newFile (AbFile.createAbFileFromAbPath FILEABPATH))
       (newFile.createNewFile)
       (setv dataOutputStream (. (DataOutputStreamFactory.getInstance) (getInstanceForAbFile newFile)))
       (try
-        (setv cryptedJdbcDriver (. (WeakCrypt 1) (encrypt (self.getJdbcDriver)) (getBytes)))
-        (setv cryptedName (. (WeakCrypt 2) (encrypt (self.getName)) (getBytes)))
-        (setv cryptedUserName (. (WeakCrypt 3) (encrypt (self.getUserName)) (getBytes)))
-        (setv cryptedPassword (. (WeakCrypt 4) (encrypt (self.getPassword)) (getBytes)))
-        (setv cryptedSchema (. (WeakCrypt 5) (encrypt (self.getSchema)) (getBytes)))
-        (setv cryptedServer (. (WeakCrypt 6) (encrypt (self.getServer)) (getBytes)))
-        (setv cryptedPort (. (WeakCrypt 7) (encrypt (self.getPort)) (getBytes)))
+        (setv cryptedJdbcDriver (java_get_bytes (. (WeakCrypt 1) (encrypt (self.getJdbcDriver)))))
+        (setv cryptedName (java_get_bytes (. (WeakCrypt 2) (encrypt (self.getName)))))
+        (setv cryptedUserName (java_get_bytes (. (WeakCrypt 3) (encrypt (self.getUserName)))))
+        (setv cryptedPassword (java_get_bytes (. (WeakCrypt 4) (encrypt (self.getPassword)))))
+        (setv cryptedSchema (java_get_bytes (. (WeakCrypt 5) (encrypt (self.getSchema)))))
+        (setv cryptedServer (java_get_bytes (. (WeakCrypt 6) (encrypt (self.getServer)))))
+        (setv cryptedPort (java_get_bytes (. (WeakCrypt 7) (encrypt (self.getPort)))))
         (dataOutputStream.writeUTF (DatabaseEncoder.encode cryptedJdbcDriver))
         (dataOutputStream.writeUTF (DatabaseEncoder.encode cryptedName))
         (dataOutputStream.writeUTF (DatabaseEncoder.encode cryptedUserName))
@@ -98,7 +100,7 @@
           (. (StreamUtil.getInstance) (close dataOutputStream))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADERERROR))
-          (PreLogUtil.putOE (+ "Failed Write: " (str FILEABPATH)) self "write" e))))
+          (PreLogUtil.putOE (+ "Failed Write: " (if (is-not (setx _js (str FILEABPATH)) None) _js "null")) self "write" e))))
     None)
   (defn load [self]
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -113,7 +115,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.system.security.crypt.DatabaseEncoder [DatabaseEncoder])
     (import org.allbinary.logic.system.security.crypt.WeakCrypt [WeakCrypt])
-    (setv FILEABPATH (AbPath (+ (str (URLGLOBALS.getWebappPath)) self.PACKAGE) self.initFileName))
+    (setv FILEABPATH (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getWebappPath)) None) _js "null") (if (is-not self.PACKAGE None) self.PACKAGE "null")) self.initFileName))
     (try
       (setv file (AbFile.createAbFileFromAbPath FILEABPATH))
       (if (java_predicate file "isFile")
@@ -121,13 +123,13 @@
           (setv iFile (AbFileInputStream.createFromAbFile file))
           (setv iData (AbDataInputStream iFile))
           (try
-            (setv decryptedJdbcDriver (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedName (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedUserName (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedPassword (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedSchema (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedServer (str (DatabaseEncoder.decode (iData.readUTF))))
-            (setv decryptedPort (str (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedJdbcDriver (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedName (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedUserName (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedPassword (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedSchema (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedServer (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
+            (setv decryptedPort (java_new_string (DatabaseEncoder.decode (iData.readUTF))))
             (self.setJdbcDriver (. (WeakCrypt 1) (decrypt decryptedJdbcDriver)))
             (self.setName (. (WeakCrypt 2) (decrypt decryptedName)))
             (self.setUserName (. (WeakCrypt 3) (decrypt decryptedUserName)))
@@ -141,12 +143,12 @@
         (do
           (setv self.hasRead False)
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADER))
-            (PreLogUtil.put (+ "Not a File - Failed Loading: " (str FILEABPATH)) self self.commonStrings.LOAD))))
+            (PreLogUtil.put (+ "Not a File - Failed Loading: " (if (is-not (setx _js (str FILEABPATH)) None) _js "null")) self self.commonStrings.LOAD))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADERERROR))
-          (PreLogUtil.putOE (+ "Failed Loading: " (str FILEABPATH)) self self.commonStrings.LOAD e))))
+          (PreLogUtil.putOE (+ "Failed Loading: " (if (is-not (setx _js (str FILEABPATH)) None) _js "null")) self self.commonStrings.LOAD e))))
     None)
-  (defn setHasRead [self value]
+  (defn setHasRead [self #^ bool value]
     (setv self.hasRead value)
     None)
   (defn updateIfNeeded [self]
@@ -167,7 +169,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (self.updateIfNeeded)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADER))
-      (PreLogUtil.put (+ "Name: " (java_super_call (super) "getName")) self "getName"))
+      (PreLogUtil.put (+ "Name: " (if (is-not (setx _js (java_super_call (super) "getName")) None) _js "null")) self "getName"))
     (return (java_super_call (super) "getName")))
   (defn getUserName [self]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -175,7 +177,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (self.updateIfNeeded)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADER))
-      (PreLogUtil.put (+ "Name: " (str (java_super_call (super) "getUserName"))) self "getUserName"))
+      (PreLogUtil.put (+ "Name: " (java_str (java_super_call (super) "getUserName"))) self "getUserName"))
     (return (java_super_call (super) "getUserName")))
   (defn getPassword [self]
     (self.updateIfNeeded)

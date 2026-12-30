@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.types
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass BasicPaymentType []
   (defn _init_fields [self]
     (when (not-in "name" (vars self))
@@ -31,11 +33,11 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor1 [self paymentMethod]
+  (defn _constructor1 [self #^ str paymentMethod]
     (__class__._init_fields self)
     (self.init paymentMethod)
     None)
-  (defn _constructor3 [self paymentMethod paymentGatewayInterfaceFactoryInterface paymentGatewayDomNodeFactoryInterface]
+  (defn _constructor3 [self #^ str paymentMethod #^ PaymentGatewayInterfaceFactoryInterface paymentGatewayInterfaceFactoryInterface #^ PaymentGatewayDomNodeFactoryInterface paymentGatewayDomNodeFactoryInterface]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface [PaymentGatewayInterfaceFactoryInterface])
     (import org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway.PaymentGatewayDomNodeFactoryInterface [PaymentGatewayDomNodeFactoryInterface])
     (__class__._init_fields self)
@@ -43,7 +45,7 @@
     (setv self.paymentGatewayInterfaceFactoryInterface paymentGatewayInterfaceFactoryInterface)
     (setv self.paymentGatewayDomNodeFactoryInterface paymentGatewayDomNodeFactoryInterface)
     None)
-  (defn init [self paymentMethod]
+  (defn init [self #^ str paymentMethod]
     (import org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil [BasicPaymentTypeUtil])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])

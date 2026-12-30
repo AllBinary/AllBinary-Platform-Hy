@@ -14,6 +14,7 @@
 ; package org.allbinary.business.context.modules.storefront
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
 ; Java interface
 (defclass [java_inherited_overloads] StoreFrontInterface [TableMappingInterface]
@@ -71,7 +72,7 @@
   (defn getContextConfigurationInterface [self]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (raise (NotImplementedError)))
-  (defn setContextConfigurationInterface [self contextConfigurationInterface]
+  (defn setContextConfigurationInterface [self #^ ContextConfigurationInterface contextConfigurationInterface]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (raise (NotImplementedError)))
   (defn getFtp [self]
@@ -94,57 +95,57 @@
     (raise (NotImplementedError)))
   (defn getLastModified [self]
     (raise (NotImplementedError)))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setBasketName [self value]
+  (defn setBasketName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setHomeHostName [self value]
+  (defn setHomeHostName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setHomeHostNamePath [self value]
+  (defn setHomeHostNamePath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setHostName [self value]
+  (defn setHostName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setHostNamePath [self value]
+  (defn setHostNamePath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestHomeHostName [self value]
+  (defn setTestHomeHostName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestHomeHostNamePath [self value]
+  (defn setTestHomeHostNamePath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestHostName [self value]
+  (defn setTestHostName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestHostNamePath [self value]
+  (defn setTestHostNamePath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setImagePath [self value]
+  (defn setImagePath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setStaticPath [self value]
+  (defn setStaticPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCategoryPath [self value]
+  (defn setCategoryPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPackageLocation [self value]
+  (defn setPackageLocation [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setInventoryControl [self value]
+  (defn setInventoryControl [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFtp [self value]
+  (defn setFtp [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFtpPath [self value]
+  (defn setFtpPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFtpUserName [self value]
+  (defn setFtpUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setFtpPassword [self value]
+  (defn setFtpPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestFtp [self value]
+  (defn setTestFtp [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestFtpPath [self value]
+  (defn setTestFtpPath [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestFtpUserName [self value]
+  (defn setTestFtpUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTestFtpPassword [self value]
+  (defn setTestFtpPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTimeCreated [self value]
+  (defn setTimeCreated [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (raise (NotImplementedError)))
-  (defn install [self current total]
+  (defn install [self #^ int current #^ int total]
     (raise (NotImplementedError))))
 
 ; from org.allbinary.business.context.configuration.ContextConfigurationInterface import ContextConfigurationInterface

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.log
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass FrameLog []
   (setv #^ (get list int) frameBytes None)
@@ -25,20 +27,20 @@
     (setv self.infoStringBuffer (StringMaker))
     (setv self.actionsStringBuffer (StringMaker))
     None)
-  (defn __init__ [self frame]
+  (defn __init__ [self #^ int frame]
     (__class__._init_fields self)
     (setv self.frame frame)
     None)
-  (defn addInfo [self infoString]
+  (defn addInfo [self #^ str infoString]
     (self.infoStringBuffer.append infoString)
     None)
-  (defn addActions [self vectorOfStrings]
+  (defn addActions [self #^ BasicArrayList vectorOfStrings]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv size (vectorOfStrings.size))
     (for [index (range 0 size)]
       (self.addAction (vectorOfStrings.get index)))
     None)
-  (defn addAction [self action]
+  (defn addAction [self #^ str action]
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (self.actionsStringBuffer.append action)
     (self.actionsStringBuffer.append (. (CommonSeps.getInstance) NEW_LINE))
@@ -56,13 +58,13 @@
     (setv filePath (str filePathStringBuffer))
     (setv fileOutputStream (FileOutputStream (File filePath)))
     (fileOutputStream.write FrameLog.frameBytes)
-    (fileOutputStream.write (list (. (str (self.getFrame)) (encode))))
+    (fileOutputStream.write (java_get_bytes (str (self.getFrame))))
     (fileOutputStream.write "\n")
     (fileOutputStream.write FrameLog.info)
-    (fileOutputStream.write (list (. (str self.infoStringBuffer) (encode))))
+    (fileOutputStream.write (java_get_bytes (str self.infoStringBuffer)))
     (fileOutputStream.write "\n")
     (fileOutputStream.write FrameLog.actions)
-    (fileOutputStream.write (list (. (str self.actionsStringBuffer) (encode))))
+    (fileOutputStream.write (java_get_bytes (str self.actionsStringBuffer)))
     (fileOutputStream.close)
     None)
   (defn getFrame [self]
@@ -77,15 +79,15 @@
 ; from org.allbinary.logic.string.StringMaker import StringMaker
 ; from org.allbinary.string.CommonSeps import CommonSeps
 (defn _FrameLog_frameBytes []
-  (return (list (. (str "Frame: ") (encode)))))
+  (return (java_get_bytes (str "Frame: "))))
 
 (lazy_static FrameLog "frameBytes" _FrameLog_frameBytes)
 (defn _FrameLog_info []
-  (return (list (. (str "Info: \n") (encode)))))
+  (return (java_get_bytes (str "Info: \n"))))
 
 (lazy_static FrameLog "info" _FrameLog_info)
 (defn _FrameLog_actions []
-  (return (list (. (str "Actions: \n") (encode)))))
+  (return (java_get_bytes (str "Actions: \n"))))
 
 (lazy_static FrameLog "actions" _FrameLog_actions)
 

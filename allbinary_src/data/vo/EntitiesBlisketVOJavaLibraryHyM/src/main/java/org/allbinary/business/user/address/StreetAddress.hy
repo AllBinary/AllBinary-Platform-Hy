@@ -14,6 +14,8 @@
 ; package org.allbinary.business.user.address
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass StreetAddress []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -57,7 +59,7 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -82,7 +84,7 @@
     (setv self.country (DomNodeHelper.getTextNodeValue countryNode))
     (self.log)
     None)
-  (defn _constructor1_2 [self streetAddress]
+  (defn _constructor1_2 [self #^ StreetAddress streetAddress]
     (__class__._init_fields self)
     (setv self.id (streetAddress.getId))
     (setv self.name (streetAddress.getName))
@@ -94,7 +96,7 @@
     (setv self.isDefault_field (java_predicate streetAddress "isDefault"))
     (self.log)
     None)
-  (defn _constructor1_3 [self request]
+  (defn _constructor1_3 [self #^ HttpServletRequest request]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -112,7 +114,7 @@
     (self.setCountry (request.getParameter StreetAddressData.COUNTRY))
     (self.log)
     None)
-  (defn _constructor6 [self name street city state code country]
+  (defn _constructor6 [self #^ str name #^ str street #^ str city #^ str state #^ str code #^ str country]
     (__class__._init_fields self)
     (setv self.name name)
     (setv self.street street)
@@ -122,7 +124,7 @@
     (setv self.country country)
     (self.log)
     None)
-  (defn _constructor1_4 [self address]
+  (defn _constructor1_4 [self #^ HashMap address]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
@@ -142,7 +144,7 @@
     (setv self.code (address.get StreetAddressData.CODE))
     (setv self.country (address.get StreetAddressData.COUNTRY))
     (setv def_ (address.get StreetAddressData.DEFAULT))
-    (if (and (is-not def_ None) (= (- (> def_ StreetAddressData.DEFAULT) (< def_ StreetAddressData.DEFAULT)) 0))
+    (if (and (is-not def_ None) (= (java_compare_to def_ StreetAddressData.DEFAULT) 0))
       (setv self.isDefault_field True)
       (setv self.isDefault_field False))
     (self.log)
@@ -151,27 +153,27 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-      (self.logUtil.putF (+ "Created Address: \n" (str (self.toHashMap))) self "log"))
+      (self.logUtil.putF (+ "Created Address: \n" (java_str (self.toHashMap))) self "log"))
     None)
-  (defn setId [self id]
+  (defn setId [self #^ str id]
     (setv self.id id)
     None)
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
-  (defn setStreet [self value]
+  (defn setStreet [self #^ str value]
     (setv self.street value)
     None)
-  (defn setCity [self value]
+  (defn setCity [self #^ str value]
     (setv self.city value)
     None)
-  (defn setState [self value]
+  (defn setState [self #^ str value]
     (setv self.state value)
     None)
-  (defn setCode [self value]
+  (defn setCode [self #^ str value]
     (setv self.code value)
     None)
-  (defn setCountry [self value]
+  (defn setCountry [self #^ str value]
     (setv self.country value)
     None)
   (defn getName [self]
@@ -193,13 +195,13 @@
   (defn isEmpty [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
-    (when (and (is (self.getName) None) (= (. (self.getName) (compareTo EMPTY_STRING)) 0) (is (self.getStreet) None) (= (. (self.getStreet) (compareTo EMPTY_STRING)) 0) (is (self.getCity) None) (= (. (self.getCity) (compareTo EMPTY_STRING)) 0) (is (self.getState) None) (= (. (self.getState) (compareTo EMPTY_STRING)) 0) (is (self.getCode) None) (= (. (self.getCode) (compareTo EMPTY_STRING)) 0) (is (self.getCountry) None) (= (. (self.getCountry) (compareTo EMPTY_STRING)) 0))
+    (when (and (is (self.getName) None) (= (java_compare_to (self.getName) EMPTY_STRING) 0) (is (self.getStreet) None) (= (java_compare_to (self.getStreet) EMPTY_STRING) 0) (is (self.getCity) None) (= (java_compare_to (self.getCity) EMPTY_STRING) 0) (is (self.getState) None) (= (java_compare_to (self.getState) EMPTY_STRING) 0) (is (self.getCode) None) (= (java_compare_to (self.getCode) EMPTY_STRING) 0) (is (self.getCountry) None) (= (java_compare_to (self.getCountry) EMPTY_STRING) 0))
       (return True))
     (return False))
   (defn isValid [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
-    (when (or (is (self.getName) None) (= (. (self.getName) (compareTo EMPTY_STRING)) 0) (is (self.getStreet) None) (= (. (self.getStreet) (compareTo EMPTY_STRING)) 0) (is (self.getCity) None) (= (. (self.getCity) (compareTo EMPTY_STRING)) 0) (is (self.getState) None) (= (. (self.getState) (compareTo EMPTY_STRING)) 0) (is (self.getCode) None) (= (. (self.getCode) (compareTo EMPTY_STRING)) 0) (is (self.getCountry) None) (= (. (self.getCountry) (compareTo EMPTY_STRING)) 0))
+    (when (or (is (self.getName) None) (= (java_compare_to (self.getName) EMPTY_STRING) 0) (is (self.getStreet) None) (= (java_compare_to (self.getStreet) EMPTY_STRING) 0) (is (self.getCity) None) (= (java_compare_to (self.getCity) EMPTY_STRING) 0) (is (self.getState) None) (= (java_compare_to (self.getState) EMPTY_STRING) 0) (is (self.getCode) None) (= (java_compare_to (self.getCode) EMPTY_STRING) 0) (is (self.getCountry) None) (= (java_compare_to (self.getCountry) EMPTY_STRING) 0))
       (return False))
     (return True))
   (defn validationInfo [self]
@@ -242,7 +244,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.w3c.dom.Document [Document])
@@ -278,7 +280,7 @@
     (hashMap.put StreetAddressData.CODE self.code)
     (hashMap.put StreetAddressData.COUNTRY self.country)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.address.StreetAddressData [StreetAddressData])
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
@@ -295,7 +297,7 @@
     (for [i (range 0 size)]
       (setv name (get keyArray i))
       (setv value (stringUtil.getNonNull (hashMap.get name)))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
     (return node)))
 
 ; from java.util.HashMap import HashMap

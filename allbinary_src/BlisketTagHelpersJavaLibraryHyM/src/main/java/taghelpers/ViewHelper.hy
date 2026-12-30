@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
 (defclass ViewHelper [TransformInterface]
   (defn _init_fields [self]
@@ -26,7 +27,7 @@
       (setv self.componentInterface None))
     (setv self.NO_TYPE 0)
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.transform.TransformFactory [TransformFactory])
     (__class__._init_fields self)
@@ -42,8 +43,12 @@
       (except [e Exception]
         (setv error "Failed to View: ")
         (if (is-not self.componentInterface None)
-          (+= error (str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self.componentInterface)))))
-          (+= error "Unknown"))
+          (do
+            (setv error (if (is-not error None) error "null"))
+            (+= error (java_str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self.componentInterface))))))
+          (do
+            (setv error (if (is-not error None) error "null"))
+            (+= error "Unknown")))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "view()" e))
         (raise e)))
@@ -53,12 +58,16 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (raise (Exception (+ "Hmm: " (str (. (self.componentInterface.getTransformDocumentInterface) (getDoc))))))
+      (raise (Exception (+ "Hmm: " (java_str (. (self.componentInterface.getTransformDocumentInterface) (getDoc))))))
       (except [e Exception]
         (setv error "Failed to View: ")
         (if (is-not self.componentInterface None)
-          (+= error (str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self.componentInterface)))))
-          (+= error "Unknown"))
+          (do
+            (setv error (if (is-not error None) error "null"))
+            (+= error (java_str (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_class_name"]) (java_class_name (type self.componentInterface))))))
+          (do
+            (setv error (if (is-not error None) error "null"))
+            (+= error "Unknown")))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "view()" e))
         (raise e)))
@@ -71,7 +80,7 @@
   (defn getTransformDocumentInterface [self]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (return None))
-  (defn setTransformDocumentInterface [self viewDocumentInterface]
+  (defn setTransformDocumentInterface [self #^ TransformDocumentInterface viewDocumentInterface]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (return)))
 

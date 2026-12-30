@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass MultipartRequestParamForwardHelper []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -28,7 +30,7 @@
     (when (not-in "paramVector" (vars self))
       (setv self.paramVector None))
     None)
-  (defn __init__ [self parentHelperTag page command paramVector pageContext]
+  (defn __init__ [self #^ HelperTag parentHelperTag #^ str page #^ str command #^ BasicArrayList paramVector #^ PageContext pageContext]
     (import admin.taghelpers.InventoryItemViewParentTagHelper [InventoryItemViewParentTagHelper])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import tags.HelperTag [HelperTag])
@@ -83,7 +85,7 @@
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (setv hashMap (self.requestMapInterface.getRequestHashMap))
     (setv requestCommand (hashMap.get GLOBALS2.ADMINCOMMAND))
-    (when (or (. (StringValidationUtil.getInstance) (isEmpty self.command)) (and (not (. (StringValidationUtil.getInstance) (isEmpty requestCommand))) (= (- (> self.command requestCommand) (< self.command requestCommand)) 0)))
+    (when (or (. (StringValidationUtil.getInstance) (isEmpty self.command)) (and (not (. (StringValidationUtil.getInstance) (isEmpty requestCommand))) (= (java_compare_to self.command requestCommand) 0)))
       (return True))
     (return False)))
 

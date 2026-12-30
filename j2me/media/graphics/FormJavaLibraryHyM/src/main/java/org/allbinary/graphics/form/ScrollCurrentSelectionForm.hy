@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
@@ -45,7 +46,7 @@
       (setv self.dy 0))
     (setv self.maxWidth 0)
     None)
-  (defn __init__ [self title items formPaintableFactory border adjustedExtraBorder moveForSmallScreen backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str title #^ (get list ABCustomItem) items #^ ItemPaintableFactory formPaintableFactory #^ int border #^ int adjustedExtraBorder #^ bool moveForSmallScreen #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
@@ -53,7 +54,7 @@
     (__class__._init_fields self)
     (setv self.moveForSmallScreen moveForSmallScreen)
     None)
-  (defn init [self rectangle formType]
+  (defn init [self #^ Rectangle rectangle #^ FormType formType]
     (import org.allbinary.graphics.form.FormTypeFactory [FormTypeFactory])
     (import org.allbinary.graphics.form.VerticalFormProcessor [VerticalFormProcessor])
     (import org.allbinary.graphics.form.VerticalItemIndexDx [VerticalItemIndexDx])
@@ -65,31 +66,31 @@
     (java_super_call (super) "init" rectangle formType)
     (setv formTypeFactory (FormTypeFactory.getInstance))
     (cond
-      (= formType formTypeFactory.TEMP_HORIZONTAL_FORM)
+      (is formType formTypeFactory.TEMP_HORIZONTAL_FORM)
         (do
           (setv self.processor (TempHorizontalFormProcessor self))
           (setv self.preItemIndexDx (TempHorizontalItemIndexDx self)))
-      (= formType formTypeFactory.HORIZONTAL_FORM)
+      (is formType formTypeFactory.HORIZONTAL_FORM)
         (do
           (setv self.processor (HorizontalFormProcessor self))
           (setv self.preItemIndexDx (HorizontalItemIndexDx self)))
-      (= formType formTypeFactory.VERTICAL_CENTER_FORM)
+      (is formType formTypeFactory.VERTICAL_CENTER_FORM)
         (do
           (setv self.processor (VerticalFormProcessor self))
           (setv self.preItemIndexDx (VerticalItemIndexDx self)))
-      (= formType formTypeFactory.NULL_FORM_TYPE)
+      (is formType formTypeFactory.NULL_FORM_TYPE)
         None
       True
         (self.logUtil.putF formTypeFactory.UNK self self.commonStrings.INIT))
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
   (defn processTempHorizontalForm [self]
-    (setv self.dx (+ (- self.x 30) (>> (self.rectangle.getWidth) 1)))
+    (setv self.dx (+ (if (and (<= (setx _jw (- self.x 30)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (>> (self.rectangle.getWidth) 1)))
     (setv self.dy self.y)
     None)
   (defn processHorizontalForm [self]
@@ -127,23 +128,23 @@
             (setv self.dy maxTitleHeight))))
       (setv self.dy self.y))
     None)
-  (defn getXTempHorizontalForm [self index item dx dy]
+  (defn getXTempHorizontalForm [self #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (return (self.getDiffX item)))
-  (defn getXHorizontalForm [self index item dx dy]
+  (defn getXHorizontalForm [self #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (return 0))
-  (defn getXVerticalForm [self index item dx dy]
+  (defn getXVerticalForm [self #^ int index #^ ABCustomItem item #^ int dx #^ int dy]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
-    (return (+ (self.getDiffX item) self.halfBorder)))
-  (defn getDiffX [self item]
+    (return (if (and (<= (setx _jw (+ (self.getDiffX item) self.halfBorder)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+  (defn getDiffX [self #^ ABCustomItem item]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (return (>> (- self.maxWidth (item.getMinimumWidth)) 1)))
   (defn getDx [self]
     (return self.dx))
   (defn getDy [self]
     (return self.dy))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import org.allbinary.graphics.form.FormTypeFactory [FormTypeFactory])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
@@ -160,17 +161,17 @@
         (setv diffX (self.preItemIndexDx.getDx index item self.dx self.dy))
         (if (= index (self.getSelectedIndex))
           (do
-            (setv delta (self.paintItem graphics index item (+ deltaX diffX) deltaY))
-            (self.paintable.paint graphics index (+ deltaX diffX) deltaY))
+            (setv delta (self.paintItem graphics index item (if (and (<= (setx _jw (+ deltaX diffX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) deltaY))
+            (self.paintable.paint graphics index (if (and (<= (setx _jw (+ deltaX diffX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) deltaY))
           (do
-            (setv delta (self.paintUnselectedItem graphics index item (+ deltaX diffX) deltaY))
-            (self.paintable.paint graphics index (+ deltaX diffX) deltaY)))
+            (setv delta (self.paintUnselectedItem graphics index item (if (and (<= (setx _jw (+ deltaX diffX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) deltaY))
+            (self.paintable.paint graphics index (if (and (<= (setx _jw (+ deltaX diffX)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) deltaY)))
         (cond
-          (= self.formType formTypeFactory.TEMP_HORIZONTAL_FORM)
+          (is self.formType formTypeFactory.TEMP_HORIZONTAL_FORM)
             None
-          (= self.formType formTypeFactory.HORIZONTAL_FORM)
+          (is self.formType formTypeFactory.HORIZONTAL_FORM)
             (setv deltaX delta)
-          (= self.formType formTypeFactory.VERTICAL_CENTER_FORM)
+          (is self.formType formTypeFactory.VERTICAL_CENTER_FORM)
             (setv deltaY delta)
           True
             (raise (Exception formTypeFactory.UNK))))

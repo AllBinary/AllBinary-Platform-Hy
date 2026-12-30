@@ -13,12 +13,17 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.text
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (defclass [java_inherited_overloads] TextAnimation [#* (java_bases IndexedAnimation UpdateMyFontInterface)]
+  (setv #^ bool fontTextureOffset True)
   (defn _java_defaults [self]
     (. (vars self) (setdefault "updateMyFontProcessor" None))
     (. (vars self) (setdefault "myFontProcessor" None))
@@ -27,6 +32,7 @@
     (. (vars self) (setdefault "fontHeight" 0))
     (. (vars self) (setdefault "offsetY" 0))
     (. (vars self) (setdefault "textChangeListener" None))
+    (. (vars self) (setdefault "hasTextAlpha" False))
     None)
   (defn _init_fields [self]
     (import org.allbinary.graphics.Anchor [Anchor])
@@ -39,15 +45,22 @@
     (setv self.fontHeight 0)
     (setv self.offsetY 0)
     (setv self.textChangeListener (TextChangeListener.getInstance))
+    (when (not-in "hasTextAlpha" (vars self))
+      (setv self.hasTextAlpha False))
     None)
-  (defn __init__ [self text animationBehavior]
+  (defn [staticmethod] isFontTextureOffset []
+    (return TextAnimation.fontTextureOffset))
+  (defn [staticmethod] setFontTextureOffset [#^ bool fontTextureOffset]
+    (setv TextAnimation.fontTextureOffset fontTextureOffset)
+    None)
+  (defn __init__ [self #^ str text #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (. (super) (__init__ animationBehavior))
     (__class__._init_fields self)
     (self.setText text)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import org.allbinary.animation.text.TextChangeListener [TextChangeListener])
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
@@ -55,31 +68,51 @@
     (import org.allbinary.graphics.threed.SWTJOGLProcessor [SWTJOGLProcessor])
     (setv font (graphics.getFont))
     (setv self.fontHeight (font.getHeight))
-    (setv adjustedFontHeight (int (* (- (float self.fontHeight)) 2.00)))
-    (setv self.offsetY (if (java_predicate (SWTJOGLProcessor.getInstance) "isJOGL") adjustedFontHeight 0))
+    (setv adjustedFontHeight (java_d2i (* (- (float self.fontHeight)) 2.00)))
+    (setv self.offsetY (if (and TextAnimation.fontTextureOffset (java_predicate (SWTJOGLProcessor.getInstance) "isJOGL")) adjustedFontHeight 0))
     (self.textChangeListener.onMeasure)
     (setv self.textChangeListener (TextChangeListener.getInstance))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
   (defn nextFrame [self]
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (self.paintXYNoUpdate graphics x y)
     None)
-  (defn paintXYNoUpdate [self graphics x y]
+  (defn setAlpha [self #^ int alpha]
+    (java_super_call (super) "setAlpha" alpha)
+    (setv self.hasTextAlpha True)
+    None)
+  (defn paintXYNoUpdate [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
-    (self.basicSetColorUtil.setBasicColorP3 graphics (self.getBasicColorP) (self.getColor))
+    (cond
+      (or (not self.hasTextAlpha) (>= self.alphaP 255))
+        (do
+          (self.basicSetColorUtil.setBasicColorP3 graphics (self.getBasicColorP) (self.getColor))
+          (self.drawLines graphics x y))
+      (> self.alphaP 0)
+        (do
+          (setv previousColor (graphics.getColor))
+          (try
+            (setv color (| (- (% (+ (<< self.alphaP (& 24 31)) 0x80000000) 0x100000000) 0x80000000) (& (self.getColor) 0x00ffffff)))
+            (self.basicSetColorUtil.setBasicColorP3 graphics (self.getBasicColorP) color)
+            (self.drawLines graphics x y)
+            (finally
+              (graphics.setColor previousColor)))))
+    None)
+  (defn drawLines [self #^ Graphics graphics #^ int x #^ int y]
+    (import javax.microedition.lcdui.Graphics [Graphics])
     (setv size (len self.textArrayP))
     (for [index (range 0 size)]
-      (graphics.drawString (get self.textArrayP index) x (+ y self.offsetY (* index self.fontHeight)) self.anchor))
+      (graphics.drawString (get self.textArrayP index) x (if (and (<= (setx _jw (+ y self.offsetY (* index self.fontHeight))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.anchor))
     None)
-  (defn setTextWithOnMeasure [self text textChangeListener]
+  (defn setTextWithOnMeasure [self #^ str text #^ TextChangeListener textChangeListener]
     (self.setText text)
     (setv self.textChangeListener textChangeListener)
     None)
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -90,14 +123,14 @@
       (setv endIndex 0)
       (while (>= index 0)
         (setv startIndex index)
-        (setv index (text.find "\n" startIndex))
+        (setv index (java_index_of text "\n" startIndex))
         (setv endIndex index)
         (when (< index 0)
           (setv endIndex (len text)))
-        (list_.add (cut text startIndex endIndex None))
+        (list_.add (java_substring text startIndex endIndex))
         (when (< index 0)
           (break))
-        (+= index 1)))
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))))
     (if (> (list_.size) 0)
       (do
         (setv textArray (* [None] (list_.size)))

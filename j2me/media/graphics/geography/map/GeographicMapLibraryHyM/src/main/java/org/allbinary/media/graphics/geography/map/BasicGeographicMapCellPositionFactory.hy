@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.map
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass BasicGeographicMapCellPositionFactory []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -30,7 +32,7 @@
     (when (not-in "tiledLayer" (vars self))
       (setv self.tiledLayer None))
     None)
-  (defn __init__ [self geographicMapInterface]
+  (defn __init__ [self #^ BasicGeographicMap geographicMapInterface]
     (__class__._init_fields self)
     (setv self.geographicMapInterface geographicMapInterface)
     (setv self.geographicMapCellPositionFactoryInterface (self.geographicMapInterface.getGeographicMapCellPositionFactoryInterface))
@@ -51,7 +53,7 @@
       (for [row (range 0 rows)]
         (self.createInstance column row width height)))
     None)
-  (defn visit [self geographicMapCelPositionFactoryInitVisitorInterface]
+  (defn visit [self #^ GeographicMapCellPositionFactoryInitVisitorInterface geographicMapCelPositionFactoryInitVisitorInterface]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -69,11 +71,11 @@
         (self.logUtil.put (str (. (StringMaker) (append commonSeps.BRACKET_OPEN) (appendint rows) (append commonSeps.BRACKET_CLOSE) (append commonSeps.BRACKET_OPEN) (appendint columns) (append commonSeps.BRACKET_CLOSE))) self "visit" e)
         (raise e)))
     None)
-  (defn getAt [self i_column i_row]
+  (defn getAt [self #^ int i_column #^ int i_row]
     (return (get (get self.geographicMapCellPositionArray i_row) i_column)))
-  (defn getInstance [self anotherMapGeographicMapCellPosition]
+  (defn getInstance [self #^ GeographicMapCellPosition anotherMapGeographicMapCellPosition]
     (return (self.getAt (anotherMapGeographicMapCellPosition.getColumn) (anotherMapGeographicMapCellPosition.getRow))))
-  (defn createInstance [self i_column i_row width height]
+  (defn createInstance [self #^ int i_column #^ int i_row #^ int width #^ int height]
     (setv cellPositionCanBeNull (get (get self.geographicMapCellPositionArray i_row) i_column))
     (when (is cellPositionCanBeNull None)
       (setv cellPositionCanBeNull (self.geographicMapCellPositionFactoryInterface.getInstance self.geographicMapInterface i_column i_row self.columns self.rows width height))

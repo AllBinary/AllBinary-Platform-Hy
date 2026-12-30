@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.os
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OperatingSystems []
   (setv #^ OperatingSystems instance None)
@@ -35,7 +36,7 @@
     None)
   (defn isUnknownSpecificOSAllowed [self]
     (return self.unknownSpecificOSAllowed))
-  (defn setUnknownSpecificOSAllowed [self aUnknownSpecificOSAllowed]
+  (defn setUnknownSpecificOSAllowed [self #^ bool aUnknownSpecificOSAllowed]
     (setv self.unknownSpecificOSAllowed aUnknownSpecificOSAllowed)
     None)
   (defn [staticmethod] getInstance []

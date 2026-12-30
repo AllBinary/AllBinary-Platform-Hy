@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface [DestroyedEventListenerInterface])
 (import org.allbinary.game.layer.RTSLayer [RTSLayer])
@@ -54,7 +55,7 @@
     (setv nullAnimationInterfaceFactoryInterface (NullAnimationFactory.getFactoryInstance))
     (setv nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance))
     (return (AdvancedRTSGameLayer RemoteInfo.REMOTE_INFO NullPathFindingLayer.NULL_PATH_FINDING_LAYER (AdvancedRTSProperties.createPropertiesSimulated) (. (GroupFactory.getInstance) NULL_GROUP_ARRAY) (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING) Health.NULL_HEALTH (NullRTSFormInputFactory.getInstance) nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.getFactoryInstance) RectangleFactory.SINGLETON 0 0 (TileLayerPositionIntoViewPosition))))
-  (defn __init__ [self remoteInfo parentLayer advancedRTSProperties groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y viewPosition]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ PathFindingLayerInterface parentLayer #^ AdvancedRTSProperties advancedRTSProperties #^ (get list Group) groupInterface #^ str rootName #^ str name #^ Health healthInterface #^ RTSFormInput rtsFormInput #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface #^ AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ int x #^ int y #^ ViewPositionBase viewPosition]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
@@ -74,25 +75,25 @@
     (setv self.duration advancedRTSProperties.duration)
     (self.setParentLayer parentLayer)
     None)
-  (defn updateWaypointBehavior [self geographicMapInterface]
+  (defn updateWaypointBehavior [self #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (java_super_call (super) "updateWaypointBehavior" geographicMapInterface)
     (. (self.getWaypointBehavior) (getWaypoint) (setAllBinaryGameLayerManager self.allBinaryGameLayerManagerP))
     None)
-  (defn initVisibility [self rtsPlayerLayerInterface]
+  (defn initVisibility [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.GameTypeFactory [GameTypeFactory])
     (setv advancedRTSPlayerLayerInterface rtsPlayerLayerInterface)
-    (if (or (java_predicate advancedRTSPlayerLayerInterface "isLocalPlayer") (= (advancedRTSPlayerLayerInterface.getGameType) (. (GameTypeFactory.getInstance) BOT)))
+    (if (or (java_predicate advancedRTSPlayerLayerInterface "isLocalPlayer") (is (advancedRTSPlayerLayerInterface.getGameType) (. (GameTypeFactory.getInstance) BOT)))
       (self.setVisible True)
       (self.setVisible False))
     None)
-  (defn construct [self rtsPlayerLayerInterface]
+  (defn construct [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.layer.building.event.BuildingEventHandler [BuildingEventHandler])
     (java_super_call (super) "construct" rtsPlayerLayerInterface)
     (self.initVisibility rtsPlayerLayerInterface)
     (. (BuildingEventHandler.getInstance) (addListenerInterface (. (self.getWaypointBehavior) (getWaypoint))))
     None)
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.game.layer.RTSLayerUtil [RTSLayerUtil])
     (import org.allbinary.game.combat.destroy.event.DestroyedEventHandler [DestroyedEventHandler])
     (import org.allbinary.game.layer.building.event.BuildingEventHandler [BuildingEventHandler])
@@ -105,12 +106,12 @@
     None)
   (defn getParentLayer [self]
     (return self.parentLayer))
-  (defn setParentLayer [self parentLayer]
+  (defn setParentLayer [self #^ PathFindingLayerInterface parentLayer]
     (setv self.parentLayer parentLayer)
     None)
   (defn getWaypointBehavior [self]
     (return self.waypointBehaviorBase))
-  (defn setWaypointBehavior [self unitWaypointHelper]
+  (defn setWaypointBehavior [self #^ WaypointBehaviorBase unitWaypointHelper]
     (setv self.waypointBehaviorBase unitWaypointHelper)
     None)
   (defn getWaypointLogHelper [self]
@@ -124,7 +125,7 @@
     (return self.waypointRunnableLogHelperP))
   (defn shouldAddWaypointFromBuilding [self]
     (import org.allbinary.game.layer.NullPathFindingLayer [NullPathFindingLayer])
-    (when (!= self.parentLayer NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+    (when (is-not self.parentLayer NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
       (setv parentAdvancedRTSGameLayer self.parentLayer)
       (when (!= (parentAdvancedRTSGameLayer.getType) 1)
         (return True)))
@@ -133,7 +134,7 @@
     (when (!= (self.getType) 1)
       (return True))
     (return False))
-  (defn buildingChase [self allbinaryLayer cellPosition]
+  (defn buildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.direction.DirectionFactory [DirectionFactory])
@@ -149,7 +150,7 @@
     (setv angle (. (FrameUtil.getInstance) (adjustAngleToFrameAngle (+ (angleInfo.getAngle) 90))))
     (setv gameKeyEventFactory (GameKeyEventFactory.getInstance))
     (cond
-      (= buildingDirection (. (DirectionFactory.getInstance) UP))
+      (is buildingDirection (. (DirectionFactory.getInstance) UP))
         (do
           (self.rtsLayer2LogHelper.buildingAbove self)
           (if (and (> angle 180) (< angle 360))
@@ -163,7 +164,7 @@
               (. (self.getGameKeyEventList) (add (gameKeyEventFactory.getInstanceForKey self Canvas.RIGHT)))
               (when (>= angle 170)
                 (return True)))))
-      (= buildingDirection (. (DirectionFactory.getInstance) DOWN))
+      (is buildingDirection (. (DirectionFactory.getInstance) DOWN))
         (do
           (self.rtsLayer2LogHelper.buildingDown self)
           (if (and (> angle 180) (< angle 360))
@@ -177,7 +178,7 @@
               (. (self.getGameKeyEventList) (add (gameKeyEventFactory.getInstanceForKey self Canvas.LEFT)))
               (when (< angle 45)
                 (return True)))))
-      (= buildingDirection (. (DirectionFactory.getInstance) LEFT))
+      (is buildingDirection (. (DirectionFactory.getInstance) LEFT))
         (do
           (self.rtsLayer2LogHelper.buildingLeft)
           (if (and (> angle 90) (< angle 270))
@@ -191,7 +192,7 @@
               (. (self.getGameKeyEventList) (add (gameKeyEventFactory.getInstanceForKey self Canvas.RIGHT)))
               (when (> angle 45)
                 (return True)))))
-      (= buildingDirection (. (DirectionFactory.getInstance) RIGHT))
+      (is buildingDirection (. (DirectionFactory.getInstance) RIGHT))
         (do
           (self.rtsLayer2LogHelper.buildingRight)
           (if (and (> angle 90) (< angle 270))
@@ -216,7 +217,7 @@
     (setv geographicMapInterface (get (geographicMapCompositeInterface.getGeographicMapInterface) 0))
     (self.geographicMapCellPositionAreaBase.update geographicMapInterface)
     (return (self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList)))
-  (defn setSelected [self selected]
+  (defn setSelected [self #^ bool selected]
     (import org.allbinary.game.layer.waypoint.Waypoint2LogHelper [Waypoint2LogHelper])
     (import org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper [Waypoint2SelectedLogHelper])
     (import org.allbinary.game.layer.waypoint.WaypointLogHelper [WaypointLogHelper])
@@ -235,7 +236,7 @@
           (setv self.waypoint2LogHelperP (Waypoint2LogHelper.getInstance))
           (setv self.waypointRunnableLogHelperP (WaypointRunnableLogHelper.getInstance)))))
     None)
-  (defn onDestroyed [self destroyedEvent]
+  (defn onDestroyed [self #^ DestroyedEvent destroyedEvent]
     (import org.allbinary.game.combat.destroy.event.DestroyedEvent [DestroyedEvent])
     (import org.allbinary.game.combat.destroy.event.DestroyedEventHandler [DestroyedEventHandler])
     (import org.allbinary.game.layer.waypoint.WaypointBase [WaypointBase])

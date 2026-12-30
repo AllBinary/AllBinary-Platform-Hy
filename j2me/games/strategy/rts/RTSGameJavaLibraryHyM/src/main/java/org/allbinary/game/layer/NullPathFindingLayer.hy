@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
 (defclass NullPathFindingLayer [PathFindingLayerInterface]
@@ -28,29 +29,29 @@
     (raise (RuntimeError)))
   (defn getHudPaintable [self]
     (raise (RuntimeError)))
-  (defn handleCost [self ownerLayer]
+  (defn handleCost [self #^ PathFindingLayerInterface ownerLayer]
     (raise (RuntimeError)))
   (defn getParentLayer [self]
     (raise (RuntimeError)))
   (defn getRTSLayer2LogHelper [self]
     (raise (RuntimeError)))
-  (defn setTarget [self targetGameLayer]
+  (defn setTarget [self #^ PathFindingLayerInterface targetGameLayer]
     (raise (RuntimeError)))
-  (defn init [self geographicMapCellHistory geographicMapCellPositionBasicArrayList]
+  (defn init [self #^ GeographicMapCellHistory geographicMapCellHistory #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn getMoveOutOfBuildAreaPath [self geographicMapCellPosition]
+  (defn getMoveOutOfBuildAreaPath [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn setClosestGeographicMapCellHistory [self pathsList]
+  (defn setClosestGeographicMapCellHistory [self #^ BasicArrayList pathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (RuntimeError)))
-  (defn teleportTo [self geographicMapCellPosition]
+  (defn teleportTo [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (raise (RuntimeError)))
-  (defn setLoad [self resource]
+  (defn setLoad [self #^ int resource]
     (raise (RuntimeError)))
   (defn getSurroundingGeographicMapCellPositionList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -61,11 +62,11 @@
     (raise (RuntimeError)))
   (defn isShowMoreCaptionStates [self]
     (raise (RuntimeError)))
-  (defn trackTo [self reason]
+  (defn trackTo [self #^ str reason]
     (raise (RuntimeError)))
-  (defn trackToDXY [self dx dy]
+  (defn trackToDXY [self #^ int dx #^ int dy]
     (raise (RuntimeError)))
-  (defn buildingChase [self allbinaryLayer cellPosition]
+  (defn buildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (raise (RuntimeError)))

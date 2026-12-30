@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener [BaseMotionGestureEventListener])
 (import org.allbinary.game.input.RTSPlayerGameInput [RTSPlayerGameInput])
@@ -67,7 +69,7 @@
     (setv self.SPACE (. (CommonSeps.getInstance) SPACE))
     (setv self.multiSelectPaintable (MultiSelectPaintable))
     None)
-  (defn __init__ [self gameCanvas inputList playerInputId towerInfoPaintable rtsPlayerLayerInterface layerPositionFinderInterface selectRTSLayerVisitorFactoryInterface touchButtonsBuilderFactory]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas #^ BasicArrayList inputList #^ int playerInputId #^ RTSLayerInfoPaintable towerInfoPaintable #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ LayerPositionFinderInterface layerPositionFinderInterface #^ SelectRTSLayerVisitorFactoryInterface selectRTSLayerVisitorFactoryInterface #^ TouchButtonsBuilderFactory touchButtonsBuilderFactory]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.RTSGameStrings [RTSGameStrings])
     (import org.allbinary.game.layer.RTSLayerInfoPaintable [RTSLayerInfoPaintable])
@@ -87,7 +89,7 @@
     (setv self.notYoursGameNotificationEvent (GameNotificationEvent self (. (RTSGameStrings.getInstance) NOT_YOURS) (. (SmallIntegerSingletonFactory.getInstance) (getAt 2)) basicColorFactory.PINK (. (BooleanFactory.getInstance) FALSE)))
     (. (BasicMotionGesturesHandler.getInstance) (addListenerInterface self))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface [GeographicMapCompositeInterface])
@@ -95,23 +97,23 @@
     (setv geographicMapInterface (get (geographicMapCompositeInterface.getGeographicMapInterface) 0))
     (self.notYoursGameNotificationEvent.setBasicColorP (geographicMapInterface.getForegroundBasicColor))
     None)
-  (defn processDraggingMotionInput [self layerManager]
+  (defn processDraggingMotionInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
-    (setv motionGestureEvent (. (self.getMotionGestureInputList) (get (- (. (self.getMotionGestureInputList) (size)) 1))))
+    (setv motionGestureEvent (. (self.getMotionGestureInputList) (get (if (and (<= (setx _jw (- (. (self.getMotionGestureInputList) (size)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
     (setv motionGestureInput (motionGestureEvent.getMotionGesture))
     (setv rtsFormInput (self.getSelectedRtsFormInput))
     (cond
-      (= motionGestureInput self.PRESSED)
+      (is motionGestureInput self.PRESSED)
         (do
           (setv point (motionGestureEvent.getCurrentPoint))
           (when (. (self.getRtsPlayerLayerInterface) (getCurrentScrollSelectionForm) (isInForm point))
             (setv self.isDragging (rtsFormInput.processSticky (self.getSelectedRtsLayer) (self.getRtsPlayerLayerInterface) layerManager point))))
-      (= motionGestureInput self.RELEASED)
+      (is motionGestureInput self.RELEASED)
         (do
           (setv point (motionGestureEvent.getCurrentPoint))
           (cond
@@ -160,7 +162,7 @@
     (stringBuffer.appendint rectY2)
     (self.logUtil.putF (str stringBuffer) self self.METHOD)
     (setv rtsLayer None)
-    (for [index (range (- (rtsLayerList.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (rtsLayerList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv rtsLayer (rtsLayerList.get index))
       (stringBuffer.delete 0 (stringBuffer.length))
       (setv viewPosition (rtsLayer.getViewPosition))
@@ -177,29 +179,29 @@
         (rtsLayer.select)
         (. (self.getSelectedBuildingPlayerGameInput) (addSelectedRTSLayer rtsLayer))))
     (setv gameLayer (. (self.getSelectedBuildingPlayerGameInput) (getLastSelectedRtsLayer)))
-    (when (!= gameLayer (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not gameLayer (CollidableDestroyableDamageableLayer.getNullInstance))
       (setv lastRTSLayer gameLayer)
-      (when (!= (lastRTSLayer.getScrollSelectionForm) (ScrollSelectionForm.getNullScrollSelectionForm))
+      (when (is-not (lastRTSLayer.getScrollSelectionForm) (ScrollSelectionForm.getNullScrollSelectionForm))
         (self.updateForm (lastRTSLayer.getScrollSelectionForm) (lastRTSLayer.getRTSFormInput))
         (self.setSelectedRtsLayer lastRTSLayer)))
     (self.updatePaintable)
     None)
-  (defn processSelectionBoxMotionInput [self layerManager]
+  (defn processSelectionBoxMotionInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
-    (for [index (range (- (. (self.getMotionGestureInputList) (size)) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (. (self.getMotionGestureInputList) (size)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv motionGestureEvent (. (self.getMotionGestureInputList) (get index)))
       (setv motionGestureInput (motionGestureEvent.getMotionGesture))
       (setv point (motionGestureEvent.getCurrentPoint))
       (cond
-        (= motionGestureInput self.touchMotionGestureFactory.PRESSED)
+        (is motionGestureInput self.touchMotionGestureFactory.PRESSED)
           (do
             (setv self.startPoint point)
             (setv self.endPoint point))
-        (= motionGestureInput self.touchMotionGestureFactory.RELEASED)
+        (is motionGestureInput self.touchMotionGestureFactory.RELEASED)
           (do
             (setv self.endPoint point)
             (self.makeSelection)
@@ -208,7 +210,7 @@
         True
           (setv self.endPoint point)))
     None)
-  (defn processMotionInput [self layerManager]
+  (defn processMotionInput [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (when (> (. (self.getMotionGestureInputList) (size)) 0)
       (setv endDrag (self.processDraggingMotionInput layerManager))
@@ -218,7 +220,7 @@
         (setv self.isDragging False)))
     (. (self.getMotionGestureInputList) (clear))
     None)
-  (defn setSelectedRtsFormInput [self selectedRtsFormInput]
+  (defn setSelectedRtsFormInput [self #^ RTSFormInput selectedRtsFormInput]
     (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -230,12 +232,12 @@
     (java_super_call (super) "setSelectedRtsFormInput" selectedRtsFormInput)
     (self.setSelectedRtsLayer (CollidableDestroyableDamageableLayer.getNullInstance))
     None)
-  (defn updateFormForLayer [self rtsLayer]
+  (defn updateFormForLayer [self #^ RTSLayer rtsLayer]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
     (setv scrollSelectionForm (rtsLayer.getScrollSelectionForm))
-    (if (and (!= scrollSelectionForm (ScrollSelectionForm.getNullScrollSelectionForm)) (= (get (. (self.getRtsPlayerLayerInterface) (getGroupInterface)) 0) (get (rtsLayer.getGroupInterface) 0)))
+    (if (and (is-not scrollSelectionForm (ScrollSelectionForm.getNullScrollSelectionForm)) (= (get (. (self.getRtsPlayerLayerInterface) (getGroupInterface)) 0) (get (rtsLayer.getGroupInterface) 0)))
       (do
         (self.updateForm scrollSelectionForm (rtsLayer.getRTSFormInput))
         (. (self.getSelectedBuildingPlayerGameInput) (setSelectedRTSLayer (CollidableDestroyableDamageableLayer.getNullInstance)))
@@ -245,13 +247,13 @@
         (self.setSelectedRtsFormInput (. (self.getRtsPlayerLayerInterface) (getRTSFormInput)))
         (. (self.getSelectedBuildingPlayerGameInput) (setSelectedRTSLayer (CollidableDestroyableDamageableLayer.getNullInstance)))))
     None)
-  (defn updateForm [self scrollSelectionForm rtfFormInput]
+  (defn updateForm [self #^ ScrollSelectionForm scrollSelectionForm #^ RTSFormInput rtfFormInput]
     (import org.allbinary.game.input.form.RTSFormInput [RTSFormInput])
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
     (. (self.getRtsPlayerLayerInterface) (setCurrentScrollSelectionForm scrollSelectionForm))
     (self.setSelectedRtsFormInput rtfFormInput)
     None)
-  (defn setSelectedRTSLayer [self rtSLayer geographicMapCellPosition]
+  (defn setSelectedRTSLayer [self #^ CollidableDestroyableDamageableLayer rtSLayer #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.input.motion.button.EndLevelNoBuildingSelectedTouchButtonsBuilder [EndLevelNoBuildingSelectedTouchButtonsBuilder])
     (import org.allbinary.input.motion.button.EndLevelTouchButtonsBuilder [EndLevelTouchButtonsBuilder])
@@ -263,18 +265,18 @@
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.media.audio.ErrorSound [ErrorSound])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
-    (when (and (!= rtSLayer (CollidableDestroyableDamageableLayer.getNullInstance)) (!= (get (. (self.getRtsPlayerLayerInterface) (getGroupInterface)) 0) (get (rtSLayer.getGroupInterface) 0)))
+    (when (and (is-not rtSLayer (CollidableDestroyableDamageableLayer.getNullInstance)) (!= (get (. (self.getRtsPlayerLayerInterface) (getGroupInterface)) 0) (get (rtSLayer.getGroupInterface) 0)))
       (. (self.getRtsPlayerLayerInterface) (add (ErrorSound.getInstance)))
       (. (GameNotificationEventHandler.getInstance) (fireEvent self.notYoursGameNotificationEvent))
       (return))
     (setv gameCanvas (self.getGameCanvas))
-    (if (!= rtSLayer (CollidableDestroyableDamageableLayer.getNullInstance))
+    (if (is-not rtSLayer (CollidableDestroyableDamageableLayer.getNullInstance))
       (do
         (. (self.getRtsPlayerLayerInterface) (add (SelectBuildingSound.getInstance)))
         (setv rtsLayer rtSLayer)
         (rtsLayer.select)
         (self.updateFormForLayer rtsLayer)
-        (if (= (gameCanvas.getGameState) self.gameStateFactory.PLAYING_GAME_STATE)
+        (if (is (gameCanvas.getGameState) self.gameStateFactory.PLAYING_GAME_STATE)
           (if (java_predicate rtsLayer "isSelfUpgradeable")
             (gameCanvas.updateCurrentTouchInputFactory (RTSTouchButtonsBuilder))
             (gameCanvas.updateCurrentTouchInputFactory (NoBuildingSelectedTouchButtonsBuilder)))
@@ -288,7 +290,7 @@
         (. (self.getRtsPlayerLayerInterface) (setCurrentScrollSelectionForm (. (self.getRtsPlayerLayerInterface) (getBuildingScrollSelectionForm))))
         (self.setSelectedRtsFormInput (. (self.getRtsPlayerLayerInterface) (getRTSFormInput)))
         (. (self.getSelectedBuildingPlayerGameInput) (setSelectedRTSLayer (CollidableDestroyableDamageableLayer.getNullInstance)))
-        (if (= (gameCanvas.getGameState) self.gameStateFactory.PLAYING_GAME_STATE)
+        (if (is (gameCanvas.getGameState) self.gameStateFactory.PLAYING_GAME_STATE)
           (gameCanvas.updateCurrentTouchInputFactory (NoBuildingSelectedTouchButtonsBuilder))
           (do
             (setv endLevelNoBuildingSelectedTouchButtonsBuilder (EndLevelNoBuildingSelectedTouchButtonsBuilder))
@@ -321,12 +323,12 @@
       True
         (. (self.getRTSLayerInfoPaintable) (updateRTSLayerInfoInit (NullInitUpdatePaintable.getInstance))))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (java_super_call (super) "paint" graphics)
-    (when (and (!= self.startPoint (. (PointFactory.getInstance) ZERO_ZERO)) (!= self.endPoint (. (PointFactory.getInstance) ZERO_ZERO)))
+    (when (and (is-not self.startPoint (. (PointFactory.getInstance) ZERO_ZERO)) (is-not self.endPoint (. (PointFactory.getInstance) ZERO_ZERO)))
       (graphics.setColor (int (. (BasicColorFactory.getInstance) RED)))
       (setv rectX1 (self.startPoint.getX))
       (setv rectY1 (self.startPoint.getY))
@@ -338,19 +340,19 @@
       (when (> rectY1 rectY2)
         (setv rectY2 rectY1)
         (setv rectY1 (self.endPoint.getY)))
-      (graphics.drawRect rectX1 rectY1 (- rectX2 rectX1) (- rectY2 rectY1)))
+      (graphics.drawRect rectX1 rectY1 (if (and (<= (setx _jw (- rectX2 rectX1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- rectY2 rectY1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None)
-  (defn onMotionGestureEvent [self motionGestureEvent]
+  (defn onMotionGestureEvent [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     (. (self.getMotionGestureInputList) (add motionGestureEvent))
     None)
-  (defn onScrolledMotionGestureEvent [self motionGestureEvent]
+  (defn onScrolledMotionGestureEvent [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
     None)
   (defn getSelectedRtsLayer [self]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (return self.selectedRtsLayer))
-  (defn setSelectedRtsLayer [self selectedRtsLayer]
+  (defn setSelectedRtsLayer [self #^ CollidableDestroyableDamageableLayer selectedRtsLayer]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv self.selectedRtsLayer selectedRtsLayer)
     None))

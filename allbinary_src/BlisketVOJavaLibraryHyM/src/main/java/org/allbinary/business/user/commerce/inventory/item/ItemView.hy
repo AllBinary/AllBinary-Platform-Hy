@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass ItemView []
   (defn _init_fields [self]
     (when (not-in "itemInterface" (vars self))
@@ -20,13 +21,13 @@
     (when (not-in "vector" (vars self))
       (setv self.vector None))
     None)
-  (defn __init__ [self itemInterface vector]
+  (defn __init__ [self #^ OrderItemInterface itemInterface #^ BasicArrayList vector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
     (setv self.itemInterface itemInterface)
     (setv self.vector vector)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.inventory.item.ItemData [ItemData])
     (import org.allbinary.business.user.commerce.inventory.item.BasicItemView [BasicItemView])
     (import java.util.HashMap [HashMap])
@@ -48,7 +49,7 @@
       (setv name (get nameArray index))
       (setv value (hashMap.get name))
       (setv value (stringUtil.getNonNull value))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
     (setv shippingAddressNode (document.createElement StreetAddressData.NAME))
     (shippingAddressNode.appendChild (. (self.itemInterface.getShippingAddress) (toXmlNode document)))
     (return node)))

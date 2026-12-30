@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.form.item
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CommandTextItemArrayFactory []
   (defn _init_fields [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -21,12 +22,12 @@
     (when (not-in "visitorInterface" (vars self))
       (setv self.visitorInterface None))
     None)
-  (defn __init__ [self visitorInterface]
+  (defn __init__ [self #^ Visitor visitorInterface]
     (import org.allbinary.logic.util.visitor.Visitor [Visitor])
     (__class__._init_fields self)
     (setv self.visitorInterface visitorInterface)
     None)
-  (defn getInstance [self vector backgroundBasicColor foregroundBasicColor]
+  (defn getInstance [self #^ object vector #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.form.item.CommandTextItem [CommandTextItem])
     (import javax.microedition.lcdui.Command [Command])
     (import javax.microedition.lcdui.ImageItem [ImageItem])

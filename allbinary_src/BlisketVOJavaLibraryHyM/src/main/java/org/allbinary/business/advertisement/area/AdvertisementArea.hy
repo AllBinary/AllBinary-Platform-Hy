@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.advertisement.area
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.advertisement.area.AdvertisementAreaInterface [AdvertisementAreaInterface])
 (defclass AdvertisementArea [AdvertisementAreaInterface]
   (defn _init_fields [self]
@@ -27,7 +28,7 @@
     (when (not-in "campaign" (vars self))
       (setv self.campaign None))
     None)
-  (defn __init__ [self hashMap]
+  (defn __init__ [self #^ HashMap hashMap]
     (import org.allbinary.business.advertisement.area.AdvertisementAreaData [AdvertisementAreaData])
     (import org.allbinary.business.advertisement.area.AdvertisementAreaData [AdvertisementAreaData])
     (import org.allbinary.business.advertisement.area.AdvertisementAreaData [AdvertisementAreaData])
@@ -42,7 +43,7 @@
     (setv self.storeName (hashMap.get (. (StoreFrontData.getInstance) NAME)))
     (setv self.description (hashMap.get (. (AdvertisementAreaData.getInstance) DESCRIPTION)))
     (setv constraintsDomString (hashMap.get (. (AdvertisementAreaData.getInstance) CONSTRAINTS)))
-    (setv document (DomDocumentHelper.create constraintsDomString))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) constraintsDomString))
     (setv self.advertisementAreaConstraintsInterface (AdvertisementAreaConstraints document))
     (setv self.campaign (hashMap.get (. (AdvertisementCampaignData.getInstance) NAME)))
     None)
@@ -56,19 +57,19 @@
     (return self.advertisementAreaConstraintsInterface))
   (defn getCampaign [self]
     (return self.campaign))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.name name)
     None)
-  (defn setStoreName [self storeName]
+  (defn setStoreName [self #^ str storeName]
     (setv self.storeName storeName)
     None)
-  (defn setDescription [self description]
+  (defn setDescription [self #^ str description]
     (setv self.description description)
     None)
-  (defn setConstraints [self advertisementConstraintsInterface]
+  (defn setConstraints [self #^ AdvertisementAreaConstraintsInterface advertisementConstraintsInterface]
     (setv self.advertisementAreaConstraintsInterface self.advertisementAreaConstraintsInterface)
     None)
-  (defn setCampaign [self campaign]
+  (defn setCampaign [self #^ str campaign]
     (setv self.campaign campaign)
     None))
 

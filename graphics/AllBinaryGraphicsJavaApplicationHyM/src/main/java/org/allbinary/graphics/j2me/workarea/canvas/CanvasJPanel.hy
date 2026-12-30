@@ -17,6 +17,8 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventListener [MyGraphicItemEventListener])
@@ -70,7 +72,7 @@
       (= (len args) 3)
         (__class__._constructor3 self #* args))
     None)
-  (defn _constructor4 [self workAreaJTreeJPanel dimension x y]
+  (defn _constructor4 [self #^ WorkAreaJTreeJPanel workAreaJTreeJPanel #^ Dimension dimension #^ int x #^ int y]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.j2me.workarea.canvas.Grid [Grid])
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel [WorkAreaJTreeJPanel])
@@ -86,9 +88,9 @@
       (self.setCanvasSize x y)
       (except [e Exception]
         (when (LOGGING.contains LOGGING.GRAPHICSCREATION)
-          (self.guiLog.put "Constructor Error" self "contructor" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) "Constructor Error" self "contructor" e))))
     None)
-  (defn _constructor3 [self workAreaJTreeJPanel dimension canvasDom]
+  (defn _constructor3 [self #^ WorkAreaJTreeJPanel workAreaJTreeJPanel #^ Dimension dimension #^ CanvasDom canvasDom]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.j2me.workarea.canvas.Grid [Grid])
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel [WorkAreaJTreeJPanel])
@@ -115,7 +117,7 @@
       (self.workAreaJTreeJPanel.repaint)
       (except [e Exception]
         (when (LOGGING.contains LOGGING.GRAPHICSCREATION)
-          (self.guiLog.put "Constructor Error" self "contructor" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) "Constructor Error" self "contructor" e))))
     None)
   (defn initMyComponents [self]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel [CanvasTreeLabel])
@@ -123,12 +125,12 @@
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService [MyGraphicItemEventService])
     (import org.allbinary.logic.StdUtil [StdUtil])
-    (setv self.frameLabel (CanvasTreeLabel (+ "FrameLabel" (str (int CanvasJPanel.frame)))))
+    (setv self.frameLabel (CanvasTreeLabel (+ "FrameLabel" (if (is-not (setx _js (str (int CanvasJPanel.frame))) None) _js "null"))))
     (setv self.canvasTreeNode (DefaultMutableTreeNode self.frameLabel))
-    (+= CanvasJPanel.frame 1)
+    (setv CanvasJPanel.frame (if (!= CanvasJPanel.frame 2147483647) (+ CanvasJPanel.frame 1) (- 2147483648)))
     (self.workAreaJTreeJPanel.add (self.getTreeNode))
     (setv self.graphicItemHashMap (. (StdUtil.getInstance) (createHashMap)))
-    (setv self.grid.grid (. (PointFactory.getInstance) (createXY 0 0)))
+    (setattr self.grid "grid" (. (PointFactory.getInstance) (createXY 0 0)))
     (self.setCanvasDimension (IntegerDimension 0 0))
     (setv self.selectedTool None)
     (self.addKeyListener self)
@@ -141,36 +143,36 @@
   (defn initComponents [self]
     (self.setLayout (GridLayout 1 1))
     None)
-  (defn setCanvasSize [self x y]
+  (defn setCanvasSize [self #^ int x #^ int y]
     (import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension [IntegerDimension])
     (import org.allbinary.graphics.j2me.GraphicsException [GraphicsException])
-    (setv self.grid.isGridPossible True)
+    (setv self.grid.isGridPossible_field True)
     (when (<= x 0)
-      (setv self.grid.isGridPossible False)
+      (setv self.grid.isGridPossible_field False)
       (raise (GraphicsException (+ "X Size Error: " (str x)) self "setWorkAreaSize")))
     (when (<= y 0)
-      (setv self.grid.isGridPossible False)
+      (setv self.grid.isGridPossible_field False)
       (raise (GraphicsException (+ "Y Size Error: " (str y)) self "setWorkAreaSize")))
     (when (> x (self.getWidth))
-      (setv self.grid.isGridPossible False))
+      (setv self.grid.isGridPossible_field False))
     (when (> y (self.getHeight))
-      (setv self.grid.isGridPossible False))
+      (setv self.grid.isGridPossible_field False))
     (self.setCanvasDimension (IntegerDimension x y))
     (setv self.grid.isChanged True)
     None)
-  (defn setGrid_j1 [self point]
+  (defn setGrid_j1 [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (self.setGrid (point.getX) (point.getY))
     None)
-  (defn setGrid_j2 [self xSize ySize]
+  (defn setGrid_j2 [self #^ int xSize #^ int ySize]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.graphics.j2me.GraphicsException [GraphicsException])
     (try
       (when (or (>= xSize (java_divide (. (self.getCanvasDimension) (getWidth)) 2)) (< xSize 1))
-        (raise (GraphicsException (+ "X Size Error: " (str xSize) " WorkArea X: " (str (. (self.getCanvasDimension) (getWidth)))) self "setGrid")))
+        (raise (GraphicsException (+ "X Size Error: " (str xSize) " WorkArea X: " (java_str (. (self.getCanvasDimension) (getWidth)))) self "setGrid")))
       (when (or (>= ySize (java_divide (. (self.getCanvasDimension) (getHeight)) 2)) (< ySize 1))
-        (raise (GraphicsException (+ "Y Size Error" (str ySize) " WorkArea Y: " (str (. (self.getCanvasDimension) (getHeight)))) self "setGrid")))
-      (setv self.grid.grid (. (PointFactory.getInstance) (createXY xSize ySize)))
+        (raise (GraphicsException (+ "Y Size Error" (str ySize) " WorkArea Y: " (java_str (. (self.getCanvasDimension) (getHeight)))) self "setGrid")))
+      (setattr self.grid "grid" (. (PointFactory.getInstance) (createXY xSize ySize)))
       (setv self.grid.isChanged True)
       (except [e Exception]
         None))
@@ -188,10 +190,10 @@
     None)
   (defn getAngle [self]
     (return self.angle))
-  (defn setAngle [self angle]
+  (defn setAngle [self #^ float angle]
     (setv self.angle angle)
     None)
-  (defn addAngle [self angle]
+  (defn addAngle [self #^ float angle]
     (self.setAngle (+ self.angle angle))
     None)
   (defn explodeAll [self]
@@ -225,7 +227,7 @@
     (self.workAreaJTreeJPanel.expand)
     (self.workAreaJTreeJPanel.repaint)
     None)
-  (defn explode [self howMuch explosionType]
+  (defn explode [self #^ int howMuch #^ int explosionType]
     (import org.allbinary.animation.VectorExplosionGenerator [VectorExplosionGenerator])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.Points [Points])
@@ -240,7 +242,7 @@
       (newPoints.addPoints basicArrayList)
       (item.setPointsInterface newPoints)
       (setv angleDelta (. (RandomRotationFactory.getInstance) (getNextRandomAngle howMuch)))
-      (item.setAngle angleDelta))
+      (item.setAngle (float angleDelta)))
     (self.repaint)
     None)
   (defn mirror [self]
@@ -279,13 +281,13 @@
       (except [e Exception]
         None))
     None)
-  (defn duplicateGraphicItem [self graphicItem]
+  (defn duplicateGraphicItem [self #^ GraphicItemInterface graphicItem]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (setv graphicItemClone (graphicItem.duplicate))
     (. (self.getGraphicItemHashMap) (put (graphicItemClone.getTreeNode) graphicItemClone))
     (self.canvasTreeNode.add (graphicItemClone.getTreeNode))
     None)
-  (defn duplicateGraphicItemHashMap [self hashMap]
+  (defn duplicateGraphicItemHashMap [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (setv mutableTreeNodeArray (. (hashMap.keySet) (toArray)))
@@ -313,7 +315,7 @@
   (defn getSelectedTool [self]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (return self.selectedTool))
-  (defn drawItems [self graphics]
+  (defn drawItems [self #^ Graphics graphics]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (setv angleDouble (float self.angle))
     (setv graphicItemArray (. (self.getGraphicItemHashMap) (keySet) (toArray)))
@@ -322,7 +324,7 @@
       (setv item (. (self.getGraphicItemHashMap) (get (get graphicItemArray index))))
       (item.paint graphics angleDouble (self.getCanvasDimension) (self.getXPixelsPerWorkAreaPixel) (self.getYPixelsPerWorkAreaPixel)))
     None)
-  (defn drawGrid [self graphics]
+  (defn drawGrid [self #^ Graphics graphics]
     (setv xAdjust (java_divide (% (self.getWidth) (self.getXPixelsPerWorkAreaPixel)) 2))
     (setv yAdjust (java_divide (% (self.getHeight) (self.getYPixelsPerWorkAreaPixel)) 2))
     (setv xLeft xAdjust)
@@ -330,17 +332,21 @@
     (setv xRight (- (self.getWidth) xAdjust))
     (setv yLower (- (self.getHeight) yAdjust))
     (graphics.setColor CanvasJPanel.gridColor)
-    (for [value (range yAdjust (+ (- (self.getHeight) yAdjust) 1) (self.getYPixelsPerWorkAreaPixel))]
-      (graphics.drawLine xLeft value xRight value))
-    (for [value (range xAdjust (+ (- (self.getWidth) xAdjust) 1) (self.getYPixelsPerWorkAreaPixel))]
-      (graphics.drawLine value yUpper value yLower))
+    (setv value yAdjust)
+    (while (<= value (- (self.getHeight) yAdjust))
+      (graphics.drawLine xLeft value xRight value)
+      (+= value (self.getYPixelsPerWorkAreaPixel)))
+    (setv value xAdjust)
+    (while (<= value (- (self.getWidth) xAdjust))
+      (graphics.drawLine value yUpper value yLower)
+      (+= value (self.getYPixelsPerWorkAreaPixel)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (try
       (when (. (self.getGrid) isChanged)
         (graphics.setColor CanvasJPanel.backgroundColor)
         (graphics.fillRect 0 0 (self.getWidth) (self.getHeight))
-        (when (and (> (. (self.getGrid) (getZoom)) 2) (. (self.getGrid) isGridOn) (. (self.getGrid) isGridPossible))
+        (when (and (> (. (self.getGrid) (getZoom)) 2) (. (self.getGrid) isGridOn_field) (. (self.getGrid) isGridPossible_field))
           (self.setDefaultGrid)
           (self.drawGrid graphics))
         (self.drawItems graphics)
@@ -361,11 +367,11 @@
   (defn changed [self]
     (setv self.grid.isChanged True)
     None)
-  (defn mouseClicked [self mouseEvent]
+  (defn mouseClicked [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
-    (. (StatusFactory.getInstance) (setStatusNoLog (+ (. (MouseStrings.getInstance) MOUSE_CLICKED_LABEL) (self.logMouseEvent mouseEvent))))
+    (. (StatusFactory.getInstance) (setStatusNoLog (+ (if (is-not (setx _js (. (MouseStrings.getInstance) MOUSE_CLICKED_LABEL)) None) _js "null") (if (is-not (setx _js (self.logMouseEvent mouseEvent)) None) _js "null"))))
     (if (and (is-not (self.getSelectedTool) None) (java_predicate (self.getSelectedTool) "isActive"))
       (do
         (setv graphicItem (self.getSelectedTool))
@@ -381,19 +387,19 @@
     (self.workAreaJTreeJPanel.expand)
     (self.workAreaJTreeJPanel.repaint)
     None)
-  (defn mouseEntered [self mouseEvent]
+  (defn mouseEntered [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (. (StatusFactory.getInstance) (setStatusNoLog (self.logMouseEvent mouseEvent)))
     None)
-  (defn mouseExited [self mouseEvent]
+  (defn mouseExited [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (. (StatusFactory.getInstance) (setStatusNoLog (self.logMouseEvent mouseEvent)))
     None)
-  (defn mousePressed [self mouseEvent]
+  (defn mousePressed [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
-    (. (StatusFactory.getInstance) (setStatusNoLog (+ (. (MouseStrings.getInstance) MOUSE_PRESSED_LABEL) (self.logMouseEvent mouseEvent))))
+    (. (StatusFactory.getInstance) (setStatusNoLog (+ (if (is-not (setx _js (. (MouseStrings.getInstance) MOUSE_PRESSED_LABEL)) None) _js "null") (if (is-not (setx _js (self.logMouseEvent mouseEvent)) None) _js "null"))))
     (when (is-not (self.getSelectedTool) None)
       (setv graphicItem (self.getSelectedTool))
       (graphicItem.mousePressed mouseEvent (self.getXPixelsPerWorkAreaPixel) (self.getYPixelsPerWorkAreaPixel)))
@@ -401,11 +407,11 @@
     (setv self.grid.isChanged True)
     (self.repaint)
     None)
-  (defn mouseReleased [self mouseEvent]
+  (defn mouseReleased [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
-    (. (StatusFactory.getInstance) (setStatusNoLog (+ (. (MouseStrings.getInstance) MOUSE_RELEASED_LABEL) (self.logMouseEvent mouseEvent))))
+    (. (StatusFactory.getInstance) (setStatusNoLog (+ (if (is-not (setx _js (. (MouseStrings.getInstance) MOUSE_RELEASED_LABEL)) None) _js "null") (if (is-not (setx _js (self.logMouseEvent mouseEvent)) None) _js "null"))))
     (setv graphicItem (self.getSelectedTool))
     (when (is-not graphicItem None)
       (graphicItem.mouseReleased mouseEvent (self.getXPixelsPerWorkAreaPixel) (self.getYPixelsPerWorkAreaPixel)))
@@ -413,11 +419,11 @@
     (setv self.grid.isChanged True)
     (self.repaint)
     None)
-  (defn mouseDragged [self mouseEvent]
+  (defn mouseDragged [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
-    (. (StatusFactory.getInstance) (setStatusNoLog (+ (. (MouseStrings.getInstance) MOUSE_DRAGGED_LABEL) (self.logMouseEvent mouseEvent))))
+    (. (StatusFactory.getInstance) (setStatusNoLog (+ (if (is-not (setx _js (. (MouseStrings.getInstance) MOUSE_DRAGGED_LABEL)) None) _js "null") (if (is-not (setx _js (self.logMouseEvent mouseEvent)) None) _js "null"))))
     (setv graphicItem (self.getSelectedTool))
     (when (is-not graphicItem None)
       (graphicItem.mouseDragged mouseEvent (self.getXPixelsPerWorkAreaPixel) (self.getYPixelsPerWorkAreaPixel)))
@@ -425,11 +431,11 @@
     (setv self.grid.isChanged True)
     (self.repaint)
     None)
-  (defn mouseMoved [self mouseEvent]
+  (defn mouseMoved [self #^ MouseEvent mouseEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
-    (. (StatusFactory.getInstance) (setStatusNoLog (+ (. (MouseStrings.getInstance) MOUSE_MOVED_LABEL) (self.logMouseEvent mouseEvent))))
+    (. (StatusFactory.getInstance) (setStatusNoLog (+ (if (is-not (setx _js (. (MouseStrings.getInstance) MOUSE_MOVED_LABEL)) None) _js "null") (if (is-not (setx _js (self.logMouseEvent mouseEvent)) None) _js "null"))))
     (when (and (is-not (self.getSelectedTool) None) (java_predicate (self.getSelectedTool) "isActive"))
       (setv graphicItem (self.getSelectedTool))
       (graphicItem.mouseMoved mouseEvent (self.getXPixelsPerWorkAreaPixel) (self.getYPixelsPerWorkAreaPixel)))
@@ -437,7 +443,7 @@
     (setv self.grid.isChanged True)
     (self.repaint)
     None)
-  (defn logMouseEvent [self mouseEvent]
+  (defn logMouseEvent [self #^ MouseEvent mouseEvent]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.math.PositionStrings [PositionStrings])
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -448,7 +454,7 @@
     (stringBuffer.append (. (PositionStrings.getInstance) Y_LABEL))
     (stringBuffer.appendint (int (java_divide (mouseEvent.getY) (self.getYPixelsPerWorkAreaPixel))))
     (return (str stringBuffer)))
-  (defn keyPressed [self keyEvent]
+  (defn keyPressed [self #^ KeyEvent keyEvent]
     (import org.allbinary.graphics.j2me.StatusFactory [StatusFactory])
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -481,18 +487,18 @@
     (setv self.grid.isChanged True)
     (self.repaint)
     None)
-  (defn keyReleased [self keyEvent]
+  (defn keyReleased [self #^ KeyEvent keyEvent]
     None)
-  (defn keyTyped [self keyEvent]
+  (defn keyTyped [self #^ KeyEvent keyEvent]
     None)
-  (defn delete [self evt]
+  (defn delete [self #^ MyGraphicItemEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (. (self.getGraphicItemHashMap) (remove (evt.getTreeNode)))
     (self.workAreaJTreeJPanel.updateTree)
     (self.workAreaJTreeJPanel.expand)
     (self.workAreaJTreeJPanel.repaint)
     None)
-  (defn deselect [self evt]
+  (defn deselect [self #^ MyGraphicItemEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (setv graphicItemInterface (. (self.getGraphicItemHashMap) (get (evt.getTreeNode))))
@@ -501,7 +507,7 @@
       (graphicItemInterface.deactivate)
       (self.workAreaJTreeJPanel.repaint))
     None)
-  (defn highlight [self evt]
+  (defn highlight [self #^ MyGraphicItemEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (setv graphicItemInterface (. (self.getGraphicItemHashMap) (get (evt.getTreeNode))))
@@ -519,7 +525,7 @@
     (self.workAreaJTreeJPanel.expand)
     (self.workAreaJTreeJPanel.repaint)
     (return newCanvasJPanel))
-  (defn duplicate_j1 [self event]
+  (defn duplicate_j1 [self #^ MyGraphicItemEvent event]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (setv treeNode (event.getTreeNode))
@@ -535,7 +541,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (duplicate #* args))))
-  (defn rotate [self event]
+  (defn rotate [self #^ MyGraphicItemEvent event]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (setv treeNode (event.getTreeNode))
@@ -545,7 +551,7 @@
     None)
   (defn getCanvasDimension [self]
     (return self.canvasDimension))
-  (defn setCanvasDimension [self canvasDimension]
+  (defn setCanvasDimension [self #^ IntegerDimension canvasDimension]
     (setv self.canvasDimension canvasDimension)
     None)
   (defn getGrid [self]

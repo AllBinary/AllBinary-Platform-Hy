@@ -14,6 +14,7 @@
 ; package org.allbinary.input.motion
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.input.motion.MotionRecognizer [MotionRecognizer])
 (defclass [java_inherited_overloads] GestureOnlyMotionRecognizer [MotionRecognizer]
@@ -34,24 +35,24 @@
     (import org.allbinary.input.motion.gesture.MotionGestureRecognizer [MotionGestureRecognizer])
     (. (super) (__init__))
     (__class__._init_fields self)
-    (setv self.id (- (or (setattr GestureOnlyMotionRecognizer "index" (+ GestureOnlyMotionRecognizer.index 1)) GestureOnlyMotionRecognizer.index) 1))
+    (setv self.id (or (setattr GestureOnlyMotionRecognizer "index" (if (< (setx _jo1 GestureOnlyMotionRecognizer.index) 1073741823) (+ _jo1 1) (if (!= _jo1 2147483647) (+ _jo1 1) (- 2147483648)))) _jo1))
     (setv self.motionGestureRecognizer (MotionGestureRecognizer self.id))
     None)
-  (defn processStartMotionEvent [self x y deviceId modifiers]
+  (defn processStartMotionEvent [self #^ int x #^ int y #^ int deviceId #^ int modifiers]
     (import org.allbinary.graphics.CustomGPoint [CustomGPoint])
     (setv point (GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance))
     (point.setX x)
     (point.setY y)
     (self.motionGestureRecognizer.processPressedMotionEvent point deviceId modifiers)
     None)
-  (defn processEndMotionEvent [self x y deviceId modifiers]
+  (defn processEndMotionEvent [self #^ int x #^ int y #^ int deviceId #^ int modifiers]
     (import org.allbinary.graphics.CustomGPoint [CustomGPoint])
     (setv point (GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance))
     (point.setX x)
     (point.setY y)
     (self.motionGestureRecognizer.processReleasedMotionEvent point deviceId modifiers)
     None)
-  (defn processDraggedMotionEvent [self x y deviceId modifiers]
+  (defn processDraggedMotionEvent [self #^ int x #^ int y #^ int deviceId #^ int modifiers]
     (import org.allbinary.graphics.CustomGPoint [CustomGPoint])
     (setv point (GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance))
     (point.setX x)

@@ -17,6 +17,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.tracking.TrackingEventListenerInterface [TrackingEventListenerInterface])
 (import org.allbinary.game.ag.ai.scroller.BasePatrolAI [BasePatrolAI])
@@ -33,7 +34,7 @@
       (setv self.firingDistance 0))
     (setv self.isFollowLimitedByTerrain False)
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.game.tracking.TrackingEventHandler [TrackingEventHandler])
@@ -45,7 +46,7 @@
     (. (TrackingEventHandler.getInstance) (addListenerInterface self))
     (setv self.trackingList (BasicArrayListD))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.direction.DirectionFactory [DirectionFactory])
@@ -54,7 +55,7 @@
     (setv direction (self.setFiringDirectionForTargetIfInRange))
     (setv directionFactory (DirectionFactory.getInstance))
     (cond
-      (= direction directionFactory.LEFT)
+      (is direction directionFactory.LEFT)
         (do
           (when (or (!= self.lastKeyDirection self.keyDirection) (not self.isFollowLimitedByTerrain))
             (java_super_call (super) "processKeyAI" Canvas.LEFT))
@@ -62,7 +63,7 @@
           (setv self.lastKeyDirection self.keyDirection)
           (setv self.xTotalDistance 0)
           (java_super_call (super) "processKeyAI" Canvas.KEY_NUM1))
-      (= direction directionFactory.RIGHT)
+      (is direction directionFactory.RIGHT)
         (do
           (when (or (!= self.lastKeyDirection self.keyDirection) (not self.isFollowLimitedByTerrain))
             (java_super_call (super) "processKeyAI" Canvas.RIGHT))
@@ -94,33 +95,33 @@
       (setv y (lastTrackingLayerInterface.getYP))
       (setv yDistance (- (ownerLayerInterface.getYP) y (ownerLayerInterface.getHeight)))
       (setv xDistance (- (ownerLayerInterface.getXP) x (ownerLayerInterface.getWidth)))
-      (setv absXDistance (abs xDistance))
-      (setv absYDistance (abs yDistance))
+      (setv absXDistance (if (= xDistance (- 2147483648)) xDistance (abs xDistance)))
+      (setv absYDistance (if (= yDistance (- 2147483648)) yDistance (abs yDistance)))
       (when (<= absYDistance 100)
-        (when (< absXDistance (int (/ (self.getFiringDistance) 2)))
+        (when (< absXDistance (java_idiv (self.getFiringDistance) 2))
           (setv directionCompositeInterface (self.getOwnerLayerInterface))
           (cond
-            (and (< xDistance 0) (= (directionCompositeInterface.getDirection) directionFactory.RIGHT))
+            (and (< xDistance 0) (is (directionCompositeInterface.getDirection) directionFactory.RIGHT))
               (setv direction directionFactory.RIGHT)
-            (and (> xDistance 0) (= (directionCompositeInterface.getDirection) directionFactory.LEFT))
+            (and (> xDistance 0) (is (directionCompositeInterface.getDirection) directionFactory.LEFT))
               (setv direction directionFactory.LEFT)))))
     (return direction))
   (defn disable [self]
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onMovement [self trackingEvent]
+  (defn onMovement [self #^ TrackingEvent trackingEvent]
     (import org.allbinary.game.tracking.TrackingEvent [TrackingEvent])
     (self.trackingList.clear)
     (self.trackingList.add trackingEvent)
     None)
   (defn getFiringDistance [self]
     (return self.firingDistance))
-  (defn setFiringDistance [self firingDistance]
+  (defn setFiringDistance [self #^ int firingDistance]
     (setv self.firingDistance firingDistance)
     None))
 

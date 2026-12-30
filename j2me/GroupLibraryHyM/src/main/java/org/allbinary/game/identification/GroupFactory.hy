@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.identification
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GroupFactory []
   (setv #^ GroupFactory instance None)
@@ -31,13 +33,13 @@
     (return GroupFactory.instance))
   (defn getNextGroup [self]
     (setv group (get self.list_.objectArray self.index))
-    (+= self.index 1)
+    (setv self.index (if (!= self.index 2147483647) (+ self.index 1) (- 2147483648)))
     (return group))
-  (defn getNextGroupByName [self name]
+  (defn getNextGroupByName [self #^ str name]
     (setv group (self.getNextGroup))
     (group.setName name)
     (return group))
-  (defn init [self groups nameArray]
+  (defn init [self #^ int groups #^ (get list str) nameArray]
     (import org.allbinary.game.identification.Group [Group])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -56,7 +58,7 @@
           (stringMaker.delete 0 (stringMaker.length))
           (setv name (str (. (stringMaker.append TEAM) (appendint size))))))
       (self.list_.add (Group name (- (% (+ (int (+ size 3)) 32768) 65536) 32768)))
-      (+= size 1))
+      (setv size (if (!= size 2147483647) (+ size 1) (- 2147483648))))
     None))
 
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil

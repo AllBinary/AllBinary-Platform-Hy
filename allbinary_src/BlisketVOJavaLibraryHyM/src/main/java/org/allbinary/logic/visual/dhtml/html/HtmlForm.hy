@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.html
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass HtmlForm []
   (defn _init_fields [self]
     (setv self.FORMBEGIN "<form ")
@@ -30,7 +32,7 @@
     (when (not-in "inputs" (vars self))
       (setv self.inputs None))
     None)
-  (defn __init__ [self action]
+  (defn __init__ [self #^ str action]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (__class__._init_fields self)
     (setv self.action action)
@@ -42,11 +44,11 @@
   (defn setGet [self]
     (setv self.method self.GET)
     None)
-  (defn addInput [self htmlInput]
+  (defn addInput [self #^ HtmlInput htmlInput]
     (import org.allbinary.logic.visual.dhtml.html.input.HtmlInput [HtmlInput])
     (self.inputs.add htmlInput)
     None)
-  (defn addTable [self htmlTable]
+  (defn addTable [self #^ HtmlTable htmlTable]
     (import org.allbinary.logic.visual.dhtml.html.table.HtmlTable [HtmlTable])
     (self.inputs.add htmlTable)
     None)
@@ -57,17 +59,27 @@
     (setv inputArray (self.inputs.toArray))
     (setv inputSize (len inputArray))
     (setv result self.FORMBEGIN)
-    (+= result (str self.METHOD))
-    (+= result (str self.method))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.METHOD))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.method))
+    (setv result (if (is-not result None) result "null"))
     (+= result "\" ")
-    (+= result (str self.ACTION))
-    (+= result (str self.action))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.ACTION))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.action))
+    (setv result (if (is-not result None) result "null"))
     (+= result "\" ")
-    (+= result (str self.END))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.END))
     (for [i (range 0 inputSize)]
-      (+= result (str (str (get inputArray i))))
+      (setv result (if (is-not result None) result "null"))
+      (+= result (java_str (str (get inputArray i))))
+      (setv result (if (is-not result None) result "null"))
       (+= result " "))
-    (+= result (str self.FORMEND))
+    (setv result (if (is-not result None) result "null"))
+    (+= result (java_str self.FORMEND))
     (return result))
   (defn __str__ [self]
     (return (self.toString))))

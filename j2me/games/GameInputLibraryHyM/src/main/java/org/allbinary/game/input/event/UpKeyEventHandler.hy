@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.input.event.UpKeyEventHandlerBase [UpKeyEventHandlerBase])
 (defclass [java_inherited_overloads] UpKeyEventHandler [UpKeyEventHandlerBase]
@@ -29,10 +30,10 @@
     None)
   (defn [staticmethod] getInstance []
     (return UpKeyEventHandler.instance))
-  (defn getInstanceForDevice [self deviceId]
+  (defn getInstanceForDevice [self #^ int deviceId]
     (setv playerInputId (self.playerInputIdFactory.getPlayerForDevice deviceId))
     (return (get UpKeyEventHandler.instanceArray playerInputId)))
-  (defn getInstanceForPlayer [self playerInputId]
+  (defn getInstanceForPlayer [self #^ int playerInputId]
     (return (get UpKeyEventHandler.instanceArray playerInputId)))
   (defn __init__ [self]
     (__class__._java_defaults self)
@@ -41,19 +42,19 @@
     None)
   (defn removeAllListeners [self]
     (java_super_call (super) "removeAllListeners")
-    (for [index (range (- (len UpKeyEventHandler.instanceArray) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len UpKeyEventHandler.instanceArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (. (get UpKeyEventHandler.instanceArray index) (removeAllListeners)))
     None)
-  (defn removeListenerSingleThreaded [self eventListenerInterface]
+  (defn removeListenerSingleThreaded [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (java_super_call (super) "removeListenerSingleThreaded" eventListenerInterface)
-    (for [index (range (- (len UpKeyEventHandler.instanceArray) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len UpKeyEventHandler.instanceArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (. (get UpKeyEventHandler.instanceArray index) (removeListenerSingleThreaded eventListenerInterface)))
     None)
-  (defn removeListener [self eventListenerInterface]
+  (defn removeListener [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (java_super_call (super) "removeListener" eventListenerInterface)
-    (for [index (range (- (len UpKeyEventHandler.instanceArray) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (len UpKeyEventHandler.instanceArray) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (. (get UpKeyEventHandler.instanceArray index) (removeListener eventListenerInterface)))
     None))
 

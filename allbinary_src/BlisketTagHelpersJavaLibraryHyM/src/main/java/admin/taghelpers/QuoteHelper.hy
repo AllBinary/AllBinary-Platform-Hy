@@ -14,6 +14,8 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import admin.taghelpers.BasicTable [BasicTable])
 (defclass [java_inherited_overloads] QuoteHelper [BasicTable]
   (defn _java_defaults [self]
@@ -35,7 +37,7 @@
     (when (not-in "portion" (vars self))
       (setv self.portion None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFront [StoreFront])
@@ -52,7 +54,7 @@
     (setv self.weblisketSession (WeblisketSession hashMap pageContext))
     (setv self.portion (Portion hashMap))
     None)
-  (defn emailUser [self quoteRequest]
+  (defn emailUser [self #^ QuoteRequest quoteRequest]
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.business.user.quoterequest.QuoteRequest [QuoteRequest])
     (import org.allbinary.data.tables.user.UserEntityFactory [UserEntityFactory])
@@ -75,7 +77,7 @@
     (setv userEmailEventHandler (. (UserEmailEventHandlerSingletons.getInstance) (getInstance self.abeClientInformation UserEmailEventNameData.QUOTEREQUEST user)))
     (userEmailEventHandler.receiveEmailInfo UserEmailEventNameData.QUOTEREQUEST emailInfo)
     None)
-  (defn emailAdmins [self quoteRequest]
+  (defn emailAdmins [self #^ QuoteRequest quoteRequest]
     (import org.allbinary.business.user.quoterequest.QuoteRequest [QuoteRequest])
     (import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData [UserEmailEventNameData])
     (import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler [UserEmailEventHandler])

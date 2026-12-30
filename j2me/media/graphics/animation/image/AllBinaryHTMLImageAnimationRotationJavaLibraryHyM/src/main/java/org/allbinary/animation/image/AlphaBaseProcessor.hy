@@ -13,12 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AlphaBaseProcessor []
   (setv #^ AlphaBaseProcessor instance None)
   (defn [staticmethod] getInstance []
     (return AlphaBaseProcessor.instance))
-  (defn setAlpha [self imageModifierUtil originalImage imageToShow alpha]
+  (defn setAlpha [self #^ ImageModifierUtil imageModifierUtil #^ Image originalImage #^ Image imageToShow #^ int alpha]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.media.image.ImageModifierUtil [ImageModifierUtil])
     None))

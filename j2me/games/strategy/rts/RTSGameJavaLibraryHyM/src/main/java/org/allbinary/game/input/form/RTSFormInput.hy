@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.form
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass RTSFormInput []
   (defn _init_fields [self]
     (import org.allbinary.game.identification.GroupCommonFactory [GroupCommonFactory])
@@ -34,23 +36,23 @@
       (setv self.selectedStickyItemIndex 0))
     (setv self.selectedStickyItem (ABCustomItem.getNullInstance))
     None)
-  (defn __init__ [self groupInterfaceArray]
+  (defn __init__ [self #^ (get list Group) groupInterfaceArray]
     (import org.allbinary.direction.DirectionFactory [DirectionFactory])
     (import org.allbinary.game.identification.Group [Group])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (__class__._init_fields self)
     (setv size (len self.newUnconstructedRTSLayerInterfaceArray))
     (for [index (range 0 size)]
-      (setv (get self.newUnconstructedRTSLayerInterfaceArray index) (CollidableDestroyableDamageableLayer.getNullInstance)))
+      (self.newUnconstructedRTSLayerInterfaceArray.__setitem__ index (CollidableDestroyableDamageableLayer.getNullInstance)))
     (setv self.groupInterfaceArray groupInterfaceArray)
     (self.hashtable.put (. (DirectionFactory.getInstance) NAME) (. (DirectionFactory.getInstance) DOWN))
     (when (is-not groupInterfaceArray None)
       (self.hashtable.put self.groupCommonFactory.ID groupInterfaceArray))
     None)
-  (defn setAllBinaryGameLayerManager [self allBinaryGameLayerManager]
+  (defn setAllBinaryGameLayerManager [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     None)
-  (defn processAtPoint [self associatedRtsLayer rtsPlayerLayerInterface layerManager point]
+  (defn processAtPoint [self #^ CollidableDestroyableDamageableLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ GPoint point]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
@@ -66,18 +68,18 @@
       (return))
     (self.processGameSpecific associatedRtsLayer rtsPlayerLayerInterface layerManager item index)
     None)
-  (defn process [self layerManager]
+  (defn process [self #^ AllBinaryLayerManager layerManager]
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (self.setAllBinaryGameLayerManager layerManager)
     None)
-  (defn processGameSpecific [self associatedRtsLayer rtsPlayerLayerInterface layerManager item index]
+  (defn processGameSpecific [self #^ CollidableDestroyableDamageableLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ ABCustomItem item #^ int index]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn processSticky [self associatedRtsLayer rtsPlayerLayerInterface layerManager point]
+  (defn processSticky [self #^ CollidableDestroyableDamageableLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ GPoint point]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
@@ -93,13 +95,13 @@
       (return False))
     (self.processStickyGameSpecific associatedRtsLayer rtsPlayerLayerInterface layerManager item index)
     (return True))
-  (defn processStickyGameSpecific [self associatedRtsLayer rtsPlayerLayerInterface layerManager item index]
+  (defn processStickyGameSpecific [self #^ CollidableDestroyableDamageableLayer associatedRtsLayer #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ AllBinaryLayerManager layerManager #^ ABCustomItem item #^ int index]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn getItemAt [self rtsPlayerLayerInterface point]
+  (defn getItemAt [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ GPoint point]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.graphics.GPoint [GPoint])
@@ -109,7 +111,7 @@
     (self.logUtil.putF (str (. (StringMaker) (append "Point: ") (append (. (StringUtil.getInstance) (toString point))))) self "getItemAt")
     (setv scrollSelectionForm (rtsPlayerLayerInterface.getCurrentScrollSelectionForm))
     (return (scrollSelectionForm.getSelectedItem point)))
-  (defn getIndexAt [self rtsPlayerLayerInterface point]
+  (defn getIndexAt [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface #^ GPoint point]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.form.ScrollSelectionForm [ScrollSelectionForm])
@@ -118,7 +120,7 @@
     (self.logUtil.putF (str (. (StringMaker) (append "Point: ") (append (. (StringUtil.getInstance) (toString point))))) self "getItemAt")
     (setv scrollSelectionForm (rtsPlayerLayerInterface.getCurrentScrollSelectionForm))
     (return (scrollSelectionForm.getSelectedIndexForPoint point)))
-  (defn getInstance [self layerManager aItem geographicMapCellPosition]
+  (defn getInstance [self #^ AllBinaryLayerManager layerManager #^ ABCustomItem aItem #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem [LayerInterfaceFactoryImageItem])
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
@@ -138,7 +140,7 @@
   (defn getSelectedGeographicCellPosition [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (return self.selectedGeographicCellPosition))
-  (defn setSelectedGeographicCellPosition [self selectedGeographicCellPosition]
+  (defn setSelectedGeographicCellPosition [self #^ GeographicMapCellPosition selectedGeographicCellPosition]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (self.logUtil.putF (str (. (StringMaker) (append "Selected GeographicMapCellPosition: ") (append (str selectedGeographicCellPosition)))) self "setSelectedGeographicCellPosition")
@@ -146,19 +148,19 @@
     None)
   (defn isStickyItemSelected [self]
     (return self.stickyItemSelected))
-  (defn setStickyItemSelected [self stickyItemSelected]
+  (defn setStickyItemSelected [self #^ bool stickyItemSelected]
     (setv self.stickyItemSelected stickyItemSelected)
     None)
   (defn getSelectedStickyItem [self]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (return self.selectedStickyItem))
-  (defn setSelectedStickyItem [self selectedStickyItem]
+  (defn setSelectedStickyItem [self #^ ABCustomItem selectedStickyItem]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (setv self.selectedStickyItem selectedStickyItem)
     None)
   (defn getSelectedStickyItemIndex [self]
     (return self.selectedStickyItemIndex))
-  (defn setSelectedStickyItemIndex [self selectedStickyItemIndex]
+  (defn setSelectedStickyItemIndex [self #^ int selectedStickyItemIndex]
     (setv self.selectedStickyItemIndex selectedStickyItemIndex)
     None)
   (defn getHashtable [self]

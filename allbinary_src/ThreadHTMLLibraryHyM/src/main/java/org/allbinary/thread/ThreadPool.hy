@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.thread
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (defclass ThreadPool []
   (setv #^ int NORMAL_PRIORITY 5)
@@ -22,6 +25,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.NULL_RUNNABLE (NullRunnable.getInstance))
@@ -36,7 +40,7 @@
       (setv self.runningTask False))
     (setv self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
     None)
-  (defn __init__ [self poolName numThreads priority]
+  (defn __init__ [self #^ str poolName #^ int numThreads #^ int priority]
     (__class__._init_fields self)
     None)
   (defn runAPriorityTask [self]
@@ -44,10 +48,10 @@
       (self.currentPriorityRunnable.run)
       (do
         (setv runnable (self.getTask))
-        (when (= runnable self.NULL_RUNNABLE)
+        (when (is runnable self.NULL_RUNNABLE)
           (return))
         (setv self.currentPriorityRunnable runnable)
-        (when (not (= self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE))
+        (when (not (is self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE))
           (self.currentPriorityRunnable.reset)
           (self.currentPriorityRunnable.run))))
     None)
@@ -62,62 +66,48 @@
       (setv self.isAlive True)
       (setv self.taskQueue (BasicArrayListD)))
     None)
-  (defn runTaskWithPriority [self task]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_runTaskWithPriority_unlocked") (__get__ self __class__)) task)))
+  (defn runTaskWithPriority [self #^ PriorityRunnable task]
+    (with [(java_monitor self.lockObject)]
+      (when (not self.isAlive)
+        (self.init))
+      (when (is-not task None)
+        (setv size (self.taskQueue.size))
+        (setv runnable None)
+        (setv lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
+        (for [index (range 0 size)]
+          (setv runnable (self.taskQueue.get index))
+          (when (> (runnable.getPriority) (task.getPriority))
+            (setv lowerPriorityRunnable runnable)
+            (break)))
+        (if (is lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
+          (self.taskQueue.add task)
+          (do
+            (setv index (self.taskQueue.indexOf lowerPriorityRunnable))
+            (self.taskQueue.addAt index task)))))
     None)
-  (defn _runTaskWithPriority_unlocked [self task]
-    (when (not self.isAlive)
-      (self.init))
-    (when (is-not task None)
-      (setv size (self.taskQueue.size))
-      (setv runnable None)
-      (setv lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
-      (for [index (range 0 size)]
-        (setv runnable (self.taskQueue.get index))
-        (when (> (runnable.getPriority) (task.getPriority))
-          (setv lowerPriorityRunnable runnable)
-          (break)))
-      (if (= lowerPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
-        (self.taskQueue.add task)
-        (do
-          (setv index (self.taskQueue.indexOf lowerPriorityRunnable))
-          (self.taskQueue.addAt index task))))
-    None)
-  (defn runTask [self task]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_runTask_unlocked") (__get__ self __class__)) task)))
-    None)
-  (defn _runTask_unlocked [self task]
-    (when (not self.isAlive)
-      (self.init))
-    (when (is-not task None)
-      (self.taskQueue.add task))
+  (defn runTask [self #^ object task]
+    (with [(java_monitor self.lockObject)]
+      (when (not self.isAlive)
+        (self.init))
+      (when (is-not task None)
+        (self.taskQueue.add task)))
     None)
   (defn getTask [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_getTask_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (when (java_predicate self.taskQueue "isEmpty")
+        (return self.NULL_RUNNABLE))
+      (return (self.taskQueue.removeAt 0)))
     None)
-  (defn _getTask_unlocked [self]
-    (when (java_predicate self.taskQueue "isEmpty")
-      (return self.NULL_RUNNABLE))
-    (return (self.taskQueue.removeAt 0)))
   (defn clear [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_clear_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _clear_unlocked [self]
-    (self.taskQueue.clear)
+    (with [(java_monitor self.lockObject)]
+      (self.taskQueue.clear))
     None)
   (defn close [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_close_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _close_unlocked [self]
-    (when self.isAlive
-      (setv self.isAlive False)
-      (self.taskQueue.clear)
-      (setv self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE))
+    (with [(java_monitor self.lockObject)]
+      (when self.isAlive
+        (setv self.isAlive False)
+        (self.taskQueue.clear)
+        (setv self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)))
     None)
   (defn join [self]
     (setv self.isAlive False)
@@ -140,9 +130,9 @@
       (self.taskQueue.clear)
       (setv self.currentPriorityRunnable self.threadObjectUtil.NULL_PRIORITY_RUNNABLE))
     None)
-  (defn startTask [self task]
+  (defn startTask [self #^ object task]
     None)
-  (defn completedTask [self task]
+  (defn completedTask [self #^ object task]
     None))
 
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil

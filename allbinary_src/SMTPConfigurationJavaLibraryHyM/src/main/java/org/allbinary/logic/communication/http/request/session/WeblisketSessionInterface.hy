@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.request.session
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass WeblisketSessionInterface []
   (defn clear [self]
     (raise (NotImplementedError)))
@@ -47,29 +48,29 @@
     (raise (NotImplementedError)))
   (defn removeBasket [self]
     (raise (NotImplementedError)))
-  (defn setAttempts [self value]
+  (defn setAttempts [self #^ int value]
     (raise (NotImplementedError)))
   (defn setAuthenticated_j0 [self]
     (raise (NotImplementedError)))
-  (defn setAuthenticated_j1 [self value]
+  (defn setAuthenticated_j1 [self #^ bool value]
     (raise (NotImplementedError)))
   (defn setAuthenticated [self #* args]
     (setv implementation (__class__.__dict__.get (+ "setAuthenticated_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (setAuthenticated #* args))))
-  (defn setPassword [self password]
+  (defn setPassword [self #^ str password]
     (raise (NotImplementedError)))
-  (defn setPaymentMethod [self value]
+  (defn setPaymentMethod [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setRole [self aRole]
+  (defn setRole [self #^ UserRole aRole]
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (raise (NotImplementedError)))
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTimeout [self value]
+  (defn setTimeout [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setUserName [self userName]
+  (defn setUserName [self #^ str userName]
     (raise (NotImplementedError))))
 
 ; from org.allbinary.business.user.commerce.inventory.order.OrderInterface import OrderInterface

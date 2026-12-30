@@ -13,15 +13,16 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.displayable
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.displayable.ScalableListener [ScalableListener])
 (defclass BaseScalable [ScalableListener]
-  (defn getRatio [self ratio]
+  (defn getRatio [self #^ float ratio]
     (return 1.0))
-  (defn getLeft [self xOffset]
+  (defn getLeft [self #^ int xOffset]
     (return (- 1)))
-  (defn getTop [self yOffset]
+  (defn getTop [self #^ int yOffset]
     (return (- 1)))
-  (defn scale [self ratio]
+  (defn scale [self #^ float ratio]
     None))
 
 

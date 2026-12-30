@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.form
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AssignWaypointsUtil []
   (setv #^ AssignWaypointsUtil instance None)
@@ -28,7 +29,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return AssignWaypointsUtil.instance))
-  (defn set [self unitLayer ownerAdvancedRTSGameLayer]
+  (defn set [self #^ UnitLayer unitLayer #^ AdvancedRTSGameLayer ownerAdvancedRTSGameLayer]
     (import org.allbinary.game.input.form.PrimaryWaypointHelper [PrimaryWaypointHelper])
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.NullPathFindingLayer [NullPathFindingLayer])
@@ -41,12 +42,12 @@
     (try
       (setv list_ (. (ownerAdvancedRTSGameLayer.getWaypointBehavior) (getOwnedWaypointList)))
       (setv unitWaypointBehavior (unitLayer.getWaypointBehavior))
-      (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (setv ownedWaypointLayer (list_.get index))
         (self.WAYPOINT_EVENT.setRtsLayer ownedWaypointLayer)
         (unitWaypointBehavior.onWaypointEvent self.WAYPOINT_EVENT))
       (setv waypointLayer (. (PrimaryWaypointHelper.getInstance) (getWaypointLayer)))
-      (when (!= waypointLayer NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+      (when (is-not waypointLayer NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
         (self.WAYPOINT_EVENT.setRtsLayer waypointLayer)
         (unitWaypointBehavior.onWaypointEvent self.WAYPOINT_EVENT))
       (except [e Exception]

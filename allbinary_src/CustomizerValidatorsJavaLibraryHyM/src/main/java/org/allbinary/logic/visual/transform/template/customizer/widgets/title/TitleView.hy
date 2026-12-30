@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass TitleView [DomNodeInterface]
   (setv #^ str NAME "None")
@@ -40,7 +42,7 @@
     (__class__._init_fields self)
     (setv self.title TitleView.NAME)
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData [TitleData])
     (import org.allbinary.data.tree.dom.DomData [DomData])
     (import org.allbinary.data.tree.dom.DomNodeHelper [DomNodeHelper])
@@ -56,20 +58,20 @@
     (when (. (StringValidationUtil.getInstance) (isEmpty self.title))
       (setv self.title TitleView.NAME))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Title: " (str (self.getTitle))) self "Consructor()"))
+      (self.logUtil.putF (+ "Title: " (if (is-not (setx _js (self.getTitle)) None) _js "null")) self "Consructor()"))
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "HashMap: " (str hashMap)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (self.getFormData hashMap)
     None)
   (defn getTitle [self]
     (return self.title))
-  (defn getFormData [self hashMap]
+  (defn getFormData [self #^ HashMap hashMap]
     (import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData [TitleData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
@@ -84,7 +86,7 @@
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
     (hashMap.put (. (TitleData.getInstance) TEXT) (self.getTitle))
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData [TitleData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
@@ -94,8 +96,8 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv hashMap (self.toHashMap))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "TitleView HashMap: " (str hashMap)) self "toXmlNode()"))
-    (return (ModDomHelper.createNameValueNodes document (. (TitleData.getInstance) NAME) hashMap))))
+      (self.logUtil.putF (+ "TitleView HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toXmlNode()"))
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document (. (TitleData.getInstance) NAME) hashMap))))
 
 ; from java.util.HashMap import HashMap
 ; from org.allbinary.data.tree.dom.DomData import DomData

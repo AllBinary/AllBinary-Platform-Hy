@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ag.ai.KeyPressesAI [KeyPressesAI])
 (defclass [java_inherited_overloads] MultiKeyPressesAI [KeyPressesAI]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (setv self.toggleTimeHelper (TimeDelayHelper 600))
     (setv self.gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory.getInstance))
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -37,7 +38,7 @@
     (__class__._init_fields self)
     (self.update)
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
   (defn update [self]

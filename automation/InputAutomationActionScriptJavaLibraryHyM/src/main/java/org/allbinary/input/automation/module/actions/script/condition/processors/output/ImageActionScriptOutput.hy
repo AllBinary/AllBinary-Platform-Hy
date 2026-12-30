@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput [BasicProfileActionScriptOutput])
 (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputInterface [ImageActionScriptOutputInterface])
@@ -45,7 +47,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
@@ -67,15 +69,15 @@
         (for [index (range 0 (nodeList.getLength))]
           (setv childNode (nodeList.item index))
           (cond
-            (= (. (childNode.getNodeName) (compareTo ImageActionScriptOutputData.SAVE)) 0)
+            (= (java_compare_to (childNode.getNodeName) ImageActionScriptOutputData.SAVE) 0)
               (do
                 (setv booleanString (DomNodeHelper.getTextNodeValue childNode))
                 (self.setSaved booleanString))
-            (= (. (childNode.getNodeName) (compareTo ImageActionScriptOutputData.DISPLAY)) 0)
+            (= (java_compare_to (childNode.getNodeName) ImageActionScriptOutputData.DISPLAY) 0)
               (do
                 (setv booleanString (DomNodeHelper.getTextNodeValue childNode))
                 (self.setSaved booleanString))
-            (= (. (childNode.getNodeName) (compareTo ImageActionScriptOutputData.TYPES)) 0)
+            (= (java_compare_to (childNode.getNodeName) ImageActionScriptOutputData.TYPES) 0)
               (self.setImageTypes (ImageTypes childNode))
             True
               (raise (Exception "Action Script Output Unknown Node")))))
@@ -101,21 +103,21 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put ImageActionScriptOutputData.DISPLAY (str (java_predicate self "isDisplay")))
-    (hashMap.put ImageActionScriptOutputData.SAVE (str (java_predicate self "isSaved")))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (hashMap.put ImageActionScriptOutputData.DISPLAY (java_str (java_predicate self "isDisplay")))
+    (hashMap.put ImageActionScriptOutputData.SAVE (java_str (java_predicate self "isSaved")))
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData [ImageActionScriptOutputData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv node (java_super_call (super) "toXmlNode" document))
-    (setv newNode (ModDomHelper.createNodeWithValueNodes document ImageActionScriptOutputData.NAME (self.toHashMap)))
+    (setv newNode ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document ImageActionScriptOutputData.NAME (self.toHashMap)))
     (newNode.appendChild (. (self.getImageTypes) (toXmlNode document)))
     (node.appendChild newNode)
     (return node))
-  (defn process [self frame]
+  (defn process [self #^ int frame]
     (import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor [ImageActionScriptOutputProcessor])
     (ImageActionScriptOutputProcessor.process self frame)
     None)
@@ -124,12 +126,12 @@
     None)
   (defn isSaved [self]
     (return self.saved))
-  (defn setSaved [self saved]
+  (defn setSaved [self #^ bool saved]
     (setv self.saved saved)
     None)
   (defn isDisplay [self]
     (return self.display))
-  (defn setDisplay [self display]
+  (defn setDisplay [self #^ bool display]
     (setv self.display display)
     None)
   (defn future_toString [self]
@@ -147,7 +149,7 @@
     None)
   (defn getImageTypes [self]
     (return self.imageTypes))
-  (defn setImageTypes [self imageTypes]
+  (defn setImageTypes [self #^ ImageTypes imageTypes]
     (setv self.imageTypes imageTypes)
     None))
 

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] InventoryTag [StoreValidationTransformTag]
   (defn _java_defaults [self]
@@ -47,8 +48,8 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "search()" e))
         (try
-          (. (self.pageContext.getOut) (print_ (+ error "<br>")))
-          (. (self.pageContext.getOut) (print_ (+ "Exception: " (str e) "<br>")))
+          (. (self.pageContext.getOut) (print_ (+ (if (is-not error None) error "null") "<br>")))
+          (. (self.pageContext.getOut) (print_ (+ "Exception: " (java_str e) "<br>")))
           (except [e2 Exception]
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) LICENSINGERROR))
               (self.logUtil.put "Exception in Exception Handling" self "search()" e))))))
@@ -71,8 +72,8 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "viewSummary()" e))
         (try
-          (. (self.pageContext.getOut) (print_ (+ error "<br>")))
-          (. (self.pageContext.getOut) (print_ (+ "Exception: " (str e) "<br>")))
+          (. (self.pageContext.getOut) (print_ (+ (if (is-not error None) error "null") "<br>")))
+          (. (self.pageContext.getOut) (print_ (+ "Exception: " (java_str e) "<br>")))
           (except [e2 Exception]
             (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) LICENSINGERROR))
               (self.logUtil.put "Exception in Exception Handling" self "viewSummary())" e))))))
@@ -84,25 +85,25 @@
     (try
       (when (is-not (self.getCommand) None)
         (cond
-          (= (. (self.getCommand) (compareTo GLOBALS2.SEARCH)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.SEARCH) 0)
             (do
               (self.setName "Basic Search Inventory View")
               (self.setObjectFile "views.generic.inventory.AutoSearchValidationInventoryView")
               (self.search)
               (return self.EVAL_BODY_INCLUDE))
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEWSUMMARY)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEWSUMMARY) 0)
             (do
               (self.setName "Basic Inventory View")
               (self.setObjectFile "views.generic.inventory.AutoValidationInventoryView")
               (self.viewSummary)
               (return self.EVAL_BODY_INCLUDE))
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEW) 0)
             (do
               (self.setName "Basic Inventory View")
               (self.setObjectFile "views.generic.inventory.AutoValidationInventoryView")
               (return (java_super_call (super) "doStartTag")))
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand)))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null"))))))
       (raise (Exception "Command Null"))
       (except [e LicensingException]
         (AbResponseHandler.sendJspTagLicensingRedirect self.pageContext e)

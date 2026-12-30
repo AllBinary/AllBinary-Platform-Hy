@@ -15,14 +15,15 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.category.CategoryView [CategoryView])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass [java_inherited_overloads] StoreThemeCategoryPathView [#* (java_bases CategoryView DomNodeInterface)]
-  (defn __init__ [self categoryInterface]
+  (defn __init__ [self #^ StoreThemeCategoryInterface categoryInterface]
     (. (super) (__init__ categoryInterface))
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.theme.ThemeInterface [ThemeInterface])
     (import org.allbinary.logic.visual.theme.ThemePropertiesView [ThemePropertiesView])
     (import org.allbinary.logic.visual.theme.ThemeValidation [ThemeValidation])

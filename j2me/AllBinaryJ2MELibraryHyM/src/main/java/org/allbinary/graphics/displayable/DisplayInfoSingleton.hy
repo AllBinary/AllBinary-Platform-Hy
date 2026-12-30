@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass DisplayInfoSingleton []
   (setv #^ DisplayInfoSingleton SINGLETON None)
@@ -92,14 +94,14 @@
     (return self.full))
   (defn getScaleLargestTo [self]
     (return self.scaleLargestTo))
-  (defn setScaleLargestTo [self scaleLargestTo]
+  (defn setScaleLargestTo [self #^ int scaleLargestTo]
     (setv self.scaleLargestTo (float scaleLargestTo))
     None)
-  (defn setLastSize [self aLastWidth aLastHeight reason]
+  (defn setLastSize [self #^ int aLastWidth #^ int aLastHeight #^ str reason]
     (when (or (!= (get self.full self.WIDTH) aLastWidth) (!= (get self.full self.HEIGHT) aLastHeight))
       (self.setLastSizeForce aLastWidth aLastHeight reason))
     None)
-  (defn setLastSizeForce [self aLastWidth aLastHeight reason]
+  (defn setLastSizeForce [self #^ int aLastWidth #^ int aLastHeight #^ str reason]
     (import org.allbinary.graphics.threed.SWTJOGLProcessor [SWTJOGLProcessor])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.system.os.GenericOperatingSystem [GenericOperatingSystem])
@@ -119,32 +121,32 @@
       (if (self.isPortraitWH aLastWidth aLastHeight)
         (if (> (float aLastHeight) self.scaleLargestTo)
           (do
-            (setv self.displayRatio (/ self.scaleLargestTo (float aLastHeight)))
-            (setv self.ratio (/ (float aLastHeight) self.scaleLargestTo))
+            (setv self.displayRatio (if (float aLastHeight) (/ self.scaleLargestTo (float aLastHeight)) (java_fdiv self.scaleLargestTo (float aLastHeight))))
+            (setv self.ratio (if self.scaleLargestTo (/ (float aLastHeight) self.scaleLargestTo) (java_fdiv (float aLastHeight) self.scaleLargestTo)))
             (stringMaker.delete 0 (stringMaker.length))
             (self.logUtil.putF (str (. (stringMaker.append self.ADJUSTING_FOR_SCALING_IN_PORTRAIT) (appendfloat self.displayRatio))) self self.SET_LAST_SIZE_METHOD_NAME)
-            (setv aLastWidth (int (* (float aLastWidth) self.displayRatio)))
-            (setv aLastHeight (int (* (float aLastHeight) self.displayRatio)))
+            (setv aLastWidth (java_d2i (* (float aLastWidth) self.displayRatio)))
+            (setv aLastHeight (java_d2i (* (float aLastHeight) self.displayRatio)))
             (self.scalableListener.scale self.ratio))
           (do
             (setv self.ratio 1.0)
             (self.scalableListener.scale self.ratio)))
         (if (> (float aLastWidth) self.scaleLargestTo)
           (do
-            (setv self.displayRatio (/ self.scaleLargestTo (float aLastWidth)))
-            (setv self.ratio (/ (float aLastWidth) self.scaleLargestTo))
+            (setv self.displayRatio (if (float aLastWidth) (/ self.scaleLargestTo (float aLastWidth)) (java_fdiv self.scaleLargestTo (float aLastWidth))))
+            (setv self.ratio (if self.scaleLargestTo (/ (float aLastWidth) self.scaleLargestTo) (java_fdiv (float aLastWidth) self.scaleLargestTo)))
             (stringMaker.delete 0 (stringMaker.length))
             (self.logUtil.putF (str (. (stringMaker.append self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE) (appendfloat self.displayRatio))) self self.SET_LAST_SIZE_METHOD_NAME)
-            (setv aLastWidth (int (* (float aLastWidth) self.displayRatio)))
-            (setv aLastHeight (int (* (float aLastHeight) self.displayRatio)))
+            (setv aLastWidth (java_d2i (* (float aLastWidth) self.displayRatio)))
+            (setv aLastHeight (java_d2i (* (float aLastHeight) self.displayRatio)))
             (self.scalableListener.scale self.ratio))
           (do
             (setv self.ratio 1.0)
             (self.scalableListener.scale self.ratio)))))
     (stringMaker.delete 0 (stringMaker.length))
     (self.logUtil.putF (str (. (stringMaker.append self.LAST_WIDTH) (appendint aLastWidth) (append self.LAST_HEIGHT) (appendint aLastHeight))) self self.SET_LAST_SIZE_METHOD_NAME)
-    (setv self.xOffset (- aFullWidth aLastWidth))
-    (setv self.yOffset (- aFullHeight aLastHeight))
+    (setv self.xOffset (if (and (<= (setx _jw (- aFullWidth aLastWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv self.yOffset (if (and (<= (setx _jw (- aFullHeight aLastHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv self.left (self.scalableListener.getLeft self.xOffset))
     (setv self.top (self.scalableListener.getTop self.yOffset))
     (setv (get self.full self.WIDTH) aFullWidth)
@@ -156,14 +158,14 @@
     (. (SWTJOGLProcessor.getInstance) (setCustom aLastWidth aLastHeight self.ratio))
     (self.add self.SET_LAST_SIZE_METHOD_NAME)
     None)
-  (defn isPortraitWH [self lastWidth lastHeight]
+  (defn isPortraitWH [self #^ int lastWidth #^ int lastHeight]
     (if (> lastHeight lastWidth)
       (return True)
       (return False))
     None)
   (defn isPortrait [self]
     (return (self.isPortraitWH (get self.last self.WIDTH) (get self.last self.HEIGHT))))
-  (defn add [self reason]
+  (defn add [self #^ str reason]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringMaker (StringMaker))
     (self.logUtil.putF (str (. (stringMaker.append self.REASON) (append reason))) self self.FIRE_METHOD_NAME)
@@ -194,7 +196,7 @@
       (except [e Exception]
         (PreLogUtil.putOE self.commonStrings.EXCEPTION self self.FIRE_METHOD_NAME e)))
     None)
-  (defn update [self displayable reason]
+  (defn update [self #^ Displayable displayable #^ str reason]
     (import javax.microedition.lcdui.Displayable [Displayable])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.graphics.opengles.OpenGLFeatureFactory [OpenGLFeatureFactory])
@@ -223,32 +225,32 @@
           (if (self.isPortraitWH aLastWidth aLastHeight)
             (if (> (float aLastHeight) self.scaleLargestTo)
               (do
-                (setv self.displayRatio (/ self.scaleLargestTo (float aLastHeight)))
-                (setv self.ratio (/ (float aLastHeight) self.scaleLargestTo))
+                (setv self.displayRatio (if (float aLastHeight) (/ self.scaleLargestTo (float aLastHeight)) (java_fdiv self.scaleLargestTo (float aLastHeight))))
+                (setv self.ratio (if self.scaleLargestTo (/ (float aLastHeight) self.scaleLargestTo) (java_fdiv (float aLastHeight) self.scaleLargestTo)))
                 (stringMaker.delete 0 (stringMaker.length))
                 (self.logUtil.putF (str (. (stringMaker.append self.ADJUSTING_FOR_SCALING_IN_PORTRAIT) (appendfloat self.displayRatio))) self self.commonStrings.UPDATE)
-                (setv aLastWidth (int (* (float aLastWidth) self.displayRatio)))
-                (setv aLastHeight (int (* (float aLastHeight) self.displayRatio)))
+                (setv aLastWidth (java_d2i (* (float aLastWidth) self.displayRatio)))
+                (setv aLastHeight (java_d2i (* (float aLastHeight) self.displayRatio)))
                 (self.scalableListener.scale self.ratio))
               (do
                 (setv self.ratio 1.0)
                 (self.scalableListener.scale self.ratio)))
             (if (> (float aLastWidth) self.scaleLargestTo)
               (do
-                (setv self.displayRatio (/ self.scaleLargestTo (float aLastWidth)))
-                (setv self.ratio (/ (float aLastWidth) self.scaleLargestTo))
+                (setv self.displayRatio (if (float aLastWidth) (/ self.scaleLargestTo (float aLastWidth)) (java_fdiv self.scaleLargestTo (float aLastWidth))))
+                (setv self.ratio (if self.scaleLargestTo (/ (float aLastWidth) self.scaleLargestTo) (java_fdiv (float aLastWidth) self.scaleLargestTo)))
                 (stringMaker.delete 0 (stringMaker.length))
                 (self.logUtil.putF (str (. (stringMaker.append self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE) (appendfloat self.displayRatio))) self self.commonStrings.UPDATE)
-                (setv aLastWidth (int (* (float aLastWidth) self.displayRatio)))
-                (setv aLastHeight (int (* (float aLastHeight) self.displayRatio)))
+                (setv aLastWidth (java_d2i (* (float aLastWidth) self.displayRatio)))
+                (setv aLastHeight (java_d2i (* (float aLastHeight) self.displayRatio)))
                 (self.scalableListener.scale self.ratio))
               (do
                 (setv self.ratio 1.0)
                 (self.scalableListener.scale self.ratio)))))
         (stringMaker.delete 0 (stringMaker.length))
         (self.logUtil.putF (str (. (stringMaker.append self.UPDATE_FROM_ORIENTATION_CHANGE) (append self.LAST_WIDTH) (appendint aLastWidth) (append self.LAST_HEIGHT) (appendint aLastHeight))) self self.commonStrings.UPDATE)
-        (setv self.xOffset (- aFullWidth aLastWidth))
-        (setv self.yOffset (- aFullHeight aLastHeight))
+        (setv self.xOffset (if (and (<= (setx _jw (- aFullWidth aLastWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+        (setv self.yOffset (if (and (<= (setx _jw (- aFullHeight aLastHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
         (setv self.left (self.scalableListener.getLeft self.xOffset))
         (setv self.top (self.scalableListener.getTop self.yOffset))
         (setv (get self.full self.WIDTH) aFullWidth)
@@ -266,7 +268,7 @@
     (return (self.toStringAppend stringBuffer)))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn toStringAppend [self stringBuffer]
+  (defn toStringAppend [self #^ StringMaker stringBuffer]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (stringBuffer.append self.DISPLAY_INFO)
     (stringBuffer.append self.FULL)
@@ -315,13 +317,13 @@
     (return (get self.last self.WIDTH)))
   (defn getRawLastHeight [self]
     (return (get self.last self.HEIGHT)))
-  (defn setCustom [self width height]
+  (defn setCustom [self #^ int width #^ int height]
     (setv (get self.last self.CUSTOM_WIDTH) width)
     (setv (get self.lastHalf self.CUSTOM_WIDTH) (>> (int (get self.last self.CUSTOM_WIDTH)) (& (int 1) 31)))
     (setv (get self.last self.CUSTOM_HEIGHT) height)
     (setv (get self.lastHalf self.CUSTOM_HEIGHT) (>> (int (get self.last self.CUSTOM_HEIGHT)) (& (int 1) 31)))
     None)
-  (defn setScalableListener [self scalableListener]
+  (defn setScalableListener [self #^ BaseScalable scalableListener]
     (setv self.scalableListener scalableListener)
     None)
   (defn getScalableListener [self]
@@ -330,7 +332,7 @@
     (return self.ratio))
   (defn getDisplayRatio [self]
     (return self.displayRatio))
-  (defn setOffset [self left top]
+  (defn setOffset [self #^ int left #^ int top]
     (setv self.left left)
     None)
   (defn getxOffset [self]

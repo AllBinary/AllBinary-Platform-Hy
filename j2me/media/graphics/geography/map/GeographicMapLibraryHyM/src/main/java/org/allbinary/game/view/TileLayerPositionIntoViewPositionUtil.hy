@@ -13,8 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.view
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass TileLayerPositionIntoViewPositionUtil []
-  (defn [staticmethod] init [gameCanvasInterface viewPosition]
+  (defn [staticmethod] init [#^ AllBinaryGameCanvas gameCanvasInterface #^ TileLayerPositionIntoViewPosition viewPosition]
     (import org.allbinary.game.view.TileLayerPositionIntoViewPosition [TileLayerPositionIntoViewPosition])
     (import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas [AllBinaryGameCanvas])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])

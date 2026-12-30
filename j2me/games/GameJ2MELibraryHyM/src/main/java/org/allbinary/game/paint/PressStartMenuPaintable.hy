@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
@@ -67,7 +68,7 @@
       True
         (setv self.startString self.MENU_START))
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -76,7 +77,7 @@
     (setv self.line (+ (* 4 (MyFontProcessor.defaultCharWidth font)) (>> (font.getHeight) 1)))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (when (java_predicate self.timeDelayHelper "isTimeTNT")
       (if (java_predicate self "isFlash")
@@ -86,7 +87,7 @@
       (self.myFontProcessor.process graphics)
       (graphics.drawString self.startString (- (self.displayInfo.getLastHalfWidth) self.beginWidth) (- (self.displayInfo.getLastHeight) self.line) self.anchor))
     None)
-  (defn setFlash [self flash]
+  (defn setFlash [self #^ bool flash]
     (setv self.flash flash)
     None)
   (defn isFlash [self]

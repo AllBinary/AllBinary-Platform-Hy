@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import tags.CustomTagSupport [CustomTagSupport])
 (defclass [java_inherited_overloads] AuthenticationTag [CustomTagSupport]
   (defn _java_defaults [self]
@@ -51,19 +53,19 @@
     (setv self.userName stringUtil.EMPTY_STRING)
     (setv self.password stringUtil.EMPTY_STRING)
     None)
-  (defn setCommand [self command]
+  (defn setCommand [self #^ str command]
     (setv self.command command)
     None)
-  (defn setUserName [self userName]
+  (defn setUserName [self #^ str userName]
     (setv self.userName userName)
     None)
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (setv self.password value)
     None)
-  (defn setNewPassword [self value]
+  (defn setNewPassword [self #^ str value]
     (setv self.newPassword_field value)
     None)
-  (defn setRoles [self values]
+  (defn setRoles [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.roles values)
     None)
@@ -276,7 +278,7 @@
       (when (is-not self.command None)
         (setv self.propertiesHashMap (. (StdUtil.getInstance) (createHashMap)))
         (cond
-          (= (- (> self.command GLOBALS2.NEWPASSWORD) (< self.command GLOBALS2.NEWPASSWORD)) 0)
+          (= (java_compare_to self.command GLOBALS2.NEWPASSWORD) 0)
             (do
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                 (self.logUtil.putF "New Password" self self.tagStrings.DO_START_TAG))
@@ -287,7 +289,7 @@
                 (do
                   (. (self.pageContext.getOut) (print_ "New Password Was Sent.<p/>"))
                   (return self.SKIP_BODY))))
-          (= (- (> self.command GLOBALS2.CHANGEPASSWORD) (< self.command GLOBALS2.CHANGEPASSWORD)) 0)
+          (= (java_compare_to self.command GLOBALS2.CHANGEPASSWORD) 0)
             (do
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                 (self.logUtil.putF "Change Password" self self.tagStrings.DO_START_TAG))
@@ -298,7 +300,7 @@
                 (do
                   (. (self.pageContext.getOut) (print_ "Password Changed Successfully.<p/>"))
                   (return self.SKIP_BODY))))
-          (= (- (> self.command WeblisketSessionData.INVALIDATESESSION) (< self.command WeblisketSessionData.INVALIDATESESSION)) 0)
+          (= (java_compare_to self.command WeblisketSessionData.INVALIDATESESSION) 0)
             (do
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                 (self.logUtil.putF "INVALIDATESESSION" self self.tagStrings.DO_START_TAG))
@@ -311,19 +313,19 @@
                     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                       (self.logUtil.putF "Processing Invalidation" self self.tagStrings.DO_START_TAG))
                     (. (self.pageContext.getOut) (print_ "Please login again.<p>"))
-                    (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+                    (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                       (return TagSupport.SKIP_BODY)
                       (return TagSupport.EVAL_BODY_INCLUDE)))
                   (do
                     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                       (self.logUtil.putF "Preparing session for invalidation" self self.tagStrings.DO_START_TAG))
-                    (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+                    (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                       (return TagSupport.SKIP_BODY)
                       (return TagSupport.EVAL_BODY_INCLUDE)))))
-              (when (and (or (is self.userName None) (= (- (> self.userName stringUtil.EMPTY_STRING) (< self.userName stringUtil.EMPTY_STRING)) 0)) (or (is self.password None) (= (- (> self.password stringUtil.EMPTY_STRING) (< self.password stringUtil.EMPTY_STRING)) 0)) (is-not self.roles None) (java_predicate self "isAuthenticationSessionValid"))
+              (when (and (or (is self.userName None) (= (java_compare_to self.userName stringUtil.EMPTY_STRING) 0)) (or (is self.password None) (= (java_compare_to self.password stringUtil.EMPTY_STRING) 0)) (is-not self.roles None) (java_predicate self "isAuthenticationSessionValid"))
                 (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                   (self.logUtil.putF "Authenticated session is valid" self self.tagStrings.DO_START_TAG))
-                (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+                (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                   (return TagSupport.EVAL_BODY_INCLUDE)
                   (return TagSupport.SKIP_BODY)))
               (if (and (is-not self.userName None) (is-not self.password None) (self.processIfNewLogin))
@@ -335,24 +337,24 @@
                       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                         (self.logUtil.putF "Role is valid - Processing new login" self self.tagStrings.DO_START_TAG))
                       (. (self.pageContext.getOut) (print_ (self.validRole)))
-                      (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+                      (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                         (return self.EVAL_BODY_INCLUDE)
                         (return self.SKIP_BODY)))
                     (do
                       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                         (self.logUtil.putF "Role is not valid - Processing new login" self self.tagStrings.DO_START_TAG))
                       (. (self.pageContext.getOut) (print_ (self.invalidRole)))
-                      (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+                      (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                         (return self.SKIP_BODY)
                         (return self.EVAL_BODY_INCLUDE)))))
                 (do
                   (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                     (self.logUtil.putF "Invalid Login" self self.tagStrings.DO_START_TAG))
-                  (when (and (is-not self.userName None) (!= (- (> self.userName stringUtil.EMPTY_STRING) (< self.userName stringUtil.EMPTY_STRING)) 0) (is-not self.password None) (!= (- (> self.password stringUtil.EMPTY_STRING) (< self.password stringUtil.EMPTY_STRING)) 0))
+                  (when (and (is-not self.userName None) (!= (java_compare_to self.userName stringUtil.EMPTY_STRING) 0) (is-not self.password None) (!= (java_compare_to self.password stringUtil.EMPTY_STRING) 0))
                     (. (self.pageContext.getOut) (print_ "Sorry your username and/or password is invalid.<p/>")))))
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAG))
                 (self.logUtil.putF (str (. (StringMaker) (append "Major authentication error - userName: ") (append self.userName) (append " Password: ") (append self.password) (append " Command: ") (append self.command))) self self.tagStrings.DO_START_TAG))
-              (if (= (- (> self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) (< self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED)) 0)
+              (if (= (java_compare_to self.command GLOBALS2.PROCESSBODYIFAUTHENTICATED) 0)
                 (return TagSupport.SKIP_BODY)
                 (return TagSupport.EVAL_BODY_INCLUDE)))))
       (return self.SKIP_BODY)

@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.graphics.displayable.screen.CommandForm [CommandForm])
 (defclass [java_inherited_overloads] GameDifficultyOptions [CommandForm]
   (defn _java_defaults [self]
@@ -27,7 +30,7 @@
     (when (not-in "list_" (vars self))
       (setv self.list_ None))
     None)
-  (defn __init__ [self commandListener title list_ backgrounBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ CommandListener commandListener #^ str title #^ BasicArrayList list_ #^ BasicColor backgrounBasicColor #^ BasicColor foregroundBasicColor]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.configuration.persistance.GameDifficultyFactory [GameDifficultyFactory])
@@ -54,7 +57,7 @@
     (setv gameDifficultyFactory (GameDifficultyFactory.getInstance))
     (gameDifficultyFactory.setLevel (self.getSelectedId))
     None)
-  (defn initCommands [self cmdListener]
+  (defn initCommands [self #^ CommandListener cmdListener]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.commands.GameCommandsFactory [GameCommandsFactory])
     (setv gameCommandsFactory (GameCommandsFactory.getInstance))
@@ -68,7 +71,7 @@
     (self.add self.list_ "Difficulty" Choice.EXCLUSIVE)
     (java_super_call (super) "update")
     None)
-  (defn add [self list_ name option]
+  (defn add [self #^ BasicArrayList list_ #^ str name #^ int option]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv choiceGroup (self.getChoiceGroup list_ name option))
@@ -76,7 +79,7 @@
       (choiceGroup.setSelectedIndex 0 True))
     (self.meUtil.appendItem self choiceGroup)
     None)
-  (defn getChoiceGroup [self list_ name option]
+  (defn getChoiceGroup [self #^ BasicArrayList list_ #^ str name #^ int option]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (import javax.microedition.lcdui.NullImage [NullImage])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -92,7 +95,7 @@
       (self.logUtil.putF (str (. (StringMaker) (append NAME) (append (str anyType)))) self METHOD_NAME)
       (choiceGroup.append (str anyType) NullImage.NULL_IMAGE))
     (return choiceGroup))
-  (defn setSelectedId [self id]
+  (defn setSelectedId [self #^ int id]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (setv choiceGroup (self.get 0))
     (choiceGroup.setSelectedIndex id True)
@@ -104,7 +107,7 @@
   (defn getSelectedText [self]
     (import javax.microedition.lcdui.ChoiceGroup [ChoiceGroup])
     (setv choiceGroup (self.get 0))
-    (setv value (int (str (choiceGroup.getString (choiceGroup.getSelectedIndex)))))
+    (setv value (int (int (choiceGroup.getString (choiceGroup.getSelectedIndex)))))
     (return value)))
 
 ; from javax.microedition.lcdui.Choice import Choice

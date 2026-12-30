@@ -14,6 +14,8 @@
 ; package org.allbinary.game.layer.resources
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass OnDemandLoader []
   (defn _init_fields [self]
     (when (not-in "onDemandResourcesFactory" (vars self))
@@ -23,7 +25,7 @@
     (when (not-in "resourceAnimationInterfaceFactoryInterfaceFactory" (vars self))
       (setv self.resourceAnimationInterfaceFactoryInterfaceFactory None))
     None)
-  (defn __init__ [self onDemandResourcesFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory]
+  (defn __init__ [self #^ OnDemandResourcesFactory onDemandResourcesFactory #^ GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory #^ BaseResourceAnimationInterfaceFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory]
     (import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory [BaseResourceAnimationInterfaceFactoryInterfaceFactory])
     (import org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory [GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory])
     (__class__._init_fields self)
@@ -31,7 +33,7 @@
     (setv self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
     (setv self.resourceAnimationInterfaceFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory)
     None)
-  (defn init [self imageCache level loadingString]
+  (defn init [self #^ ImageCache imageCache #^ int level #^ str loadingString]
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.MainFeatureFactory [MainFeatureFactory])
     (import org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface [LayerPlacementInterfaceBasicArrayListFactoryInterface])
@@ -49,19 +51,19 @@
           (setv layerPlacementInterfaceBasicArrayListFactoryInterface (self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.getInstance level))
           (self.initLevel layerPlacementInterfaceBasicArrayListFactoryInterface imageCache level loadingString)))
     None)
-  (defn initAll [self imageCache loadingString]
+  (defn initAll [self #^ ImageCache imageCache #^ str loadingString]
     (import org.allbinary.game.layer.resources.OnDemandResources [OnDemandResources])
     (import org.allbinary.image.ImageCache [ImageCache])
     (setv index 0)
     (setv portion 120)
     (setv onDemandResources None)
     (setv onDemandIndex (self.onDemandResourcesFactory.size))
-    (while (>= (setx onDemandIndex (- onDemandIndex 1)) 0)
+    (while (>= (setx onDemandIndex (if (> onDemandIndex (- 1073741823)) (- onDemandIndex 1) (if (!= onDemandIndex (- 2147483648)) (- onDemandIndex 1) 2147483647))) 0)
       (setv onDemandResources (self.onDemandResourcesFactory.remove onDemandIndex))
-      (when (!= onDemandResources OnDemandResources.NULL_ON_DEMAND_RESOURCES)
+      (when (is-not onDemandResources OnDemandResources.NULL_ON_DEMAND_RESOURCES)
         (setv index (onDemandResources.initAt imageCache self.resourceAnimationInterfaceFactoryInterfaceFactory portion loadingString index))))
     None)
-  (defn initLevel [self layerPlacementInterfaceBasicArrayListFactoryInterface imageCache level loadingString]
+  (defn initLevel [self #^ LayerPlacementInterfaceBasicArrayListFactoryInterface layerPlacementInterfaceBasicArrayListFactoryInterface #^ ImageCache imageCache #^ int level #^ str loadingString]
     (import org.allbinary.game.layer.resources.OnDemandResources [OnDemandResources])
     (import org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface [LayerPlacementInterfaceBasicArrayListFactoryInterface])
     (import org.allbinary.image.ImageCache [ImageCache])
@@ -75,9 +77,9 @@
     (PreLogUtil.put (str (. (StringMaker) (append commonStrings.START) (appendint (len onDemandArray)))) self "initLevel")
     (setv onDemandResources None)
     (setv onDemandIndex (len onDemandArray))
-    (while (>= (setx onDemandIndex (- onDemandIndex 1)) 0)
+    (while (>= (setx onDemandIndex (if (> onDemandIndex (- 1073741823)) (- onDemandIndex 1) (if (!= onDemandIndex (- 2147483648)) (- onDemandIndex 1) 2147483647))) 0)
       (setv onDemandResources (self.onDemandResourcesFactory.remove (get onDemandArray onDemandIndex)))
-      (when (!= onDemandResources OnDemandResources.NULL_ON_DEMAND_RESOURCES)
+      (when (is-not onDemandResources OnDemandResources.NULL_ON_DEMAND_RESOURCES)
         (setv index (onDemandResources.initAt imageCache self.resourceAnimationInterfaceFactoryInterfaceFactory portion loadingString index))))
     None))
 

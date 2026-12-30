@@ -13,9 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.ag.ai
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface [ArtificialIntelligenceInterfaceFactoryInterface])
 (defclass DiveAndDirectionalTrackingAIFactory [ArtificialIntelligenceInterfaceFactoryInterface]
-  (defn getInstance [self hashtable ownerLayerInterface gameInput]
+  (defn getInstance [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (import org.allbinary.game.ag.ai.ThrustAIVisitorFactory [ThrustAIVisitorFactory])
     (import org.allbinary.game.ag.ai.BasicProbabilityAIDataFactory [BasicProbabilityAIDataFactory])
     (import org.allbinary.game.ag.ai.LastKeyAIVisitorFactory [LastKeyAIVisitorFactory])

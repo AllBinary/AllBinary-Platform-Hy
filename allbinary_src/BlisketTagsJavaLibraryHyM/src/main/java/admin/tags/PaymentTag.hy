@@ -16,20 +16,21 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] PaymentTag [TableTag]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
     (. (vars self) (setdefault "storeName" None))
-    (. (vars self) (setdefault "propertiesHashMap" None))
+    (. (vars self) (setdefault "propertiesHashMap_pPaymentTag" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     (when (not-in "storeName" (vars self))
       (setv self.storeName None))
-    (when (not-in "propertiesHashMap" (vars self))
-      (setv self.propertiesHashMap None))
+    (when (not-in "propertiesHashMap_pPaymentTag" (vars self))
+      (setv self.propertiesHashMap_pPaymentTag None))
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
@@ -39,7 +40,7 @@
     (self.setTagHelperFactory (PaymentHelperFactory))
     (self.setTagRequestHelperFactory (PaymentHelperFactory))
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
   (defn select [self]
@@ -71,14 +72,14 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (java_predicate self "isEnabled")
-        (setv self.propertiesHashMap (. (StdUtil.getInstance) (createHashMap)))
-        (self.propertiesHashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
+        (setv self.propertiesHashMap_pPaymentTag (. (StdUtil.getInstance) (createHashMap)))
+        (self.propertiesHashMap_pPaymentTag.put (. (StoreFrontData.getInstance) NAME) self.storeName)
         (when (is-not (self.getCommand) None)
-          (if (= (. (self.getCommand) (compareTo PaymentData.SELECT)) 0)
+          (if (= (java_compare_to (self.getCommand) PaymentData.SELECT) 0)
             (do
               (setv output (self.select))
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                (. (self.pageContext.getOut) (print_ (+ output "<br />"))))
+                (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />"))))
               (return self.EVAL_BODY_INCLUDE))
             (return (java_super_call (super) "doStartTag")))))
       (return self.SKIP_BODY)

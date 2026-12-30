@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.RotationAnimation [RotationAnimation])
 (defclass [java_inherited_overloads] ImageArrayBaseRotationAnimation [RotationAnimation]
   (defn _java_defaults [self]
@@ -40,7 +41,7 @@
       (setv self.totalFrames 0))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self originalImageArray angleInfo animationBehavior]
+  (defn __init__ [self #^ (get list Image) originalImageArray #^ AngleInfo angleInfo #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -54,7 +55,7 @@
     None)
   (defn getAnimationSize [self]
     (return (self.getSize)))
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (when (!= self.alphaP alpha)
       (java_super_call (super) "setAlpha" alpha)
       (self.imageModifierUtil.reset)
@@ -73,25 +74,25 @@
     (self.imageModifierUtil.setAlpha (get self.originalImageArray index) (get self.imageArray index) index self.alphaP)
     (setv self.currentImage (get self.imageArray index))
     None)
-  (defn setFrame [self index2]
+  (defn setFrame [self #^ int index2]
     (java_super_call (super) "setFrame" index2)
     (setv index (self.circularIndexUtil.getIndex))
     (self.imageModifierUtil.setAlpha (get self.originalImageArray index) (get self.imageArray index) index self.alphaP)
     (setv self.currentImage (get self.imageArray index))
     None)
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
     (return (PrimitiveIntUtil.getArrayInstance)))
-  (defn setImageArray [self imageArray]
+  (defn setImageArray [self #^ (get list Image) imageArray]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.util.CircularIndexUtil [CircularIndexUtil])
     (setv self.imageArray imageArray)
     (setv self.totalFrames (len imageArray))
     (setv self.circularIndexUtil (CircularIndexUtil.createInstance self.totalFrames))
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.drawImage self.currentImage x y self.anchor)
     None)

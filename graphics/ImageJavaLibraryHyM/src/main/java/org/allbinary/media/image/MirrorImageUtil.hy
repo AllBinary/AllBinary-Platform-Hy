@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass MirrorImageUtil []
   (setv #^ MirrorImageUtil instance None)
@@ -27,7 +28,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getImage [self bufferedImage verticle horizontal]
+  (defn getImage [self #^ BufferedImage bufferedImage #^ bool verticle #^ bool horizontal]
     (self.logUtil.putF "Starting" self "getImage")
     (setv newBufferedImage (self.imageUtil.create (bufferedImage.getWidth None) (bufferedImage.getHeight None)))
     (setv g (newBufferedImage.createGraphics))
@@ -44,22 +45,22 @@
     (g.drawImage bufferedImage 0 0 (bufferedImage.getWidth None) (bufferedImage.getHeight None) None)
     (g.dispose)
     (return newBufferedImage))
-  (defn getImages [self bufferedImage verticle horizontal]
+  (defn getImages [self #^ BufferedImage bufferedImage #^ bool verticle #^ bool horizontal]
     (setv width (bufferedImage.getWidth))
     (setv height (bufferedImage.getHeight))
     (setv cellHeight height)
     (setv cellWidth height)
-    (setv numberOfFramesPerOrientation (int (/ width cellWidth)))
+    (setv numberOfFramesPerOrientation (java_idiv width cellWidth))
     (setv numberOfFrames numberOfFramesPerOrientation)
     (when verticle
-      (*= numberOfFrames 2))
+      (setv numberOfFrames (if (and (<= (setx _jw (* numberOfFrames 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (when horizontal
-      (*= numberOfFrames 2))
+      (setv numberOfFrames (if (and (<= (setx _jw (* numberOfFrames 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (self.logUtil.putF (+ "numberOfFramesPerOrientation: " (str numberOfFramesPerOrientation) " numberOfFrames: " (str numberOfFrames)) self "getImages")
     (setv bufferedImageArray (* [None] numberOfFrames))
     (setv y 0)
     (for [index (range 0 numberOfFramesPerOrientation)]
-      (setv x (* index cellWidth))
+      (setv x (if (and (<= (setx _jw (* index cellWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (setv (get bufferedImageArray index) (bufferedImage.getSubimage x y cellWidth cellHeight)))
     (for [index (range 0 numberOfFramesPerOrientation)]
       (setv (get bufferedImageArray (+ index numberOfFramesPerOrientation)) (self.getImage (get bufferedImageArray index) verticle horizontal)))

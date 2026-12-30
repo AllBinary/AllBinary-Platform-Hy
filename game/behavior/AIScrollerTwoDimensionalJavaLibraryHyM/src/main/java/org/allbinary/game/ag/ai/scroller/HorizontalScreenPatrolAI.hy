@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.ai.BasicAI [BasicAI])
 (defclass [java_inherited_overloads] HorizontalScreenPatrolAI [BasicAI]
@@ -45,7 +46,7 @@
     (when (not-in "sound" (vars self))
       (setv self.sound None))
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -57,7 +58,7 @@
     (when (is self.sound None)
       (raise (Exception "No Sound Provided!!")))
     None)
-  (defn processAI [self allBinaryLayerManager]
+  (defn processAI [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.game.rand.MyRandomFactory [MyRandomFactory])
@@ -82,7 +83,7 @@
         (when (> self.firedIndex FIRE)
           (setv self.firedIndex 0)
           (setv self.firingX (- 2147483648)))
-        (+= self.firedIndex 1)))
+        (setv self.firedIndex (if (!= self.firedIndex 2147483647) (+ self.firedIndex 1) (- 2147483648)))))
     None)
   (defn nextDirection [self]
     None))

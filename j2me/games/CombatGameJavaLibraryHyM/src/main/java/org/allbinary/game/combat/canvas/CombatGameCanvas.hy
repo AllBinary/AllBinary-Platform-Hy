@@ -15,11 +15,12 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas [AllBinaryGameCanvas])
 (import org.allbinary.layer.BasicLayerProcessor [BasicLayerProcessor])
 (defclass [java_inherited_overloads] CombatGameCanvas [AllBinaryGameCanvas]
   (setv #^ (get list BasicLayerProcessor) basicLayerProcessor (* [None] 0))
-  (defn __init__ [self cmdListener gameLayerManager highScoresFactoryInterface gameInitializationInterfaceFactoryInterface buffered]
+  (defn __init__ [self #^ CommandListener cmdListener #^ AllBinaryGameLayerManager gameLayerManager #^ HighScoresFactoryInterface highScoresFactoryInterface #^ BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface #^ bool buffered]
     (import javax.microedition.lcdui.CommandListener [CommandListener])
     (import org.allbinary.game.init.BasicBuildGameInitializerFactory [BasicBuildGameInitializerFactory])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
@@ -32,12 +33,12 @@
     (. (DestroyEventCircularStaticPool.getInstance) (init self))
     (. (ProgressCanvasFactory.getInstance) (addNormalPortion 50 "Destroy Events"))
     None)
-  (defn initApp [self abeClientInformation]
+  (defn initApp [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (self.CombatGameCanvas_init)
     (java_super_call (super) "initApp" abeClientInformation)
     None)
-  (defn initConfigurablePortion [self portion]
+  (defn initConfigurablePortion [self #^ int portion]
     (import org.allbinary.game.combat.destroy.DestroyedLayerProcessor [DestroyedLayerProcessor])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.game.configuration.feature.GameFeatureFactory [GameFeatureFactory])
@@ -50,16 +51,16 @@
     (if (and (features.isFeature gameFeatureFactory.DROPPED_ITEMS) (features.isFeature gameFeatureFactory.DROPPED_ITEMS_FROM_DEATH))
       (do
         (setv CombatGameCanvas.basicLayerProcessor (* [None] 2))
-        (setv (get CombatGameCanvas.basicLayerProcessor 0) (DestroyedLayerProcessor.getInstance))
-        (setv (get CombatGameCanvas.basicLayerProcessor 1) (DropLayerProcessor.getInstance)))
+        (CombatGameCanvas.basicLayerProcessor.__setitem__ 0 (DestroyedLayerProcessor.getInstance))
+        (CombatGameCanvas.basicLayerProcessor.__setitem__ 1 (DropLayerProcessor.getInstance)))
       (do
         (setv CombatGameCanvas.basicLayerProcessor (* [None] 1))
-        (setv (get CombatGameCanvas.basicLayerProcessor 0) (DestroyedLayerProcessor.getInstance))))
+        (CombatGameCanvas.basicLayerProcessor.__setitem__ 0 (DestroyedLayerProcessor.getInstance))))
     None)
   (defn processPlayingGame [self]
     (java_super_call (super) "processPlayingGame")
     (setv index (len CombatGameCanvas.basicLayerProcessor))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (. (get CombatGameCanvas.basicLayerProcessor index) (process self.gameLayerManager)))
     None)
   (defn cleanupGame [self]
@@ -67,7 +68,7 @@
     (import org.allbinary.game.layer.identification.GroupLayerManagerListener [GroupLayerManagerListener])
     (java_super_call (super) "cleanupGame")
     (setv index (len CombatGameCanvas.basicLayerProcessor))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (. (get CombatGameCanvas.basicLayerProcessor index) (getList) (clear)))
     (. (GroupLayerManagerListener.getInstance) (clear))
     (. (GroupLayerManagerListener.getInstance) (log))

@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.media.graphics.geography.map.SimpleGeographicMap [SimpleGeographicMap])
 (import org.allbinary.media.graphics.geography.map.GeographicMapInterface [GeographicMapInterface])
@@ -25,7 +26,7 @@
     (. (vars self) (setdefault "mathUtil" None))
     (. (vars self) (setdefault "geographicMapCellPositionFactory" None))
     (. (vars self) (setdefault "geographicMapCellPositionFactoryInterface" None))
-    (. (vars self) (setdefault "geographicMapCellTypeFactory" None))
+    (. (vars self) (setdefault "geographicMapCellTypeFactory_pBasicGeographicMap" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.math.MathUtil [MathUtil])
@@ -34,10 +35,10 @@
       (setv self.geographicMapCellPositionFactory None))
     (when (not-in "geographicMapCellPositionFactoryInterface" (vars self))
       (setv self.geographicMapCellPositionFactoryInterface None))
-    (when (not-in "geographicMapCellTypeFactory" (vars self))
-      (setv self.geographicMapCellTypeFactory None))
+    (when (not-in "geographicMapCellTypeFactory_pBasicGeographicMap" (vars self))
+      (setv self.geographicMapCellTypeFactory_pBasicGeographicMap None))
     None)
-  (defn __init__ [self id name cellTypeIdToGeographicMapCellType tiledLayer foregroundBasicColor backgroundBasicColor geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory]
+  (defn __init__ [self #^ int id #^ str name #^ (get list int) cellTypeIdToGeographicMapCellType #^ AllBinaryTiledLayer tiledLayer #^ BasicColor foregroundBasicColor #^ BasicColor backgroundBasicColor #^ GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface #^ GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory #^ GeographicMapCellTypeFactory geographicMapCellTypeFactory]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -45,9 +46,9 @@
     (__class__._init_fields self)
     (setv self.geographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface)
     (setv self.geographicMapCellPositionFactory (geographicMapCellPositionBaseFactory.getInstance self))
-    (setv self.geographicMapCellTypeFactory geographicMapCellTypeFactory)
+    (setv self.geographicMapCellTypeFactory_pBasicGeographicMap geographicMapCellTypeFactory)
     None)
-  (defn getCellPosition [self direction oldGeographicMapCellPosition]
+  (defn getCellPosition [self #^ int direction #^ GeographicMapCellPosition oldGeographicMapCellPosition]
     (setv switch_value direction)
     (cond
       (in switch_value #(0))
@@ -61,7 +62,7 @@
       True
         (raise (Exception "Only Four Directions")))
     None)
-  (defn getCellPositionNoThrow [self direction oldGeographicMapCellPosition]
+  (defn getCellPositionNoThrow [self #^ int direction #^ GeographicMapCellPosition oldGeographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
@@ -114,18 +115,18 @@
       True
         (return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
     None)
-  (defn isOfFourDirections [self oldGeographicMapCellPosition newGeographicMapCellPosition]
+  (defn isOfFourDirections [self #^ GeographicMapCellPosition oldGeographicMapCellPosition #^ GeographicMapCellPosition newGeographicMapCellPosition]
     (for [index (range 0 4)]
-      (when (= newGeographicMapCellPosition (self.getCellPositionNoThrow index oldGeographicMapCellPosition))
+      (when (is newGeographicMapCellPosition (self.getCellPositionNoThrow index oldGeographicMapCellPosition))
         (return True)))
     (return False))
-  (defn getCellPositionAtXY [self x y]
+  (defn getCellPositionAtXY [self #^ int x #^ int y]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (setv allBinaryTiledLayer (self.getAllBinaryTiledLayer))
     (setv i_column (self.mathUtil.abs (java_divide x (allBinaryTiledLayer.getCellHeight))))
     (setv i_row (self.mathUtil.abs (java_divide y (allBinaryTiledLayer.getCellWidth))))
     (return (self.geographicMapCellPositionFactory.getAt i_column i_row)))
-  (defn getCellPositionAtXYNoThrow [self x y]
+  (defn getCellPositionAtXYNoThrow [self #^ int x #^ int y]
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
@@ -139,7 +140,7 @@
           (return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
       (return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
     None)
-  (defn isOnMap [self geographicMapCellPosition]
+  (defn isOnMap [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (setv allBinaryTiledLayer (self.getAllBinaryTiledLayer))
     (setv i_column (geographicMapCellPosition.getColumn))
@@ -148,7 +149,7 @@
       (return True)
       (return False))
     None)
-  (defn getCellPositionAtNoThrow [self x y x2 y2 geographicMapCellPositionList]
+  (defn getCellPositionAtNoThrow [self #^ int x #^ int y #^ int x2 #^ int y2 #^ BasicArrayList geographicMapCellPositionList]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (geographicMapCellPositionList.clear)
@@ -162,22 +163,22 @@
         (when (and (> (allBinaryTiledLayer.getColumns) columnIndex) (> (allBinaryTiledLayer.getRows) rowIndex))
           (geographicMapCellPositionList.add (self.geographicMapCellPositionFactory.getAt columnIndex rowIndex)))))
     (return geographicMapCellPositionList))
-  (defn getCellPositionsAt [self layer currentCellPositionArray cellPositionArray]
+  (defn getCellPositionsAt [self #^ Layer layer #^ (get list (get list GeographicMapCellPosition)) currentCellPositionArray #^ (get list (get list GeographicMapCellPosition)) cellPositionArray]
     (import org.allbinary.layer.Layer [Layer])
     (setv hasChanged False)
     (setv size (len cellPositionArray))
     (setv size2 (len (get cellPositionArray 0)))
-    (setv xPortion (java_divide (layer.getXP) (- size 1)))
-    (setv yPortion (java_divide (layer.getYP) (- size 1)))
+    (setv xPortion (java_divide (layer.getXP) (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (setv yPortion (java_divide (layer.getYP) (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (for [index (range 0 size)]
       (for [index2 (range 0 size2)]
-        (setv x (* xPortion index))
-        (setv y (* yPortion index))
-        (setv (get (get cellPositionArray index) index2) (self.getCellPositionAtXY x y))
-        (when (!= (get (get currentCellPositionArray index) index2) (get (get cellPositionArray index) index2))
+        (setv x (if (and (<= (setx _jw (* xPortion index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+        (setv y (if (and (<= (setx _jw (* yPortion index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+        (. (get cellPositionArray index) (__setitem__ index2 (self.getCellPositionAtXY x y)))
+        (when (is-not (get (get currentCellPositionArray index) index2) (get (get cellPositionArray index) index2))
           (setv hasChanged True))))
     (return hasChanged))
-  (defn getCellTypeAtXY [self x y]
+  (defn getCellTypeAtXY [self #^ int x #^ int y]
     (setv cellPosition (self.getCellPositionAtXY x y))
     (return (self.getCellTypeAt cellPosition)))
   (defn getGeographicMapCellPositionFactory [self]
@@ -185,7 +186,7 @@
   (defn getGeographicMapCellPositionFactoryInterface [self]
     (return self.geographicMapCellPositionFactoryInterface))
   (defn getGeographicMapCellTypeFactory [self]
-    (return self.geographicMapCellTypeFactory))
+    (return self.geographicMapCellTypeFactory_pBasicGeographicMap))
   (defn getId [self]
     (return (java_super_call (super) "getId")))
   (defn getName [self]
@@ -196,9 +197,9 @@
   (defn getAllBinaryTiledLayer [self]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (return (java_super_call (super) "getAllBinaryTiledLayer")))
-  (defn getCellTypeFromMapCellTypeInt [self cellTypeId]
+  (defn getCellTypeFromMapCellTypeInt [self #^ int cellTypeId]
     (return (java_super_call (super) "getCellTypeFromMapCellTypeInt" cellTypeId)))
-  (defn getCellTypeAt [self cellPosition]
+  (defn getCellTypeAt [self #^ GeographicMapCellPosition cellPosition]
     (return (java_super_call (super) "getCellTypeAt" cellPosition)))
   (defn getForegroundBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])

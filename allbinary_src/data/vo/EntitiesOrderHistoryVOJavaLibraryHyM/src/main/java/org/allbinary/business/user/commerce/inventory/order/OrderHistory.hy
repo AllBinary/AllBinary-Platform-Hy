@@ -15,7 +15,10 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Date [Date])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.user.commerce.inventory.order.Order [Order])
 (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface [OrderHistoryInterface])
@@ -75,13 +78,13 @@
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor1 [self basketInterface]
+  (defn _constructor1 [self #^ BasketInterface basketInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.user.commerce.inventory.basket.BasketInterface [BasketInterface])
     (. (super) (__init__ basketInterface))
     (__class__._init_fields self)
     None)
-  (defn _constructor2_1 [self basketInterface orderHistory]
+  (defn _constructor2_1 [self #^ BasketInterface basketInterface #^ OrderHistory orderHistory]
     (__class__._java_defaults self)
     (import org.allbinary.business.user.commerce.inventory.basket.BasketInterface [BasketInterface])
     (. (super) (__init__ (orderHistory.getStoreName) basketInterface (orderHistory.getId) (orderHistory.getShippingMethod) (orderHistory.getSpecial) (orderHistory.getPaymentMethod)))
@@ -104,7 +107,7 @@
     (java_super_call (super) "setStoreComments" (orderHistory.getStoreComments))
     (java_super_call (super) "setStoreCancelComments" (orderHistory.getStoreCancelComments))
     None)
-  (defn _constructor2_2 [self basketInterface orderHistoryHashMap]
+  (defn _constructor2_2 [self #^ BasketInterface basketInterface #^ HashMap orderHistoryHashMap]
     (__class__._java_defaults self)
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
@@ -153,49 +156,49 @@
     (java_super_call (super) "setStoreComments" (orderHistoryHashMap.get OrderData.STORECOMMENT))
     (java_super_call (super) "setStoreCancelComments" (orderHistoryHashMap.get OrderData.STORECANCELCOMMENT))
     None)
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.userName value)
     None)
-  (defn setDefaultShippingAddress [self shippingAddress]
+  (defn setDefaultShippingAddress [self #^ StreetAddress shippingAddress]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (setv self.shippingAddress shippingAddress)
     None)
-  (defn setBillingAddress [self billingAddress]
+  (defn setBillingAddress [self #^ StreetAddress billingAddress]
     (import org.allbinary.business.user.address.StreetAddress [StreetAddress])
     (setv self.billingAddress billingAddress)
     None)
-  (defn setPaymentInfo [self payment]
+  (defn setPaymentInfo [self #^ Payment payment]
     (import org.allbinary.business.user.commerce.money.payment.Payment [Payment])
     (setv self.payment payment)
     None)
-  (defn setShipDate [self value]
+  (defn setShipDate [self #^ str value]
     (setv self.shipDate value)
     None)
-  (defn setOrderDate [self value]
+  (defn setOrderDate [self #^ str value]
     (setv self.orderDate value)
     None)
-  (defn setTransDate [self value]
+  (defn setTransDate [self #^ str value]
     (setv self.transDate value)
     None)
-  (defn setCancelDate [self value]
+  (defn setCancelDate [self #^ str value]
     (setv self.cancelDate value)
     None)
-  (defn setStatus [self value]
+  (defn setStatus [self #^ str value]
     (setv self.status value)
     None)
-  (defn setSubTotal [self value]
+  (defn setSubTotal [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv self.subTotal value)
     None)
-  (defn setShippingCost [self value]
+  (defn setShippingCost [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv self.shippingCost value)
     None)
-  (defn setTaxes [self value]
+  (defn setTaxes [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv self.taxes value)
     None)
-  (defn setTotal [self value]
+  (defn setTotal [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (setv self.total value)
     None)
@@ -255,17 +258,17 @@
     (hashMap.put OrderHistoryData.SHIPPEDDATE self.shipDate)
     (hashMap.put OrderHistoryData.TRANSDATE self.transDate)
     (hashMap.put OrderHistoryData.CANCELDATE self.cancelDate)
-    (hashMap.put OrderHistoryData.ORDERDATEFORMATTED (str (datetime.datetime (int (int self.orderDate)))))
-    (hashMap.put OrderHistoryData.SHIPPEDDATEFORMATTED (str (datetime.datetime (int (int self.shipDate)))))
-    (hashMap.put OrderHistoryData.TRANSDATEFORMATTED (str (datetime.datetime (int (int self.transDate)))))
-    (hashMap.put OrderHistoryData.CANCELDATEFORMATTED (str (datetime.datetime (int (int self.cancelDate)))))
+    (hashMap.put OrderHistoryData.ORDERDATEFORMATTED (str (Date (int (int self.orderDate)))))
+    (hashMap.put OrderHistoryData.SHIPPEDDATEFORMATTED (str (Date (int (int self.shipDate)))))
+    (hashMap.put OrderHistoryData.TRANSDATEFORMATTED (str (Date (int (int self.transDate)))))
+    (hashMap.put OrderHistoryData.CANCELDATEFORMATTED (str (Date (int (int self.cancelDate)))))
     (hashMap.put OrderHistoryData.STATUS self.status)
     (hashMap.put OrderHistoryData.SUBTOTAL (str self.subTotal))
     (hashMap.put OrderHistoryData.TOTAL (str self.total))
     (hashMap.put OrderHistoryData.SHIPPINGCOST (str self.shippingCost))
     (hashMap.put OrderHistoryData.TAX (str self.taxes))
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
@@ -292,7 +295,7 @@
       (setv name (get keyArray i))
       (setv value (hashMap.get name))
       (setv value (. (StringUtil.getInstance) (getNonNull value)))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
     (return node))
   (defn getPaymentMethod [self]
     (return (java_super_call (super) "getPaymentMethod"))))

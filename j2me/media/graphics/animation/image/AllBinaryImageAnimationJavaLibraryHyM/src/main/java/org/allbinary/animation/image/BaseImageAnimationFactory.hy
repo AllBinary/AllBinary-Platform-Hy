@@ -14,6 +14,8 @@
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
 (defclass BaseImageAnimationFactory [AnimationInterfaceFactoryInterface]
   (defn _init_fields [self]
@@ -30,11 +32,11 @@
       (setv self.animationFactoryInitializationVisitor None))
     (setv self.scaleProperties ScaleProperties.instance)
     None)
-  (defn [staticmethod] createFactoryBase [image sequenceArray width height animationBehaviorFactory]
+  (defn [staticmethod] createFactoryBase [#^ Image image #^ (get list int) sequenceArray #^ int width #^ int height #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (return (BaseImageAnimationFactory image sequenceArray width height 0 0 animationBehaviorFactory)))
-  (defn __init__ [self image sequenceArray width height dx dy animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ (get list int) sequenceArray #^ int width #^ int height #^ int dx #^ int dy #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import org.allbinary.animation.image.AnimationFactoryInitializationVisitor [AnimationFactoryInitializationVisitor])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
@@ -48,7 +50,7 @@
     (setv self.animationFactoryInitializationVisitor.dx dx)
     (setv self.animationFactoryInitializationVisitor.dy dy)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.animation.NullAnimationFactory [NullAnimationFactory])
     (return (. (NullAnimationFactory.getFactoryInstance) (getInstance instanceId))))
@@ -57,13 +59,13 @@
     (return self.image))
   (defn getSequenceArray [self]
     (return self.sequenceArray))
-  (defn setInitialScale [self scaleProperties]
+  (defn setInitialScale [self #^ ScaleProperties scaleProperties]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     (setv self.scaleProperties scaleProperties)
     (if self.scaleProperties.shouldScale
       (do
-        (setv self.scaleProperties.scaleWidth (int (* self.animationFactoryInitializationVisitor.width self.scaleProperties.scaleX)))
-        (setv self.scaleProperties.scaleHeight (int (* self.animationFactoryInitializationVisitor.height self.scaleProperties.scaleY))))
+        (setv self.scaleProperties.scaleWidth (java_d2i (* (float self.animationFactoryInitializationVisitor.width) self.scaleProperties.scaleX)))
+        (setv self.scaleProperties.scaleHeight (java_d2i (* (float self.animationFactoryInitializationVisitor.height) self.scaleProperties.scaleY))))
       None)
     None)
   (defn getAnimationFactoryInitializationVisitorP [self]

@@ -13,9 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.event
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass UserEmailEventNameData []
+  (setv #^ object CLASS_LOCK_OBJECT None)
   (setv #^ HashMap userNameEvenNameHashMap None)
   (setv #^ int nextId 0)
   (setv #^ UserEmailEventNameData INSTALLER None)
@@ -44,36 +47,31 @@
   (setv #^ UserEmailEventNameData NEWPASSWORD None)
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
+    (setv self.lockObject (object))
     (when (not-in "eventNameId" (vars self))
       (setv self.eventNameId 0))
     (when (not-in "eventHandlerName" (vars self))
       (setv self.eventHandlerName None))
     None)
-  (defn __init__ [self eventHandlerName]
+  (defn __init__ [self #^ str eventHandlerName]
     (__class__._init_fields self)
     (setv self.eventHandlerName eventHandlerName)
     (self.initNextId)
     (UserEmailEventNameData.userNameEvenNameHashMap.put self.eventHandlerName self)
     None)
   (defn initNextId [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_initNextId_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (setv self.eventNameId UserEmailEventNameData.nextId)
+      (setv UserEmailEventNameData.nextId (if (!= UserEmailEventNameData.nextId 2147483647) (+ UserEmailEventNameData.nextId 1) (- 2147483648))))
     None)
-  (defn _initNextId_unlocked [self]
-    (setv self.eventNameId UserEmailEventNameData.nextId)
-    (+= UserEmailEventNameData.nextId 1)
-    None)
-  (defn isEvent [self userEmailEventNameString]
+  (defn isEvent [self #^ str userEmailEventNameString]
     (return (UserEmailEventNameData.userNameEvenNameHashMap.containsKey userEmailEventNameString)))
-  (defn [staticmethod] getInstance [userEmailEventNameString]
-    (with [UserEmailEventNameData._lock]
-      (return (UserEmailEventNameData._getInstance_unlocked userEmailEventNameString)))
-    None)
-  (defn [staticmethod] _getInstance_unlocked [userEmailEventNameString]
-    (setv userEmailEventNameData (UserEmailEventNameData.userNameEvenNameHashMap.get userEmailEventNameString))
-    (if (is userEmailEventNameData None)
-      (raise (Exception))
-      (return userEmailEventNameData))
+  (defn [staticmethod] getInstance [#^ str userEmailEventNameString]
+    (with [(java_monitor UserEmailEventNameData.CLASS_LOCK_OBJECT)]
+      (setv userEmailEventNameData (UserEmailEventNameData.userNameEvenNameHashMap.get userEmailEventNameString))
+      (if (is userEmailEventNameData None)
+        (raise (Exception))
+        (return userEmailEventNameData)))
     None)
   (defn toString [self]
     (return self.eventHandlerName))
@@ -83,6 +81,10 @@
 ; from java.util.HashMap import HashMap
 ; from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
 ; from org.allbinary.logic.StdUtil import StdUtil
+(defn _UserEmailEventNameData_CLASS_LOCK_OBJECT []
+  (return (object)))
+
+(lazy_static UserEmailEventNameData "CLASS_LOCK_OBJECT" _UserEmailEventNameData_CLASS_LOCK_OBJECT)
 (defn _UserEmailEventNameData_userNameEvenNameHashMap []
   (import java.util.HashMap [HashMap])
   (import org.allbinary.logic.StdUtil [StdUtil])

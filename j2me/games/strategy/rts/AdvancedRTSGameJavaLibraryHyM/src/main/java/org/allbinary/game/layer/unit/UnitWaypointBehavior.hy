@@ -16,6 +16,8 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
 (import org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface [WaypointEventListenerInterface])
@@ -75,7 +77,7 @@
       (setv self.trackingWaypoint False))
     (setv self.repeatedToLong (TimeDelayHelper 22000))
     None)
-  (defn __init__ [self associatedAdvancedRTSGameLayer fakeWaypoint]
+  (defn __init__ [self #^ UnitLayer associatedAdvancedRTSGameLayer #^ CollidableDestroyableDamageableLayer fakeWaypoint]
     (__class__._java_defaults self)
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
@@ -92,16 +94,16 @@
     (setv self.currentGeographicMapCellHistoryP (GeographicMapCellHistory))
     (setv self.FAKE_WAYPOINT_LAYER fakeWaypoint)
     None)
-  (defn initRange [self weaponRange]
-    (setv self.longWeaponRange (int (/ weaponRange 2)))
+  (defn initRange [self #^ int weaponRange]
+    (setv self.longWeaponRange (java_idiv weaponRange 2))
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onWaypointEvent [self event]
+  (defn onWaypointEvent [self #^ RTSLayerEvent event]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     (import org.allbinary.game.layer.RTSLayerEvent [RTSLayerEvent])
     (setv advancedRTSGameLayer (event.getRtsLayer))
@@ -112,28 +114,28 @@
       (advancedRTSGameLayer.shouldAddWaypointFromBuilding)
         (self.addWaypointFromBuilding advancedRTSGameLayer))
     None)
-  (defn addWaypointFromUser [self advancedRTSGameLayer]
+  (defn addWaypointFromUser [self #^ AdvancedRTSGameLayer advancedRTSGameLayer]
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
     None)
-  (defn addWaypointFromBuilding [self advancedRTSGameLayer]
+  (defn addWaypointFromBuilding [self #^ AdvancedRTSGameLayer advancedRTSGameLayer]
     (import org.allbinary.game.input.form.PrimaryWaypointHelper [PrimaryWaypointHelper])
     (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
-    (when (or (= advancedRTSGameLayer (. (PrimaryWaypointHelper.getInstance) (getWaypointLayer))) (= (advancedRTSGameLayer.getParentLayer) (self.associatedAdvancedRTSGameLayer.getParentLayer)))
+    (when (or (is advancedRTSGameLayer (. (PrimaryWaypointHelper.getInstance) (getWaypointLayer))) (is (advancedRTSGameLayer.getParentLayer) (self.associatedAdvancedRTSGameLayer.getParentLayer)))
       (when (not (self.targetList.contains advancedRTSGameLayer))
         (self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding self.associatedAdvancedRTSGameLayer advancedRTSGameLayer)
         (when (java_predicate advancedRTSGameLayer "isDestroyed")
-          (raise (Exception (+ "Trying to add a dead: " (str advancedRTSGameLayer)))))
+          (raise (Exception (+ "Trying to add a dead: " (java_str advancedRTSGameLayer)))))
         (self.targetList.add advancedRTSGameLayer)
         (self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList self.associatedAdvancedRTSGameLayer advancedRTSGameLayer self.targetList)))
     None)
   (defn isWaypointListEmptyOrOnlyTargets [self]
     (return False))
-  (defn insertWaypoint [self index rtsLayer]
+  (defn insertWaypoint [self #^ int index #^ CollidableDestroyableDamageableLayer rtsLayer]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (when (self.canInsertWaypoint index rtsLayer)
       (self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint self.associatedAdvancedRTSGameLayer index rtsLayer (self.getName))
       (when (java_predicate rtsLayer "isDestroyed")
-        (raise (Exception (+ "Trying to add a dead: " (str rtsLayer)))))
+        (raise (Exception (+ "Trying to add a dead: " (java_str rtsLayer)))))
       (self.targetList.addAt index rtsLayer)
       (self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList self.associatedAdvancedRTSGameLayer index rtsLayer (self.getName) self.targetList)
       (return True))
@@ -144,7 +146,7 @@
       (self.setMovingFromStopped True))
     (self.setMoving False)
     None)
-  (defn setRandomGeographicMapCellHistory [self pathsList]
+  (defn setRandomGeographicMapCellHistory [self #^ BasicArrayList pathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListUtil [BasicArrayListUtil])
     (setv size (pathsList.size))
@@ -153,7 +155,7 @@
       (setv geographicMapCellPositionBasicArrayList (. (BasicArrayListUtil.getInstance) (getRandom pathsList)))
       (self.setGeographicMapCellHistoryPath geographicMapCellPositionBasicArrayList))
     None)
-  (defn setGeographicMapCellHistoryPath [self geographicMapCellPositionBasicArrayList]
+  (defn setGeographicMapCellHistoryPath [self #^ BasicArrayList geographicMapCellPositionBasicArrayList]
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -165,7 +167,7 @@
     (self.setTrackingWaypoint True)
     (. (self.getCompleteTimeDelayHelper) (setStartTimeTNT))
     None)
-  (defn canInsertWaypoint [self index rtsLayer]
+  (defn canInsertWaypoint [self #^ int index #^ CollidableDestroyableDamageableLayer rtsLayer]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (cond
       (> (self.targetList.size) 4)
@@ -175,11 +177,11 @@
       True
         (return True))
     (return False))
-  (defn addBuildingChase [self allbinaryLayer cellPosition]
+  (defn addBuildingChase [self #^ AllBinaryLayer allbinaryLayer #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     None)
-  (defn moveAwayFromBuilding [self buildingLayer]
+  (defn moveAwayFromBuilding [self #^ BuildingLayer buildingLayer]
     (import org.allbinary.game.layer.building.BuildingLayer [BuildingLayer])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
@@ -198,11 +200,11 @@
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (self.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove self.associatedAdvancedRTSGameLayer self)
-    (when (or (java_predicate self "isTrackingWaypoint") (= self.sensorAction (. (SensorActionFactory.getInstance) EVADE)) (and (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (>= (self.getCurrentTargetDistance) (+ self.longWeaponRange (self.currentTargetLayerInterfaceP.getHalfHeight)))))
+    (when (or (java_predicate self "isTrackingWaypoint") (is self.sensorAction (. (SensorActionFactory.getInstance) EVADE)) (and (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance)) (>= (self.getCurrentTargetDistance) (+ self.longWeaponRange (self.currentTargetLayerInterfaceP.getHalfHeight)))))
       (self.repeatedToLong.setStartTimeTNT)
       (return True))
     (when (java_predicate self.repeatedToLong "isTimeTNT")
-      (setv message (+ "Repeating too long: " (str (self.getMovementLogicAsString))))
+      (setv message (+ "Repeating too long: " (if (is-not (setx _js (self.getMovementLogicAsString)) None) _js "null")))
       (ForcedLogUtil.log message self.associatedAdvancedRTSGameLayer))
     (return False))
   (defn getMovementLogicAsString [self]
@@ -216,7 +218,7 @@
     (stringBuffer.append self.sensorAction.name)
     (stringBuffer.append " getCurrentTargetLayerInterface: ")
     (stringBuffer.append (. (StringUtil.getInstance) (toString self.currentTargetLayerInterfaceP)))
-    (when (!= self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
+    (when (is-not self.currentTargetLayerInterfaceP (CollidableDestroyableDamageableLayer.getNullInstance))
       (stringBuffer.append " Target Range: ")
       (stringBuffer.appendint (self.getCurrentTargetDistance))
       (stringBuffer.append " >= ")
@@ -224,10 +226,10 @@
     (return (str stringBuffer)))
   (defn isMovingFromStopped [self]
     (return self.movingFromStopped))
-  (defn setMovingFromStopped [self movingFromStopped]
+  (defn setMovingFromStopped [self #^ bool movingFromStopped]
     (setv self.movingFromStopped movingFromStopped)
     None)
-  (defn setWaypointPathsList [self waypointPathsList]
+  (defn setWaypointPathsList [self #^ BasicArrayList waypointPathsList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.waypointPathsListP waypointPathsList)
     None)
@@ -236,7 +238,7 @@
     (return self.waypointPathsListP))
   (defn isMoving [self]
     (return self.moving))
-  (defn setMoving [self moving]
+  (defn setMoving [self #^ bool moving]
     (setv self.moving moving)
     None)
   (defn isTrackingWaypoint [self]
@@ -244,35 +246,35 @@
   (defn getPossibleTargetList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.possibleTargetList))
-  (defn setLastPathGeographicMapCellPosition [self lastPathGeographicMapCellPosition]
+  (defn setLastPathGeographicMapCellPosition [self #^ GeographicMapCellPosition lastPathGeographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv self.lastPathGeographicMapCellPosition lastPathGeographicMapCellPosition)
     None)
   (defn getLastPathGeographicMapCellPosition [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (return self.lastPathGeographicMapCellPosition))
-  (defn setCurrentPathGeographicMapCellPosition [self currentPathGeographicMapCellPosition]
+  (defn setCurrentPathGeographicMapCellPosition [self #^ GeographicMapCellPosition currentPathGeographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv self.currentPathGeographicMapCellPosition currentPathGeographicMapCellPosition)
     None)
   (defn getCurrentPathGeographicMapCellPosition [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (return self.currentPathGeographicMapCellPosition))
-  (defn setSensorAction [self sensorAction]
+  (defn setSensorAction [self #^ SensorAction sensorAction]
     (import org.allbinary.game.layer.SensorAction [SensorAction])
     (setv self.sensorAction sensorAction)
     None)
   (defn getSensorAction [self]
     (import org.allbinary.game.layer.SensorAction [SensorAction])
     (return self.sensorAction))
-  (defn setCurrentTargetLayerInterface [self currentTargetLayerInterface]
+  (defn setCurrentTargetLayerInterface [self #^ CollidableDestroyableDamageableLayer currentTargetLayerInterface]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (setv self.currentTargetLayerInterfaceP currentTargetLayerInterface)
     None)
   (defn getCurrentTargetLayerInterface [self]
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (return self.currentTargetLayerInterfaceP))
-  (defn setCurrentTargetDistance [self currentTargetDistance]
+  (defn setCurrentTargetDistance [self #^ int currentTargetDistance]
     (setv self.currentTargetDistance currentTargetDistance)
     None)
   (defn getCurrentTargetDistance [self]
@@ -283,7 +285,7 @@
   (defn getCurrentGeographicMapCellHistory [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (return self.currentGeographicMapCellHistoryP))
-  (defn setTrackingWaypoint [self trackingWaypoint]
+  (defn setTrackingWaypoint [self #^ bool trackingWaypoint]
     (setv self.trackingWaypoint trackingWaypoint)
     None))
 

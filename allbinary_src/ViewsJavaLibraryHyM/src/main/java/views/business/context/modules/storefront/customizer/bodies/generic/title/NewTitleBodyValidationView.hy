@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
 (import views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView [TitleBodyCustomizerView])
@@ -26,7 +28,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation [TitleBodyValidation])
@@ -35,7 +37,7 @@
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self "NewTitleBodyValidationView()"))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self "NewTitleBodyValidationView()"))
     (setv self.titleBody (TitleBodyValidation))
     None)
   (defn toXmlDoc [self]
@@ -48,7 +50,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "View Name: " (. (self.getTransformInfoInterface) (getName))) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (. (self.getTransformInfoInterface) (getName))) None) _js "null")) self self.commonStrings.IS_VALID))
       (when True
         (. (CustomizerUtil.getInstance) (insert (self.getTransformInfoInterface) self.titleBody)))
       (return True)
@@ -73,7 +75,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

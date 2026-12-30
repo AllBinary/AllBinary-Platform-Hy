@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
@@ -26,13 +28,13 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.inventory.basket.BasketData [BasketData])
     (import org.allbinary.business.user.commerce.inventory.basket.BasketInterface [BasketInterface])
     (import org.allbinary.logic.control.search.SearchData [SearchData])
@@ -47,7 +49,7 @@
       (setv totalNumberTextNode (document.createTextNode (str (basketInterface.getNumberOfItems))))
       (totalNumberNode.appendChild totalNumberTextNode)
       (setv totalWeightNode (document.createElement BasketData.TOTALWEIGHT))
-      (setv totalWeightTextNode (document.createTextNode (str (basketInterface.getTotalWeight))))
+      (setv totalWeightTextNode (document.createTextNode (basketInterface.getTotalWeight)))
       (totalWeightNode.appendChild totalWeightTextNode)
       (setv subTotalNode (document.createElement BasketData.SUBTOTAL))
       (setv subTotalTextNode (document.createTextNode (str (basketInterface.getSubTotal))))

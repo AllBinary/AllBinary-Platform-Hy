@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.displayable.canvas.BasicMenuInputProcessor [BasicMenuInputProcessor])
 (defclass [java_inherited_overloads] PopupMenuInputProcessor [BasicMenuInputProcessor]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
     (when (not-in "rectangle" (vars self))
       (setv self.rectangle None))
     None)
-  (defn __init__ [self gameKeyEventList playerInputId gameCanvas rectangle]
+  (defn __init__ [self #^ BasicArrayList gameKeyEventList #^ int playerInputId #^ MyCanvas gameCanvas #^ Rectangle rectangle]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.graphics.displayable.MyCanvas [MyCanvas])
@@ -41,11 +42,11 @@
     (__class__._init_fields self)
     (setv self.rectangle rectangle)
     None)
-  (defn init [self rectangle]
+  (defn init [self #^ Rectangle rectangle]
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (setv self.rectangle rectangle)
     None)
-  (defn processInput [self key]
+  (defn processInput [self #^ int key]
     (import javax.microedition.lcdui.Canvas [Canvas])
     (when (= key Canvas.KEY_STAR)
       (setv gameCanvas (self.getCanvas))
@@ -78,13 +79,13 @@
     None)
   (defn processMotionInputs [self]
     (import org.allbinary.input.motion.gesture.observer.MotionGestureEvent [MotionGestureEvent])
-    (setv lastIndex (- (self.motionGestureEventList.size) 1))
+    (setv lastIndex (if (and (<= (setx _jw (- (self.motionGestureEventList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (>= lastIndex 0)
       (setv motionGestureEvent (get self.motionGestureEventList.objectArray lastIndex))
       (self.processMotionInput motionGestureEvent))
     (self.motionGestureEventList.clear)
     (return lastIndex))
-  (defn processMotionInput [self motionGestureEvent]
+  (defn processMotionInput [self #^ MotionGestureEvent motionGestureEvent]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
@@ -94,7 +95,7 @@
       (return))
     (setv touchMotionGestureFactory (TouchMotionGestureFactory.getInstance))
     (setv motionGestureInput (motionGestureEvent.getMotionGesture))
-    (when (= motionGestureInput touchMotionGestureFactory.RELEASED)
+    (when (is motionGestureInput touchMotionGestureFactory.RELEASED)
       (setv point (motionGestureEvent.getCurrentPoint))
       (setv rectPoint (self.rectangle.getPoint))
       (when (self.rectangleCollisionUtil.isInside (rectPoint.getX) (rectPoint.getY) (+ (self.rectangle.getMaxX) 20) (self.rectangle.getMaxY) (point.getX) (point.getY))

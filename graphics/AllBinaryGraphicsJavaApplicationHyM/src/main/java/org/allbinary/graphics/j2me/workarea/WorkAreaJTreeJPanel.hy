@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.j2me.workarea
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] WorkAreaJTreeJPanel [JPanel]
   (defn _java_defaults [self]
@@ -53,7 +54,7 @@
     (when (not-in "workAreaPropertiesJPanel" (vars self))
       (setv self.workAreaPropertiesJPanel None))
     None)
-  (defn __init__ [self workAreaName]
+  (defn __init__ [self #^ str workAreaName]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (. (super) (__init__))
@@ -64,29 +65,29 @@
     (self.updateTree)
     (setv self.highlightedBasicArrayList (BasicArrayListD))
     None)
-  (defn add [self treeNode]
+  (defn add [self #^ MutableTreeNode treeNode]
     (self.rootTreeNode.add treeNode)
     None)
   (defn updateTree [self]
     (setv self.workAreaJTree (JTree self.rootTreeNode))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66826 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "workAreaJTreeMousePressed") self _java_listener_owner) (workAreaJTreeMousePressed evt))
         None))
     (self.workAreaJTree.addMouseListener (_JavaListenerN66826))
     (self.workAreaPropertiesJPanel.removeAll)
     (self.workAreaPropertiesJPanel.add self.workAreaJTree)
     None)
-  (defn getNode_j1_1 [self treePathArray]
+  (defn getNode_j1_1 [self #^ (get list TreePath) treePathArray]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv basicArrayList (BasicArrayListD))
     (when (is-not treePathArray None)
       (for [index (range 0 (len treePathArray))]
-        (basicArrayList.add (self.getNode (get treePathArray index)))))
+        (basicArrayList.add ((if (= (. (type self) __name__) "WorkAreaJTreeJPanel") (getattr self "getNode_j1_2" self.getNode) self.getNode) (get treePathArray index)))))
     (return basicArrayList))
-  (defn getNode_j1_2 [self treePath]
+  (defn getNode_j1_2 [self #^ TreePath treePath]
     (when (is-not treePath None)
       (setv obj (treePath.getPath))
       (when (is-not obj None)
@@ -113,28 +114,28 @@
       (MyGraphicItemEventService.fire (MyGraphicItemEvent (MyGraphicItemEventSource MyGraphicItemEventService.DESELECT node))))
     (self.highlightedBasicArrayList.clear)
     None)
-  (defn selectGraphicItem [self node]
+  (defn selectGraphicItem [self #^ DefaultMutableTreeNode node]
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService [MyGraphicItemEventService])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource [MyGraphicItemEventSource])
     (self.highlightedBasicArrayList.add node)
     (MyGraphicItemEventService.fire (MyGraphicItemEvent (MyGraphicItemEventSource MyGraphicItemEventService.SELECT node)))
     None)
-  (defn removeGraphicItem [self node]
+  (defn removeGraphicItem [self #^ DefaultMutableTreeNode node]
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService [MyGraphicItemEventService])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource [MyGraphicItemEventSource])
     (MyGraphicItemEventService.fire (MyGraphicItemEvent (MyGraphicItemEventSource MyGraphicItemEventService.DELETE node)))
     None)
-  (defn removeCanvas [self node]
+  (defn removeCanvas [self #^ DefaultMutableTreeNode node]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource [MyCanvasEventSource])
     (MyCanvasEventService.fire (MyCanvasEvent (MyCanvasEventSource MyCanvasEventService.DELETE node)))
     None)
-  (defn remove [self treePath]
+  (defn remove [self #^ TreePath treePath]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel [CanvasTreeLabel])
-    (setv node (self.getNode treePath))
+    (setv node ((if (= (. (type self) __name__) "WorkAreaJTreeJPanel") (getattr self "getNode_j1_2" self.getNode) self.getNode) treePath))
     (when (is-not node None)
       (if (isinstance (node.getUserObject) CanvasTreeLabel)
         (self.removeCanvas node)
@@ -149,7 +150,7 @@
     (self.expand)
     (self.repaint)
     None)
-  (defn copy_j1 [self treePath]
+  (defn copy_j1 [self #^ TreePath treePath]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel [CanvasTreeLabel])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
@@ -157,7 +158,7 @@
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService [MyGraphicItemEventService])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource [MyGraphicItemEventSource])
-    (setv node (self.getNode treePath))
+    (setv node ((if (= (. (type self) __name__) "WorkAreaJTreeJPanel") (getattr self "getNode_j1_2" self.getNode) self.getNode) treePath))
     (when (is-not node None)
       (if (isinstance (node.getUserObject) CanvasTreeLabel)
         (MyCanvasEventService.fire (MyCanvasEvent (MyCanvasEventSource MyCanvasEventService.DUPLICATE node)))
@@ -168,7 +169,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (copy #* args))))
-  (defn rotate [self treePath angle]
+  (defn rotate [self #^ TreePath treePath #^ float angle]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel [CanvasTreeLabel])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
@@ -176,7 +177,7 @@
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent [MyGraphicItemEvent])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService [MyGraphicItemEventService])
     (import org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource [MyGraphicItemEventSource])
-    (setv node (self.getNode treePath))
+    (setv node ((if (= (. (type self) __name__) "WorkAreaJTreeJPanel") (getattr self "getNode_j1_2" self.getNode) self.getNode) treePath))
     (when (is-not node None)
       (if (isinstance (node.getUserObject) CanvasTreeLabel)
         (MyCanvasEventService.fire (MyCanvasEvent (MyCanvasEventSource MyCanvasEventService.ROTATE angle node)))
@@ -188,7 +189,7 @@
     (self.workAreaJTree.expandRow 0)
     (self.workAreaJTree.expandRow 1)
     None)
-  (defn expand_j1 [self treePath]
+  (defn expand_j1 [self #^ TreePath treePath]
     (self.workAreaJTree.expandPath treePath)
     None)
   (defn expand [self #* args]
@@ -205,19 +206,19 @@
     (setv self.workAreaPropertiesJPanel (JPanel))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69996 [PopupMenuListener]
-      (defn popupMenuCanceled [self evt]
+      (defn popupMenuCanceled [self #^ PopupMenuEvent evt]
         None)
-      (defn popupMenuWillBecomeInvisible [self evt]
+      (defn popupMenuWillBecomeInvisible [self #^ PopupMenuEvent evt]
         (. (if (hasattr self "itemJPopupMenuPopupMenuWillBecomeInvisible") self _java_listener_owner) (itemJPopupMenuPopupMenuWillBecomeInvisible evt))
         None)
-      (defn popupMenuWillBecomeVisible [self evt]
+      (defn popupMenuWillBecomeVisible [self #^ PopupMenuEvent evt]
         (. (if (hasattr self "itemJPopupMenuPopupMenuWillBecomeVisible") self _java_listener_owner) (itemJPopupMenuPopupMenuWillBecomeVisible evt))
         None))
     (self.itemJPopupMenu.addPopupMenuListener (_JavaListenerN69996))
     (self.deleteJMenuItem.setText "Delete")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70244 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "deleteJMenuItemMousePressed") self _java_listener_owner) (deleteJMenuItemMousePressed evt))
         None))
     (self.deleteJMenuItem.addMouseListener (_JavaListenerN70244))
@@ -225,7 +226,7 @@
     (self.copyJMenuItem.setText "Copy")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70420 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "copyJMenuItemMousePressed") self _java_listener_owner) (copyJMenuItemMousePressed evt))
         None))
     (self.copyJMenuItem.addMouseListener (_JavaListenerN70420))
@@ -233,7 +234,7 @@
     (self.rotateJMenuItem.setText "Rotate 45*")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70596 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "rotateJMenuItemMousePressed") self _java_listener_owner) (rotateJMenuItemMousePressed evt))
         None))
     (self.rotateJMenuItem.addMouseListener (_JavaListenerN70596))
@@ -241,7 +242,7 @@
     (self.setLayout (GridLayout 1 1))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70780 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "workAreaPropertiesJPanelMousePressed") self _java_listener_owner) (workAreaPropertiesJPanelMousePressed evt))
         None))
     (self.workAreaPropertiesJPanel.addMouseListener (_JavaListenerN70780))
@@ -249,17 +250,17 @@
     (self.itemJScrollPane1.setViewportView self.workAreaPropertiesJPanel)
     (self.add self.itemJScrollPane1)
     None)
-  (defn rotateJMenuItemMousePressed [self evt]
+  (defn rotateJMenuItemMousePressed [self #^ MouseEvent evt]
     (try
       (setv treePath (self.workAreaJTree.getSelectionPath))
-      (self.rotate treePath 45)
+      (self.rotate treePath 45.0)
       (self.updateTree)
       (self.expand)
       (self.repaint)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "rotateJMenuItemMousePressed" e)))
     None)
-  (defn workAreaJTreeMousePressed [self evt]
+  (defn workAreaJTreeMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel [CanvasTreeLabel])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
@@ -267,7 +268,7 @@
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (try
       (setv selectedTreePathArray (self.workAreaJTree.getSelectionPaths))
-      (setv list_ (self.getNode selectedTreePathArray))
+      (setv list_ ((if (= (. (type self) __name__) "WorkAreaJTreeJPanel") (getattr self "getNode_j1_1" self.getNode) self.getNode) selectedTreePathArray))
       (when (> (list_.size) 0)
         (when (= (& (evt.getModifiers) evt.BUTTON3_MASK) evt.BUTTON3_MASK)
           (for [index (range 0 (len selectedTreePathArray))]
@@ -285,17 +286,17 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "workAreaJTreeMousePressed" e)))
     None)
-  (defn itemJPopupMenuPopupMenuWillBecomeInvisible [self evt]
+  (defn itemJPopupMenuPopupMenuWillBecomeInvisible [self #^ PopupMenuEvent evt]
     None)
-  (defn itemJPopupMenuPopupMenuWillBecomeVisible [self evt]
+  (defn itemJPopupMenuPopupMenuWillBecomeVisible [self #^ PopupMenuEvent evt]
     None)
-  (defn copyJMenuItemMousePressed [self evt]
+  (defn copyJMenuItemMousePressed [self #^ MouseEvent evt]
     (try
       (self.copy)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "copyJMenuItemMousePressed" e)))
     None)
-  (defn deleteJMenuItemMousePressed [self evt]
+  (defn deleteJMenuItemMousePressed [self #^ MouseEvent evt]
     (try
       (setv selectedTreePathArray (self.workAreaJTree.getSelectionPaths))
       (for [index (range 0 (len selectedTreePathArray))]
@@ -307,7 +308,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "deleteJMenuItemMousePressed" e)))
     None)
-  (defn workAreaPropertiesJPanelMousePressed [self evt]
+  (defn workAreaPropertiesJPanelMousePressed [self #^ MouseEvent evt]
     None))
 
 ; from javax.swing.JTree import JTree

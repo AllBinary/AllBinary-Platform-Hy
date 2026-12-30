@@ -2,6 +2,8 @@
 ; package org.allbinary.logic.visual.media
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;import com.sun.imageio.plugins.common.ImageUtil;
 (defclass MediaUtil []
@@ -15,7 +17,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn saveImageFile [self originalImageFile newImageFileName category mediaData newWidth newHeight]
+  (defn saveImageFile [self #^ AbFile originalImageFile #^ str newImageFileName #^ str category #^ MediaData mediaData #^ int newWidth #^ int newHeight]
     (import org.allbinary.logic.visual.media.ImageIOUtil [ImageIOUtil])
     (import org.allbinary.logic.visual.media.ImageIOUtil [ImageIOUtil])
     (import java.util.HashMap [HashMap])
@@ -32,8 +34,8 @@
       (raise (Exception "Unable to find ImageReader for this file.")))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
       (setv hashMap (self.getImageBufferPropertyHashMap bufferedImage))
-      (self.logUtil.putF (+ "Image Properties: " (str hashMap)) self "saveImageFile()"))
-    (setv imageFile (AbFile.createAbFile (+ category newImageFileName)))
+      (self.logUtil.putF (+ "Image Properties: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "saveImageFile()"))
+    (setv imageFile (AbFile.createAbFile (+ (if (is-not category None) category "null") (if (is-not newImageFileName None) newImageFileName "null"))))
     (imageFile.createNewFile)
     (setv imageUtil (ImageUtil.getInstance))
     (setv newBufferedImage (imageUtil.createBufferedImageForSave bufferedImage newWidth newHeight))
@@ -61,7 +63,7 @@
       (stringBuffer.appendlong (imageFile.length))
       (self.logUtil.putF (str stringBuffer) self "saveImageFile()"))
     None)
-  (defn [staticmethod] getImageBufferPropertyHashMap [bufferedImage]
+  (defn [staticmethod] getImageBufferPropertyHashMap [#^ BufferedImage bufferedImage]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))

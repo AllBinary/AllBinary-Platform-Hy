@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.TagHelper [TagHelper])
 (defclass [java_inherited_overloads] OrderHistoryRequestHelper [TagHelper]
   (defn _java_defaults [self]
@@ -38,7 +39,7 @@
     (when (not-in "status" (vars self))
       (setv self.status None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (. (super) (__init__))
@@ -62,11 +63,11 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (when (!= (- (> self.groupId (. (CommonPhoneStrings.getInstance) ZERO)) (< self.groupId (. (CommonPhoneStrings.getInstance) ZERO))) 0)
+      (when (!= (java_compare_to self.groupId (. (CommonPhoneStrings.getInstance) ZERO)) 0)
         (if (. (OrderItemsEntityFactory.getInstance) (isEverythingShipped self.id))
           (setv self.status OrderHistoryData.SHIPPED)
           (setv self.status OrderHistoryData.PARTIALLYSHIPPED)))
-      (setv success (+ "Status successfully set to: " self.status))
+      (setv success (+ "Status successfully set to: " (if (is-not self.status None) self.status "null")))
       (. (OrderHistoryEntityFactory.getInstance) (setStatus self.id self.status))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF "Success" self "setOrderStatus()"))
@@ -77,7 +78,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "setOrderStatus()" e))
         (return error)))
     None)
-  (defn setOrderStatus_j1 [self newStatus]
+  (defn setOrderStatus_j1 [self #^ str newStatus]
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
     (import org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail [OrderStatusEmail])
     (import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory [OrderHistoryEntityFactory])
@@ -86,7 +87,7 @@
     (try
       (when (is newStatus None)
         (setv newStatus self.status))
-      (setv success (+ "Status successfully set to: " newStatus))
+      (setv success (+ "Status successfully set to: " (if (is-not newStatus None) newStatus "null")))
       (. (OrderHistoryEntityFactory.getInstance) (setStatus self.id newStatus))
       (setv orderHistory (. (OrderHistoryEntityFactory.getInstance) (getOrder self.id)))
       (. (OrderStatusEmail self.abeClientInformation orderHistory) (process))

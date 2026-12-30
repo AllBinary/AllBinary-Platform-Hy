@@ -3,21 +3,23 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass AndroidMediaPlayerWrapperListener []
   (defclass MediaPlayerOnBufferingUpdateListener [MediaPlayer.OnBufferingUpdateListener]
-    (defn onBufferingUpdate [self mediaPlayer i]
+    (defn onBufferingUpdate [self #^ MediaPlayer mediaPlayer #^ int i]
       (import android.media.MediaPlayer [MediaPlayer])
       None))
   (defclass MediaPlayerOnPreparedListener [MediaPlayer.OnPreparedListener]
-    (defn onPrepared [self mp]
+    (defn onPrepared [self #^ MediaPlayer mp]
       (import android.media.MediaPlayer [MediaPlayer])
       None))
   (defclass MediaPlayerOnErrorListener [MediaPlayer.OnErrorListener]
-    (defn onError [self mp what extra]
+    (defn onError [self #^ MediaPlayer mp #^ int what #^ int extra]
       (import android.media.MediaPlayer [MediaPlayer])
       (return False)))
   (defclass MediaPlayerOnCompletionListener [MediaPlayer.OnCompletionListener]
-    (defn onCompletion [self mp]
+    (defn onCompletion [self #^ MediaPlayer mp]
       (import android.media.MediaPlayer [MediaPlayer])
       None))
   (defclass [java_inherited_overloads] AndroidMediaPlayerOnBufferingUpdateListener [MediaPlayerOnBufferingUpdateListener]
@@ -30,13 +32,13 @@
       (when (not-in "androidMediaPlayerWrapperListener" (vars self))
         (setv self.androidMediaPlayerWrapperListener None))
       None)
-    (defn __init__ [self androidMediaPlayerWrapperListener]
+    (defn __init__ [self #^ AndroidMediaPlayerWrapperListener androidMediaPlayerWrapperListener]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
       (setv self.androidMediaPlayerWrapperListener androidMediaPlayerWrapperListener)
       None)
-    (defn onBufferingUpdate [self mediaPlayer i]
+    (defn onBufferingUpdate [self #^ MediaPlayer mediaPlayer #^ int i]
       (import javax.microedition.media.PlayerListener [PlayerListener])
       (import android.media.MediaPlayer [MediaPlayer])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -55,13 +57,13 @@
       (when (not-in "androidMediaPlayerWrapperListener" (vars self))
         (setv self.androidMediaPlayerWrapperListener None))
       None)
-    (defn __init__ [self androidMediaPlayerWrapperListener]
+    (defn __init__ [self #^ AndroidMediaPlayerWrapperListener androidMediaPlayerWrapperListener]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
       (setv self.androidMediaPlayerWrapperListener androidMediaPlayerWrapperListener)
       None)
-    (defn onPrepared [self mp]
+    (defn onPrepared [self #^ MediaPlayer mp]
       (import javax.microedition.media.PlayerListener [PlayerListener])
       (import android.media.MediaPlayer [MediaPlayer])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -81,13 +83,13 @@
       (when (not-in "androidMediaPlayerWrapperListener" (vars self))
         (setv self.androidMediaPlayerWrapperListener None))
       None)
-    (defn __init__ [self androidMediaPlayerWrapperListener]
+    (defn __init__ [self #^ AndroidMediaPlayerWrapperListener androidMediaPlayerWrapperListener]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
       (setv self.androidMediaPlayerWrapperListener androidMediaPlayerWrapperListener)
       None)
-    (defn onError [self mp what extra]
+    (defn onError [self #^ MediaPlayer mp #^ int what #^ int extra]
       (import javax.microedition.media.PlayerListener [PlayerListener])
       (import android.media.MediaPlayer [MediaPlayer])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -107,13 +109,13 @@
       (when (not-in "androidMediaPlayerWrapperListener" (vars self))
         (setv self.androidMediaPlayerWrapperListener None))
       None)
-    (defn __init__ [self androidMediaPlayerWrapperListener]
+    (defn __init__ [self #^ AndroidMediaPlayerWrapperListener androidMediaPlayerWrapperListener]
       (__class__._java_defaults self)
       (. (super) (__init__))
       (__class__._init_fields self)
       (setv self.androidMediaPlayerWrapperListener androidMediaPlayerWrapperListener)
       None)
-    (defn onCompletion [self mp]
+    (defn onCompletion [self #^ MediaPlayer mp]
       (import javax.microedition.media.PlayerListener [PlayerListener])
       (import android.media.MediaPlayer [MediaPlayer])
       (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -129,12 +131,12 @@
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (setv self.androidMediaPlayerWrapper AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER)
-    (setv self.mOnBufferingUpdateListener (java_new_inner self AndroidMediaPlayerOnBufferingUpdateListener self))
-    (setv self.mOnPreparedListener (java_new_inner self AndroidMediaPlayerOnPreparedListener self))
-    (setv self.mOnErrorListener (java_new_inner self AndroidMediaPlayerOnErrorListener self))
-    (setv self.mOnCompletionListener (java_new_inner self AndroidMediaPlayerOnCompletionListener self))
+    (setv self.mOnBufferingUpdateListener (java_new_inner self AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnBufferingUpdateListener self))
+    (setv self.mOnPreparedListener (java_new_inner self AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnPreparedListener self))
+    (setv self.mOnErrorListener (java_new_inner self AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnErrorListener self))
+    (setv self.mOnCompletionListener (java_new_inner self AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnCompletionListener self))
     None)
-  (defn __init__ [self androidMediaPlayerWrapper]
+  (defn __init__ [self #^ AndroidMediaPlayerWrapper androidMediaPlayerWrapper]
     (import android.media.MediaPlayer [MediaPlayer])
     (__class__._init_fields self)
     (try

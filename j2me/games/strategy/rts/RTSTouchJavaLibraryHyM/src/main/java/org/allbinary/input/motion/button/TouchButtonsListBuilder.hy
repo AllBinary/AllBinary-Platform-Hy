@@ -14,6 +14,7 @@
 ; package org.allbinary.input.motion.button
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.motion.button.BaseTouchInput [BaseTouchInput])
 (defclass [java_inherited_overloads] TouchButtonsListBuilder [BaseTouchInput]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn addList [self list_]
+  (defn addList [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv size (self.baseTouchInputList.size))
     (setv baseTouchInput None)
@@ -36,7 +37,7 @@
       (setv baseTouchInput (self.baseTouchInputList.get index))
       (list_.addAllList (baseTouchInput.getList)))
     None)
-  (defn add [self baseTouchInput]
+  (defn add [self #^ BaseTouchInput baseTouchInput]
     (self.baseTouchInputList.add baseTouchInput)
     None))
 

@@ -14,16 +14,17 @@
 ; package org.allbinary.input.automation.actions.script.condition.processors.input
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface [ProfileActionScriptInputInterface])
 ; Java interface
 (defclass [java_inherited_overloads] MouseActionScriptInputInterface [ProfileActionScriptInputInterface]
-  (defn setPoint [self point]
+  (defn setPoint [self #^ Point point]
     (raise (NotImplementedError)))
   (defn getPoint [self]
     (raise (NotImplementedError)))
   (defn getButtonClicks [self]
     (raise (NotImplementedError)))
-  (defn setButtonClicks [self buttons]
+  (defn setButtonClicks [self #^ int buttons]
     (raise (NotImplementedError)))
   (defn log [self]
     (raise (NotImplementedError))))

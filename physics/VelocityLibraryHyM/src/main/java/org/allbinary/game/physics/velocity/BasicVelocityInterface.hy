@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.physics.velocity
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass BasicVelocityInterface []
   (defn getVelocityXBasicDecimalP [self]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
@@ -23,35 +24,35 @@
     (raise (NotImplementedError)))
   (defn zero [self]
     (raise (NotImplementedError)))
-  (defn setVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+  (defn setVelocityWithBigDecimalAndDirection [self #^ BasicDecimal magnitudeBasicDecimal #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (raise (NotImplementedError)))
-  (defn addVelocityWithBigDecimalAndDirection [self magnitudeBasicDecimal direction otherDirection]
+  (defn addVelocityWithBigDecimalAndDirection [self #^ BasicDecimal magnitudeBasicDecimal #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (raise (NotImplementedError)))
-  (defn setVelocityWithDirection [self magnitude direction otherDirection]
+  (defn setVelocityWithDirection [self #^ long magnitude #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (raise (NotImplementedError)))
-  (defn addVelocityWithDirection [self magnitude direction otherDirection]
+  (defn addVelocityWithDirection [self #^ long magnitude #^ Direction direction #^ Direction otherDirection]
     (import org.allbinary.direction.Direction [Direction])
     (raise (NotImplementedError)))
-  (defn setVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+  (defn setVelocityWithBigDecimal [self #^ BasicDecimal magnitudeBasicDecimal #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn addVelocityWithBigDecimal [self magnitudeBasicDecimal angle otherAngle]
+  (defn addVelocityWithBigDecimal [self #^ BasicDecimal magnitudeBasicDecimal #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn setVelocity [self magnitude angle otherAngle]
+  (defn setVelocity [self #^ long magnitude #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn addVelocity [self magnitude angle otherAngle]
+  (defn addVelocity [self #^ long magnitude #^ Angle angle #^ Angle otherAngle]
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn addVelocityi [self magnitude angle otherAngle]
+  (defn addVelocityi [self #^ long magnitude #^ int angle #^ int otherAngle]
     (raise (NotImplementedError))))
 
 ; from org.allbinary.direction.Direction import Direction

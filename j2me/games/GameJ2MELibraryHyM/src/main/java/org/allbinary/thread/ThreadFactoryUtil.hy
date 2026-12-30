@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ThreadFactoryUtil []
@@ -28,12 +30,12 @@
     None)
   (defn [staticmethod] getInstance []
     (return ThreadFactoryUtil.instance))
-  (defn getInstanceGameCanvasRunnable [self runnable]
+  (defn getInstanceGameCanvasRunnable [self #^ GameCanvasRunnableInterface runnable]
     (import org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface [GameCanvasRunnableInterface])
     (return (self.getInstanceType runnable (runnable.getType))))
-  (defn getInstanceForRunnable [self runnable]
+  (defn getInstanceForRunnable [self #^ ABRunnable runnable]
     (return (self.getInstanceType runnable (runnable.getType))))
-  (defn getInstanceType [self runnable type_]
+  (defn getInstanceType [self #^ object runnable #^ int type_]
     (import org.allbinary.thread.PrimaryThreadPool [PrimaryThreadPool])
     (import org.allbinary.thread.PrimaryThreadPool [PrimaryThreadPool])
     (import org.allbinary.J2MEUtil [J2MEUtil])
@@ -60,7 +62,7 @@
     (setv thread (JavaThread :target runnable.run :name (str runnable)))
     (self.logUtil.putF (str thread) self commonStrings.CONSTRUCTOR)
     (return thread))
-  (defn start [self thread]
+  (defn start [self #^ JavaThread thread]
     (thread.start)
     None))
 

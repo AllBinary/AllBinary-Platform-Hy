@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.ImageArrayBaseRotationAnimation [ImageArrayBaseRotationAnimation])
 (defclass [java_inherited_overloads] ImageArrayRotationAnimation [ImageArrayBaseRotationAnimation]
   (defn _java_defaults [self]
@@ -25,11 +26,11 @@
     (when (not-in "expectedTotalFrames" (vars self))
       (setv self.expectedTotalFrames 0))
     None)
-  (defn [staticmethod] createAnimation [anyType animationBehavior]
+  (defn [staticmethod] createAnimation [#^ object anyType #^ AnimationBehavior animationBehavior]
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (setv imageRotationAnimationInfo anyType)
     (return (ImageArrayRotationAnimation (imageRotationAnimationInfo.getImageArray) (imageRotationAnimationInfo.getAngleInfoP) (imageRotationAnimationInfo.getTotalAngle) animationBehavior)))
-  (defn __init__ [self imageArray angleInfo totalAngle animationBehavior]
+  (defn __init__ [self #^ (get list Image) imageArray #^ AngleInfo angleInfo #^ int totalAngle #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -38,7 +39,7 @@
     (__class__._init_fields self)
     (self.initImageArray imageArray angleInfo totalAngle)
     None)
-  (defn initImageArray [self imageArray angleInfo totalAngle]
+  (defn initImageArray [self #^ (get list Image) imageArray #^ AngleInfo angleInfo #^ int totalAngle]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.math.AngleInfo [AngleInfo])
     (setv self.expectedTotalFrames (java_divide totalAngle (. (self.angleInfo.getAngleIncrementInfo) (getAngleIncrement))))
@@ -46,7 +47,7 @@
     (when (!= self.expectedTotalFrames (self.getSize))
       (raise (Exception "Wrong Number of Frames")))
     None)
-  (defn setImageArray [self imageArray]
+  (defn setImageArray [self #^ (get list Image) imageArray]
     (import javax.microedition.lcdui.Image [Image])
     (java_super_call (super) "setImageArray" imageArray)
     (self.angleInfo.adjustAngle 0)

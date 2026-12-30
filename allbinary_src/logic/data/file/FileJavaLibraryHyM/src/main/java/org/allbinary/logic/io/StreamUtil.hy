@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.io
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass StreamUtil []
   (setv #^ StreamUtil instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn get [self inputStream outputStream buffer]
+  (defn get [self #^ InputStream inputStream #^ OutputStream outputStream #^ (get list int) buffer]
     (import java.io.InputStream [InputStream])
     (import java.io.OutputStream [OutputStream])
     (setv len_ 0)
@@ -36,7 +37,7 @@
         (break))
       (outputStream.write buffer 0 len_))
     (return outputStream))
-  (defn getByteArray [self inputStream outputStream2 byteArray]
+  (defn getByteArray [self #^ InputStream inputStream #^ ByteArrayOutputStream outputStream2 #^ (get list int) byteArray]
     (import java.io.ByteArrayOutputStream [ByteArrayOutputStream])
     (import java.io.InputStream [InputStream])
     (setv outputStream outputStream2)
@@ -48,7 +49,7 @@
       (finally
         (self.close outputStream)))
     None)
-  (defn close [self closeable]
+  (defn close [self #^ Closeable closeable]
     (import java.io.Closeable [Closeable])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (try

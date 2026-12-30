@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.communication.http.request
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (defclass AbeHttpRequestInfo []
   (defn _init_fields [self]
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -38,11 +41,11 @@
       (__class__.__jconstructor1 self #* args))
     None)
   (defn __jconstructor1 [self #* args]
-    (if (and True (not (isinstance (get args 0) #(str list int float))))
+    (if (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))))
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self hashMap]
+  (defn _constructor1_1 [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (__class__._init_fields self)
@@ -54,7 +57,7 @@
     (setv self.remotePort (stringUtil.getNonNull (hashMap.get self.abeHttpRequestInfoData.REMOTE_PORT)))
     (setv self.requestedFilePath (stringUtil.getNonNull (hashMap.get self.abeHttpRequestInfoData.REQUEST_FILE_PATH)))
     None)
-  (defn _constructor1_2 [self httpServletRequest]
+  (defn _constructor1_2 [self #^ HttpServletRequest httpServletRequest]
     (import java.util.Enumeration [Enumeration])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (__class__._init_fields self)
@@ -65,12 +68,12 @@
       (setv key (enumuration.nextElement))
       (setv value (httpServletRequest.getHeader key))
       (when (>= (key.find "user") 0)
-        (setv self.httpUserAgent (+ "key: " key " value: " value))))
+        (setv self.httpUserAgent (+ "key: " (if (is-not key None) key "null") " value: " (if (is-not value None) value "null")))))
     (setv self.remoteHostByAddr stringUtil.EMPTY_STRING)
     (setv self.remoteAddress (httpServletRequest.getRemoteAddr))
     (setv self.remoteHost (httpServletRequest.getRemoteHost))
     (setv self.requestedFilePath (httpServletRequest.getServletPath))
-    (setv self.remotePort (str (httpServletRequest.getRemotePort)))
+    (setv self.remotePort (java_str (httpServletRequest.getRemotePort)))
     None)
   (defn toHashMap [self]
     (import java.util.HashMap [HashMap])

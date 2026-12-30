@@ -14,6 +14,7 @@
 ; package org.allbinary.logic.math.permutations
 (import __future__ [annotations])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OrderedIntArrayPermutationUtil []
   (setv #^ OrderedIntArrayPermutationUtil instance None)
@@ -26,44 +27,44 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getNext [self data]
+  (defn getNext [self #^ (get list int) data]
     (setv length (len data))
-    (setv i (- length 1))
+    (setv i (if (and (<= (setx _jw (- length 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (while (>= (get data (- i 1)) (get data i))
-      (setv i (- i 1)))
+      (setv i (if (and (<= (setx _jw (- i 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv j length)
     (while (<= (get data (- j 1)) (get data (- i 1)))
-      (setv j (- j 1)))
-    (self.swap data (- i 1) (- j 1))
-    (+= i 1)
+      (setv j (if (and (<= (setx _jw (- j 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
+    (self.swap data (if (and (<= (setx _jw (- i 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- j 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv i (if (!= i 2147483647) (+ i 1) (- 2147483648)))
     (setv j length)
     (while (< i j)
-      (self.swap data (- i 1) (- j 1))
-      (+= i 1)
-      (-= j 1))
+      (self.swap data (if (and (<= (setx _jw (- i 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- j 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv i (if (!= i 2147483647) (+ i 1) (- 2147483648)))
+      (setv j (if (!= j (- 2147483648)) (- j 1) 2147483647)))
     None)
-  (defn swap [self data a b]
+  (defn swap [self #^ (get list int) data #^ int a #^ int b]
     (setv temp (get data a))
     (setv (get data a) (get data b))
     (setv (get data b) temp)
     None)
-  (defn factorial [self dataLength]
+  (defn factorial [self #^ int dataLength]
     (setv temp 1)
     (when (> dataLength 1)
       (for [i (range 1 (+ dataLength 1))]
-        (*= temp i)))
+        (setv temp (if (and (<= (setx _jw (* temp i)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))))
     (return temp))
-  (defn generate [self data visitor]
+  (defn generate [self #^ (get list int) data #^ Visitor visitor]
     (import org.allbinary.logic.util.visitor.Visitor [Visitor])
     (setv iterations (self.factorial (len data)))
-    (print self.TOTAL_ITERATIONS_TABLE :end "")
-    (print iterations)
-    (for [count (range 0 (- iterations 1))]
+    (print (if (is-not self.TOTAL_ITERATIONS_TABLE None) self.TOTAL_ITERATIONS_TABLE "null") :end "")
+    (print (str iterations))
+    (for [count (range 0 (if (and (<= (setx _jw (- iterations 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))]
       (self.getNext data)
       (visitor.visit self))
-    (print self.FINISHED)
+    (print (if (is-not self.FINISHED None) self.FINISHED "null"))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.math.permutations.IntPermutationVisitor [IntPermutationVisitor])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv TOTAL 3)
@@ -72,7 +73,7 @@
       (setv (get data i) i))
     (setv permutationVisitor (IntPermutationVisitor data))
     (setv ORIGINAL_DATA_LABEL "Original Data: ")
-    (print ORIGINAL_DATA_LABEL :end "")
+    (print (if (is-not ORIGINAL_DATA_LABEL None) ORIGINAL_DATA_LABEL "null") :end "")
     (permutationVisitor.print_ data (StringMaker))
     (. (OrderedIntArrayPermutationUtil.getInstance) (generate data permutationVisitor))
     None))

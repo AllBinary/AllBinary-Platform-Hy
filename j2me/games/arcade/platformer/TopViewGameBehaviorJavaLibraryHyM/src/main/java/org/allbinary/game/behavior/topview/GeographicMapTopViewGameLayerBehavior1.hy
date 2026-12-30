@@ -14,6 +14,7 @@
 ; package org.allbinary.game.behavior.topview
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior [GeographicMapTopViewLayerBehavior])
 (defclass [java_inherited_overloads] GeographicMapTopViewGameLayerBehavior1 [GeographicMapTopViewLayerBehavior]
   (defn _java_defaults [self]
@@ -38,20 +39,20 @@
       (setv self.offsetY 0))
     (setv self.previousGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     None)
-  (defn __init__ [self maxGravityActionIndex autoStepBlocks offsetY]
+  (defn __init__ [self #^ int maxGravityActionIndex #^ bool autoStepBlocks #^ int offsetY]
     (__class__._java_defaults self)
     (. (super) (__init__ maxGravityActionIndex))
     (__class__._init_fields self)
     (setv self.autoStepBlocks autoStepBlocks)
     (setv self.offsetY offsetY)
     None)
-  (defn gravity [self velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition]
+  (defn gravity [self #^ VelocityProperties velocityProperties #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
-    (when (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    (when (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (self.geographicMapBehavior.getCellTypeAt geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition)
       (setv hasSolidBlock (self.hasSolidBlock geographicMapInterfaceArray geographicMapCellTypeArray))
       (if (not hasSolidBlock)
@@ -66,28 +67,28 @@
     (when (and (= (+ (len args) (len kwargs)) 4) (or kwargs (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "VelocityProperties")))) (or (is (get args 1) None) (isinstance (get args 1) list)) (or (is (get args 2) None) (isinstance (get args 2) list)) (or (is (get args 3) None) (any (gfor base (. (type (get args 3)) __mro__) (= base.__name__ "GeographicMapCellPosition")))))))
       (return (__class__._declared_gravity self #* args #** kwargs)))
     (return (. (super) (gravity #* args #** kwargs))))
-  (defn getPosition [self geographicMapInterfaceArray layer x y]
+  (defn getPosition [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ AllBinaryLayer layer #^ int x #^ int y]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
-    (setv xCellPosition (+ (layer.getXP) (- x) (layer.getWidth)))
-    (setv yCellPosition (+ (layer.getYP) (- y) (layer.getHeight)))
+    (setv xCellPosition (+ (layer.getXP) (if (and (<= (setx _jw (- x)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (layer.getWidth)))
+    (setv yCellPosition (+ (layer.getYP) (if (and (<= (setx _jw (- y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (layer.getHeight)))
     (return (. (get geographicMapInterfaceArray 0) (getCellPositionAtXYNoThrow xCellPosition yCellPosition))))
-  (defn getLeftPosition [self geographicMapInterfaceArray layer]
+  (defn getLeftPosition [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ AllBinaryLayer layer]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv xCellPosition (layer.getXP))
     (setv yCellPosition (+ (layer.getYP) (layer.getHeight)))
     (return (. (get geographicMapInterfaceArray 0) (getCellPositionAtXYNoThrow xCellPosition yCellPosition))))
-  (defn getRightPosition [self geographicMapInterfaceArray layer]
+  (defn getRightPosition [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ AllBinaryLayer layer]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (setv xCellPosition (+ (layer.getXP) (layer.getWidth)))
     (setv yCellPosition (+ (layer.getYP) (layer.getHeight)))
     (return (. (get geographicMapInterfaceArray 0) (getCellPositionAtXYNoThrow xCellPosition yCellPosition))))
-  (defn getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation [self geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y]
+  (defn getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ VelocityProperties velocityProperties #^ AllBinaryLayer layer #^ int x #^ int y]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -96,7 +97,7 @@
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (setv geographicMapCellPosition (self.getPosition geographicMapInterfaceArray layer x y))
-    (when (and (!= self.previousGeographicMapCellPosition geographicMapCellPosition) (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (when (and (is-not self.previousGeographicMapCellPosition geographicMapCellPosition) (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
       (setv possibleStepGeographicMapCellPosition geographicMapCellPosition)
       (setv tiledLayer (. (get geographicMapInterfaceArray 0) (getAllBinaryTiledLayer)))
       (when (and (> (possibleStepGeographicMapCellPosition.getColumn) 0) (> (possibleStepGeographicMapCellPosition.getRow) 0) (< (possibleStepGeographicMapCellPosition.getColumn) (tiledLayer.getColumns)) (< (possibleStepGeographicMapCellPosition.getRow) (tiledLayer.getRows)))
@@ -112,20 +113,20 @@
             (return possibleStepGeographicMapCellPosition)))))
     (setv self.previousGeographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     (return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
-  (defn moveAndLand [self geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition velocityProperties layer x y]
+  (defn moveAndLand [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ GeographicMapCellPosition geographicMapCellPosition #^ VelocityProperties velocityProperties #^ AllBinaryLayer layer #^ int x #^ int y]
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
-    (if (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    (if (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (do
         (setv topViewCharacterInterface layer)
         (topViewCharacterInterface.terrainMove geographicMapInterfaceArray geographicMapCellTypeArray x y))
       None)
     None)
-  (defn move [self geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y]
+  (defn move [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ VelocityProperties velocityProperties #^ AllBinaryLayer layer #^ int x #^ int y]
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -134,11 +135,11 @@
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (setv geographicMapCellPosition (self.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y))
     (self.moveAndLand geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition velocityProperties layer x y)
-    (if (= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    (if (is geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (return False)
       (return True))
     None)
-  (defn left [self geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer]
+  (defn left [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ VelocityProperties velocityProperties #^ AllBinaryLayer layer]
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -146,7 +147,7 @@
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (setv geographicMapCellPosition (self.getLeftPosition geographicMapInterfaceArray layer))
-    (when (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    (when (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (setv possibleStepGeographicMapCellPosition (. (get geographicMapInterfaceArray 0) (getGeographicMapCellPositionFactory) (getAt (geographicMapCellPosition.getColumn) (- (geographicMapCellPosition.getRow) 1))))
       (self.geographicMapBehavior.getCellTypeAt geographicMapInterfaceArray geographicMapCellTypeArray possibleStepGeographicMapCellPosition)
       (setv hasSolidBlock (self.hasSolidBlock geographicMapInterfaceArray geographicMapCellTypeArray))
@@ -160,7 +161,7 @@
           (setv topViewCharacterInterface layer)
           (topViewCharacterInterface.leftp))))
     None)
-  (defn right [self geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer]
+  (defn right [self #^ (get list BasicGeographicMap) geographicMapInterfaceArray #^ (get list GeographicMapCellType) geographicMapCellTypeArray #^ VelocityProperties velocityProperties #^ AllBinaryLayer layer]
     (import org.allbinary.game.physics.velocity.VelocityProperties [VelocityProperties])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -168,7 +169,7 @@
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory [SimpleGeographicMapCellPositionFactory])
     (setv geographicMapCellPosition (self.getRightPosition geographicMapInterfaceArray layer))
-    (when (!= geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    (when (is-not geographicMapCellPosition SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
       (setv possibleStepGeographicMapCellPosition (. (get geographicMapInterfaceArray 0) (getGeographicMapCellPositionFactory) (getAt (geographicMapCellPosition.getColumn) (- (geographicMapCellPosition.getRow) 1))))
       (self.geographicMapBehavior.getCellTypeAt geographicMapInterfaceArray geographicMapCellTypeArray possibleStepGeographicMapCellPosition)
       (setv hasSolidBlock (self.hasSolidBlock geographicMapInterfaceArray geographicMapCellTypeArray))

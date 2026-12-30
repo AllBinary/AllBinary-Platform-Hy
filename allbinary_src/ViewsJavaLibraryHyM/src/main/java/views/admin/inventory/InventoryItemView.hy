@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.http.request.RequestMapInterface [RequestMapInterface])
 (import views.business.context.modules.storefront.HttpStoreComponentView [HttpStoreComponentView])
@@ -55,7 +57,7 @@
       (= (len args) 2)
         (__class__._constructor2 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -63,7 +65,7 @@
     (setv self.request (. (self.getPageContext) (getRequest)))
     (self.getFormData)
     None)
-  (defn _constructor2 [self transformInfoInterface empty]
+  (defn _constructor2 [self #^ TransformInfoInterface transformInfoInterface #^ str empty]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
@@ -143,13 +145,13 @@
     (setv size (len fieldNameArray))
     (for [index (range 0 size)]
       (setv fieldName (get fieldNameArray index))
-      (when (= (- (> fieldName self.basicItemData.IMAGE) (< fieldName self.basicItemData.IMAGE)) 0)
+      (when (= (java_compare_to fieldName self.basicItemData.IMAGE) 0)
         (setv storeFrontInterface (StoreFrontFactory.getInstance (. (self.getWeblisketSession) (getStoreName))))
         (setv inventoryUploadMediaUtil (InventoryUploadMediaUtil storeFrontInterface self.itemInterface))
         (setv fileItem (. (self.getRequestHashMap) (get self.basicItemData.IMAGE)))
         (setv self.itemInterface (inventoryUploadMediaUtil.saveFiles (fileItem.get) self.imageFileName self.mediaData))))
     None)
-  (defn setRequestHashMap [self requestHashMap]
+  (defn setRequestHashMap [self #^ HashMap requestHashMap]
     (import java.util.HashMap [HashMap])
     (setv self.requestHashMap requestHashMap)
     None)

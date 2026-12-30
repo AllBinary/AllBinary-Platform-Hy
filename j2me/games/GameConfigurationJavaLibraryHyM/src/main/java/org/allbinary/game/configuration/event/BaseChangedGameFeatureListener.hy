@@ -14,6 +14,8 @@
 ; package org.allbinary.game.configuration.event
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.configuration.event.GameFeatureListenerInterface [GameFeatureListenerInterface])
 (defclass BaseChangedGameFeatureListener [GameFeatureListenerInterface]
   (defn _init_fields [self]
@@ -28,32 +30,32 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (ForcedLogUtil.log (. (CommonStrings.getInstance) NOT_IMPLEMENTED) self)
     None)
-  (defn onGameFeatureChange [self gameFeatureEvent]
+  (defn onGameFeatureChange [self #^ GameFeatureEvent gameFeatureEvent]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append self.gameFeatureUtil.GAME_FEATURE_CHANGED) (append (gameFeatureEvent.getWhatChanged)))) self self.gameFeatureUtil.ON_GAME_FEATURE_CHANGE)
     (self.list_.add (gameFeatureEvent.getGameOption))
     (self.setChanged True)
     None)
-  (defn add [self gameFeature]
+  (defn add [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (self.list_.add gameFeature)
     None)
-  (defn remove [self gameFeature]
+  (defn remove [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (self.list_.remove gameFeature)
     None)
-  (defn setChanged [self initialized]
+  (defn setChanged [self #^ bool initialized]
     (setv self.changed initialized)
     (when (not (java_predicate self "isChanged"))
       (self.list_.clear))
     None)
-  (defn isChangedFeature [self gameFeature]
+  (defn isChangedFeature [self #^ Feature gameFeature]
     (import org.allbinary.game.configuration.feature.Feature [Feature])
     (import org.allbinary.game.configuration.feature.Features [Features])
     (import org.allbinary.logic.string.StringMaker [StringMaker])

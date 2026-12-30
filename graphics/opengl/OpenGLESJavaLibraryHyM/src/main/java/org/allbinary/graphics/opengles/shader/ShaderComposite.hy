@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.opengles.shader
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass ShaderComposite []
   (defn _init_fields [self]
     (import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory [NullOpenGLProcessorFactory])
@@ -49,7 +50,7 @@
     (when (not-in "programHandle" (vars self))
       (setv self.programHandle 0))
     None)
-  (defn __init__ [self requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor disableProgramShaderOpenGLProcessor]
+  (defn __init__ [self #^ str requiresOpenGLVersion #^ (get list Shader) shaderArray #^ CompositeShaderUpdater compositeShaderUpdater #^ ShaderInitializer shaderInitializer #^ ModelViewProjection modelViewProjection #^ OpenGLProcessor colorOpenGLProcessor #^ OpenGLProcessor vertexOpenGLProcessor #^ OpenGLProcessor disableProgramShaderOpenGLProcessor]
     (import org.allbinary.graphics.opengles.OpenGLProcessor [OpenGLProcessor])
     (__class__._init_fields self)
     (setv self.requiresOpenGLVersion requiresOpenGLVersion)
@@ -61,7 +62,7 @@
     (setv self.vertexOpenGLProcessor vertexOpenGLProcessor)
     (setv self.disableProgramShaderOpenGLProcessor disableProgramShaderOpenGLProcessor)
     None)
-  (defn init [self gl]
+  (defn init [self #^ GL10 gl]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (setv self.programHandle (self.shaderInitializer.init gl self.shaderArray self.compositeShaderUpdater.attributeArray))
     None))

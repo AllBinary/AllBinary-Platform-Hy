@@ -13,12 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AndroidImageUtil []
   (setv #^ AndroidImageUtil instance None)
   (defn [staticmethod] getInstance []
     (return AndroidImageUtil.instance))
-  (defn paintBitmap [self bitmap originalBitmap paint]
+  (defn paintBitmap [self #^ Bitmap bitmap #^ Bitmap originalBitmap #^ Paint paint]
     (import android.graphics.Bitmap [Bitmap])
     (import android.graphics.Canvas [Canvas])
     (import android.graphics.Color [Color])
@@ -28,7 +29,7 @@
     (canvas.setBitmap bitmap)
     (canvas.drawBitmap originalBitmap 0.0 0.0 paint)
     None)
-  (defn paint [self image originalImage paint]
+  (defn paint [self #^ Image image #^ Image originalImage #^ Paint paint]
     (import android.graphics.Canvas [Canvas])
     (import android.graphics.Color [Color])
     (import android.graphics.Paint [Paint])
@@ -40,7 +41,7 @@
     (setv originalAndroidImage originalImage)
     (canvas.drawBitmap (originalAndroidImage.getBitmap) 0.0 0.0 paint)
     None)
-  (defn rotate [self image originalImage matrix paint]
+  (defn rotate [self #^ Image image #^ Image originalImage #^ Matrix matrix #^ Paint paint]
     (import android.graphics.Canvas [Canvas])
     (import android.graphics.Color [Color])
     (import android.graphics.Matrix [Matrix])

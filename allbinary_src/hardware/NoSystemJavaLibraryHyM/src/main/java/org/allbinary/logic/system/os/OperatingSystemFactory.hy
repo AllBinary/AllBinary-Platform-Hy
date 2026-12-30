@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.os
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass OperatingSystemFactory []
@@ -21,6 +24,7 @@
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.genericOperatingSystem NoOperatingSystem.NO_OPERATING_SYSTEM)
     None)
@@ -30,20 +34,18 @@
     (__class__._init_fields self)
     None)
   (defn getOperatingSystemInstance [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_getOperatingSystemInstance_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _getOperatingSystemInstance_unlocked [self]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonStrings [CommonStrings])
-    (setv commonStrings (CommonStrings.getInstance))
-    (try
-      (setv osString (str (. (StringMaker) (append "OperatingSystem Info: ") (append (str self.genericOperatingSystem)))))
-      (print osString)
-      (self.logUtil.putF osString self commonStrings.GET_INSTANCE)
-      (except [e Exception]
-        (self.logUtil.put commonStrings.EXCEPTION self commonStrings.GET_INSTANCE e)))
-    (return self.genericOperatingSystem)))
+    (with [(java_monitor self.lockObject)]
+      (setv commonStrings (CommonStrings.getInstance))
+      (try
+        (setv osString (str (. (StringMaker) (append "OperatingSystem Info: ") (append (str self.genericOperatingSystem)))))
+        (print (if (is-not osString None) osString "null"))
+        (self.logUtil.putF osString self commonStrings.GET_INSTANCE)
+        (except [e Exception]
+          (self.logUtil.put commonStrings.EXCEPTION self commonStrings.GET_INSTANCE e)))
+      (return self.genericOperatingSystem))
+    None))
 
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil
 ; from org.allbinary.logic.string.StringMaker import StringMaker

@@ -13,19 +13,20 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PreResourceImageUtil []
   (setv #^ PreResourceImageUtil instance None)
   (defn [staticmethod] getInstance []
     (return PreResourceImageUtil.instance))
-  (defn encapsulate [self image]
+  (defn encapsulate [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (return image))
-  (defn updateGL [self gl image]
+  (defn updateGL [self #^ GL gl #^ Image image]
     (import javax.microedition.khronos.opengles.GL [GL])
     (import javax.microedition.lcdui.Image [Image])
     None)
-  (defn update [self graphics image]
+  (defn update [self #^ Graphics graphics #^ Image image]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import javax.microedition.lcdui.Image [Image])
     None))

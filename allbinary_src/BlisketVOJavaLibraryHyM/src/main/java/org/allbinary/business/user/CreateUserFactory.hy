@@ -13,10 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass CreateUserFactory []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getInstance [hashMap]
+  (defn [staticmethod] getInstance [#^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (import org.allbinary.business.user.role.UserRoleB [UserRoleB])
@@ -24,7 +26,7 @@
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (if (is-not hashMap None)
       (do
-        (setv roleString (hashMap.get (str UserRoleData.NAME)))
+        (setv roleString (hashMap.get UserRoleData.NAME))
         (if (not (. (StringValidationUtil.getInstance) (isEmpty roleString)))
           (do
             (setv role (UserRoleB.getRole roleString))

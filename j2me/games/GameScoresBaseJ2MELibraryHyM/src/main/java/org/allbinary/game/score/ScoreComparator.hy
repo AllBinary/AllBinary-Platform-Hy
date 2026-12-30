@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import javax.microedition.rms.RecordComparator [RecordComparator])
 (defclass ScoreComparator [RecordComparator]
   (defn _init_fields [self]
@@ -21,13 +22,13 @@
     (when (not-in "isHighestBest" (vars self))
       (setv self.isHighestBest False))
     None)
-  (defn __init__ [self isHighestBest]
+  (defn __init__ [self #^ bool isHighestBest]
     (__class__._init_fields self)
     (setv self.isHighestBest isHighestBest)
     None)
   (defn getBestScore [self]
     (return (if self.isHighestBest 9223372036854775807 0)))
-  (defn compare [self recordOne recordTwo]
+  (defn compare [self #^ (get list int) recordOne #^ (get list int) recordTwo]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import java.io.DataInputStream [DataInputStream])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -55,7 +56,7 @@
       (return (self.getHighTooLow scoreOne scoreTwo))
       (return (self.getLowTooHigh scoreOne scoreTwo)))
     None)
-  (defn getHighTooLow [self scoreOne scoreTwo]
+  (defn getHighTooLow [self #^ long scoreOne #^ long scoreTwo]
     (cond
       (> scoreOne scoreTwo)
         (return RecordComparator.PRECEDES)
@@ -64,7 +65,7 @@
       True
         (return RecordComparator.EQUIVALENT))
     None)
-  (defn getLowTooHigh [self scoreOne scoreTwo]
+  (defn getLowTooHigh [self #^ long scoreOne #^ long scoreTwo]
     (cond
       (< scoreOne scoreTwo)
         (return RecordComparator.PRECEDES)

@@ -13,7 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.button
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (defclass TouchButtonRecognizer []
   (setv _lock (threading.RLock))
@@ -22,6 +24,8 @@
     (import org.allbinary.game.input.event.UpGameKeyEventHandler [UpGameKeyEventHandler])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.math.RectangleCollisionUtil [RectangleCollisionUtil])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.rectangleCollisionUtil (RectangleCollisionUtil.getInstance))
     (setv self.upGameKeyEventHandler (UpGameKeyEventHandler.getInstance))
@@ -40,7 +44,7 @@
       (setv self.releaseHelper (MultitouchReleaseHelper self))
       (setv self.releaseHelper (ReleaseHelper self)))
     None)
-  (defn processRelease [self touchButtonInput deviceId]
+  (defn processRelease [self #^ TouchButtonInput touchButtonInput #^ int deviceId]
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (self.releaseHelper.release touchButtonInput deviceId)
     (setv gameKeyEvent (touchButtonInput.getGameKeyEvent))
@@ -48,67 +52,63 @@
     (. (self.upGameKeyEventHandler.getInstanceForDevice deviceId) (fireEvent gameKeyEvent))
     (self.currentlyPressedTouchButtonSingleton.remove touchButtonInput)
     None)
-  (defn releaseTouchButtonInput [self x y deviceId]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_releaseTouchButtonInput_unlocked") (__get__ self __class__)) x y deviceId)))
-    None)
-  (defn _releaseTouchButtonInput_unlocked [self x y deviceId]
+  (defn releaseTouchButtonInput [self #^ int x #^ int y #^ int deviceId]
     (import org.allbinary.input.motion.button.TouchButtonFactory [TouchButtonFactory])
     (import org.allbinary.input.motion.button.BasicTouchInputFactory [BasicTouchInputFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (setv touchButtonInput self.lastPressedTouchButtonInput)
-    (if (self.currentlyPressedTouchButtonSingleton.contains touchButtonInput)
-      (do
-        (setv self.lastPressedTouchButtonInput (. (BasicTouchInputFactory.getInstance) NONE))
-        (self.processRelease touchButtonInput deviceId)
-        (return True))
-      (do
-        (setv list_ (. (TouchButtonFactory.getInstance) (getList)))
-        (setv rectangle None)
-        (setv point None)
-        (setv touchButton None)
-        (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
-          (setv touchButton (get list_.objectArray index))
-          (setv rectangle (touchButton.getRectangle))
-          (setv point (rectangle.getPoint))
-          (when (self.rectangleCollisionUtil.isInside (point.getX) (point.getY) (rectangle.getMaxX) (rectangle.getMaxY) x y)
-            (setv touchButtonInput (touchButton.getTouchButtonInput))
-            (self.processRelease touchButtonInput deviceId)
-            (return True)))))
-    (return False))
-  (defn pressTouchButtonInput [self x y deviceId]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_pressTouchButtonInput_unlocked") (__get__ self __class__)) x y deviceId)))
+    (with [(java_monitor self.lockObject)]
+      (setv touchButtonInput self.lastPressedTouchButtonInput)
+      (if (self.currentlyPressedTouchButtonSingleton.contains touchButtonInput)
+        (do
+          (setv self.lastPressedTouchButtonInput (. (BasicTouchInputFactory.getInstance) NONE))
+          (self.processRelease touchButtonInput deviceId)
+          (return True))
+        (do
+          (setv list_ (. (TouchButtonFactory.getInstance) (getList)))
+          (setv rectangle None)
+          (setv point None)
+          (setv touchButton None)
+          (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+            (setv touchButton (get list_.objectArray index))
+            (setv rectangle (touchButton.getRectangle))
+            (setv point (rectangle.getPoint))
+            (when (self.rectangleCollisionUtil.isInside (point.getX) (point.getY) (rectangle.getMaxX) (rectangle.getMaxY) x y)
+              (setv touchButtonInput (touchButton.getTouchButtonInput))
+              (self.processRelease touchButtonInput deviceId)
+              (return True)))))
+      (return False))
     None)
-  (defn _pressTouchButtonInput_unlocked [self x y deviceId]
+  (defn pressTouchButtonInput [self #^ int x #^ int y #^ int deviceId]
     (import org.allbinary.input.motion.button.TouchButtonFactory [TouchButtonFactory])
     (import org.allbinary.game.input.event.GameKeyEvent [GameKeyEvent])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (setv list_ (. (TouchButtonFactory.getInstance) (getList)))
-    (setv rectangle None)
-    (setv point None)
-    (setv touchButton None)
-    (setv touchButtonInput None)
-    (setv gameKeyEvent None)
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
-      (setv touchButton (get list_.objectArray index))
-      (setv rectangle (touchButton.getRectangle))
-      (setv point (rectangle.getPoint))
-      (when (self.rectangleCollisionUtil.isInside (point.getX) (point.getY) (rectangle.getMaxX) (rectangle.getMaxY) x y)
-        (setv touchButtonInput (touchButton.getTouchButtonInput))
-        (when (not (self.currentlyPressedTouchButtonSingleton.contains touchButtonInput))
-          (self.releaseHelper.release touchButtonInput deviceId)
-          (setv self.lastPressedTouchButtonInput touchButtonInput)
-          (self.currentlyPressedTouchButtonSingleton.add touchButtonInput)
-          (setv gameKeyEvent (touchButtonInput.getGameKeyEvent))
-          (self.downGameKeyEventHandler.fireEvent gameKeyEvent)
-          (. (self.downGameKeyEventHandler.getInstanceForDevice deviceId) (fireEvent gameKeyEvent)))
-        (return True)))
-    (return False)))
+    (with [(java_monitor self.lockObject)]
+      (setv list_ (. (TouchButtonFactory.getInstance) (getList)))
+      (setv rectangle None)
+      (setv point None)
+      (setv touchButton None)
+      (setv touchButtonInput None)
+      (setv gameKeyEvent None)
+      (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+        (setv touchButton (get list_.objectArray index))
+        (setv rectangle (touchButton.getRectangle))
+        (setv point (rectangle.getPoint))
+        (when (self.rectangleCollisionUtil.isInside (point.getX) (point.getY) (rectangle.getMaxX) (rectangle.getMaxY) x y)
+          (setv touchButtonInput (touchButton.getTouchButtonInput))
+          (when (not (self.currentlyPressedTouchButtonSingleton.contains touchButtonInput))
+            (self.releaseHelper.release touchButtonInput deviceId)
+            (setv self.lastPressedTouchButtonInput touchButtonInput)
+            (self.currentlyPressedTouchButtonSingleton.add touchButtonInput)
+            (setv gameKeyEvent (touchButtonInput.getGameKeyEvent))
+            (self.downGameKeyEventHandler.fireEvent gameKeyEvent)
+            (. (self.downGameKeyEventHandler.getInstanceForDevice deviceId) (fireEvent gameKeyEvent)))
+          (return True)))
+      (return False))
+    None))
 
 ; from org.allbinary.game.input.event.DownGameKeyEventHandler import DownGameKeyEventHandler
 ; from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
@@ -117,6 +117,7 @@
 ; from org.allbinary.graphics.Rectangle import Rectangle
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil
 ; from org.allbinary.math.RectangleCollisionUtil import RectangleCollisionUtil
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 (import org.allbinary.input.motion.button.BasicTouchInputFactory [BasicTouchInputFactory])
 (import org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton [CurrentlyPressedTouchButtonSingleton])

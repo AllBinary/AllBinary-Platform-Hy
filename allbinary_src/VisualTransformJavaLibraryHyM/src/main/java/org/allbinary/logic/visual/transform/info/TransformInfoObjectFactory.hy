@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformInfoObjectFactory []
   (setv #^ TransformInfoObjectFactory instance None)
@@ -25,7 +27,8 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2 [self abeClientInformation transformInfoInterface]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
+    (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.system.loader.AbeFactory [AbeFactory])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
@@ -37,7 +40,7 @@
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORY))
         (setv commonStrings (CommonStrings.getInstance))
-        (self.logUtil.putF (+ "Creating View: " (transformInfoInterface.getName)) self commonStrings.GET_INSTANCE))
+        (self.logUtil.putF (+ "Creating View: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self commonStrings.GET_INSTANCE))
       (setv params (* [None] 1))
       (setv classes (* [None] 1))
       (setv (get classes 0) TransformInfoInterface)
@@ -57,7 +60,7 @@
       (except [e LicensingException]
         (setv error "Failed To Get Instance: ")
         (when (is-not transformInfoInterface None)
-          (setv error (+ error (transformInfoInterface.getName))))
+          (setv error (+ (if (is-not error None) error "null") (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null"))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put error self commonStrings.GET_INSTANCE e))
@@ -65,7 +68,7 @@
       (except [e Exception]
         (setv error "Failed To Get Instance: ")
         (when (is-not transformInfoInterface None)
-          (setv error (+ error (transformInfoInterface.getName))))
+          (setv error (+ (if (is-not error None) error "null") (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null"))))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put error self commonStrings.GET_INSTANCE e))

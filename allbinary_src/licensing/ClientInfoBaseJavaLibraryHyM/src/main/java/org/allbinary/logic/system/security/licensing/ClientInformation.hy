@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.licensing
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
 ; This is the information sent to the license server
 (defclass ClientInformation [AbeClientInformationInterface]
@@ -35,7 +37,7 @@
     (setv self.licenseId (. (StringUtil.getInstance) EMPTY_STRING))
     (setv self.licenseServers (. (BasicArrayListUtil.getInstance) (getImmutableInstance)))
     None)
-  (defn __init__ [self name version specialName shortName]
+  (defn __init__ [self #^ str name #^ str version #^ str specialName #^ str shortName]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (__class__._init_fields self)
@@ -61,7 +63,7 @@
   (defn getLicenseServers [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.licenseServers))
-  (defn getLicenseServer [self index]
+  (defn getLicenseServer [self #^ int index]
     (return (get self.licenseServers.objectArray index)))
   (defn getNumberOfLicenseServers [self]
     (return (self.licenseServers.size)))
@@ -87,15 +89,15 @@
     (setv hardwareString (str hardwareInterface))
     (clientInfoHashtable.put abeClientInformationData.HARDWARE hardwareString)
     (return clientInfoHashtable))
-  (defn isSameId [self alicenseId]
+  (defn isSameId [self #^ str alicenseId]
     (if (= (- (> (self.getLicenseId) alicenseId) (< (self.getLicenseId) alicenseId)) 0)
       (return True)
       (return False))
     None)
-  (defn isLargerOrDifferentServerList [self list_]
+  (defn isLargerOrDifferentServerList [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (setv size (- (list_.size) 1))
-    (setv currentSize (- (self.licenseServers.size) 1))
+    (setv size (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv currentSize (if (and (<= (setx _jw (- (self.licenseServers.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (> size currentSize)
       (return True))
     (for [index (range size (- 0 1) (- 1))]
@@ -105,19 +107,19 @@
         (when (!= (- (> newServerName nextOldServerName) (< newServerName nextOldServerName)) 0)
           (return True))))
     (return False))
-  (defn setHardSale [self hardSale]
+  (defn setHardSale [self #^ bool hardSale]
     (setv self.hardSale hardSale)
     None)
   (defn isHardSale [self]
     (return self.hardSale))
-  (defn setOperatingSystemInterface [self operatingSystemInterface]
+  (defn setOperatingSystemInterface [self #^ GenericOperatingSystem operatingSystemInterface]
     (import org.allbinary.logic.system.os.GenericOperatingSystem [GenericOperatingSystem])
     (setv self.operatingSystemInterface operatingSystemInterface)
     None)
-  (defn setLicenseId [self licenseId]
+  (defn setLicenseId [self #^ str licenseId]
     (setv self.licenseId licenseId)
     None)
-  (defn setLicenseServers [self licenseServers]
+  (defn setLicenseServers [self #^ BasicArrayList licenseServers]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.licenseServers licenseServers)
     None)

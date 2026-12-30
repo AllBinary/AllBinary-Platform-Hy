@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.context.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ContextConfigurationInterfaceFactory []
   (setv #^ ContextConfigurationInterfaceFactory instance None)
@@ -20,7 +21,7 @@
     (return ContextConfigurationInterfaceFactory.instance))
   (defn __init__ [self]
     None)
-  (defn getInstance_j1_1 [self document]
+  (defn getInstance_j1_1 [self #^ Document document]
     (import org.allbinary.business.context.configuration.ContextConfigurationData [ContextConfigurationData])
     (import org.allbinary.business.context.configuration.ContextConfigurationView [ContextConfigurationView])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -29,7 +30,7 @@
     (setv contextConfigurationData (ContextConfigurationData.getInstance))
     (setv contextConfigurationNode (DomSearchHelper.getNode contextConfigurationData.NAME (document.getChildNodes)))
     (return (. (ContextConfigurationView contextConfigurationNode) (getContextConfigurationInterface))))
-  (defn getInstance_j1_2 [self contextName]
+  (defn getInstance_j1_2 [self #^ str contextName]
     (import org.allbinary.business.context.configuration.ContextConfigurationPathUtil [ContextConfigurationPathUtil])
     (import org.allbinary.business.context.configuration.ContextConfigurationData [ContextConfigurationData])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
@@ -39,8 +40,8 @@
     (setv abPath (ContextConfigurationPathUtil.getAbPath contextName))
     (setv contextConfigurationData (ContextConfigurationData.getInstance))
     (setv documentString (. (CryptFileReader contextConfigurationData.UNCRYPTED_EXTENSION contextConfigurationData.ENCRYPTED_EXTENSION) (get abPath)))
-    (setv document (DomDocumentHelper.create documentString))
-    (return (self.getInstance document)))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) documentString))
+    (return ((if (= (. (type self) __name__) "ContextConfigurationInterfaceFactory") (getattr self "getInstance_j1_1" self.getInstance) self.getInstance) document)))
   (defn getInstance [[self None] #* args]
     (when (and (is self None) (not args))
       (return (__class__.getInstance_j0)))

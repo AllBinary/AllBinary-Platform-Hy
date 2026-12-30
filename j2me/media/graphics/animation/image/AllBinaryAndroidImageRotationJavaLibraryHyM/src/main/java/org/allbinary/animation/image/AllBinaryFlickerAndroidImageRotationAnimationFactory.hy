@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
 (defclass AllBinaryFlickerAndroidImageRotationAnimationFactory [AnimationInterfaceFactoryInterface]
   (defn _init_fields [self]
@@ -23,7 +24,7 @@
     (when (not-in "animationBehaviorFactory" (vars self))
       (setv self.animationBehaviorFactory None))
     None)
-  (defn __init__ [self image width height angleIncrement animationBehaviorFactory]
+  (defn __init__ [self #^ Image image #^ int width #^ int height #^ int angleIncrement #^ AnimationBehaviorFactory animationBehaviorFactory]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (__class__._init_fields self)
@@ -31,7 +32,7 @@
     (setv self.angleIncrement angleIncrement)
     (setv self.animationBehaviorFactory animationBehaviorFactory)
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation [AllBinaryFlickerAndroidImageRotationAnimation])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.animation.Animation [Animation])
@@ -42,14 +43,14 @@
     (return (AllBinaryFlickerAndroidImageRotationAnimation (self.getImage) image (AngleInfo.getInstance self.angleIncrement) (. (AngleFactory.getInstance) TOTAL_ANGLE) (self.animationBehaviorFactory.getOrCreateInstance))))
   (defn getAngleIncrement [self]
     (return self.angleIncrement))
-  (defn setImage [self image]
+  (defn setImage [self #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     (setv self.image image)
     None)
   (defn getImage [self]
     (import javax.microedition.lcdui.Image [Image])
     (return self.image))
-  (defn setInitialScale [self scaleProperties]
+  (defn setInitialScale [self #^ ScaleProperties scaleProperties]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     None))
 

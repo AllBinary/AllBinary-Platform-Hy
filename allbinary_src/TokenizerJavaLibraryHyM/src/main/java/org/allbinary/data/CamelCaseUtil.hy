@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.data
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass CamelCaseUtil []
   (setv #^ CamelCaseUtil instance None)
@@ -25,7 +28,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return CamelCaseUtil.instance))
-  (defn getAsCamelCase [self string stringBuilder]
+  (defn getAsCamelCase [self #^ str string #^ StringMaker stringBuilder]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (import org.allbinary.logic.string.tokens.Tokenizer [Tokenizer])
@@ -40,7 +43,7 @@
     (setv word None)
     (for [i (range 0 size)]
       (setv word (list_.get i))
-      (setv word (if (stringValidationUtil.isEmpty word) word (str (. (StringMaker) (appendchar (. (get word 0) (upper))) (append (. (cut word 1 None None) (lower)))))))
+      (setv word (if (stringValidationUtil.isEmpty word) word (str (. (StringMaker) (appendchar (. (get word 0) (upper))) (append (. (java_substring word 1) (lower)))))))
       (stringBuilder.append word))
     (return (str stringBuilder))))
 

@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.util.event.handler
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import org.allbinary.logic.util.event.handler.BasicEventHandlerInterface [BasicEventHandlerInterface])
 (defclass BasicEventHandler [BasicEventHandlerInterface]
@@ -20,6 +23,7 @@
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
+    (setv self.lockObject (object))
     (setv self.logUtil (LogUtil.getInstance))
     (when (not-in "eventListenerInterfaceList" (vars self))
       (setv self.eventListenerInterfaceList None))
@@ -48,65 +52,53 @@
         (except [e Exception]
           (setv commonStrings (CommonStrings.getInstance))
           (self.logUtil.put commonStrings.EXCEPTION self commonStrings.TOSTRING e)))
-      (+= index 1))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return (str stringBuffer)))
   (defn __str__ [self]
     (return (self.toString)))
   (defn removeAllListeners [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeAllListeners_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _removeAllListeners_unlocked [self]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
-    (setv self.eventListenerInterfaceList (BasicArrayListD))
+    (with [(java_monitor self.lockObject)]
+      (setv self.eventListenerInterfaceList (BasicArrayListD)))
     None)
-  (defn addListenerSingleThreaded [self eventListenerInterface]
+  (defn addListenerSingleThreaded [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (when (not (self.eventListenerInterfaceList.contains eventListenerInterface))
       (self.eventListenerInterfaceList.add eventListenerInterface))
     None)
-  (defn addListenerInterface [self eventListenerInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_addListenerInterface_unlocked") (__get__ self __class__)) eventListenerInterface)))
-    None)
-  (defn _addListenerInterface_unlocked [self eventListenerInterface]
+  (defn addListenerInterface [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
-    (when (not (self.eventListenerInterfaceList.contains eventListenerInterface))
-      (self.eventListenerInterfaceList.add eventListenerInterface))
+    (with [(java_monitor self.lockObject)]
+      (when (not (self.eventListenerInterfaceList.contains eventListenerInterface))
+        (self.eventListenerInterfaceList.add eventListenerInterface)))
     None)
-  (defn removeListenerSingleThreaded [self eventListenerInterface]
+  (defn removeListenerSingleThreaded [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (self.eventListenerInterfaceList.remove eventListenerInterface)
     None)
-  (defn removeListener [self eventListenerInterface]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_removeListener_unlocked") (__get__ self __class__)) eventListenerInterface)))
-    None)
-  (defn _removeListener_unlocked [self eventListenerInterface]
+  (defn removeListener [self #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
-    (self.eventListenerInterfaceList.remove eventListenerInterface)
+    (with [(java_monitor self.lockObject)]
+      (self.eventListenerInterfaceList.remove eventListenerInterface))
     None)
-  (defn fireEvent [self eventObject]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_fireEvent_unlocked") (__get__ self __class__)) eventObject)))
-    None)
-  (defn _fireEvent_unlocked [self eventObject]
+  (defn fireEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (import org.allbinary.string.CommonStrings [CommonStrings])
-    (setv index 0)
-    (setv eventListenerInterface None)
-    (while (< index (self.eventListenerInterfaceList.size))
-      (try
-        (setv eventListenerInterface (get self.eventListenerInterfaceList.objectArray index))
-        (self.process eventObject eventListenerInterface)
-        (except [e Exception]
-          (setv commonStrings (CommonStrings.getInstance))
-          (self.logUtil.put commonStrings.EXCEPTION self (. (EventStrings.getInstance) FIRE_EVENT) e)))
-      (+= index 1))
+    (with [(java_monitor self.lockObject)]
+      (setv index 0)
+      (setv eventListenerInterface None)
+      (while (< index (self.eventListenerInterfaceList.size))
+        (try
+          (setv eventListenerInterface (get self.eventListenerInterfaceList.objectArray index))
+          (self.process eventObject eventListenerInterface)
+          (except [e Exception]
+            (setv commonStrings (CommonStrings.getInstance))
+            (self.logUtil.put commonStrings.EXCEPTION self (. (EventStrings.getInstance) FIRE_EVENT) e)))
+        (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))))
     None)
-  (defn process [self eventObject eventListenerInterface]
+  (defn process [self #^ AllBinaryEventObject eventObject #^ EventListenerInterface eventListenerInterface]
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventListenerInterface [EventListenerInterface])
     (eventListenerInterface.onEvent eventObject)

@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass PaymentGatewayPageData []
   (setv #^ str EXTENSION ".jsp")
@@ -40,10 +42,10 @@
     (when (not-in "FINISH" (vars self))
       (setv self.FINISH None))
     None)
-  (defn __init__ [self location paymentMethod]
+  (defn __init__ [self #^ str location #^ str paymentMethod]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (__class__._init_fields self)
-    (setv paymentMethodString (+ (str PaymentGatewayPageData.NAME) paymentMethod))
+    (setv paymentMethodString (+ (if (is-not PaymentGatewayPageData.NAME None) PaymentGatewayPageData.NAME "null") (if (is-not paymentMethod None) paymentMethod "null")))
     (setv stringBuffer (StringMaker))
     (stringBuffer.append location)
     (stringBuffer.append "MakePayment")
@@ -99,11 +101,11 @@
 
 (lazy_static PaymentGatewayPageData "NAME" _PaymentGatewayPageData_NAME)
 (defn _PaymentGatewayPageData_PAYMENTOPTIONS []
-  (return (+ "PaymentOptions" (str PaymentGatewayPageData.EXTENSION))))
+  (return (+ "PaymentOptions" (if (is-not PaymentGatewayPageData.EXTENSION None) PaymentGatewayPageData.EXTENSION "null"))))
 
 (lazy_static PaymentGatewayPageData "PAYMENTOPTIONS" _PaymentGatewayPageData_PAYMENTOPTIONS)
 (defn _PaymentGatewayPageData_STARTCHECKOUT []
-  (return (+ "StartCheckout" (str PaymentGatewayPageData.EXTENSION))))
+  (return (+ "StartCheckout" (if (is-not PaymentGatewayPageData.EXTENSION None) PaymentGatewayPageData.EXTENSION "null"))))
 
 (lazy_static PaymentGatewayPageData "STARTCHECKOUT" _PaymentGatewayPageData_STARTCHECKOUT)
 

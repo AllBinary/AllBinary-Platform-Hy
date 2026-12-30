@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass AndroidNumberKeyToJ2MECanvasNumberKey []
   (setv #^ (get list int) androidtoJavaMicroEditionKeyMap (* [0] 17))
   (defn [staticmethod] init []
@@ -19,7 +20,7 @@
     None)
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getKey [key]
+  (defn [staticmethod] getKey [#^ int key]
     (when (< key (len AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap))
       (setv value (get AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap key))
       (when (!= value 0)

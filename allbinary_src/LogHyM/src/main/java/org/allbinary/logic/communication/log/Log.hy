@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass Log []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogFormatUtil [LogFormatUtil])
@@ -26,7 +27,7 @@
     (when (not-in "exception" (vars self))
       (setv self.exception None))
     None)
-  (defn __init__ [self specialMessage anyType functionName exception]
+  (defn __init__ [self #^ str specialMessage #^ object anyType #^ str functionName #^ object exception]
     (__class__._init_fields self)
     (setv self.specialMessage specialMessage)
     (setv self.anyType anyType)

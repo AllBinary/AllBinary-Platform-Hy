@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import javax.microedition.lcdui.Image [Image])
@@ -46,7 +48,7 @@
     (setv self.openGLESImageTranslate (OpenGLESImageTranslate.getInstance))
     (setv self.openGLESImageProperties (OpenGLESImageProperties))
     None)
-  (defn __init__ [self image bitmapFactory textureFactory]
+  (defn __init__ [self #^ Image image #^ PlatformBitmapBaseFactory bitmapFactory #^ PlatformTextureBaseFactory textureFactory]
     (__class__._java_defaults self)
     (import org.allbinary.image.opengles.OpenGLImageCacheFactory [OpenGLImageCacheFactory])
     (import javax.microedition.lcdui.OpenGLESPostLoadPlatformImage [OpenGLESPostLoadPlatformImage])
@@ -64,10 +66,10 @@
     (return (int (* (self.openGLBitmap.getHeight) self.openGLESImageProperties.scaleY2))))
   (defn getWidth [self]
     (return (int (* (self.openGLBitmap.getWidth) self.openGLESImageProperties.scaleX2))))
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn initTexture [self gl]
+  (defn initTexture [self #^ GL10 gl]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (when (not (OpenGLESImage.texture2dList.contains self))
       (OpenGLESImage.texture2dList.add self)
@@ -84,10 +86,10 @@
       (gl.glTexParameterf GL10.GL_TEXTURE_2D GL10.GL_TEXTURE_WRAP_T GL10.GL_CLAMP_TO_EDGE)
       (return True))
     (return False))
-  (defn drawRegion [self gl viewHeight x_src y_src width height x y z]
+  (defn drawRegion [self #^ GL10 gl #^ int viewHeight #^ float x_src #^ float y_src #^ float width #^ float height #^ int x #^ int y #^ int z]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
-  (defn draw [self gl x y z]
+  (defn draw [self #^ GL10 gl #^ int x #^ int y #^ int z]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     None)
   (defn getType [self]
@@ -96,7 +98,7 @@
     (import org.allbinary.graphics.GraphicsStrings [GraphicsStrings])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv graphicsStrings (GraphicsStrings.getInstance))
-    (return (str (. (StringMaker) (append (self.getName)) (append (java_super_call (super) "toString")) (append graphicsStrings.OPACITY) (appendfloat (float self.openGLESImageProperties.alphaf))))))
+    (return (str (. (StringMaker) (append (self.getName)) (append (java_super_call (super) "toString")) (append graphicsStrings.OPACITY) (appendfloat self.openGLESImageProperties.alphaf)))))
   (defn __str__ [self]
     (return (self.toString))))
 

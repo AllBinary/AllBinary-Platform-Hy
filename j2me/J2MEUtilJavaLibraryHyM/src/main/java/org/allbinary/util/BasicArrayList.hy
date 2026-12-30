@@ -2,6 +2,9 @@
 ; package org.allbinary.util
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_equals])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 ;This is a very fast and simple resizable list.
 (defclass BasicArrayList []
   (setv #^ str SIZE ", Size: ")
@@ -11,12 +14,12 @@
       (setv self.objectArray None))
     (setv self.currentIndex 0)
     None)
-  (defn __init__ [self objectArray]
+  (defn __init__ [self #^ (get list object) objectArray]
     (import jsinterop.annotations.JsConstructor [JsConstructor])
     (__class__._init_fields self)
     (setv self.objectArray objectArray)
     None)
-  (defn addAt [self index element]
+  (defn addAt [self #^ int index #^ object element]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import jsinterop.annotations.JsMethod [JsMethod])
@@ -27,17 +30,17 @@
       (stringBuffer.append BasicArrayList.SIZE)
       (stringBuffer.appendint self.currentIndex)
       (raise (IndexError (str stringBuffer))))
-    (self.ensureCapacity (+ self.currentIndex 1))
-    (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray index self.objectArray (+ index 1) (- self.currentIndex index)))
+    (self.ensureCapacity (if (and (<= (setx _jw (+ self.currentIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray index self.objectArray (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (- self.currentIndex index)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv (get self.objectArray index) element)
-    (+= self.currentIndex 1)
+    (setv self.currentIndex (if (!= self.currentIndex 2147483647) (+ self.currentIndex 1) (- 2147483648)))
     None)
-  (defn add [self anyType]
+  (defn add [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
-    (self.ensureCapacity (+ self.currentIndex 1))
-    (setv (get self.objectArray (- (or (setattr self "currentIndex" (+ self.currentIndex 1)) self.currentIndex) 1)) anyType)
+    (self.ensureCapacity (if (and (<= (setx _jw (+ self.currentIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (setv (get self.objectArray (or (setattr self "currentIndex" (if (< (setx _jo1 self.currentIndex) 1073741823) (+ _jo1 1) (if (!= _jo1 2147483647) (+ _jo1 1) (- 2147483648)))) _jo1)) anyType)
     (return True))
-  (defn removeAt [self index]
+  (defn removeAt [self #^ int index]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import jsinterop.annotations.JsMethod [JsMethod])
@@ -49,30 +52,36 @@
       (stringBuffer.appendint self.currentIndex)
       (raise (IndexError (str stringBuffer))))
     (setv oldValue (get self.objectArray index))
-    (setv numMoved (- self.currentIndex index 1))
+    (setv numMoved (if (and (<= (setx _jw (- self.currentIndex index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (when (> numMoved 0)
-      (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (+ index 1) self.objectArray index numMoved)))
-    (setv (get self.objectArray (or (setattr self "currentIndex" (- self.currentIndex 1)) self.currentIndex)) None)
+      (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.objectArray index numMoved)))
+    (setv (get self.objectArray (or (setattr self "currentIndex" (setx _jv1 (if (> self.currentIndex (- 1073741823)) (- self.currentIndex 1) (if (!= self.currentIndex (- 2147483648)) (- self.currentIndex 1) 2147483647)))) _jv1)) None)
     (return oldValue))
-  (defn remove [self anyType]
+  (defn remove [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (is anyType None)
-      (for [index (range 0 self.currentIndex)]
-        (when (is (get self.objectArray index) None)
-          (setv numMoved (- self.currentIndex index 1))
-          (when (> numMoved 0)
-            (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (+ index 1) self.objectArray index numMoved)))
-          (setv (get self.objectArray (or (setattr self "currentIndex" (- self.currentIndex 1)) self.currentIndex)) None)
-          (return True)))
-      (for [index (range 0 self.currentIndex)]
-        (when (or (= anyType (get self.objectArray index)) (java_equals anyType (get self.objectArray index)))
-          (setv numMoved (- self.currentIndex index 1))
-          (when (> numMoved 0)
-            (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (+ index 1) self.objectArray index numMoved)))
-          (setv (get self.objectArray (or (setattr self "currentIndex" (- self.currentIndex 1)) self.currentIndex)) None)
-          (return True))))
+      (do
+        (setv index 0)
+        (while (< index self.currentIndex)
+          (when (is (get self.objectArray index) None)
+            (setv numMoved (if (and (<= (setx _jw (- self.currentIndex index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+            (when (> numMoved 0)
+              (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.objectArray index numMoved)))
+            (setv (get self.objectArray (or (setattr self "currentIndex" (setx _jv1 (if (> self.currentIndex (- 1073741823)) (- self.currentIndex 1) (if (!= self.currentIndex (- 2147483648)) (- self.currentIndex 1) 2147483647)))) _jv1)) None)
+            (return True))
+          (+= index 1)))
+      (do
+        (setv index 0)
+        (while (< index self.currentIndex)
+          (when (or (is anyType (get self.objectArray index)) (java_equals anyType (get self.objectArray index)))
+            (setv numMoved (if (and (<= (setx _jw (- self.currentIndex index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+            (when (> numMoved 0)
+              (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy self.objectArray (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.objectArray index numMoved)))
+            (setv (get self.objectArray (or (setattr self "currentIndex" (setx _jv1 (if (> self.currentIndex (- 1073741823)) (- self.currentIndex 1) (if (!= self.currentIndex (- 2147483648)) (- self.currentIndex 1) 2147483647)))) _jv1)) None)
+            (return True))
+          (+= index 1))))
     (return False))
-  (defn removeAll2 [self list_]
+  (defn removeAll2 [self #^ BasicArrayList list_]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv result True)
     (setv size (list_.size))
@@ -81,29 +90,29 @@
         None
         (setv result False)))
     (return result))
-  (defn addAll2 [self list_]
+  (defn addAll2 [self #^ BasicArrayList list_]
     (import jsinterop.annotations.JsMethod [JsMethod])
-    (self.ensureCapacity (+ self.currentIndex list_.currentIndex))
+    (self.ensureCapacity (if (and (<= (setx _jw (+ self.currentIndex list_.currentIndex)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv listSize list_.currentIndex)
     (for [index (range 0 listSize)]
-      (setv (get self.objectArray (- (or (setattr self "currentIndex" (+ self.currentIndex 1)) self.currentIndex) 1)) (get list_.objectArray index)))
+      (setv (get self.objectArray (or (setattr self "currentIndex" (if (< (setx _jo1 self.currentIndex) 1073741823) (+ _jo1 1) (if (!= _jo1 2147483647) (+ _jo1 1) (- 2147483648)))) _jo1)) (get list_.objectArray index)))
     (return True))
-  (defn addAllList [self list_]
+  (defn addAllList [self #^ BasicArrayList list_]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv newObjectArray (list_.toArray))
     (return (self.addAll newObjectArray)))
-  (defn addAll [self newObjectArray]
+  (defn addAll [self #^ (get list object) newObjectArray]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv numSize (len newObjectArray))
-    (self.ensureCapacity (+ self.currentIndex numSize))
+    (self.ensureCapacity (if (and (<= (setx _jw (+ self.currentIndex numSize)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (. (__import__ "java.lang.System" :fromlist ["System"]) System (arraycopy newObjectArray 0 self.objectArray self.currentIndex numSize))
-    (+= self.currentIndex numSize)
+    (setv self.currentIndex (if (and (<= (setx _jw (+ self.currentIndex numSize)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (return (!= numSize 0)))
-  (defn ensureCapacity [self minSize]
+  (defn ensureCapacity [self #^ int minSize]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (setv oldCapacity (len self.objectArray))
     (when (> minSize oldCapacity)
-      (setv newCapacity (+ (>> (int (* oldCapacity 3)) (& (int 1) 31)) 1))
+      (setv newCapacity (if (and (<= (setx _jw (+ (>> (int (if (and (<= (setx _jw (* oldCapacity 3)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (& (int 1) 31)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (when (< newCapacity minSize)
         (setv newCapacity minSize))
       (setv self.objectArray (self.arrayUtil.copyOf self.objectArray newCapacity)))
@@ -114,7 +123,7 @@
     (when (< self.currentIndex oldCapacity)
       (setv self.objectArray (self.arrayUtil.copyOf self.objectArray self.currentIndex)))
     None)
-  (defn indexOf [self anyType]
+  (defn indexOf [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (is anyType None)
       (for [i (range 0 self.currentIndex)]
@@ -124,17 +133,17 @@
         (when (java_equals anyType (get self.objectArray i))
           (return i))))
     (return (- 1)))
-  (defn lastIndexOf [self anyType]
+  (defn lastIndexOf [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (if (is anyType None)
-      (for [i (range (- self.currentIndex 1) (- 0 1) (- 1))]
+      (for [i (range (if (and (<= (setx _jw (- self.currentIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (when (is (get self.objectArray i) None)
           (return i)))
-      (for [i (range (- self.currentIndex 1) (- 0 1) (- 1))]
+      (for [i (range (if (and (<= (setx _jw (- self.currentIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
         (when (java_equals anyType (get self.objectArray i))
           (return i))))
     (return (- 1)))
-  (defn get [self index]
+  (defn get [self #^ int index]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import jsinterop.annotations.JsMethod [JsMethod])
@@ -146,7 +155,7 @@
       (stringBuffer.appendint self.currentIndex)
       (raise (IndexError (str stringBuffer))))
     (return (get self.objectArray index)))
-  (defn set [self index element]
+  (defn set [self #^ int index #^ object element]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import jsinterop.annotations.JsMethod [JsMethod])
@@ -172,13 +181,13 @@
   (defn isEmpty [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (= self.currentIndex 0)))
-  (defn contains [self anyType]
+  (defn contains [self #^ object anyType]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (>= (self.indexOf anyType) 0)))
   (defn toArray [self]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (self.arrayUtil.copyOf self.objectArray self.currentIndex)))
-  (defn toArrayType [self objectArray]
+  (defn toArrayType [self #^ (get list object) objectArray]
     (import jsinterop.annotations.JsMethod [JsMethod])
     (when (< (len objectArray) self.currentIndex)
       (return (self.arrayUtil.copyOfType self.objectArray self.currentIndex (type objectArray))))

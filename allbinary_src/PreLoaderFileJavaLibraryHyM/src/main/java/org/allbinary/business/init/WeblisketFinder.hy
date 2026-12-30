@@ -14,6 +14,9 @@
 ; package org.allbinary.business.init
 (import __future__ [annotations])
 (import java.lang.System [System])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass WeblisketFinder []
   (setv #^ WeblisketFinder instance None)
@@ -31,21 +34,21 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn findAll [self path]
+  (defn findAll [self #^ str path]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (try
       (self.logUtil.putF self.commonStrings.START self "findAll")
-      (return (self.subDirectory.search WeblisketFinder.KEY (AbFile.createAbFile path)))
+      (return ((if (= (. (type self.subDirectory) __name__) "SubDirectory") (getattr self.subDirectory "search_j2_2" self.subDirectory.search) self.subDirectory.search) WeblisketFinder.KEY (AbFile.createAbFile path)))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "findAll" e)
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADERERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "findAll" e))
         (return None)))
     None)
-  (defn getInstallationPath [self file]
+  (defn getInstallationPath [self #^ AbFile file]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (import org.allbinary.logic.io.file.AbFile [AbFile])
@@ -54,18 +57,18 @@
       (setv end (filePath.find WeblisketFinder.KEY))
       (when (< end 0)
         (return None))
-      (return (cut filePath 0 end None))
+      (return (java_substring filePath 0 end))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) PRELOADERERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstallationPath" e))
         (return None)))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv stringUtil (StringUtil.getInstance))
     (setv vector (. (WeblisketFinder.getInstance) (findAll stringUtil.EMPTY_STRING)))
-    (print (vector.size))
+    (print (str (vector.size)))
     None))
 
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil

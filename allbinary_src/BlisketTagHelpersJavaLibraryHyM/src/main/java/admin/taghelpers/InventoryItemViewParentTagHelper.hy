@@ -13,12 +13,14 @@
 ; Generated Code Do Not Modify
 ; package admin.taghelpers
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass InventoryItemViewParentTagHelper []
   (setv #^ InventoryItemViewParentTagHelper instance None)
   (defn [staticmethod] getInstance []
     (return InventoryItemViewParentTagHelper.instance))
-  (defn getInventoryItemView [self inventoryTag]
+  (defn getInventoryItemView [self #^ HelperTag inventoryTag]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
     (import taghelpers.ValidationViewHelper [ValidationViewHelper])
@@ -38,7 +40,7 @@
         (return viewObject))
       (raise (Exception "Must have parent tag.")))
     None)
-  (defn getDownloadableInventoryItemView [self inventoryTag]
+  (defn getDownloadableInventoryItemView [self #^ HelperTag inventoryTag]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
     (import taghelpers.ValidationViewHelper [ValidationViewHelper])
@@ -58,7 +60,7 @@
         (return viewObject))
       (raise (Exception "Must have parent tag.")))
     None)
-  (defn getRequestMapInterface [self inventoryTag]
+  (defn getRequestMapInterface [self #^ HelperTag inventoryTag]
     (import org.allbinary.logic.communication.http.request.RequestMapInterface [RequestMapInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
@@ -80,7 +82,7 @@
         (return viewObject))
       (raise (Exception "Must have parent tag.")))
     None)
-  (defn checkForValidationViewHelper [self helperObject]
+  (defn checkForValidationViewHelper [self #^ object helperObject]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import taghelpers.ValidationViewHelper [ValidationViewHelper])
     (when (not (isinstance helperObject ValidationViewHelper))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.configuration.server
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass EmailServerConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -28,7 +29,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData [EmailServerConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData [EmailServerConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData [EmailServerConfigurationData])
@@ -43,13 +44,13 @@
     (setv password (DomNodeHelper.getTextNodeValue EmailServerConfigurationData.PASSWORD childNodeList))
     (setv self.emailServerConfigurationInterface (EmailServerConfiguration accountName password server))
     None)
-  (defn _constructor1_2 [self emailServerConfigurationInterface]
+  (defn _constructor1_2 [self #^ EmailServerConfigurationInterface emailServerConfigurationInterface]
     (__class__._init_fields self)
     (setv self.emailServerConfigurationInterface emailServerConfigurationInterface)
     None)
   (defn getEmailConfigurationInterface [self]
     (return self.emailServerConfigurationInterface))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping [EmailServerConfigurationMapping])
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData [EmailServerConfigurationData])
     (import java.util.HashMap [HashMap])
@@ -58,7 +59,7 @@
     (import org.w3c.dom.Node [Node])
     (setv emailConfigurationMapping (EmailServerConfigurationMapping self.emailServerConfigurationInterface))
     (setv hashMap (emailConfigurationMapping.toHashMap))
-    (setv node (ModDomHelper.createNodeWithValueNodes document EmailServerConfigurationData.NAME hashMap))
+    (setv node ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document EmailServerConfigurationData.NAME hashMap))
     (return node)))
 
 ; from java.util.HashMap import HashMap

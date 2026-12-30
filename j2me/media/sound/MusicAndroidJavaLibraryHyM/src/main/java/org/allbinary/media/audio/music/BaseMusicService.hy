@@ -6,6 +6,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import gc)
 (import threading)
 (import android.app.Service [Service])
@@ -25,7 +26,7 @@
       (when (not-in "intent" (vars self))
         (setv self.intent None))
       None)
-    (defn __init__ [self baseMusicService player intent]
+    (defn __init__ [self #^ BaseMusicService baseMusicService #^ MediaPlayer player #^ Intent intent]
       (__class__._java_defaults self)
       (import android.content.Intent [Intent])
       (import android.media.MediaPlayer [MediaPlayer])
@@ -81,7 +82,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn onBind [self intent]
+  (defn onBind [self #^ Intent intent]
     (import android.content.Intent [Intent])
     (import android.os.IBinder [IBinder])
     (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.BIND)
@@ -92,7 +93,7 @@
   (defn onDestroy [self]
     (import org.allbinary.android.NullAndroidCanvas [NullAndroidCanvas])
     (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.DESTROY)
-    (when (!= self.player NullAndroidCanvas.NULL_MEDIA_PLAYER)
+    (when (is-not self.player NullAndroidCanvas.NULL_MEDIA_PLAYER)
       (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.PAUSE)
       (self.player.stop)
       (self.player.reset)
@@ -100,13 +101,13 @@
     None)
   (defn pause [self]
     (import org.allbinary.android.NullAndroidCanvas [NullAndroidCanvas])
-    (when (!= self.player NullAndroidCanvas.NULL_MEDIA_PLAYER)
+    (when (is-not self.player NullAndroidCanvas.NULL_MEDIA_PLAYER)
       (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.PAUSE)
       (self.player.pause))
     None)
   (defn resume [self]
     (import org.allbinary.android.NullAndroidCanvas [NullAndroidCanvas])
-    (when (and (!= self.player NullAndroidCanvas.NULL_MEDIA_PLAYER) (not (java_predicate self.player "isPlaying")))
+    (when (and (is-not self.player NullAndroidCanvas.NULL_MEDIA_PLAYER) (not (java_predicate self.player "isPlaying")))
       (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.RESUME)
       (self.player.start))
     None)
@@ -117,16 +118,16 @@
     (self.player.setLooping False)
     (self.player.start)
     None)
-  (defn onStart [self intent startid]
+  (defn onStart [self #^ Intent intent #^ int startid]
     (import android.content.Intent [Intent])
     (self.onStartCommandIntent intent)
     (self.logUtil.putF self.commonStrings.START self self.commonStateStrings.START)
     None)
-  (defn onStartCommand [self intent flags startId]
+  (defn onStartCommand [self #^ Intent intent #^ int flags #^ int startId]
     (import android.content.Intent [Intent])
     (self.onStartCommandIntent intent)
     (return Service.START_STICKY))
-  (defn onStartCommandIntent [self intent]
+  (defn onStartCommandIntent [self #^ Intent intent]
     (import org.allbinary.media.audio.music.MusicStrings [MusicStrings])
     (import android.content.Intent [Intent])
     (import android.media.MediaPlayer [MediaPlayer])
@@ -137,7 +138,7 @@
     (if (is-not intent None)
       (do
         (setv command (intent.getIntExtra self.commonStateStrings.ON_START_COMMAND (- 1)))
-        (self.logUtil.putF (+ (. (CommonLabels.getInstance) COMMAND_LABEL) command) self self.commonStateStrings.ON_START_COMMAND)
+        (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) COMMAND_LABEL)) None) _js "null") (str command)) self self.commonStateStrings.ON_START_COMMAND)
         (cond
           (= command 1)
             (do
@@ -154,8 +155,8 @@
               (setv self.rightVolume (intent.getIntExtra musicStrings.RIGHT_VOLUME (- 1))))))
       (raise (RuntimeError "Started service without intent")))
     (when (!= self.songId (- 1))
-      (gc.collect)
-      (when (and (!= self.player NullAndroidCanvas.NULL_MEDIA_PLAYER) (java_predicate self.player "isPlaying"))
+      (. (__import__ "java.lang.System" :fromlist ["System"]) System (gc))
+      (when (and (is-not self.player NullAndroidCanvas.NULL_MEDIA_PLAYER) (java_predicate self.player "isPlaying"))
         (setv player self.player)
         (self.logUtil.putF self.ALREADY_PLAYING self self.commonStateStrings.ON_START_COMMAND)
         (setv runnable (BaseMusicService.MusicRunnable self player intent))

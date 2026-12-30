@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
 (defclass Scoreable [ScoreableInterface]
@@ -21,17 +22,17 @@
     (when (not-in "points" (vars self))
       (setv self.points 0))
     None)
-  (defn __init__ [self points]
+  (defn __init__ [self #^ int points]
     (__class__._init_fields self)
     (setv self.points points)
     None)
-  (defn addPoints [self points]
-    (+= self.points points)
+  (defn addPoints [self #^ int points]
+    (setv self.points (if (and (<= (setx _jw (+ self.points points)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn removePoints [self points]
-    (-= self.points points)
+  (defn removePoints [self #^ int points]
+    (setv self.points (if (and (<= (setx _jw (- self.points points)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn setPoints [self points]
+  (defn setPoints [self #^ int points]
     (setv self.points points)
     None)
   (defn getPoints [self]

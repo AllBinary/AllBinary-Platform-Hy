@@ -14,6 +14,7 @@
 ; package org.allbinary.data.tables.user.address.billing
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.user.address.StreetAddressesEntity [StreetAddressesEntity])
 (defclass [java_inherited_overloads] BillingAddressesEntity [StreetAddressesEntity]
   (defn _java_defaults [self]
@@ -22,7 +23,7 @@
   (defn _init_fields [self]
     (setv self.TABLENAME "billing")
     None)
-  (defn __init__ [self userName]
+  (defn __init__ [self #^ str userName]
     (__class__._java_defaults self)
     (. (super) (__init__ userName))
     (__class__._init_fields self)

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.physics.movement.Movement [Movement])
 (defclass [java_inherited_overloads] ConstantVelocityNotifyViewChangeMovement [Movement]
   (defn _java_defaults [self]
@@ -39,14 +40,14 @@
     (setv self.speedBasicDecimal BasicDecimal.ZERO_BIGDECIMAL)
     (setv self.basicVelocityProperties (BasicVelocityProperties))
     None)
-  (defn init [self speedBasicDecimal angle otherAngle]
+  (defn init [self #^ BasicDecimal speedBasicDecimal #^ int angle #^ int otherAngle]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (setv self.speedBasicDecimal speedBasicDecimal)
     (setv angleFactory (AngleFactory.getInstance))
     (self.basicVelocityProperties.setVelocityWithBigDecimal speedBasicDecimal (angleFactory.getAt angle) (angleFactory.getAt otherAngle))
     None)
-  (defn moveOutsideRadius [self layer radius angle otherAngle]
+  (defn moveOutsideRadius [self #^ AllBinaryLayer layer #^ long radius #^ int angle #^ int otherAngle]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv scaleFactorValue (self.speedBasicDecimal.getScaledFactorValue))
     (setv xVector (int (java_divide (self.axisMathVectorUtil.calculateX radius angle) scaleFactorValue)))
@@ -54,7 +55,7 @@
     (setv zVector (int (java_divide (self.axisMathVectorUtil.calculateZ radius otherAngle) scaleFactorValue)))
     (layer.moveDXYZ xVector yVector zVector)
     None)
-  (defn process [self layer]
+  (defn process [self #^ AllBinaryGameLayer layer]
     (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
     (setv x (. (self.basicVelocityProperties.getVelocityXBasicDecimalP) (getScaled)))
     (setv y (. (self.basicVelocityProperties.getVelocityYBasicDecimalP) (getScaled)))

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageModifierUtil []
   (setv #^ ImageModifierUtil instance None)
@@ -30,10 +31,10 @@
     None)
   (defn [staticmethod] getInstanceOrCreate []
     (return ImageModifierUtil.instance))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     None)
-  (defn setColor [self unusedOriginalImage image imageIndex basicColor]
+  (defn setColor [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ BasicColor basicColor]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (import org.eclipse.swt.graphics.ImageData [ImageData])
@@ -50,26 +51,27 @@
     (setv r basicColor.red)
     (setv g basicColor.green)
     (setv b basicColor.blue)
-    (setv width (image.getWidth))
-    (setv height (image.getHeight))
     (setv imageData (newBufferedImage.getImageData))
     (when (= imageData.depth 24)
+      (setv width imageData.width)
+      (setv height imageData.height)
+      (setv bytesPerPixel (java_divide imageData.depth Byte.SIZE))
       (setv rx 0)
       (setv gx 0)
       (setv bx 0)
       (setv index3 0)
       (for [index (range 0 width)]
         (for [index2 (range 0 height)]
-          (setv index3 (+ (* index2 imageData.bytesPerLine) (* index 4)))
-          (setv rx (<< (& (get imageData.data index3) 0xff) 16))
-          (setv gx (<< (& (get imageData.data (+ index3 1)) 0xff) 8))
+          (setv index3 (if (and (<= (setx _jw (+ (* index2 imageData.bytesPerLine) (* index bytesPerPixel))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+          (setv rx (- (% (+ (<< (& (get imageData.data index3) 0xff) (& 16 31)) 0x80000000) 0x100000000) 0x80000000))
+          (setv gx (- (% (+ (<< (& (get imageData.data (+ index3 1)) 0xff) (& 8 31)) 0x80000000) 0x100000000) 0x80000000))
           (setv bx (& (get imageData.data (+ index3 2)) 0xff))
           (when (or (!= rx 0) (!= gx 0) (!= bx 0))
             (setv (get imageData.data index3) (- (% (+ (int r) 128) 256) 128))
             (setv (get imageData.data (+ index3 1)) (- (% (+ (int g) 128) 256) 128))
             (setv (get imageData.data (+ index3 2)) (- (% (+ (int b) 128) 256) 128))))))
     None)
-  (defn changeColor [self unusedOriginalImage image imageIndex basicColor]
+  (defn changeColor [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ BasicColor basicColor]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
@@ -83,9 +85,9 @@
       (when (>= (image.getType) OpenGLESImage.TYPE)
         (setv openGLESImage (SwtOpenGLESImageBridge.getOpenGLESImage image))
         (setv openGLESImage.imageProcessor (ModifierOpenGLESImageProcessor.getInstance))
-        (setv openGLESImage.openGLESImageProperties.redf (basicColor.getRedComponent))
-        (setv openGLESImage.openGLESImageProperties.greenf (basicColor.getGreenComponent))
-        (setv openGLESImage.openGLESImageProperties.bluef (basicColor.getBlueComponent))
+        (setattr openGLESImage.openGLESImageProperties "redf" (basicColor.getRedComponent))
+        (setattr openGLESImage.openGLESImageProperties "greenf" (basicColor.getGreenComponent))
+        (setattr openGLESImage.openGLESImageProperties "bluef" (basicColor.getBlueComponent))
         (return)))
     (setv newBufferedImage None)
     (if (java_predicate image "isMutable")
@@ -96,9 +98,9 @@
         (setv swtImage image)
         (setv newBufferedImage (swtImage.getImage))))
     (setv MAX 255.0)
-    (setv r (/ (float basicColor.red) MAX))
-    (setv g (/ (float basicColor.green) MAX))
-    (setv b (/ (float basicColor.blue) MAX))
+    (setv r (if MAX (/ (float basicColor.red) MAX) (java_fdiv (float basicColor.red) MAX)))
+    (setv g (if MAX (/ (float basicColor.green) MAX) (java_fdiv (float basicColor.green) MAX)))
+    (setv b (if MAX (/ (float basicColor.blue) MAX) (java_fdiv (float basicColor.blue) MAX)))
     (setv rx 0)
     (setv gx 0)
     (setv bx 0)
@@ -106,17 +108,17 @@
     (when (= imageData.depth 24)
       (setv size (len imageData.data))
       (for [index (range 0 size 4)]
-        (setv rx (<< (& (get imageData.data index) 0xff) 16))
-        (setv gx (<< (& (get imageData.data (+ index 1)) 0xff) 8))
+        (setv rx (- (% (+ (<< (& (get imageData.data index) 0xff) (& 16 31)) 0x80000000) 0x100000000) 0x80000000))
+        (setv gx (- (% (+ (<< (& (get imageData.data (+ index 1)) 0xff) (& 8 31)) 0x80000000) 0x100000000) 0x80000000))
         (setv bx (& (get imageData.data (+ index 2)) 0xff))
-        (setv rx (int (* rx r)))
-        (setv gx (int (* gx g)))
-        (setv bx (int (* bx b)))
+        (setv rx (java_d2i (* rx r)))
+        (setv gx (java_d2i (* gx g)))
+        (setv bx (java_d2i (* bx b)))
         (setv (get imageData.data index) (- (% (+ (int rx) 128) 256) 128))
         (setv (get imageData.data (+ index 1)) (- (% (+ (int gx) 128) 256) 128))
         (setv (get imageData.data (+ index 2)) (- (% (+ (int bx) 128) 256) 128))))
     None)
-  (defn setAlpha [self unusedOriginalImage image imageIndex alphaInt]
+  (defn setAlpha [self #^ Image unusedOriginalImage #^ Image image #^ int imageIndex #^ int alphaInt]
     (import org.allbinary.media.image.SwtOpenGLESImageBridge [SwtOpenGLESImageBridge])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.graphics.opengles.OpenGLFeatureFactory [OpenGLFeatureFactory])
@@ -130,7 +132,7 @@
         (return)))
     (self.setAlphaSWT image alphaInt)
     None)
-  (defn setAlphaSWT [self image alphaInt]
+  (defn setAlphaSWT [self #^ Image image #^ int alphaInt]
     (import javax.microedition.lcdui.Image [Image])
     (import org.microemu.device.swt.SwtImmutableImage [SwtImmutableImage])
     (import org.microemu.device.swt.SwtMutableImage [SwtMutableImage])
@@ -145,7 +147,7 @@
         (setv newBufferedImage (swtImage.getImage))))
     (setv (. (newBufferedImage.getImageData) alpha) alpha)
     None)
-  (defn getImageArray [self originalImageArray]
+  (defn getImageArray [self #^ (get list Image) originalImageArray]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -163,7 +165,7 @@
         (PreLogUtil.putOE commonStrings.EXCEPTION self "getImageArray" e)
         (return originalImageArray)))
     None)
-  (defn handleImage [self imageArray index image]
+  (defn handleImage [self #^ (get list Image) imageArray #^ int index #^ Image image]
     (import javax.microedition.lcdui.Image [Image])
     None)
   (defn reset [self]
@@ -186,4 +188,6 @@
   (return (ImageModifierUtil)))
 
 (lazy_static ImageModifierUtil "instance" _ImageModifierUtil_instance)
+; java.lang classes the module uses (Cython resolves module names when it compiles)
+(import java.lang.Byte [Byte])
 

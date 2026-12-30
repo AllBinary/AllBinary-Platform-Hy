@@ -14,13 +14,14 @@
 ; package org.allbinary.data.tables.advertisement.areas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.BasicDataTableInterface [BasicDataTableInterface])
 ; Java interface
 (defclass [java_inherited_overloads] AdvertisementAreasEntityInterface [BasicDataTableInterface]
-  (defn get_j1 [self storeName]
+  (defn get_j1 [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn get_j2 [self storeName advertisementAreaName]
+  (defn get_j2 [self #^ str storeName #^ str advertisementAreaName]
     (import org.allbinary.business.advertisement.area.AdvertisementAreaInterface [AdvertisementAreaInterface])
     (raise (NotImplementedError)))
   (defn get [self #* args]
@@ -28,12 +29,12 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (get #* args))))
-  (defn delete [self value]
+  (defn delete [self #^ str value]
     (raise (NotImplementedError)))
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn update [self updatedValues]
+  (defn update [self #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (raise (NotImplementedError))))
 

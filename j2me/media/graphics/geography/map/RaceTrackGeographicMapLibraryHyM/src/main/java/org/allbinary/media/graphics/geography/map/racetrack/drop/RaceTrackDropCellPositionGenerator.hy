@@ -14,6 +14,7 @@
 ; package org.allbinary.media.graphics.geography.map.racetrack.drop
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator [BaseDropCellPositionGenerator])
 (defclass [java_inherited_overloads] RaceTrackDropCellPositionGenerator [BaseDropCellPositionGenerator]
   (defn _java_defaults [self]
@@ -47,16 +48,16 @@
   (defn init [self]
     (self.list_.clear)
     None)
-  (defn isDropAllowedAt [self geographicMapCellPosition]
+  (defn isDropAllowedAt [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType [RaceTrackGeographicMapCellType])
     (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory [RaceTrackGeographicMapCellTypeFactory])
     (setv raceTrackGeographicMapCellType (self.raceTrackGeographicMap.getCellTypeAt geographicMapCellPosition))
     (setv raceTrackGeographicMapCellTypeFactory self.raceTrackGeographicMapCellTypeFactory)
-    (when (or (= raceTrackGeographicMapCellType raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) (= raceTrackGeographicMapCellType raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE))
+    (when (or (is raceTrackGeographicMapCellType raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) (is raceTrackGeographicMapCellType raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE))
       (return True))
     (return False))
-  (defn update [self allBinaryGameLayerManager geographicMapInterface]
+  (defn update [self #^ AllBinaryGameLayerManager allBinaryGameLayerManager #^ BasicGeographicMap geographicMapInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.game.layer.AllBinaryGameLayerManager [AllBinaryGameLayerManager])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
@@ -72,7 +73,7 @@
     (setv roadGeographicMapCellHistory (RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance))
     (setv trackedList (roadGeographicMapCellHistory.getTracked))
     (setv geographicMapCellPosition None)
-    (setv lastIndex (- (trackedList.size) 1))
+    (setv lastIndex (if (and (<= (setx _jw (- (trackedList.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv total 0)
     (setv ahead 0)
     (for [index (range lastIndex 0 (- 1))]
@@ -80,25 +81,25 @@
       (setv total 0)
       (setv ahead index)
       (while (self.isDropAllowedAt (trackedList.get ahead))
-        (+= total 1)
+        (setv total (if (!= total 2147483647) (+ total 1) (- 2147483648)))
         (when (> total self.STRAIGHTAWAY)
           (self.list_.add geographicMapCellPosition)
           (break))
-        (+= ahead 1)
+        (setv ahead (if (!= ahead 2147483647) (+ ahead 1) (- 2147483648)))
         (when (> ahead lastIndex)
           (break))))
     (setv size (self.list_.size))
-    (for [index (range (- size 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (self.drop allBinaryGameLayerManager index))
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (import org.allbinary.time.GameTickTimeDelayHelperFactory [GameTickTimeDelayHelperFactory])
     (when (self.timeDelayHelper.isTime (. (GameTickTimeDelayHelperFactory.getInstance) startTime))
       (setv index (self.basicArrayListUtil.getRandomIndex self.list_))
       (self.drop allBinaryLayerManager index))
     None)
-  (defn drop [self allBinaryLayerManager index]
+  (defn drop [self #^ AllBinaryLayerManager allBinaryLayerManager #^ int index]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (raise (Exception (. (CommonStrings.getInstance) NOT_IMPLEMENTED)))))

@@ -14,8 +14,11 @@
 ; package org.allbinary.input.automation.module
 (import __future__ [annotations])
 (import time)
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import org.allbinary.thread.RunnableInterface [RunnableInterface])
 (defclass AbstractInputAutomationWorker [RunnableInterface]
@@ -23,6 +26,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "index" (vars self))
@@ -40,50 +45,37 @@
     (when (not-in "captureThread" (vars self))
       (setv self.captureThread None))
     None)
-  (defn __init__ [self inputAutomationActionInterface]
+  (defn __init__ [self #^ InputAutomationActionInterface inputAutomationActionInterface]
     (__class__._init_fields self)
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn isAnyDataWorkerRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isAnyDataWorkerRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (when (and (is-not self.captureThread None) (or (self.captureThread.is_alive) (java_predicate (self.getCaptureWorker) "isRunning") (java_predicate (self.getMotionRectanglesWorker) "isRunning") (java_predicate (self.getImageComparisonWorker) "isRunning")))
+        (return True))
+      (return False))
     None)
-  (defn _isAnyDataWorkerRunning_unlocked [self]
-    (when (and (is-not self.captureThread None) (or (self.captureThread.is_alive) (java_predicate (self.getCaptureWorker) "isRunning") (java_predicate (self.getMotionRectanglesWorker) "isRunning") (java_predicate (self.getImageComparisonWorker) "isRunning")))
-      (return True))
-    (return False))
   (defn startDataWorkers [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_startDataWorkers_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _startDataWorkers_unlocked [self]
-    (when (not (self.isAnyDataWorkerRunning))
-      (setv self.captureThread (JavaThread :target (. (self.getCaptureWorker) run)))
-      (self.logUtil.putF (+ "Starting CaptureWorkers - Need more images - Thread State: " (str (self.captureThread.getState))) self "startCaptureWorkers")
-      (self.captureThread.start))
+    (with [(java_monitor self.lockObject)]
+      (when (not (self.isAnyDataWorkerRunning))
+        (setv self.captureThread (JavaThread :target (. (self.getCaptureWorker) run)))
+        (self.logUtil.putF (+ "Starting CaptureWorkers - Need more images - Thread State: " (if (is-not (setx _js (str (self.captureThread.getState))) None) _js "null")) self "startCaptureWorkers")
+        (self.captureThread.start)))
     None)
   (defn waitForDataWorkers [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_waitForDataWorkers_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _waitForDataWorkers_unlocked [self]
-    (while (self.isAnyDataWorkerRunning)
-      (self.logUtil.putF "Waiting" self self.commonStrings.RUN)
-      (time.sleep (/ 250 1000)))
+    (with [(java_monitor self.lockObject)]
+      (while (self.isAnyDataWorkerRunning)
+        (self.logUtil.putF "Waiting" self self.commonStrings.RUN)
+        (time.sleep (/ 250 1000))))
     None)
   (defn stopDataWorkers [self]
     (. (self.getCaptureWorker) (setRunning False))
@@ -100,8 +92,8 @@
       (while (java_predicate self "isRunning")
         (timeHelper.setStartTimeTNT)
         (self.process)
-        (+= self.index 1)
-        (self.logUtil.putF (+ (str (+ (. (CommonLabels.getInstance) ELAPSED) (timeHelper.getElapsedTNT))) " Index: " (str self.index)) self self.commonStrings.RUN))
+        (setv self.index (if (!= self.index 9223372036854775807) (+ self.index 1) (- 9223372036854775808)))
+        (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) ELAPSED)) None) _js "null") (java_str (timeHelper.getElapsedTNT)) " Index: " (str self.index)) self self.commonStrings.RUN))
       (self.stopDataWorkers)
       (self.waitForDataWorkers)
       (self.logUtil.putF self.commonStrings.END self self.commonStrings.RUN)
@@ -110,27 +102,27 @@
     None)
   (defn getInputAutomationActionInterface [self]
     (return self.inputAutomationActionInterface))
-  (defn setInputAutomationActionInterface [self inputAutomationActionInterface]
+  (defn setInputAutomationActionInterface [self #^ InputAutomationActionInterface inputAutomationActionInterface]
     (setv self.inputAutomationActionInterface inputAutomationActionInterface)
     None)
   (defn getCaptureWorker [self]
     (import org.allbinary.input.media.image.capture.CaptureWorkerInterface [CaptureWorkerInterface])
     (return self.captureWorkerInterface))
-  (defn setCaptureWorker [self captureWorkerInterface]
+  (defn setCaptureWorker [self #^ CaptureWorkerInterface captureWorkerInterface]
     (import org.allbinary.input.media.image.capture.CaptureWorkerInterface [CaptureWorkerInterface])
     (setv self.captureWorkerInterface captureWorkerInterface)
     None)
   (defn getImageComparisonWorker [self]
     (import org.allbinary.media.image.comparison.ImageComparisonWorker [ImageComparisonWorker])
     (return self.imageComparisonWorker))
-  (defn setImageComparisonWorker [self imageComparisonWorker]
+  (defn setImageComparisonWorker [self #^ ImageComparisonWorker imageComparisonWorker]
     (import org.allbinary.media.image.comparison.ImageComparisonWorker [ImageComparisonWorker])
     (setv self.imageComparisonWorker imageComparisonWorker)
     None)
   (defn getMotionRectanglesWorker [self]
     (import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker [MotionRectanglesWorker])
     (return self.motionRectanglesWorker))
-  (defn setMotionRectanglesWorker [self motionRectanglesWorker]
+  (defn setMotionRectanglesWorker [self #^ MotionRectanglesWorker motionRectanglesWorker]
     (import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker [MotionRectanglesWorker])
     (setv self.motionRectanglesWorker motionRectanglesWorker)
     None))
@@ -141,5 +133,6 @@
 ; from org.allbinary.media.image.comparison.motion.MotionRectanglesWorker import MotionRectanglesWorker
 ; from org.allbinary.string.CommonLabels import CommonLabels
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
 

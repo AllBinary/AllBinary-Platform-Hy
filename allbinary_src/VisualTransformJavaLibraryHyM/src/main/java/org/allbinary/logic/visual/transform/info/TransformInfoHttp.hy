@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.visual.transform.info.TransformInfo [TransformInfo])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface [TransformInfoHttpInterface])
@@ -39,14 +41,14 @@
     None)
   (defn __jconstructor3 [self #* args]
     (cond
-      (and True (not (isinstance (get args 0) #(str list int float))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))) (isinstance (get args 2) bool))
+      (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "PageContext")))) (isinstance (get args 2) bool))
         (__class__._constructor3_1 self #* args)
-      (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HttpServletRequest")))) (not (isinstance (get args 1) #(str list int float))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "PageContext")))))
+      (and True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "HttpServletRequest")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "HashMap")))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "PageContext")))))
         (__class__._constructor3_2 self #* args)
       True
         (__class__._constructor3_3 self #* args))
     None)
-  (defn _constructor3_1 [self propertiesHashMap pageContext crud]
+  (defn _constructor3_1 [self #^ HashMap propertiesHashMap #^ PageContext pageContext #^ bool crud]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.AbContext [AbContext])
@@ -56,10 +58,10 @@
     (__class__._init_fields self)
     (setv self.abContext (AbContext propertiesHashMap pageContext))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self "Constructor(HashMap, PageContext, boolean)"))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self "Constructor(HashMap, PageContext, boolean)"))
     (self.override propertiesHashMap)
     None)
-  (defn _constructor3_2 [self request propertiesHashMap pageContext]
+  (defn _constructor3_2 [self #^ HttpServletRequest request #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.AbContext [AbContext])
@@ -70,11 +72,11 @@
     (__class__._init_fields self)
     (setv self.abContext (AbContext propertiesHashMap pageContext))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self "Constructor(HttpServletRequest, HashMap, PageContext)"))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self "Constructor(HttpServletRequest, HashMap, PageContext)"))
     (self.set (. (RequestParams request) (toHashMap)))
     (self.override propertiesHashMap)
     None)
-  (defn _constructor3_3 [self databaseHashMap propertiesHashMap pageContext]
+  (defn _constructor3_3 [self #^ HashMap databaseHashMap #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.AbContext [AbContext])
@@ -84,10 +86,10 @@
     (__class__._init_fields self)
     (setv self.abContext (AbContext propertiesHashMap pageContext))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self "Constructor(HashMap, HashMap, PageContext)"))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self "Constructor(HashMap, HashMap, PageContext)"))
     (self.set databaseHashMap)
     None)
-  (defn _constructor2 [self propertiesHashMap pageContext]
+  (defn _constructor2 [self #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.AbContext [AbContext])
@@ -97,17 +99,17 @@
     (__class__._init_fields self)
     (setv self.abContext (AbContext propertiesHashMap pageContext))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str propertiesHashMap)) self "Constructor(HashMap, PageContext)"))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str propertiesHashMap)) None) _js "null")) self "Constructor(HashMap, PageContext)"))
     (self.set propertiesHashMap)
     None)
-  (defn _constructor1 [self parentViewOfThisTransformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoHttp parentViewOfThisTransformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.business.context.AbContext [AbContext])
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.abContext (AbContext (parentViewOfThisTransformInfoInterface.getPropertiesHashMap) (parentViewOfThisTransformInfoInterface.getPageContext)))
     None)
-  (defn set [self hashMap]
+  (defn set [self #^ HashMap hashMap]
     (import org.allbinary.logic.visual.transform.info.TransformInfoData [TransformInfoData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -117,7 +119,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Properties HashMap: " (str hashMap)) self "set()"))
+      (self.logUtil.putF (+ "Properties HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "set()"))
     (setv transformInfoData (TransformInfoData.getInstance))
     (self.setName (hashMap.get transformInfoData.NAME))
     (self.setStoreName (hashMap.get (. (StoreFrontData.getInstance) NAME)))
@@ -149,17 +151,17 @@
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (AbPath (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) (self.getTemplateFile))))
+    (return (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null")) (self.getTemplateFile))))
   (defn getObjectConfigFilePath [self]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (AbPath (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) (self.getObjectConfigFile))))
+    (return (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null")) (self.getObjectConfigFile))))
   (defn getDataFilePath [self]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
-    (return (AbPath (+ (URLGLOBALS.getMainPath) (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) (self.getDataFile)))))
+    (return (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (. (FREEBLISKET_PATH_GLOBALS.getInstance) XSLPATH)) None) _js "null")) (self.getDataFile)))))
 
 ; from java.util.HashMap import HashMap
 ; from javax.servlet.http.HttpServletRequest import HttpServletRequest

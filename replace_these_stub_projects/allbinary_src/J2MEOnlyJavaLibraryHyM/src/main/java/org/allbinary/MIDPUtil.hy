@@ -13,29 +13,30 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 (defclass MIDPUtil []
   (setv #^ MIDPUtil instance None)
   (defn [staticmethod] getInstance []
     (return MIDPUtil.instance))
-  (defn createImageWH [self width height]
+  (defn createImageWH [self #^ int width #^ int height]
     (import javax.microedition.lcdui.Image [Image])
     (return (Image.createImage width height)))
-  (defn createImageFromByteArray [self imageData imageOffset imageLength]
+  (defn createImageFromByteArray [self #^ (get list int) imageData #^ int imageOffset #^ int imageLength]
     (import javax.microedition.lcdui.Image [Image])
     (return (Image.createImage imageData imageOffset imageLength)))
-  (defn createImageFromInputStream [self inputStream]
+  (defn createImageFromInputStream [self #^ InputStream inputStream]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.lcdui.Image [Image])
     (return (Image.createImage inputStream)))
-  (defn createPlayerFromInputStream [self inputStream type_]
+  (defn createPlayerFromInputStream [self #^ InputStream inputStream #^ str type_]
     (import java.io.InputStream [InputStream])
     (import javax.microedition.media.Manager [Manager])
     (import javax.microedition.media.MediaException [MediaException])
     (import javax.microedition.media.Player [Player])
     (return (Manager.createPlayer inputStream type_)))
-  (defn appendItem [self form item]
+  (defn appendItem [self #^ Form form #^ Item item]
     (import javax.microedition.lcdui.Form [Form])
     (import javax.microedition.lcdui.Item [Item])
     (return (form.append item))))

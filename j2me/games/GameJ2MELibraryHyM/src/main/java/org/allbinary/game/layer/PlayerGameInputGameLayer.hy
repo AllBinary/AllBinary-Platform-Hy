@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.input.PlayerGameInputCompositeInterface [PlayerGameInputCompositeInterface])
 (import org.allbinary.game.layer.AllBinaryGameLayer [AllBinaryGameLayer])
@@ -25,7 +26,7 @@
     (when (not-in "playerGameInput" (vars self))
       (setv self.playerGameInput None))
     None)
-  (defn __init__ [self playerInputId]
+  (defn __init__ [self #^ int playerInputId]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.PlayerGameInput [PlayerGameInput])
     (import org.allbinary.graphics.PointFactory [PointFactory])
@@ -45,10 +46,10 @@
     (return self.playerGameInput))
   (defn initInputProcessors [self]
     None)
-  (defn processInput [self myManager]
+  (defn processInput [self #^ AllBinaryLayerManager myManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

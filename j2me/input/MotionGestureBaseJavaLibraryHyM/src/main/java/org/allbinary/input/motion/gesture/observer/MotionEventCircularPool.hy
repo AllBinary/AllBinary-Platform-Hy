@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture.observer
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (defclass MotionEventCircularPool []
   (setv _lock (threading.RLock))
@@ -20,26 +22,27 @@
     (import org.allbinary.game.input.InputFactory [InputFactory])
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
     (import org.allbinary.logic.util.event.AllBinaryEventCircularPool [AllBinaryEventCircularPool])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.MIN (. (TouchMotionGestureFactory.getInstance) LAST_MOTION (getId)))
-    (setv self.eventPool (AllBinaryEventCircularPool (- (. (InputFactory.getInstance) MAX) 1 self.MIN)))
+    (setv self.eventPool (AllBinaryEventCircularPool (- (& (+ (- (. (InputFactory.getInstance) MAX) 1 self.MIN) 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn [staticmethod] createPool [id]
+  (defn [staticmethod] createPool [#^ int id]
     (return (MotionEventCircularPool id)))
-  (defn __init__ [self id]
+  (defn __init__ [self #^ int id]
     (import org.allbinary.input.motion.gesture.observer.MotionEventFactory [MotionEventFactory])
     (__class__._init_fields self)
     (self.eventPool.initAllBinaryEventCircularPool (MotionEventFactory self.eventPool id))
     None)
-  (defn getInstance [self motionGestureInput]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_getInstance_unlocked") (__get__ self __class__)) motionGestureInput)))
-    None)
-  (defn _getInstance_unlocked [self motionGestureInput]
+  (defn getInstance [self #^ MotionGestureInput motionGestureInput]
     (import org.allbinary.input.motion.gesture.MotionGestureInput [MotionGestureInput])
-    (return (self.eventPool.getInstance (- (motionGestureInput.getId) self.MIN)))))
+    (with [(java_monitor self.lockObject)]
+      (return (self.eventPool.getInstance (- (motionGestureInput.getId) self.MIN))))
+    None))
 
 ; from org.allbinary.game.input.InputFactory import InputFactory
 ; from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
 ; from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
 ; from org.allbinary.logic.util.event.AllBinaryEventCircularPool import AllBinaryEventCircularPool
+; from org.allbinary.thread.SynchObject import SynchObject
 

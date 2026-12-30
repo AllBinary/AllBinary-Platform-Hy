@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass AdvancedRTSProperties []
   (defn _init_fields [self]
     (when (not-in "shakeListener" (vars self))
@@ -34,8 +35,8 @@
     (import org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory [ShakeAnimationListenerFactory])
     (import org.allbinary.game.configuration.GameConfigurationCentral [GameConfigurationCentral])
     (import org.allbinary.media.AllBinaryVibration [AllBinaryVibration])
-    (return (AdvancedRTSProperties (ShakeAnimationListenerFactory.getInstance) (AllBinaryVibration.getInstance) (* (int (. (GameConfigurationCentral.getInstance) VIBRATION (getValue))) 100) (WaypointBehaviorBase))))
-  (defn __init__ [self shakeListener vibration duration waypointBehaviorBase]
+    (return (AdvancedRTSProperties (ShakeAnimationListenerFactory.getInstance) (AllBinaryVibration.getInstance) (if (and (<= (setx _jw (* (int (. (GameConfigurationCentral.getInstance) VIBRATION (getValue))) 100)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (WaypointBehaviorBase))))
+  (defn __init__ [self #^ ShakeAnimationListener shakeListener #^ AllBinaryVibrationME vibration #^ int duration #^ TickableInterface waypointBehaviorBase]
     (import org.allbinary.animation.transition.shake.ShakeAnimationListener [ShakeAnimationListener])
     (import org.allbinary.game.tick.TickableInterface [TickableInterface])
     (import org.allbinary.media.AllBinaryVibrationME [AllBinaryVibrationME])

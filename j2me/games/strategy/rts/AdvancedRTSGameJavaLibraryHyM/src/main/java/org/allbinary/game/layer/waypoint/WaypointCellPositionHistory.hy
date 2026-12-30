@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer.waypoint
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass WaypointCellPositionHistory []
   (setv #^ WaypointCellPositionHistory SINGLETON None)
@@ -26,27 +28,27 @@
     None)
   (defn [staticmethod] getInstance []
     (return WaypointCellPositionHistory.SINGLETON))
-  (defn add [self cellPosition layerInterface]
+  (defn add [self #^ CellPosition cellPosition #^ AllBinaryLayer layerInterface]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (self.positionList.add cellPosition)
     (self.layerList.add layerInterface)
     None)
-  (defn addList [self list_ layerInterface]
+  (defn addList [self #^ BasicArrayList list_ #^ AllBinaryLayer layerInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (self.add (list_.get index) layerInterface))
     None)
-  (defn remove [self cellPosition]
+  (defn remove [self #^ CellPosition cellPosition]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (setv index (self.positionList.indexOf cellPosition))
     (when (>= index 0)
       (self.positionList.removeAt index)
       (self.layerList.removeAt index))
     None)
-  (defn removeLayer [self layerInterface]
+  (defn removeLayer [self #^ AllBinaryLayer layerInterface]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv index 0)
     (while (!= index (- 1))
@@ -59,17 +61,17 @@
     (self.positionList.clear)
     (self.layerList.clear)
     None)
-  (defn isCellPositionWithDrop [self cellPosition]
+  (defn isCellPositionWithDrop [self #^ CellPosition cellPosition]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (return (self.positionList.contains cellPosition)))
-  (defn anyCellPositionWithDrop [self list_]
+  (defn anyCellPositionWithDrop [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.graphics.CellPosition [CellPosition])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (when (self.isCellPositionWithDrop (list_.get index))
         (return True)))
     (return False))
-  (defn getLayerInterface [self cellPosition]
+  (defn getLayerInterface [self #^ CellPosition cellPosition]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv index (self.positionList.indexOf cellPosition))

@@ -14,6 +14,8 @@
 ; package org.allbinary.input.motion.button
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
 (defclass [java_inherited_overloads] TouchButton [Paintable]
   (defn _java_defaults [self]
@@ -59,12 +61,12 @@
     (when (not-in "hintAnimationY" (vars self))
       (setv self.hintAnimationY 0))
     None)
-  (defn [staticmethod] createButton [touchButtonInput touchButtonResource rawRectangle cellPosition xBorder yBorder]
+  (defn [staticmethod] createButton [#^ TouchButtonInput touchButtonInput #^ TouchButtonResource touchButtonResource #^ Rectangle rawRectangle #^ CellPosition cellPosition #^ int xBorder #^ int yBorder]
     (import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory [FeaturedAnimationInterfaceFactoryInterfaceFactory])
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (import org.allbinary.graphics.Rectangle [Rectangle])
     (return (TouchButton touchButtonInput (. (FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance) (get touchButtonResource.RESOURCE) (getInstance 0)) (. (FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance) (get touchButtonResource.HINT) (getInstance 0)) rawRectangle cellPosition xBorder yBorder)))
-  (defn __init__ [self touchButtonInput animationInterface hintAnimationInterface rawRectangle cellPosition xBorder yBorder]
+  (defn __init__ [self #^ TouchButtonInput touchButtonInput #^ Animation animationInterface #^ Animation hintAnimationInterface #^ Rectangle rawRectangle #^ CellPosition cellPosition #^ int xBorder #^ int yBorder]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.graphics.CellPosition [CellPosition])
@@ -82,11 +84,11 @@
     (self.updateRectangle)
     (self.logUtil.putF (str (. (StringMaker) (append "Created: ") (append (str self)))) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn paintHint [self graphics]
+  (defn paintHint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.hintAnimationInterface.paintXY graphics self.animationX self.hintAnimationY)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animationInterface.paintXY graphics self.animationX self.animationY)
     None)
@@ -98,11 +100,11 @@
       (setv pointFactory (PointFactory.getInstance))
       (setv x (* (self.rawRectangle.getWidth) (self.cellPositionP.getColumn)))
       (setv y (* (self.rawRectangle.getHeight) (self.cellPositionP.getRow)))
-      (setv self.rectangleP (Rectangle (pointFactory.createXY (+ x self.xBorder) (+ y self.yBorder)) (self.rawRectangle.getWidth) (self.rawRectangle.getHeight)))
+      (setv self.rectangleP (Rectangle (pointFactory.createXY (if (and (<= (setx _jw (+ x self.xBorder)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y self.yBorder)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) (self.rawRectangle.getWidth) (self.rawRectangle.getHeight)))
       (setv point (self.rectangleP.getPoint))
       (setv self.animationX (point.getX))
       (setv self.animationY (point.getY))
-      (setv self.hintAnimationY (- self.animationY 32))
+      (setv self.hintAnimationY (if (and (<= (setx _jw (- self.animationY 32)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "updateRectangle" e)))
     None)

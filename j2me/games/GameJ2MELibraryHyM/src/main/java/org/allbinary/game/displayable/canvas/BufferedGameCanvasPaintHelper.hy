@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.paint.ProcessPaintable [ProcessPaintable])
 (defclass [java_inherited_overloads] BufferedGameCanvasPaintHelper [ProcessPaintable]
   (setv #^ int MAX_IMAGES 4)
@@ -35,10 +36,10 @@
     (setv self.offScreenImage (* [None] BufferedGameCanvasPaintHelper.MAX_IMAGES))
     (setv self.previousImage NullImage.NULL_IMAGE)
     (setv self.circularIndexUtil (CircularIndexUtil.createInstance BufferedGameCanvasPaintHelper.MAX_IMAGES))
-    (setv self.drawCircularIndexUtil (CircularIndexUtil.createInstanceAt (- BufferedGameCanvasPaintHelper.MAX_IMAGES 1) BufferedGameCanvasPaintHelper.MAX_IMAGES))
+    (setv self.drawCircularIndexUtil (CircularIndexUtil.createInstanceAt (- (& (+ (- BufferedGameCanvasPaintHelper.MAX_IMAGES 1) 0x80000000) 0xffffffff) 0x80000000) BufferedGameCanvasPaintHelper.MAX_IMAGES))
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self gameCanvas]
+  (defn __init__ [self #^ AllBinaryGameCanvas gameCanvas]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -50,7 +51,7 @@
     (self.circularIndexUtil.next)
     (self.drawCircularIndexUtil.next)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (setv self.previousImage (get self.offScreenImage (self.drawCircularIndexUtil.getIndex)))
     (graphics.drawImage self.previousImage 0 0 self.anchor)

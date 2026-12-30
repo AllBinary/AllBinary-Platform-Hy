@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig [TransformInfoObjectConfig])
 (defclass [java_inherited_overloads] GenericStoreTransformInfoObjectConfig [TransformInfoObjectConfig]
   (defn _java_defaults [self]
@@ -35,7 +38,7 @@
       (= (len args) 4)
         (__class__._constructor4 self #* args))
     None)
-  (defn _constructor2 [self abeClientInformation transformInfoInterface]
+  (defn _constructor2 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -43,7 +46,7 @@
     (__class__._init_fields self)
     (setv self.abeClientInformation abeClientInformation)
     None)
-  (defn _constructor3 [self abeClientInformation transformInfoInterface document]
+  (defn _constructor3 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -53,7 +56,7 @@
     (setv self.abeClientInformation abeClientInformation)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn _constructor4 [self abeClientInformation transformInfoInterface name type_]
+  (defn _constructor4 [self #^ AbeClientInformationInterface abeClientInformation #^ TransformInfoInterface transformInfoInterface #^ str name #^ str type_]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
@@ -62,7 +65,7 @@
     (setv self.abeClientInformation abeClientInformation)
     (self.setDocument (self.generate (self.toXmlDoc)))
     None)
-  (defn generate_j1 [self objectConfigDocument]
+  (defn generate_j1 [self #^ Document objectConfigDocument]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.document.XmlDocumentHelper [XmlDocumentHelper])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -81,7 +84,7 @@
     (setv objectConfigDocumentString (XmlDocumentHelper.toString objectConfigDocument))
     (setv replaceHashMap (self.createReplaceHashMap transformInfoHttpStoreInterface objectConfigDocumentString))
     (return (self.generate objectConfigDocumentString replaceHashMap)))
-  (defn createReplaceHashMap [self transformInfoHttpStoreInterface objectConfigDocumentString]
+  (defn createReplaceHashMap [self #^ TransformInfoHttp transformInfoHttpStoreInterface #^ str objectConfigDocumentString]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -91,11 +94,11 @@
     (setv storeName (transformInfoHttpStoreInterface.getStoreName))
     (setv hashMap (self.createHashMap transformInfoHttpStoreInterface objectConfigDocumentString))
     (setv transformInfoObjectConfigData (TransformInfoObjectConfigData.getInstance))
-    (hashMap.put (+ transformInfoObjectConfigData.VARKEY (. (StoreFrontData.getInstance) NAME)) storeName)
+    (hashMap.put (+ (if (is-not transformInfoObjectConfigData.VARKEY None) transformInfoObjectConfigData.VARKEY "null") (if (is-not (setx _js (. (StoreFrontData.getInstance) NAME)) None) _js "null")) storeName)
     (setv pageName (. (TransformTemplateCustomizerUtil.getInstance) (getPageNameHack (. (self.getTransformInfoInterface) (getName)) storeName)))
-    (hashMap.put (+ transformInfoObjectConfigData.VARKEY (. (TransformInfoData.getInstance) PARTIAL)) pageName)
+    (hashMap.put (+ (if (is-not transformInfoObjectConfigData.VARKEY None) transformInfoObjectConfigData.VARKEY "null") (if (is-not (setx _js (. (TransformInfoData.getInstance) PARTIAL)) None) _js "null")) pageName)
     (return hashMap))
-  (defn createHashMap [self transformInfoHttpStoreInterface objectConfigDocumentString]
+  (defn createHashMap [self #^ TransformInfoHttp transformInfoHttpStoreInterface #^ str objectConfigDocumentString]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData [TransformInfoObjectConfigData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
@@ -114,19 +117,19 @@
     (setv propertiesHashMap (transformInfoHttpStoreInterface.getPropertiesHashMap))
     (setv templateNameOverride (. (StringUtil.getInstance) (getNonNull (propertiesHashMap.get (. (TransformInfoData.getInstance) PARTIAL)))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "TemplateNameOverride: " templateNameOverride) self "generate()"))
+      (self.logUtil.putF (+ "TemplateNameOverride: " (if (is-not templateNameOverride None) templateNameOverride "null")) self "generate()"))
     (setv templateNameStringBuffer (StringMaker))
     (templateNameStringBuffer.append storeName)
     (templateNameStringBuffer.append templateNameOverride)
     (templateNameStringBuffer.append (. (CommonSeps.getInstance) SPACE))
     (templateNameStringBuffer.append RootTransformInfoData.NAME)
-    (setv templateNameKey (+ (. (TransformInfoObjectConfigData.getInstance) VARKEY) (. (TransformInfoData.getInstance) OWNER)))
+    (setv templateNameKey (+ (if (is-not (setx _js (. (TransformInfoObjectConfigData.getInstance) VARKEY)) None) _js "null") (if (is-not (setx _js (. (TransformInfoData.getInstance) OWNER)) None) _js "null")))
     (when (!= (objectConfigDocumentString.find templateNameKey) (- 1))
       (setv templateInterface (. (TransformTemplateFactory.getInstance) (getInstance self.abeClientInformation (str templateNameStringBuffer) (transformInfoHttpStoreInterface.getPropertiesHashMap) (transformInfoHttpStoreInterface.getPageContext))))
       (setv selectedTemplate (templateInterface.getName))
       (hashMap.put templateNameKey selectedTemplate))
     (return hashMap))
-  (defn generate_j2 [self objectConfigDocumentString hashMap]
+  (defn generate_j2 [self #^ str objectConfigDocumentString #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.data.tree.dom.document.DomDocumentHelper [DomDocumentHelper])
     (import org.allbinary.data.tree.dom.document.XmlDocumentHelper [XmlDocumentHelper])
@@ -135,9 +138,9 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (setv replace (Replace hashMap))
-    (setv newObjectConfigDocument (DomDocumentHelper.create (replace.all objectConfigDocumentString)))
+    (setv newObjectConfigDocument ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (replace.all objectConfigDocumentString)))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "Final ObjectConfig: " (XmlDocumentHelper.toString newObjectConfigDocument)) self "generate()"))
+      (self.logUtil.putF (+ "Final ObjectConfig: " (if (is-not (setx _js (XmlDocumentHelper.toString newObjectConfigDocument)) None) _js "null")) self "generate()"))
     (return newObjectConfigDocument))
   (defn generate [self #* args]
     (setv implementation (__class__.__dict__.get (+ "generate_j" (str (len args)))))

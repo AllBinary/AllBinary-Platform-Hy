@@ -17,6 +17,8 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.util.Hashtable [Hashtable])
 (defclass [java_inherited_overloads] ABHashtable [Hashtable]
   (defn __init__ [self]
@@ -29,13 +31,13 @@
   (defn elements [self]
     (import java.util.Enumeration [Enumeration])
     (return (java_super_call (super) "elements")))
-  (defn contains [self value]
+  (defn contains [self #^ object value]
     (return (java_super_call (super) "contains" value)))
-  (defn containsValue [self value]
+  (defn containsValue [self #^ object value]
     (return (java_super_call (super) "containsValue" value)))
-  (defn containsKey [self key]
+  (defn containsKey [self #^ object key]
     (return (java_super_call (super) "containsKey" key)))
-  (defn get [self key]
+  (defn get [self #^ object key]
     (return (java_super_call (super) "get" key)))
   (defn clear [self]
     (java_super_call (super) "clear")
@@ -46,9 +48,9 @@
     (return (java_super_call (super) "toString")))
   (defn __str__ [self]
     (return (self.toString)))
-  (defn equals [self obj]
+  (defn equals [self #^ object obj]
     (return (java_super_call (super) "equals" obj)))
-  (defn __eq__ [self other]
+  (defn __eq__ [self #^ object other]
     (return (self.equals other)))
   (defn hashCode [self]
     (return (java_super_call (super) "hashCode")))

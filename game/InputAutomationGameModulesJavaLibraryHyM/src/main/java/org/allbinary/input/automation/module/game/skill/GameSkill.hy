@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.game.skill
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameSkill []
   (setv #^ HashMap hashMap None)
@@ -29,7 +31,7 @@
     (setv self.EXTRA_LABEL "Extra: ")
     (setv self.TIME_LABEL "Time: ")
     None)
-  (defn __init__ [self gameSkillType extra time]
+  (defn __init__ [self #^ GameSkillType gameSkillType #^ str extra #^ int time]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
@@ -42,26 +44,26 @@
     None)
   (defn getGameSkillType [self]
     (return self.gameSkillType))
-  (defn setGameSkillType [self gameSkillType]
+  (defn setGameSkillType [self #^ GameSkillType gameSkillType]
     (setv self.gameSkillType gameSkillType)
     None)
   (defn getExtra [self]
     (return self.extra))
-  (defn setExtra [self extra]
+  (defn setExtra [self #^ str extra]
     (setv self.extra extra)
     None)
   (defn getTime [self]
     (return self.time))
-  (defn setTime [self time]
+  (defn setTime [self #^ int time]
     (setv self.time time)
     None)
-  (defn addProperty [self gameSkillPropertyInterface]
+  (defn addProperty [self #^ GameSkillPropertyInterface gameSkillPropertyInterface]
     (self.vector.add gameSkillPropertyInterface)
     None)
   (defn getProperties [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.vector))
-  (defn [staticmethod] getInstance [gameSkillType extra]
+  (defn [staticmethod] getInstance [#^ GameSkillType gameSkillType #^ str extra]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (return (GameSkill.hashMap.get (str (. (StringMaker) (append (gameSkillType.getName)) (append (. (CommonSeps.getInstance) SPACE)) (append extra))))))

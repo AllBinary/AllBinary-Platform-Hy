@@ -14,6 +14,7 @@
 ; package org.allbinary.util
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;ArkTs does not have this.  So this is for the ArkTs build.
 (defclass EnumerationUtil []
@@ -21,15 +22,15 @@
   (defn [staticmethod] getInstance []
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return EnumerationUtil.instance))
-  (defn hasMoreElements [self enumeration]
+  (defn hasMoreElements [self #^ Enumeration enumeration]
     (import java.util.Enumeration [Enumeration])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (java_predicate enumeration "hasMoreElements")))
-  (defn nextElement [self enumeration]
+  (defn nextElement [self #^ Enumeration enumeration]
     (import java.util.Enumeration [Enumeration])
     (import jsinterop.annotations.JsMethod [JsMethod])
     (return (enumeration.nextElement)))
-  (defn getAsArray [self enumeration]
+  (defn getAsArray [self #^ Enumeration enumeration]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import java.util.Enumeration [Enumeration])
     (import jsinterop.annotations.JsMethod [JsMethod])

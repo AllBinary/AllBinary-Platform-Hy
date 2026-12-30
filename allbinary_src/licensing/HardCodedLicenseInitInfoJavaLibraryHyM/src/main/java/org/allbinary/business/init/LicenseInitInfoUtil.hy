@@ -13,12 +13,16 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LicenseInitInfoUtil []
   (setv #^ LicenseInitInfoUtil instance None)
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.INITFILENAME "licenseinitdata.dat")
     (setv self.ABOUT "about")
     (setv self.PRIVACY_POLICY "privacy_policy")
@@ -26,38 +30,31 @@
     None)
   (defn [staticmethod] getInstance []
     (return LicenseInitInfoUtil.instance))
-  (defn setFilePath [self filePath]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setFilePath_unlocked") (__get__ self __class__)) filePath)))
-    None)
-  (defn _setFilePath_unlocked [self filePath]
+  (defn setFilePath [self #^ str filePath]
+    (with [(java_monitor self.lockObject)]
+      None)
     None)
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn write [self initData]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_write_unlocked") (__get__ self __class__)) initData)))
-    None)
-  (defn _write_unlocked [self initData]
+  (defn write [self #^ LicenseInitInfo initData]
+    (with [(java_monitor self.lockObject)]
+      None)
     None)
   (defn read [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_read_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return (self.readAgain 0)))
     None)
-  (defn _read_unlocked [self]
-    (return (self.readAgain 0)))
-  (defn readAgain [self initializeCounter]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_readAgain_unlocked") (__get__ self __class__)) initializeCounter)))
-    None)
-  (defn _readAgain_unlocked [self initializeCounter]
+  (defn readAgain [self #^ int initializeCounter]
     (import org.allbinary.business.init.LicenseInitInfo [LicenseInitInfo])
-    (setv licenseInitInfo (LicenseInitInfo))
-    (licenseInitInfo.clearServers)
-    (licenseInitInfo.addServer self.OFFICIAL_ALLBINARY_SERVICES_SERVER)
-    (return licenseInitInfo)))
+    (with [(java_monitor self.lockObject)]
+      (setv licenseInitInfo (LicenseInitInfo))
+      (licenseInitInfo.clearServers)
+      (licenseInitInfo.addServer self.OFFICIAL_ALLBINARY_SERVICES_SERVER)
+      (return licenseInitInfo))
+    None))
 
+; from org.allbinary.thread.SynchObject import SynchObject
 (defn _LicenseInitInfoUtil_instance []
   (return (LicenseInitInfoUtil)))
 

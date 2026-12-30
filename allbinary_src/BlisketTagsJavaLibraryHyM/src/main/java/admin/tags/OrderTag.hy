@@ -14,6 +14,8 @@
 ; package admin.tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import tags.CustomTagSupport [CustomTagSupport])
 (defclass [java_inherited_overloads] OrderTag [CustomTagSupport]
   (defn _java_defaults [self]
@@ -37,10 +39,10 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setCommand [self command]
+  (defn setCommand [self #^ str command]
     (setv self.command command)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
   (defn process [self]
@@ -93,9 +95,9 @@
         (setv self.propertiesHashMap (. (StdUtil.getInstance) (createHashMap)))
         (self.propertiesHashMap.put (. (StoreFrontData.getInstance) NAME) self.storeName)
         (cond
-          (= (- (> self.command GLOBALS2.PROCESS) (< self.command GLOBALS2.PROCESS)) 0)
+          (= (java_compare_to self.command GLOBALS2.PROCESS) 0)
             (self.process)
-          (= (- (> self.command (str PaymentGatewayData.NAME)) (< self.command (str PaymentGatewayData.NAME))) 0)
+          (= (java_compare_to self.command (str PaymentGatewayData.NAME)) 0)
             (when (= (self.setPaymentGateway) True)
               (return TagSupport.EVAL_BODY_INCLUDE))))
       (return TagSupport.SKIP_BODY)

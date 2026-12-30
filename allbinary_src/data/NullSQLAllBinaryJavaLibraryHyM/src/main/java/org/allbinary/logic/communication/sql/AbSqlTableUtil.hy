@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.sql
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass AbSqlTableUtil []
@@ -22,6 +25,7 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.string.CommonSeps [CommonSeps])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (setv self.lockObject (object))
     (setv self.TABLE_LABEL "Table: ")
     (setv self.stringUtil (StringUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
@@ -33,26 +37,22 @@
     None)
   (defn [staticmethod] getInstance []
     (return AbSqlTableUtil.instance))
-  (defn backupTable [self abSqlTable]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_backupTable_unlocked") (__get__ self __class__)) abSqlTable)))
+  (defn backupTable [self #^ AbSqlTable abSqlTable]
+    (with [(java_monitor self.lockObject)]
+      (setv tableName (abSqlTable.getTableName))
+      (return (+ (if (is-not self.TABLE_LABEL None) self.TABLE_LABEL "null") (if (is-not tableName None) tableName "null") " Backup Failed")))
     None)
-  (defn _backupTable_unlocked [self abSqlTable]
-    (setv tableName (abSqlTable.getTableName))
-    (return (+ self.TABLE_LABEL tableName " Backup Failed")))
-  (defn restoreTable [self abSqlTable portion]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_restoreTable_unlocked") (__get__ self __class__)) abSqlTable portion)))
-    None)
-  (defn _restoreTable_unlocked [self abSqlTable portion]
+  (defn restoreTable [self #^ AbSqlTable abSqlTable #^ Portion portion]
     (import org.allbinary.business.installer.Portion [Portion])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
-    (setv tableName (abSqlTable.getTableName))
-    (setv stringBuffer (StringMaker))
-    (stringBuffer.append self.TABLE_LABEL)
-    (stringBuffer.append tableName)
-    (stringBuffer.append " Restoration Failed")
-    (return (str stringBuffer))))
+    (with [(java_monitor self.lockObject)]
+      (setv tableName (abSqlTable.getTableName))
+      (setv stringBuffer (StringMaker))
+      (stringBuffer.append self.TABLE_LABEL)
+      (stringBuffer.append tableName)
+      (stringBuffer.append " Restoration Failed")
+      (return (str stringBuffer)))
+    None))
 
 ; from org.allbinary.business.installer.Portion import Portion
 ; from org.allbinary.logic.string.StringMaker import StringMaker

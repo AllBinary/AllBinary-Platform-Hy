@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface [OpenGLSurfaceChangedInterface])
 (import org.allbinary.animation.AnimationInterface [AnimationInterface])
@@ -33,16 +34,16 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (setv self.alphaP alpha)
     None)
   (defn nextFrame [self]
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.basicSetColorUtil.setBasicColorP3 graphics (self.getBasicColorP) (self.getColor))
     None)
-  (defn paintThreedXYZ [self graphics x y z]
+  (defn paintThreedXYZ [self #^ Graphics graphics #^ int x #^ int y #^ int z]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn isThreed [self]
@@ -50,18 +51,18 @@
   (defn getBasicColorP [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.basicColor))
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.basicColor basicColor)
     (setv self.colorP (int self.basicColor))
     None)
-  (defn setBackgroundBasicColorP [self basicColor]
+  (defn setBackgroundBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     None)
   (defn getChangeBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.changeBasicColorP))
-  (defn changeBasicColor [self basicColor]
+  (defn changeBasicColor [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.changeBasicColorP basicColor)
     (setv self.changeColorP (int self.changeBasicColorP))
@@ -70,18 +71,18 @@
     (return self.changeColorP))
   (defn getColor [self]
     (return self.colorP))
-  (defn setScale [self scaleX scaleY]
+  (defn setScale [self #^ float scaleX #^ float scaleY]
     None)
-  (defn setMaxScale [self maxScaleX maxScaleY]
+  (defn setMaxScale [self #^ float maxScaleX #^ float maxScaleY]
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     None)
-  (defn setDx [self dx]
+  (defn setDx [self #^ int dx]
     None)
   (defn getDx [self]
     (return 0))
-  (defn setDy [self dy]
+  (defn setDy [self #^ int dy]
     None)
   (defn getDy [self]
     (return 0)))

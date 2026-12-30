@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.transform.template.customizer.bodies
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.Validation [Validation])
@@ -47,7 +49,7 @@
     (__class__._init_fields self)
     (setv self.body (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn _constructor1_1 [self document]
+  (defn _constructor1_1 [self #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData [BodyData])
     (import org.allbinary.data.tree.dom.DomData [DomData])
@@ -64,14 +66,14 @@
       (setv aBodyValueNode (DomSearchHelper.getNode DomData.VALUE (aBodyNode.getChildNodes)))
       (setv self.body (DomNodeHelper.getTextNodeValue aBodyValueNode)))
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (. (super) (__init__))
     (__class__._init_fields self)
     (self.getFormData hashMap)
     None)
-  (defn getFormData [self hashMap]
+  (defn getFormData [self #^ HashMap hashMap]
     (import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData [BodyData])
     (import java.util.HashMap [HashMap])
     (setv self.body (hashMap.get (. (BodyData.getInstance) NAME)))
@@ -89,7 +91,7 @@
       (when (not (. (StringValidationUtil.getInstance) (isValidNotRequired self.body (. (BodyData.getInstance) MIN) AbSqlData.MAXBLOB)))
         (setv isValid False))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "BodyValidation: " (str isValid)) self self.commonStrings.IS_VALID))
+        (self.logUtil.putF (+ "BodyValidation: " (java_str isValid)) self self.commonStrings.IS_VALID))
       (return isValid)
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -106,9 +108,9 @@
       (setv stringBuffer (StringMaker))
       (when True
         (stringBuffer.append "Error: Data submitted is < ")
-        (stringBuffer.appendint (int (. (BodyData.getInstance) MIN)))
+        (stringBuffer.appendint (. (BodyData.getInstance) MIN))
         (stringBuffer.append " or > ")
-        (stringBuffer.appendint (int AbSqlData.MAXBLOB)))
+        (stringBuffer.appendint AbSqlData.MAXBLOB))
       (return (str stringBuffer))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
@@ -118,16 +120,16 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData [BodyData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv node (ModDomHelper.createNameValueNodes document (. (BodyData.getInstance) NAME) self.body))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document (. (BodyData.getInstance) NAME) self.body))
     (return node)))
 
 ; from java.util.HashMap import HashMap

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
 (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface [RaceTrackGeographicMapInterface])
@@ -35,7 +37,7 @@
     (when (not-in "miniGeographicMap" (vars self))
       (setv self.miniGeographicMap None))
     None)
-  (defn __init__ [self raceTrackInfo raceTrackData tiledLayer miniGeographicMap geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory]
+  (defn __init__ [self #^ RaceTrackInfo raceTrackInfo #^ RaceTrackData raceTrackData #^ AllBinaryTiledLayer tiledLayer #^ BasicGeographicMap miniGeographicMap #^ GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface #^ GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory #^ GeographicMapCellTypeFactory geographicMapCellTypeFactory]
     (__class__._java_defaults self)
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
@@ -62,17 +64,17 @@
     None)
   (defn getRaceTrackInfo [self]
     (return self.raceTrackInfo))
-  (defn setRaceTrackInfo [self aRaceTrackInfo]
+  (defn setRaceTrackInfo [self #^ RaceTrackInfo aRaceTrackInfo]
     (setv self.raceTrackInfo aRaceTrackInfo)
     None)
-  (defn setMiniBasicGeographicMap [self miniBasicGeographicMap]
+  (defn setMiniBasicGeographicMap [self #^ BasicGeographicMap miniBasicGeographicMap]
     (setv self.miniGeographicMap miniBasicGeographicMap)
     None)
   (defn getMiniBasicGeographicMap [self]
     (return self.miniGeographicMap))
   (defn getRaceTrackData [self]
     (return self.raceTrackData))
-  (defn setRaceTrackData [self raceTrackData]
+  (defn setRaceTrackData [self #^ RaceTrackData raceTrackData]
     (setv self.raceTrackData raceTrackData)
     None)
   (defn getId [self]
@@ -85,9 +87,9 @@
   (defn getAllBinaryTiledLayer [self]
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (return (java_super_call (super) "getAllBinaryTiledLayer")))
-  (defn getCellTypeFromMapCellTypeInt [self cellTypeId]
+  (defn getCellTypeFromMapCellTypeInt [self #^ int cellTypeId]
     (return (java_super_call (super) "getCellTypeFromMapCellTypeInt" cellTypeId)))
-  (defn getCellTypeAt [self cellPosition]
+  (defn getCellTypeAt [self #^ GeographicMapCellPosition cellPosition]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])
     (return (java_super_call (super) "getCellTypeAt" cellPosition)))

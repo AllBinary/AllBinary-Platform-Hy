@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.System [System])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;J2SEForJ2ME
 (defclass AbFileSystem []
@@ -30,14 +32,14 @@
     None)
   (defn [staticmethod] getInstance []
     (return AbFileSystem.instance))
-  (defn isDirectoryOrFile [self path]
+  (defn isDirectoryOrFile [self #^ str path]
     (import java.io.File [File])
     (setv file (File path))
     (return (or (java_predicate file "isDirectory") (java_predicate file "isFile"))))
-  (defn isDirectory [self path]
+  (defn isDirectory [self #^ str path]
     (import java.io.File [File])
     (return (java_predicate (File path) "isDirectory")))
-  (defn getFilesAsStringArrayForPath [self currentDirPath]
+  (defn getFilesAsStringArrayForPath [self #^ str currentDirPath]
     (import java.io.File [File])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv file (File currentDirPath))
@@ -45,10 +47,10 @@
       (return (file.list_))
       (return (. (StringUtil.getInstance) (getArrayInstance))))
     None)
-  (defn readAsString_j1 [self fileName]
+  (defn readAsString_j1 [self #^ str fileName]
     (setv bytes (* [0] 1000000))
     (return (self.readAsString fileName bytes)))
-  (defn readAsString_j2 [self fileName bytes]
+  (defn readAsString_j2 [self #^ str fileName #^ (get list int) bytes]
     (import java.io.FileInputStream [FileInputStream])
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.NullUtil [NullUtil])
@@ -59,7 +61,7 @@
       (setv closeable idFile)
       (setv size (idFile.read bytes))
       (when (> size 0)
-        (return (. (bytes bytes 0 size) (decode))))
+        (return (java_new_string bytes 0 size)))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "readAsString" e))
       (finally
@@ -70,7 +72,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (readAsString #* args))))
-  (defn close [self closeable]
+  (defn close [self #^ object closeable]
     (import java.io.InputStream [InputStream])
     (try
       (when (is-not closeable None)
@@ -81,9 +83,9 @@
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.CLOSE e)
         (return False)))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (setv isDirectory (. (AbFileSystem.getInstance) (isDirectory "c:")))
-    (print (+ "isDirectory: " (str isDirectory)))
+    (print (+ "isDirectory: " (java_str isDirectory)))
     None))
 
 ; from java.io.File import File

@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.configuration
-;name="inputAutomationConfiguration", 
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+;name="inputAutomationConfiguration", 
 (defclass InputAutomationConfiguration []
   (setv #^ str FILENAME "InputAutomationConfig.xml")
   (defn _init_fields [self]
@@ -32,9 +33,9 @@
     (return (File InputAutomationConfiguration.FILENAME)))
   (defn isInstalled [self]
     (return self.installed))
-  (defn setInstalled [self installed]
+  (defn setInstalled [self #^ bool installed]
     (setv self.installed installed)
-    (self.logUtil.putF (+ "Installed: " (str installed)) self "setIntalled")
+    (self.logUtil.putF (+ "Installed: " (java_str installed)) self "setIntalled")
     None)
   (defn getInputAutomationModuleConfigurationList [self]
     (import java.util.List [List])
@@ -51,7 +52,7 @@
     (import org.w3c.dom.Document [Document])
     (setv document (DomDocumentHelper.create))
     (setv file (File InputAutomationConfiguration.FILENAME))
-    (. (FileUtil.getInstance) (copy (AbPath (file.getAbsolutePath) (. (StringUtil.getInstance) EMPTY_STRING)) (AbPath (+ (str (file.getAbsolutePath)) ".bak.xml") (. (StringUtil.getInstance) EMPTY_STRING))))
+    (. (FileUtil.getInstance) (copy (AbPath (file.getAbsolutePath) (. (StringUtil.getInstance) EMPTY_STRING)) (AbPath (+ (if (is-not (setx _js (file.getAbsolutePath)) None) _js "null") ".bak.xml") (. (StringUtil.getInstance) EMPTY_STRING))))
     (setv jaxbContext (JAXBContext.newInstance InputAutomationConfiguration))
     (setv marshaller (jaxbContext.createMarshaller))
     (marshaller.setProperty Marshaller.JAXB_FORMATTED_OUTPUT True)

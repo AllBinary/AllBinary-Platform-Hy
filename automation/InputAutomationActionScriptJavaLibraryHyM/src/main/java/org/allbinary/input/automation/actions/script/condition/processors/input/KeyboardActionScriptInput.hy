@@ -16,6 +16,9 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput [BasicProfileActionScriptInput])
 (import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputInterface [KeyboardActionScriptInputInterface])
@@ -50,7 +53,7 @@
       (= (len args) 0)
         (__class__._constructor0 self #* args))
     None)
-  (defn _constructor1 [self node]
+  (defn _constructor1 [self #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputData [KeyboardActionScriptInputData])
     (import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputData [KeyboardActionScriptInputData])
@@ -72,27 +75,29 @@
       (do
         (setv nodeList (actionNode.getChildNodes))
         (setv vector (BasicArrayListD))
-        (for [index (range 0 (nodeList.getLength))]
+        (setv index 0)
+        (while (< index (nodeList.getLength))
           (setv childNode (nodeList.item index))
           (cond
-            (. (childNode.getNodeName) (startsWith KeyboardActionScriptInputData.KEY))
+            (. (childNode.getNodeName) (startswith KeyboardActionScriptInputData.KEY))
               (do
                 (setv keyString (DomNodeHelper.getTextNodeValue childNode))
-                (vector.add (str keyString)))
-            (= (. (childNode.getNodeName) (compareTo KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS)) 0)
+                (vector.add (int keyString)))
+            (= (java_compare_to (childNode.getNodeName) KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) 0)
               (do
                 (setv time (DomNodeHelper.getTextNodeValue childNode))
-                (self.setDelayBetweenKeys (int (str time))))
-            (= (. (childNode.getNodeName) (compareTo KeyboardActionScriptInputData.PRESS)) 0)
+                (self.setDelayBetweenKeys (int (int time))))
+            (= (java_compare_to (childNode.getNodeName) KeyboardActionScriptInputData.PRESS) 0)
               (do
                 (setv value (DomNodeHelper.getTextNodeValue childNode))
-                (self.setPress (str value)))
-            (= (. (childNode.getNodeName) (compareTo KeyboardActionScriptInputData.RELEASE)) 0)
+                (self.setPress (= (. (str value) (lower)) "true")))
+            (= (java_compare_to (childNode.getNodeName) KeyboardActionScriptInputData.RELEASE) 0)
               (do
                 (setv value (DomNodeHelper.getTextNodeValue childNode))
-                (self.setRelease (str value)))
+                (self.setRelease (= (. (str value) (lower)) "true")))
             True
-              (raise (Exception "Action Script Input Unknown Node"))))
+              (raise (Exception "Action Script Input Unknown Node")))
+          (+= index 1))
         (self.setKeyArray (vector.toArrayType (* [None] (vector.size)))))
       (raise (Exception "Action Script Input Node Null")))
     (self.setAllowsChildren False)
@@ -113,17 +118,17 @@
     None)
   (defn getDelayBetweenKeys [self]
     (return self.delayBetweenKeys))
-  (defn setDelayBetweenKeys [self delayBetweenKeys]
+  (defn setDelayBetweenKeys [self #^ int delayBetweenKeys]
     (setv self.delayBetweenKeys delayBetweenKeys)
     None)
   (defn isPress [self]
     (return self.press))
-  (defn setPress [self press]
+  (defn setPress [self #^ bool press]
     (setv self.press press)
     None)
   (defn isRelease [self]
     (return self.release))
-  (defn setRelease [self release]
+  (defn setRelease [self #^ bool release]
     (setv self.release release)
     None)
   (defn isNormal [self]
@@ -134,10 +139,10 @@
     None)
   (defn getKeyArray [self]
     (return self.keyArray))
-  (defn setKeyArray [self keyArray]
+  (defn setKeyArray [self #^ (get list int) keyArray]
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (when (is-not keyArray None)
-      (self.logUtil.putF (+ (. (CommonLabels.getInstance) START) (len keyArray)) self "setKeyArray"))
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (str (len keyArray))) self "setKeyArray"))
     (setv self.keyArray keyArray)
     None)
   (defn showDialog [self]
@@ -145,13 +150,13 @@
     None)
   (defn getText_j0 [self]
     (return (self.getText (self.getKeyArray))))
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START)) text) self "setText")
+    (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (if (is-not text None) text "null")) self "setText")
     (setv integerArray (self.integerArrayValue text))
     (self.setKeyArray integerArray)
     None)
-  (defn [staticmethod] getText_j1 [integerArray]
+  (defn [staticmethod] getText_j1 [#^ (get list int) integerArray]
     (import org.allbinary.input.KeyUtil [KeyUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv index 0)
@@ -160,35 +165,35 @@
       (setv nextInteger (get integerArray index))
       (if (KeyUtil.isNormallyDisplayed nextInteger)
         (stringBuffer.append (KeyEvent.getKeyText nextInteger))
-        (stringBuffer.append (+ "&#" (str nextInteger) ";")))
-      (+= index 1))
+        (stringBuffer.append (+ "&#" (java_str nextInteger) ";")))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (return (str stringBuffer)))
   (defn getText [self #* args]
     (setv implementation (__class__.__dict__.get (+ "getText_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getText #* args))))
-  (defn integerArrayValue [self text]
+  (defn integerArrayValue [self #^ str text]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.input.KeySingletonFactory [KeySingletonFactory])
     (import org.allbinary.string.CommonLabels [CommonLabels])
-    (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START)) text) self "integerArrayValue")
+    (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START)) None) _js "null") (if (is-not text None) text "null")) self "integerArrayValue")
     (setv vector (BasicArrayListD))
     (setv index 0)
     (while (< index (len text))
       (setv aChar (get text index))
       (when (= aChar "&")
-        (when (= (get text (+ index 1)) "#")
-          (setv endIndex (text.find ";" (+ index 1)))
+        (when (= (get text (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))) "#")
+          (setv endIndex (java_index_of text ";" (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
           (when (!= endIndex (- 1))
-            (setv nextCharString (cut text (+ index 2) endIndex None))
-            (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) NEXT)) " Char String: " nextCharString) self "integerArrayValue")
-            (vector.add (str (cut nextCharString index (len nextCharString) None)))
-            (setv index (+ index (len nextCharString) 3))
+            (setv nextCharString (java_substring text (if (and (<= (setx _jw (+ index 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) endIndex))
+            (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) NEXT)) None) _js "null") " Char String: " (if (is-not nextCharString None) nextCharString "null")) self "integerArrayValue")
+            (vector.add (int (java_substring nextCharString index (len nextCharString))))
+            (setv index (if (and (<= (setx _jw (+ index (len nextCharString) 3)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
             (continue))))
-      (vector.add (. (KeySingletonFactory.getHashtable) (get (str aChar))))
-      (+= index 1))
+      (vector.add (. (KeySingletonFactory.getHashtable) (get (java_str aChar))))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648))))
     (setv integerArray (vector.toArrayType (* [None] (vector.size))))
     (return integerArray))
   (defn toHashMap [self]
@@ -199,22 +204,24 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (for [index (range 0 (len (self.getKeyArray)))]
-      (hashMap.put (+ KeyboardActionScriptInputData.KEY index) (str (get (self.getKeyArray) index))))
-    (hashMap.put KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS (str (self.getDelayBetweenKeys)))
-    (hashMap.put KeyboardActionScriptInputData.PRESS (str (java_predicate self "isPress")))
-    (hashMap.put KeyboardActionScriptInputData.RELEASE (str (java_predicate self "isRelease")))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (setv index 0)
+    (while (< index (len (self.getKeyArray)))
+      (hashMap.put (+ (if (is-not KeyboardActionScriptInputData.KEY None) KeyboardActionScriptInputData.KEY "null") (str index)) (java_str (get (self.getKeyArray) index)))
+      (+= index 1))
+    (hashMap.put KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS (java_str (self.getDelayBetweenKeys)))
+    (hashMap.put KeyboardActionScriptInputData.PRESS (java_str (java_predicate self "isPress")))
+    (hashMap.put KeyboardActionScriptInputData.RELEASE (java_str (java_predicate self "isRelease")))
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputData [KeyboardActionScriptInputData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (setv node (java_super_call (super) "toXmlNode" document))
-    (node.appendChild (ModDomHelper.createNodeWithValueNodes document KeyboardActionScriptInputData.NAME (self.toHashMap)))
+    (node.appendChild ((getattr ModDomHelper "createNodeWithValueNodes_j3_1" ModDomHelper.createNodeWithValueNodes) document KeyboardActionScriptInputData.NAME (self.toHashMap)))
     (return node))
-  (defn process [self frame]
+  (defn process [self #^ int frame]
     (import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardInputAutomationProcessor [KeyboardInputAutomationProcessor])
     (KeyboardInputAutomationProcessor.process self)
     None)

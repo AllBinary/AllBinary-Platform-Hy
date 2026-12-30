@@ -14,11 +14,12 @@
 ; package org.allbinary.business.category.store.theme
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.control.validate.ValidationInterface [ValidationInterface])
 (import org.allbinary.business.category.store.theme.StoreThemeCategoryView [StoreThemeCategoryView])
 (defclass [java_inherited_overloads] StoreThemeCategoryValidationView [#* (java_bases StoreThemeCategoryView ValidationInterface)]
-  (defn __init__ [self categoryInterface]
+  (defn __init__ [self #^ StoreThemeCategoryInterface categoryInterface]
     (. (super) (__init__ categoryInterface))
     None)
   (defn isValid [self]
@@ -26,7 +27,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

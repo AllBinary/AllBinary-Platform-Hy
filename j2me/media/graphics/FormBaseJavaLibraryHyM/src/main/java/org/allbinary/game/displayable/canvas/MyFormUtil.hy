@@ -14,6 +14,7 @@
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass MyFormUtil []
   (setv #^ MyFormUtil instance None)
@@ -30,7 +31,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return MyFormUtil.instance))
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.game.configuration.feature.Features [Features])
@@ -44,7 +45,7 @@
     (setv displayInfo (DisplayInfoSingleton.getInstance))
     (setv features (Features.getInstance))
     (setv isOpenGL (features.isDefault (. (OpenGLFeatureFactory.getInstance) OPENGL)))
-    (setv TOTAL_CHAR_WIDTH (if (and (java_predicate (SWTJOGLProcessor.getInstance) "isJOGL") isOpenGL) 2 3))
+    (setv TOTAL_CHAR_WIDTH (if (or (and (java_predicate (SWTJOGLProcessor.getInstance) "isJOGL") isOpenGL) (java_predicate (MyFontProcessor.getInstance) "isFontLoaded")) 2 3))
     (setv width (MyFontProcessor.defaultStringWidth font TOTAL_CHAR_WIDTH))
     (setv pointFactory (PointFactory.getInstance))
     (if (< (displayInfo.getLastHeight) 320)

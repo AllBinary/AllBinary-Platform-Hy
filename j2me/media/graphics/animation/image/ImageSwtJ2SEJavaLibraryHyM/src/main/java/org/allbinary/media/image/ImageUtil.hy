@@ -14,6 +14,8 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageUtil []
   (setv #^ ImageUtil instance None)
@@ -36,13 +38,13 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.CONSTRUCTOR e)))
     None)
-  (defn create [self width height]
+  (defn create [self #^ int width #^ int height]
     (import org.eclipse.swt.widgets.Display [Display])
     (import org.microemu.app.BareMain [BareMain])
     (import org.eclipse.swt.graphics.Image [Image])
     (setv display (BareMain.shell.getDisplay))
     (return (Image display width height)))
-  (defn createBufferedImage [self bufferedImageArray percent scale]
+  (defn createBufferedImage [self #^ (get list Image) bufferedImageArray #^ int percent #^ bool scale]
     (import org.eclipse.swt.graphics.ImageData [ImageData])
     (import org.eclipse.swt.graphics.Image [Image])
     (setv size (len bufferedImageArray))
@@ -52,11 +54,11 @@
     (for [index (range 0 size)]
       (setv bufferedImage (get bufferedImageArray index))
       (setv imageData (bufferedImage.getImageData))
-      (setv newWidth (int (java_divide (* imageData.width percent) 100)))
-      (setv newHeight (int (java_divide (* imageData.height percent) 100)))
+      (setv newWidth (java_idiv (if (and (<= (setx _jw (* imageData.width percent)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 100))
+      (setv newHeight (java_idiv (if (and (<= (setx _jw (* imageData.height percent)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 100))
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage5 bufferedImage newWidth newHeight scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImage2 [self bufferedImageArray percent scale]
+  (defn createBufferedImage2 [self #^ (get list Image) bufferedImageArray #^ float percent #^ bool scale]
     (import org.eclipse.swt.graphics.ImageData [ImageData])
     (import org.eclipse.swt.graphics.Image [Image])
     (setv size (len bufferedImageArray))
@@ -66,24 +68,24 @@
     (for [index (range 0 size)]
       (setv bufferedImage (get bufferedImageArray index))
       (setv imageData (bufferedImage.getImageData))
-      (setv newWidth (int (* imageData.width percent)))
-      (setv newHeight (int (* imageData.height percent)))
+      (setv newWidth (java_d2i (* (float imageData.width) percent)))
+      (setv newHeight (java_d2i (* (float imageData.height) percent)))
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage5 bufferedImage newWidth newHeight scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImage3 [self bufferedImageArray width height scale]
+  (defn createBufferedImage3 [self #^ (get list Image) bufferedImageArray #^ int width #^ int height #^ bool scale]
     (import org.eclipse.swt.graphics.Image [Image])
     (setv size (len bufferedImageArray))
     (setv scaledBufferedImageArray (* [None] size))
     (for [index (range 0 size)]
       (setv (get scaledBufferedImageArray index) (self.createBufferedImage5 (get bufferedImageArray index) width height scale)))
     (return scaledBufferedImageArray))
-  (defn createBufferedImage4 [self bufferedImage newWidth newHeight]
+  (defn createBufferedImage4 [self #^ Image bufferedImage #^ int newWidth #^ int newHeight]
     (import org.eclipse.swt.graphics.Image [Image])
     (return (self.createBufferedImage5 bufferedImage newWidth newHeight True)))
-  (defn createBufferedImage5 [self bufferedImage newWidth newHeight scale]
+  (defn createBufferedImage5 [self #^ Image bufferedImage #^ int newWidth #^ int newHeight #^ bool scale]
     (import org.eclipse.swt.graphics.Image [Image])
     (return (self.createBufferedImage6 bufferedImage newWidth newHeight scale False)))
-  (defn createBufferedImage6 [self bufferedImage newWidth newHeight scale allowTranslate]
+  (defn createBufferedImage6 [self #^ Image bufferedImage #^ int newWidth #^ int newHeight #^ bool scale #^ bool allowTranslate]
     (import org.eclipse.swt.SWT [SWT])
     (import org.eclipse.swt.graphics.GC [GC])
     (import org.eclipse.swt.graphics.ImageData [ImageData])
@@ -92,12 +94,12 @@
     (import org.microemu.app.BareMain [BareMain])
     (import org.eclipse.swt.graphics.Image [Image])
     (setv imageData (bufferedImage.getImageData))
-    (setv width imageData.width)
-    (setv height imageData.height)
+    (setv width (float imageData.width))
+    (setv height (float imageData.height))
     (setv d_newWidth (float newWidth))
     (setv d_newHeight (float newHeight))
-    (setv widthRatio (/ d_newWidth width))
-    (setv heightRatio (/ d_newHeight height))
+    (setv widthRatio (if width (/ d_newWidth width) (java_fdiv d_newWidth width)))
+    (setv heightRatio (if height (/ d_newHeight height) (java_fdiv d_newHeight height)))
     (setv ratioX 1.0)
     (setv ratioY 1.0)
     (when scale
@@ -121,7 +123,7 @@
     (gc.drawImage bufferedImage 0 0 (. (bufferedImage.getBounds) width) (. (bufferedImage.getBounds) height) 0 0 newWidth newHeight)
     (gc.dispose)
     (return newBufferedImage))
-  (defn drawTransformedImage [self image parent dx dy width height]
+  (defn drawTransformedImage [self #^ Image image #^ Composite parent #^ int dx #^ int dy #^ int width #^ int height]
     (import org.eclipse.swt.SWT [SWT])
     (import org.eclipse.swt.widgets.Canvas [Canvas])
     (import org.eclipse.swt.widgets.Composite [Composite])
@@ -133,21 +135,21 @@
     (setv imageCanvas (Canvas parent SWT.NONE))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70717 [PaintListener]
-      (defn paintControl [self event]
+      (defn paintControl [self #^ PaintEvent event]
         (import org.eclipse.swt.SWT [SWT])
         (import org.eclipse.swt.graphics.GC [GC])
         (import org.eclipse.swt.events.PaintEvent [PaintEvent])
         (import org.eclipse.swt.graphics.Transform [Transform])
         (setv gc event.gc)
         (setv affineTransform (Transform (gc.getDevice)))
-        (affineTransform.translate dx dy)
+        (affineTransform.translate (float dx) (float dy))
         (gc.setAntialias SWT.ON)
         (gc.setInterpolation SWT.HIGH)
         (gc.drawImage image 0 0 (. (image.getBounds) width) (. (image.getBounds) height) 0 0 width height)
         None))
     (imageCanvas.addPaintListener (_JavaListenerN70717))
     (return imageCanvas))
-  (defn toString [self bufferedImage]
+  (defn toString [self #^ Image bufferedImage]
     (import org.eclipse.swt.graphics.ImageData [ImageData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.string.CommonLabels [CommonLabels])
@@ -157,11 +159,11 @@
     (setv imageData (bufferedImage.getImageData))
     (stringBuffer.append " org.eclipse.swt.graphics.Image: ")
     (stringBuffer.append commonLabels.WIDTH_LABEL)
-    (stringBuffer.appendint (int imageData.width))
+    (stringBuffer.appendint imageData.width)
     (stringBuffer.append commonLabels.HEIGHT_LABEL)
-    (stringBuffer.appendint (int imageData.height))
+    (stringBuffer.appendint imageData.height)
     (stringBuffer.append " Type: ")
-    (stringBuffer.appendint (int imageData.type_))
+    (stringBuffer.appendint imageData.type_)
     (return (str stringBuffer))))
 
 ; from org.eclipse.swt.SWT import SWT

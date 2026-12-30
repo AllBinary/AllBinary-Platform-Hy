@@ -14,6 +14,9 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import admin.taghelpers.ModifyTable [ModifyTable])
 (defclass [java_inherited_overloads] CategoryRequestHelper [ModifyTable]
@@ -46,7 +49,7 @@
     (when (not-in "transformInfoInterface" (vars self))
       (setv self.transformInfoInterface None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -90,7 +93,7 @@
             (break)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
           (self.logUtil.putF xmlRequest self "getXmlData()"))
-        (setv document (DomDocumentHelper.create xmlRequest))
+        (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) xmlRequest))
         (setv requestNode (DomSearchHelper.getNode categoryData.REQUEST (document.getChildNodes)))
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPER))
           (self.logUtil.putF (XmlDocumentHelper.toString document) self "getXmlData()"))
@@ -116,7 +119,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERERROR))
           (self.logUtil.put self.commonStrings.EXCEPTION self "getXmlData()" e))))
     None)
-  (defn setCategoryLoader [self requestNode]
+  (defn setCategoryLoader [self #^ Node requestNode]
     (import org.allbinary.business.category.store.StoreCategoryFactory [StoreCategoryFactory])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
@@ -138,7 +141,7 @@
             (raise (Exception "TransformInfo null")))
           (setv storeCategoryFactory (StoreCategoryFactory self.transformInfoInterface))
           (setv self.categoryLoaderInterface (CategoryLoaderFactory.getInstance storeCategoryFactory)))
-        (raise (Exception (+ "Store Name Error: " storeName)))))
+        (raise (Exception (+ "Store Name Error: " (if (is-not storeName None) storeName "null"))))))
     None)
   (defn insert [self]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -162,7 +165,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (setv success (+ "Successfully Removed " (str (. (CategoryData.getInstance) NAME)) "=" (str (self.childCategoryInterface.getPath))))
+      (setv success (+ "Successfully Removed " (if (is-not (setx _js (. (CategoryData.getInstance) NAME)) None) _js "null") "=" (java_str (self.childCategoryInterface.getPath))))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF "Deleting" self "delete()"))
       (self.categoryLoaderInterface.delete self.categoryInterface self.childCategoryInterface)
@@ -171,7 +174,7 @@
       (return success)
       (except [e Exception]
         (try
-          (setv error (+ "Failed to remove category: " (str (self.childCategoryInterface.getPath))))
+          (setv error (+ "Failed to remove category: " (java_str (self.childCategoryInterface.getPath))))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
             (self.logUtil.put self.commonStrings.EXCEPTION self "delete()" e))
           (return error)

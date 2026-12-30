@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.image.ImageCompleteUtil [ImageCompleteUtil])
 (defclass [java_inherited_overloads] ImageWaitCompleteUtil [ImageCompleteUtil]
   (defn _java_defaults [self]
@@ -34,24 +35,25 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn waitForImage [self image name]
+  (defn waitForImage [self #^ Image image #^ str name]
     (import javax.microedition.lcdui.Image [Image])
     (self.timeDelayHelper.setStartTimeTNT)
     (self.waitForATime image name self.timeDelayHelper)
     None)
-  (defn handleTimeout [self name]
+  (defn handleTimeout [self #^ str name]
     (when (java_predicate self.timeDelayHelper "isTimeTNT")
-      (raise (Exception (+ "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " name))))
+      (raise (Exception (+ "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " (if (is-not name None) name "null")))))
     None)
-  (defn waitForATime [self image name timeDelayHelper]
+  (defn waitForATime [self #^ Image image #^ str name #^ TimeDelayHelper timeDelayHelper]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.time.TimeDelayHelper [TimeDelayHelper])
     (import org.microemu.device.playn.PlaynImage [PlaynImage])
+    (import playn.core.CoreImage [CoreImage])
     (setv playnImage image)
     (setv playnCoreImage (playnImage.getImage))
     (while (or (not (java_predicate playnCoreImage "isReady")) (<= (+ (playnCoreImage.width) (playnCoreImage.height)) 0))
       (when (java_predicate timeDelayHelper "isTimeTNT")
-        (raise (Exception (+ "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " name)))))
+        (raise (Exception (+ "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " (if (is-not name None) name "null"))))))
     (when (not (java_predicate image "isReady"))
       (image.init (image.getImage)))
     None)
@@ -78,4 +80,5 @@
 ; from org.allbinary.util.ABHashtable import ABHashtable
 ; from org.allbinary.util.HashtableUtil import HashtableUtil
 ; from org.microemu.device.playn.PlaynImage import PlaynImage
+; from playn.core.CoreImage import CoreImage
 

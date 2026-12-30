@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.context.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass ContextConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -28,7 +29,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.business.context.configuration.ContextConfiguration [ContextConfiguration])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData [EmailServerConfigurationData])
@@ -43,13 +44,13 @@
     (setv emailServerConfigurationView (EmailServerConfigurationView emailConfigurationNode))
     (self.contextConfigurationInterface.setEmailServerConfigurationInterface (emailServerConfigurationView.getEmailConfigurationInterface))
     None)
-  (defn _constructor1_2 [self contextConfigurationInterface]
+  (defn _constructor1_2 [self #^ ContextConfigurationInterface contextConfigurationInterface]
     (__class__._init_fields self)
     (setv self.contextConfigurationInterface contextConfigurationInterface)
     None)
   (defn getContextConfigurationInterface [self]
     (return self.contextConfigurationInterface))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.context.configuration.ContextConfigurationData [ContextConfigurationData])
     (import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationView [EmailServerConfigurationView])
     (import org.w3c.dom.Document [Document])

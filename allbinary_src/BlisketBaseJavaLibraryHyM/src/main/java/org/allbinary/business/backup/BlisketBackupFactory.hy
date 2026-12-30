@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.backup
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BlisketBackupFactory []
   (setv #^ BlisketBackupFactory instance None)
@@ -31,13 +33,13 @@
     None)
   (defn [staticmethod] getInstance []
     (return BlisketBackupFactory.instance))
-  (defn getFileBasicArrayList [self pathString]
+  (defn getFileBasicArrayList [self #^ str pathString]
     (import org.allbinary.logic.io.file.AbFile [AbFile])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv path (AbPath pathString self.stringUtil.EMPTY_STRING))
     (setv file (AbFile.createAbFileFromAbPath path))
-    (return (self.directory.search file True)))
+    (return ((if (= (. (type self.directory) __name__) "Directory") (getattr self.directory "search_j2_2" self.directory.search) self.directory.search) file True)))
   (defn backup_j0 [self]
     (import org.allbinary.globals.PATH_GLOBALS [PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -52,7 +54,7 @@
       (setv backupPath (str stringBuffer))
       (setv path (AbPath backupPath self.stringUtil.EMPTY_STRING))
       (setv fileBasicArrayList (self.getFileBasicArrayList backupPath))
-      (self.backup fileBasicArrayList (+ (str (path.toFileSystemString)) "backup.zip"))
+      (self.backup fileBasicArrayList (+ (if (is-not (setx _js (path.toFileSystemString)) None) _js "null") "backup.zip"))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "backup()" e)))
     None)
@@ -93,7 +95,7 @@
         (stringBuffer.append viewsPath)
         (PreLogUtil.put (str stringBuffer) self "backupViews()")
         (fileBasicArrayList.addAllList (self.getFileBasicArrayList viewsPath)))
-      (self.backup fileBasicArrayList (+ (str (path.toFileSystemString)) "backupViews.zip"))
+      (self.backup fileBasicArrayList (+ (if (is-not (setx _js (path.toFileSystemString)) None) _js "null") "backupViews.zip"))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "backupViews()" e)))
     None)
@@ -137,7 +139,7 @@
         (stringBuffer.append resourcesPath)
         (PreLogUtil.put (str stringBuffer) self "backupResources()")
         (fileBasicArrayList.addAllList (self.getFileBasicArrayList resourcesPath)))
-      (self.backup fileBasicArrayList (+ (str (path.toFileSystemString)) "backupResources.zip"))
+      (self.backup fileBasicArrayList (+ (if (is-not (setx _js (path.toFileSystemString)) None) _js "null") "backupResources.zip"))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "backupResources()" e)))
     None)
@@ -165,16 +167,16 @@
       (setv nextStore None)
       (for [index (range 0 size)]
         (setv nextStore (storeFrontNamesBasicArrayList.get index))
-        (PreLogUtil.put (+ "Backup Store Jsps: " nextStore) self "backupJsps()")
+        (PreLogUtil.put (+ "Backup Store Jsps: " (if (is-not nextStore None) nextStore "null")) self "backupJsps()")
         (stringBuffer.delete 0 (stringBuffer.length))
         (stringBuffer.append (URLGLOBALS.getWebappPath))
         (stringBuffer.append nextStore)
         (fileBasicArrayList.addAllList (self.getFileBasicArrayList (str stringBuffer))))
-      (self.backup fileBasicArrayList (+ (str (path.toFileSystemString)) "backupJsps.zip"))
+      (self.backup fileBasicArrayList (+ (if (is-not (setx _js (path.toFileSystemString)) None) _js "null") "backupJsps.zip"))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "backupJsps()" e)))
     None)
-  (defn backup_j2 [self fileBasicArrayList zipFile]
+  (defn backup_j2 [self #^ BasicArrayList fileBasicArrayList #^ str zipFile]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.io.file.zip.ZipFileUtil [ZipFileUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -186,7 +188,7 @@
       (stringBuffer.append zipFile)
       (stringBuffer.append " BasicArrayList: ")
       (stringBuffer.appendint (fileBasicArrayList.size))
-      (PreLogUtil.put (+ "Creating Backup Zip File: " (str stringBuffer)) self "backup()")
+      (PreLogUtil.put (+ "Creating Backup Zip File: " (if (is-not (setx _js (str stringBuffer)) None) _js "null")) self "backup()")
       (. (ZipFileUtil.getInstance) (create zipFile fileBasicArrayList))
       (self.logUtil.putF "Created Backup Zip File" self "backup()")
       (except [e Exception]

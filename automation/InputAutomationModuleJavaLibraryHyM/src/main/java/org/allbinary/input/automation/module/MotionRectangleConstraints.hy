@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface [MotionRectangleConstraintsInterface])
 (defclass MotionRectangleConstraints [MotionRectangleConstraintsInterface]
   (defn _init_fields [self]
@@ -32,37 +33,37 @@
     (return self.minDimension))
   (defn getMaxDimension [self]
     (return self.maxDimension))
-  (defn isTooSmall [self rectangle]
+  (defn isTooSmall [self #^ Rectangle rectangle]
     (if (or (< rectangle.width (. (self.getMinDimension) width)) (< rectangle.height (. (self.getMinDimension) height)))
       (return True)
       (return False))
     None)
-  (defn isAreaTooSmall [self rectangle]
+  (defn isAreaTooSmall [self #^ Rectangle rectangle]
     (if (< (* rectangle.width rectangle.height) (self.getMinArea))
       (return True)
       (return False))
     None)
-  (defn isTooBig [self rectangle]
+  (defn isTooBig [self #^ Rectangle rectangle]
     (if (or (> rectangle.width (. (self.getMaxDimension) width)) (> rectangle.height (. (self.getMaxDimension) height)))
       (return True)
       (return False))
     None)
-  (defn isValid [self frame bufferedImage rectangle]
+  (defn isValid [self #^ int frame #^ BufferedImage bufferedImage #^ Rectangle rectangle]
     (raise (RuntimeError)))
-  (defn setMinDimension [self minDimension]
+  (defn setMinDimension [self #^ Dimension minDimension]
     (setv self.minDimension minDimension)
     None)
-  (defn setMaxDimension [self maxDimension]
+  (defn setMaxDimension [self #^ Dimension maxDimension]
     (setv self.maxDimension maxDimension)
     None)
   (defn getMaxMotionRectangles [self]
     (return self.maxMotionRectangles))
-  (defn setMaxMotionRectangles [self maxMotionRectangles]
+  (defn setMaxMotionRectangles [self #^ int maxMotionRectangles]
     (setv self.maxMotionRectangles maxMotionRectangles)
     None)
   (defn getMinArea [self]
     (return self.minArea))
-  (defn setMinArea [self minArea]
+  (defn setMinArea [self #^ int minArea]
     (setv self.minArea minArea)
     None))
 

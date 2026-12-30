@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass LayerPlacer []
   (defn _init_fields [self]
     (import org.allbinary.util.EnumerationUtil [EnumerationUtil])
@@ -23,14 +24,14 @@
     (when (not-in "dimension" (vars self))
       (setv self.dimension None))
     None)
-  (defn __init__ [self layerInterfaceVisitor dimension]
+  (defn __init__ [self #^ LayerInterfaceVisitor layerInterfaceVisitor #^ GPoint dimension]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.layer.LayerInterfaceVisitor [LayerInterfaceVisitor])
     (__class__._init_fields self)
     (setv self.layerInterfaceVisitor layerInterfaceVisitor)
     (setv self.dimension dimension)
     None)
-  (defn processList [self list_]
+  (defn processList [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv size (list_.size))
     (setv layerPlacementInterface None)
@@ -38,7 +39,7 @@
       (setv layerPlacementInterface (get list_.objectArray index))
       (self.process layerPlacementInterface))
     None)
-  (defn process [self layerPlacementInterface]
+  (defn process [self #^ LayerPlacementInterface layerPlacementInterface]
     (import java.util.Enumeration [Enumeration])
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
@@ -63,7 +64,7 @@
       (setv layerInterface (layerInterfaceFactory.getNexInstance layerHashtable x y z))
       (self.layerInterfaceVisitor.visit layerInterface))
     None)
-  (defn getPoint [self layerPlacementInterface]
+  (defn getPoint [self #^ LayerPlacementInterface layerPlacementInterface]
     (import org.allbinary.game.layer.LayerPlacementTypeFactory [LayerPlacementTypeFactory])
     (import org.allbinary.game.layer.LayerPlacementTypeFactory [LayerPlacementTypeFactory])
     (import org.allbinary.graphics.GPoint [GPoint])
@@ -71,19 +72,19 @@
     (setv pointFactory (PointFactory.getInstance))
     (setv layerPlacementType (layerPlacementInterface.getLayerType))
     (cond
-      (= layerPlacementType (. (LayerPlacementTypeFactory.getInstance) MAP))
+      (is layerPlacementType (. (LayerPlacementTypeFactory.getInstance) MAP))
         (do
           (setv width (layerPlacementInterface.getWidth))
           (setv height (layerPlacementInterface.getHeight))
           (setv x (java_divide (- (self.dimension.getX) width) 2))
           (setv y (java_divide (- (self.dimension.getY) height) 2))
           (return (pointFactory.createXY x y)))
-      (= layerPlacementType (. (LayerPlacementTypeFactory.getInstance) UP))
+      (is layerPlacementType (. (LayerPlacementTypeFactory.getInstance) UP))
         (do
           (setv width (layerPlacementInterface.getWidth))
           (setv height (layerPlacementInterface.getHeight))
           (setv x (java_divide (- (self.dimension.getX) width) 2))
-          (setv y (- height))
+          (setv y (if (and (<= (setx _jw (- height)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
           (return (pointFactory.createXY x y)))
       True
         (raise (Exception "PlacementType Not Recognized")))

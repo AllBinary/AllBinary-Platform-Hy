@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.ftp.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationInterface [FtpConfigurationInterface])
 (defclass FtpConfiguration [FtpConfigurationInterface]
   (defn _init_fields [self]
@@ -35,7 +36,7 @@
   (defn _constructor0 [self]
     (__class__._init_fields self)
     None)
-  (defn _constructor1 [self hashMap]
+  (defn _constructor1 [self #^ HashMap hashMap]
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
@@ -55,16 +56,16 @@
     (return self.ftpUserName))
   (defn getPassword [self]
     (return self.ftpPassword))
-  (defn setServer [self value]
+  (defn setServer [self #^ str value]
     (setv self.ftpServer value)
     None)
-  (defn setPath [self value]
+  (defn setPath [self #^ str value]
     (setv self.ftpPath value)
     None)
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.ftpUserName value)
     None)
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (setv self.ftpPassword value)
     None))
 

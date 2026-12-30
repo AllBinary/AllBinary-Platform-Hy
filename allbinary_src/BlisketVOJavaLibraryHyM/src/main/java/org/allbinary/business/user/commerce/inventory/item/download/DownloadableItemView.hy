@@ -13,7 +13,10 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item.download
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass DownloadableItemView [DomNodeInterface]
   (defn _init_fields [self]
@@ -24,11 +27,11 @@
     (when (not-in "downloadableItem" (vars self))
       (setv self.downloadableItem None))
     None)
-  (defn __init__ [self downloadableItem]
+  (defn __init__ [self #^ DownloadableItem downloadableItem]
     (__class__._init_fields self)
     (setv self.downloadableItem downloadableItem)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
@@ -48,7 +51,7 @@
       (self.logUtil.putF self.commonStrings.START self "toXmlNode"))
     (setv hashMap (self.downloadableItem.toHashMap))
     (setv totalTime (int (self.downloadableItem.getValidTime)))
-    (setv calendar (datetime.datetime.now))
+    (setv calendar (Calendar.getInstance))
     (setv year (calendar.get Calendar.YEAR))
     (setv month (calendar.get Calendar.MONTH))
     (setv day (calendar.get Calendar.DAY_OF_MONTH))
@@ -62,12 +65,12 @@
     (setv hourDelta (calendar.get Calendar.HOUR))
     (setv minuteDelta (calendar.get Calendar.MINUTE))
     (setv secondDelta (calendar.get Calendar.SECOND))
-    (hashMap.put DownloadItemData.VALID_TIME_YEARS (str (- yearDelta year)))
-    (hashMap.put DownloadItemData.VALID_TIME_MONTHS (str (- monthDelta month)))
-    (hashMap.put DownloadItemData.VALID_TIME_DAYS (str (- dayDelta day)))
-    (hashMap.put DownloadItemData.VALID_TIME_HOURS (str (- hourDelta hour)))
-    (hashMap.put DownloadItemData.VALID_TIME_MINUTES (str (- minuteDelta minute)))
-    (hashMap.put DownloadItemData.VALID_TIME_SECONDS (str (- secondDelta second)))
+    (hashMap.put DownloadItemData.VALID_TIME_YEARS (if (and (<= (setx _jw (- yearDelta year)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (hashMap.put DownloadItemData.VALID_TIME_MONTHS (if (and (<= (setx _jw (- monthDelta month)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (hashMap.put DownloadItemData.VALID_TIME_DAYS (if (and (<= (setx _jw (- dayDelta day)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (hashMap.put DownloadItemData.VALID_TIME_HOURS (if (and (<= (setx _jw (- hourDelta hour)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (hashMap.put DownloadItemData.VALID_TIME_MINUTES (if (and (<= (setx _jw (- minuteDelta minute)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (hashMap.put DownloadItemData.VALID_TIME_SECONDS (if (and (<= (setx _jw (- secondDelta second)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     (setv keySet (hashMap.keySet))
     (setv node (document.createElement DownloadItemData.NAME))
     (setv stringUtil (StringUtil.getInstance))
@@ -77,7 +80,7 @@
       (setv name (get nameArray index))
       (setv value (hashMap.get name))
       (setv value (stringUtil.getNonNull value))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
     (return node))
   (defn toXmlDoc [self]
     (import org.w3c.dom.Document [Document])
@@ -96,6 +99,4 @@
 ; from org.w3c.dom.Node import Node
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-; java.lang classes the module uses (Cython resolves module names when it compiles)
-(import java.util.Calendar [Calendar])
 

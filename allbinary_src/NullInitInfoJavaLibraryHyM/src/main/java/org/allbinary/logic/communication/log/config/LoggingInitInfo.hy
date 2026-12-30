@@ -13,51 +13,43 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.log.config
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
+(import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LoggingInitInfo []
+  (setv #^ object CLASS_LOCK_OBJECT None)
   (setv #^ BasicArrayList logConfigInfoList None)
   (setv #^ bool hasRead False)
   (setv _lock (threading.RLock))
   (defn __init__ [self]
     None)
   (defn [staticmethod] write []
-    (with [LoggingInitInfo._lock]
-      (return (LoggingInitInfo._write_unlocked)))
-    None)
-  (defn [staticmethod] _write_unlocked []
-    (try
-      (setv LoggingInitInfo.hasRead False)
-      (except [e Exception]
-        (raise e)))
+    (with [(java_monitor LoggingInitInfo.CLASS_LOCK_OBJECT)]
+      (try
+        (setv LoggingInitInfo.hasRead False)
+        (except [e Exception]
+          (raise e))))
     None)
   (defn [staticmethod] read []
-    (with [LoggingInitInfo._lock]
-      (return (LoggingInitInfo._read_unlocked)))
+    (with [(java_monitor LoggingInitInfo.CLASS_LOCK_OBJECT)]
+      (try
+        None
+        (except [e Exception]
+          (raise e))))
     None)
-  (defn [staticmethod] _read_unlocked []
-    (try
-      None
-      (except [e Exception]
-        (raise e)))
-    None)
-  (defn [staticmethod] setHasRead [value]
-    (with [LoggingInitInfo._lock]
-      (return (LoggingInitInfo._setHasRead_unlocked value)))
-    None)
-  (defn [staticmethod] _setHasRead_unlocked [value]
-    (setv LoggingInitInfo.hasRead value)
+  (defn [staticmethod] setHasRead [#^ bool value]
+    (with [(java_monitor LoggingInitInfo.CLASS_LOCK_OBJECT)]
+      (setv LoggingInitInfo.hasRead value))
     None)
   (defn [staticmethod] updateIfNeeded []
-    (with [LoggingInitInfo._lock]
-      (return (LoggingInitInfo._updateIfNeeded_unlocked)))
-    None)
-  (defn [staticmethod] _updateIfNeeded_unlocked []
-    (when (not LoggingInitInfo.hasRead)
-      (LoggingInitInfo.read)
-      (setv LoggingInitInfo.hasRead True)
-      (when (is LoggingInitInfo.logConfigInfoList None)
-        (raise (Exception "Read Failed"))))
+    (with [(java_monitor LoggingInitInfo.CLASS_LOCK_OBJECT)]
+      (when (not LoggingInitInfo.hasRead)
+        (LoggingInitInfo.read)
+        (setv LoggingInitInfo.hasRead True)
+        (when (is LoggingInitInfo.logConfigInfoList None)
+          (raise (Exception "Read Failed")))))
     None)
   (defn isValid [self]
     (try
@@ -65,13 +57,10 @@
       (except [e Exception]
         (return False)))
     None)
-  (defn [staticmethod] set [logConfigInfoList]
-    (with [LoggingInitInfo._lock]
-      (return (LoggingInitInfo._set_unlocked logConfigInfoList)))
-    None)
-  (defn [staticmethod] _set_unlocked [logConfigInfoList]
+  (defn [staticmethod] set [#^ BasicArrayList logConfigInfoList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
-    (setv LoggingInitInfo.logConfigInfoList logConfigInfoList)
+    (with [(java_monitor LoggingInitInfo.CLASS_LOCK_OBJECT)]
+      (setv LoggingInitInfo.logConfigInfoList logConfigInfoList))
     None)
   (defn [staticmethod] get []
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -102,4 +91,8 @@
 
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.util.BasicArrayListD import BasicArrayListD
+(defn _LoggingInitInfo_CLASS_LOCK_OBJECT []
+  (return (object)))
+
+(lazy_static LoggingInitInfo "CLASS_LOCK_OBJECT" _LoggingInitInfo_CLASS_LOCK_OBJECT)
 

@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.init.Init [Init])
 (defclass [java_inherited_overloads] TouchButtonAndroidResources [Init]
   (defn __init__ [self]
@@ -51,7 +53,7 @@
         (setv (get RESOURCE_ARRAY 7) androidResources.raw.touch_button_strafe_left_arrow_128_by_128)
         (setv (get RESOURCE_ARRAY 8) androidResources.raw.touch_button_strafe_right_arrow_128_by_128)
         (when (java_predicate (. (OperatingSystemFactory.getInstance) (getOperatingSystemInstance)) "isOverScan")
-          (resourceUtil.addResource (. (get RESOURCE_STRING_ARRAY 2) HINT) (str androidResources.raw.ouya_o))))
+          (resourceUtil.addResource (. (get RESOURCE_STRING_ARRAY 2) HINT) (int androidResources.raw.ouya_o))))
       (do
         (setv (get RESOURCE_ARRAY 0) androidResources.raw.touch_button_64_by_64)
         (setv (get RESOURCE_ARRAY 1) androidResources.raw.touch_button_generic_action_64_by_64)
@@ -63,7 +65,7 @@
         (setv (get RESOURCE_ARRAY 7) androidResources.raw.touch_button_strafe_left_arrow_64_by_64)
         (setv (get RESOURCE_ARRAY 8) androidResources.raw.touch_button_strafe_right_arrow_64_by_64)))
     (for [index (range 0 (len RESOURCE_ARRAY))]
-      (resourceUtil.addResource (. (get RESOURCE_STRING_ARRAY index) RESOURCE) (str (get RESOURCE_ARRAY index))))
+      (resourceUtil.addResource (. (get RESOURCE_STRING_ARRAY index) RESOURCE) (get RESOURCE_ARRAY index)))
     None))
 
 ; from org.allbinary.AndroidResources import AndroidResources

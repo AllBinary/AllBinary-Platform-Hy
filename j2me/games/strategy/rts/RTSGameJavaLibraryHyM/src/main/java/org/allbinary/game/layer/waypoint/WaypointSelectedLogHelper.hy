@@ -14,6 +14,8 @@
 ; package org.allbinary.game.layer.waypoint
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.waypoint.WaypointLogHelper [WaypointLogHelper])
 (defclass [java_inherited_overloads] WaypointSelectedLogHelper [WaypointLogHelper]
@@ -38,7 +40,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return WaypointSelectedLogHelper.instanceC))
-  (defn onWaypointEvent [self associatedAdvancedRTSGameLayer advancedRTSGameLayer]
+  (defn onWaypointEvent [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ PathFindingLayerInterface advancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -50,7 +52,7 @@
       (stringBuffer.append (. (advancedRTSGameLayer.getParentLayer) (getName))))
     (self.logUtil.putF (str stringBuffer) self "onWaypointEvent")
     None)
-  (defn addWaypointFromBuilding [self associatedAdvancedRTSGameLayer advancedRTSGameLayer]
+  (defn addWaypointFromBuilding [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ PathFindingLayerInterface advancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
@@ -62,7 +64,7 @@
       (stringBuffer.append (. (advancedRTSGameLayer.getParentLayer) (getName))))
     (self.logUtil.putF (str stringBuffer) self "selected: onWaypointEvent")
     None)
-  (defn addWaypointFromBuildingList [self associatedAdvancedRTSGameLayer advancedRTSGameLayer list_]
+  (defn addWaypointFromBuildingList [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ PathFindingLayerInterface advancedRTSGameLayer #^ BasicArrayList list_]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -72,7 +74,7 @@
     (stringBuffer.append (self.stringUtil.toString list_))
     (self.logUtil.putF (str stringBuffer) self "selected: onWaypointEvent")
     None)
-  (defn insertWaypoint [self associatedAdvancedRTSGameLayer index rtsLayer waypointName]
+  (defn insertWaypoint [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ int index #^ CollidableDestroyableDamageableLayer rtsLayer #^ str waypointName]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -85,7 +87,7 @@
     (stringBuffer.append " for Waypoint: ")
     (self.logUtil.putF (str stringBuffer) self "selected: insertWaypoint")
     None)
-  (defn insertWaypointList [self associatedAdvancedRTSGameLayer index rtsLayer waypointName list_]
+  (defn insertWaypointList [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ int index #^ CollidableDestroyableDamageableLayer rtsLayer #^ str waypointName #^ BasicArrayList list_]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer [CollidableDestroyableDamageableLayer])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -100,7 +102,7 @@
     (stringBuffer.append (self.stringUtil.toString list_))
     (self.logUtil.putF (str stringBuffer) self "selected: insertWaypoint")
     None)
-  (defn setRandomGeographicMapCellHistoryList [self associatedAdvancedRTSGameLayer pathsList]
+  (defn setRandomGeographicMapCellHistoryList [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ BasicArrayList pathsList]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.string.CommonLabels [CommonLabels])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -115,34 +117,34 @@
     (stringBuffer.append (self.stringUtil.toString pathsList))
     (self.logUtil.putF (str stringBuffer) self "selected: setRandomGeographicMapCellHistory")
     None)
-  (defn moveAwayFromBuilding [self associatedAdvancedRTSGameLayer]
+  (defn moveAwayFromBuilding [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " Trying to move away from building"))) self "selected: moveAwayFromBuilding")
     None)
-  (defn needToMove [self associatedAdvancedRTSGameLayer unitWaypointBehavior]
+  (defn needToMove [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ WaypointBehaviorBase unitWaypointBehavior]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.game.layer.WaypointBehaviorBase [WaypointBehaviorBase])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append (unitWaypointBehavior.getMovementLogicAsString)))) self "needToMove")
     None)
-  (defn setRandomGeographicMapCellHistory [self associatedAdvancedRTSGameLayer]
+  (defn setRandomGeographicMapCellHistory [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " pathsList is null"))) self "setRandomGeographicMapCellHistory")
     None)
-  (defn setCurrentPathGeographicMapCellPosition [self associatedAdvancedRTSGameLayer existingCurrentPathGeographicMapCellPosition currentPathGeographicMapCellPosition]
+  (defn setCurrentPathGeographicMapCellPosition [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ GeographicMapCellPosition existingCurrentPathGeographicMapCellPosition #^ GeographicMapCellPosition currentPathGeographicMapCellPosition]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (when (is existingCurrentPathGeographicMapCellPosition None)
       (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " currentPathGeographicMapCellPosition: ") (append (self.stringUtil.toString currentPathGeographicMapCellPosition)))) self "setCurrentPathGeographicMapCellPosition"))
     None)
-  (defn setNextUnvisitedPathGeographicMapCellPosition [self associatedAdvancedRTSGameLayer existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition]
+  (defn setNextUnvisitedPathGeographicMapCellPosition [self #^ PathFindingLayerInterface associatedAdvancedRTSGameLayer #^ GeographicMapCellPosition existingNextUnvisitedPathGeographicMapCellPosition #^ GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
-    (when (!= existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)
+    (when (is-not existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)
       (self.logUtil.putF (str (. (StringMaker) (append (associatedAdvancedRTSGameLayer.getName)) (append " nextUnvisitedPathGeographicMapCellPosition: ") (append (self.stringUtil.toString nextUnvisitedPathGeographicMapCellPosition)))) self "setNextUnvisitedPathGeographicMapCellPosition"))
     None))
 

@@ -13,10 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.crypt
 (import __future__ [annotations])
+(import java.lang.JavaBoxes [Byte])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass DatabaseEncoder []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] encode [value]
+  (defn [staticmethod] encode [#^ (get list int) value]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -27,7 +30,7 @@
       (setv stringBuffer (StringMaker))
       (for [index (range 0 (len array))]
         (stringBuffer.append (str (int (get array index))))
-        (when (< index (- (len array) 1))
+        (when (< index (if (and (<= (setx _jw (- (len array) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
           (stringBuffer.append (. (CommonSeps.getInstance) SPACE))))
       (return (str stringBuffer))
       (except [e Exception]
@@ -35,7 +38,7 @@
         (PreLogUtil.putOE commonStrings.EXCEPTION "DatabaseEncoder" "decode" e)
         (return (. (StringUtil.getInstance) EMPTY_STRING))))
     None)
-  (defn [staticmethod] decode [value]
+  (defn [staticmethod] decode [#^ str value]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.tokens.Tokenizer [Tokenizer])
@@ -68,6 +71,4 @@
 ; from org.allbinary.string.CommonStrings import CommonStrings
 ; from org.allbinary.util.BasicArrayList import BasicArrayList
 ; from org.allbinary.util.BasicArrayListD import BasicArrayListD
-; java.lang classes the module uses (Cython resolves module names when it compiles)
-(import java.lang.Byte [Byte])
 

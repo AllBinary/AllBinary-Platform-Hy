@@ -13,13 +13,14 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category.properties.root
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface [RootCategoryPropertiesInterface])
 (defclass RootCategoryPropertiesAbstract [RootCategoryPropertiesInterface]
   (defn _init_fields [self]
     (import org.allbinary.business.category.CategoryData [CategoryData])
     (import org.allbinary.logic.io.path.AbPathData [AbPathData])
     (setv self.category (. (CategoryData.getInstance) ROOTCATEGORY))
-    (setv self.fileName (+ self.category (str (. (AbPathData.getInstance) EXTENSION_SEP)) (str (. (CategoryData.getInstance) UNCRYPTED_EXTENSION))))
+    (setv self.fileName (+ (if (is-not self.category None) self.category "null") (java_str (. (AbPathData.getInstance) EXTENSION_SEP)) (java_str (. (CategoryData.getInstance) UNCRYPTED_EXTENSION))))
     None)
   (defn __init__ [self]
     (__class__._init_fields self)
@@ -28,12 +29,12 @@
     (return (self.getValue)))
   (defn getValue [self]
     (return self.category))
-  (defn setValue [self value]
+  (defn setValue [self #^ str value]
     (raise (Exception "No Value Allowed")))
-  (defn setRootFilePath_j1_1 [self value]
+  (defn setRootFilePath_j1_1 [self #^ AbPath value]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (raise (RuntimeError)))
-  (defn setRootFilePath_j1_2 [self value]
+  (defn setRootFilePath_j1_2 [self #^ str value]
     (raise (Exception "No Value Allowed")))
   (defn setRootFilePath [self #* args]
     (when (and (= (len args) 1) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "AbPath")))))
@@ -51,10 +52,10 @@
     (raise (Exception "No A Real Root")))
   (defn isRoot [self]
     (raise (Exception "Root but not implemented")))
-  (defn getWebAppPath [self categoryHierarchyInterface]
+  (defn getWebAppPath [self #^ CategoryHierarchyInterface categoryHierarchyInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (raise (Exception "Not Root")))
-  (defn getPath [self categoryHierarchyInterface]
+  (defn getPath [self #^ CategoryHierarchyInterface categoryHierarchyInterface]
     (import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface [CategoryHierarchyInterface])
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (return (AbPath.createAbPath)))
@@ -78,7 +79,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))

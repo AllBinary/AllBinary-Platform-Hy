@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] ImageActionScriptOutputJPanel [JPanel]
   (defn _java_defaults [self]
@@ -57,7 +59,7 @@
     (when (not-in "titleJLabel" (vars self))
       (setv self.titleJLabel None))
     None)
-  (defn __init__ [self capturedImageActionScriptOutputInterface]
+  (defn __init__ [self #^ ImageActionScriptOutputInterface capturedImageActionScriptOutputInterface]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -76,7 +78,7 @@
     (setv size (vector.size))
     (for [index (range 0 size)]
       (setv imageType (vector.get index))
-      (setv (get selectedArray (- (setx index (+ index 1)) 1)) (imageType.getIndex)))
+      (setv (get selectedArray (if (< index 1073741823) (- (setx index (+ index 1)) 1) (if (!= index 2147483647) (- (setx index (+ index 1)) 1) (+ (setx index (- 2147483648)) 4294967295)))) (imageType.getIndex)))
     (self.itemTypesJList.setSelectedIndices selectedArray)
     (when (java_predicate self.capturedImageActionScriptOutputInterface "isSaved")
       (self.saveJCheckBox.setSelected True))
@@ -110,7 +112,7 @@
     None)
   (defn getCapturedImageActionJDialog [self]
     (return self.capturedImageActionJDialog))
-  (defn setCapturedImageActionJDialog [self capturedImageActionJDialog]
+  (defn setCapturedImageActionJDialog [self #^ JDialog capturedImageActionJDialog]
     (setv self.capturedImageActionJDialog capturedImageActionJDialog)
     None)
   (defn initComponents [self]
@@ -128,7 +130,7 @@
     (self.okJButton.setText "OK")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68305 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "okJButtonActionPerformed") self _java_listener_owner) (okJButtonActionPerformed evt))
         None))
     (self.okJButton.addActionListener (_JavaListenerN68305))
@@ -140,37 +142,47 @@
     (self.displayJCheckBox.setMargin (Insets 0 0 0 0))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68710 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "displayJCheckBoxActionPerformed") self _java_listener_owner) (displayJCheckBoxActionPerformed evt))
         None))
     (self.displayJCheckBox.addActionListener (_JavaListenerN68710))
-    (self.itemTypesJList.setModel (AbstractListModel))
+    (setv _java_listener_owner self)
+    (defclass _JavaListenerN68819 [AbstractListModel]
+      (defn __init__ [self #* _java_args]
+        (. (super) (__init__ #* _java_args))
+        (setv self.strings ["Item 1" "Item 2" "Item 3" "Item 4" "Item 5"])
+        None)
+      (defn getSize [self]
+        (return (len self.strings)))
+      (defn getElementAt [self #^ int i]
+        (return (get self.strings i))))
+    (self.itemTypesJList.setModel (_JavaListenerN68819))
     (self.jScrollPane1.setViewportView self.itemTypesJList)
     (setv capturedImageActionJDialogLayout (GroupLayout (self.capturedImageActionJDialog.getContentPane)))
     (. (self.capturedImageActionJDialog.getContentPane) (setLayout capturedImageActionJDialogLayout))
-    (capturedImageActionJDialogLayout.setHorizontalGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGap 61 61 61) (addComponent self.titleJLabel))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addContainerGap) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.displayJCheckBox) (addComponent self.saveJCheckBox GroupLayout.Alignment.TRAILING))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGap 84 84 84) (addComponent self.okJButton))))))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.jScrollPane1 GroupLayout.DEFAULT_SIZE 216 Short.MAX_VALUE))))) (addContainerGap)))))
-    (capturedImageActionJDialogLayout.setVerticalGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addComponent self.titleJLabel) (addGap 5 5 5) (addComponent self.jScrollPane1 GroupLayout.DEFAULT_SIZE 105 Short.MAX_VALUE) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.saveJCheckBox) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.displayJCheckBox) (addGap 9 9 9) (addComponent self.okJButton) (addContainerGap)))))
+    (capturedImageActionJDialogLayout.setHorizontalGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGap 61 61 61) (addComponent self.titleJLabel))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addContainerGap) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.displayJCheckBox) (addComponent self.saveJCheckBox GroupLayout.Alignment.TRAILING))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addGap 84 84 84) (addComponent self.okJButton))))))) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.jScrollPane1 GroupLayout.DEFAULT_SIZE 216 32767))))) (addContainerGap)))))
+    (capturedImageActionJDialogLayout.setVerticalGroup (. (capturedImageActionJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (capturedImageActionJDialogLayout.createSequentialGroup) (addComponent self.titleJLabel) (addGap 5 5 5) (addComponent self.jScrollPane1 GroupLayout.DEFAULT_SIZE 105 32767) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.saveJCheckBox) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED) (addComponent self.displayJCheckBox) (addGap 9 9 9) (addComponent self.okJButton) (addContainerGap)))))
     (self.setMinimumSize (Dimension 100 0))
     (self.capturedImageActionJButton.setText "Edit")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70175 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "capturedImageActionJButtonActionPerformed") self _java_listener_owner) (capturedImageActionJButtonActionPerformed evt))
         None))
     (self.capturedImageActionJButton.addActionListener (_JavaListenerN70175))
     (self.jLabel1.setText "Capture Image:")
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE Short.MAX_VALUE) (addComponent self.capturedImageActionJButton)))))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createSequentialGroup) (addComponent self.jLabel1) (addPreferredGap LayoutStyle.ComponentPlacement.RELATED GroupLayout.DEFAULT_SIZE 32767) (addComponent self.capturedImageActionJButton)))))
     (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (layout.createParallelGroup GroupLayout.Alignment.BASELINE) (addComponent self.jLabel1) (addComponent self.capturedImageActionJButton)))))
     None)
-  (defn displayJCheckBoxActionPerformed [self evt]
+  (defn displayJCheckBoxActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn okJButtonActionPerformed [self evt]
+  (defn okJButtonActionPerformed [self #^ ActionEvent evt]
     (self.update)
     (. (self.getCapturedImageActionJDialog) (setVisible False))
     None)
-  (defn capturedImageActionJButtonActionPerformed [self evt]
+  (defn capturedImageActionJButtonActionPerformed [self #^ ActionEvent evt]
     (. (self.getCapturedImageActionJDialog) (setVisible True))
     None))
 

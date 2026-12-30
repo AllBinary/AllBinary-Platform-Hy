@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.device
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface [OpenGLSurfaceChangedInterface])
 (import org.allbinary.device.GraphicsInterface [GraphicsInterface])
@@ -13,10 +14,10 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn updateGL [self gl]
+  (defn updateGL [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     None)
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     None)
   (defn init [self]
@@ -30,7 +31,7 @@
   (defn getGlP [self]
     (import javax.microedition.khronos.opengles.GL10 [GL10])
     (return self.gl))
-  (defn setFontDebug [self font fontDebug]
+  (defn setFontDebug [self #^ Font font #^ FontDebugBase fontDebug]
     (import javax.microedition.lcdui.Font [Font])
     (import org.allbinary.graphics.font.FontDebugBase [FontDebugBase])
     (raise (RuntimeError))))

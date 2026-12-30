@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.image.BaseImageAnimationFactory [BaseImageAnimationFactory])
 (defclass [java_inherited_overloads] VectorToImageArrayRotationAnimationFactory [BaseImageAnimationFactory]
   (defn _java_defaults [self]
@@ -27,7 +28,7 @@
     (when (not-in "angleIncrement" (vars self))
       (setv self.angleIncrement 0))
     None)
-  (defn __init__ [self vectorInfo basicColor animationBehaviorFactory]
+  (defn __init__ [self #^ VectorInfo vectorInfo #^ BasicColor basicColor #^ AnimationBehaviorFactory animationBehaviorFactory]
     (__class__._java_defaults self)
     (import org.allbinary.animation.AnimationBehaviorFactory [AnimationBehaviorFactory])
     (import org.allbinary.animation.VectorAnimation [VectorAnimation])
@@ -45,21 +46,21 @@
     (import org.allbinary.media.image.ImageToRotationImageArrayUtil [ImageToRotationImageArrayUtil])
     (setv angleFactory (AngleFactory.getInstance))
     (setv self.angleIncrement (java_divide angleFactory.TOTAL_ANGLE (. (GameConfigurationCentral.getInstance) (getGameControlFidelity))))
-    (setv self.imageArray (. (ImageToRotationImageArrayUtil.getInstance) (generate (self.getImage) (self.getAngleIncrement) (int angleFactory.TOTAL_ANGLE))))
+    (setv self.imageArray (. (ImageToRotationImageArrayUtil.getInstance) (generate (self.getImage) (self.getAngleIncrement) angleFactory.TOTAL_ANGLE)))
     None)
-  (defn getInstance [self instanceId]
+  (defn getInstance [self #^ int instanceId]
     (import org.allbinary.animation.image.AdjustedImageArrayRotationAnimation [AdjustedImageArrayRotationAnimation])
     (import org.allbinary.animation.image.AdjustedImageArrayRotationAnimation [AdjustedImageArrayRotationAnimation])
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.math.AngleFactory [AngleFactory])
     (import org.allbinary.math.AngleInfo [AngleInfo])
     (if (or (!= self.animationFactoryInitializationVisitor.dx 0) (!= self.animationFactoryInitializationVisitor.dy 0))
-      (return (AdjustedImageArrayRotationAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int (self.getAngleIncrement)) 32768) 65536) 32768)) (int (. (AngleFactory.getInstance) TOTAL_ANGLE)) self.animationFactoryInitializationVisitor.dx self.animationFactoryInitializationVisitor.dy (self.animationBehaviorFactory.getOrCreateInstance)))
-      (return (AdjustedImageArrayRotationAnimation.createAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int self.angleIncrement) 32768) 65536) 32768)) (int (. (AngleFactory.getInstance) TOTAL_ANGLE)) (self.animationBehaviorFactory.getOrCreateInstance))))
+      (return (AdjustedImageArrayRotationAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int (self.getAngleIncrement)) 32768) 65536) 32768)) (. (AngleFactory.getInstance) TOTAL_ANGLE) self.animationFactoryInitializationVisitor.dx self.animationFactoryInitializationVisitor.dy (self.animationBehaviorFactory.getOrCreateInstance)))
+      (return (AdjustedImageArrayRotationAnimation.createAnimation self.imageArray (AngleInfo.getInstance (- (% (+ (int self.angleIncrement) 32768) 65536) 32768)) (. (AngleFactory.getInstance) TOTAL_ANGLE) (self.animationBehaviorFactory.getOrCreateInstance))))
     None)
   (defn getAngleIncrement [self]
     (return self.angleIncrement))
-  (defn setInitialScale [self scaleProperties]
+  (defn setInitialScale [self #^ ScaleProperties scaleProperties]
     (import org.allbinary.media.ScaleProperties [ScaleProperties])
     None))
 

@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.paint
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (import org.allbinary.graphics.paint.Paintable [Paintable])
@@ -43,7 +44,7 @@
     (setv self.fontHeight 0)
     (setv self.anchor Anchor.TOP_LEFT)
     None)
-  (defn __init__ [self text basicColor]
+  (defn __init__ [self #^ str text #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__))
@@ -51,7 +52,7 @@
     (setv self.text text)
     (setv self.basicColor basicColor)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -60,21 +61,21 @@
     (setv self.fontHeight (font.getHeight))
     (setv self.myFontProcessor (MyFontProcessor.getInstance))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (setv width (get (self.displayInfoSingleton.getLast) self.displayInfoSingleton.WIDTH))
     (graphics.setColor (int (self.getBasicColorP)))
-    (graphics.drawString self.text (- (>> (int width) (& (int 1) 31)) self.topScoresWidth) self.fontHeight self.anchor)
+    (graphics.drawString self.text (if (and (<= (setx _jw (- (>> (int width) (& (int 1) 31)) self.topScoresWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) self.fontHeight self.anchor)
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.basicColor basicColor)
     None)
   (defn getBasicColorP [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.basicColor))
-  (defn setText [self text]
+  (defn setText [self #^ str text]
     (setv self.text text)
     (setv self.myFontProcessor self.updateMyFontProcessor)
     None)

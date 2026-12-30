@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.io.path
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (defclass AbPath []
   (setv #^ str NETWORK_SEP ":/")
   (defn _init_fields [self]
@@ -37,7 +40,7 @@
       (except [ex Exception]
         (raise (RuntimeError))))
     None)
-  (defn __init__ [self aPath name]
+  (defn __init__ [self #^ str aPath #^ str name]
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (__class__._init_fields self)
     (setv stringValidationUtil (StringValidationUtil.getInstance))
@@ -56,16 +59,16 @@
     (self.setPath self.abPathData.SEPARATOR)
     (setv self.nameP self.EMPTY_STRING)
     None)
-  (defn getSchema [self aPath]
+  (defn getSchema [self #^ str aPath]
     (setv beginIndex (aPath.find self.commonSeps.COLON))
     (when (>= beginIndex 0)
       (setv self.hasSchemaP True)
-      (return (cut aPath 0 beginIndex None)))
+      (return (java_substring aPath 0 beginIndex)))
     (setv self.hasSchemaP False)
     (return self.EMPTY_STRING))
   (defn hasSchema [self]
     (return self.hasSchemaP))
-  (defn getPathFromPath [self aPath]
+  (defn getPathFromPath [self #^ str aPath]
     (import org.allbinary.logic.io.file.FilePathData [FilePathData])
     (setv filePathData (FilePathData.getInstance))
     (setv tempPath aPath)
@@ -74,15 +77,15 @@
       (do
         (setv beginIndex (tempPath.find self.commonSeps.COLON))
         (when (>= beginIndex 0)
-          (+= beginIndex 1)
+          (setv beginIndex (if (!= beginIndex 2147483647) (+ beginIndex 1) (- 2147483648)))
           (while (or (= (get tempPath beginIndex) self.abPathData.SEPARATORCHAR) (= (get tempPath beginIndex) filePathData.SEPARATORCHAR))
-            (+= beginIndex 1)
-            (+= self.numberOfSeps 1)
+            (setv beginIndex (if (!= beginIndex 2147483647) (+ beginIndex 1) (- 2147483648)))
+            (setv self.numberOfSeps (if (!= self.numberOfSeps 2147483647) (+ self.numberOfSeps 1) (- 2147483648)))
             (when (> self.numberOfSeps 2)
               (raise (Exception "Should Not Have More Than Two Seps"))))
-          (setv tempPath (cut tempPath beginIndex (len tempPath) None)))))
+          (setv tempPath (java_substring tempPath beginIndex (len tempPath))))))
     (return tempPath))
-  (defn setName [self name]
+  (defn setName [self #^ str name]
     (setv self.nameP name)
     None)
   (defn getName [self]
@@ -112,11 +115,11 @@
         (stringBuffer.append (FilePathUtil.adjust (self.getPath)))
         (stringBuffer.append self.nameP)
         (return (str stringBuffer)))
-      (return (+ (str (FilePathUtil.adjust (self.getPath))) self.nameP)))
+      (return (+ (if (is-not (setx _js (FilePathUtil.adjust (self.getPath))) None) _js "null") (if (is-not self.nameP None) self.nameP "null"))))
     None)
   (defn getPath [self]
     (return self.path))
-  (defn setPath [self path]
+  (defn setPath [self #^ str path]
     (setv self.path path)
     None))
 

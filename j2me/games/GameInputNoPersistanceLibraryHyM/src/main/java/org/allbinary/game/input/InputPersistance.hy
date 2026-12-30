@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.configuration.persistance.BasicPersitance [BasicPersitance])
 ;GameInputNoPersistanceLibrary
 (defclass [java_inherited_overloads] InputPersistance [BasicPersitance]
@@ -25,12 +27,12 @@
     (import org.allbinary.util.HashtableUtil [HashtableUtil])
     (setv self.hashtableUtil (HashtableUtil.getInstance))
     None)
-  (defn __init__ [self name]
+  (defn __init__ [self #^ str name]
     (__class__._java_defaults self)
     (. (super) (__init__ name))
     (__class__._init_fields self)
     None)
-  (defn loadAll [self abeClientInformation]
+  (defn loadAll [self #^ AbeClientInformationInterface abeClientInformation]
     (import javax.microedition.rms.RecordEnumeration [RecordEnumeration])
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import org.allbinary.game.configuration.persistance.NullRecordComparator [NullRecordComparator])
@@ -55,7 +57,7 @@
       (self.idList.add (smallIntegerSingletonFactory.getAt id)))
     (recordStore.closeRecordStore)
     None)
-  (defn save [self abeClientInformation hashtable]
+  (defn save [self #^ AbeClientInformationInterface abeClientInformation #^ (get ABHashtable #(object object)) hashtable]
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.logic.string.StringMaker [StringMaker])

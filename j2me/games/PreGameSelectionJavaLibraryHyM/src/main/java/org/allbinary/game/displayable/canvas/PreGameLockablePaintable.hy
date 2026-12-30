@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.form.LockablePaintable [LockablePaintable])
 (defclass [java_inherited_overloads] PreGameLockablePaintable [LockablePaintable]
   (defn _java_defaults [self]
@@ -28,7 +29,7 @@
     (when (not-in "paintableForm" (vars self))
       (setv self.paintableForm None))
     None)
-  (defn __init__ [self paintableForm lockedIndex]
+  (defn __init__ [self #^ ScrollCurrentSelectionForm paintableForm #^ int lockedIndex]
     (__class__._java_defaults self)
     (import org.allbinary.image.GameFeatureImageCacheFactory [GameFeatureImageCacheFactory])
     (import org.allbinary.logic.system.security.licensing.LockedResources [LockedResources])
@@ -38,7 +39,7 @@
     (setv self.paintableForm paintableForm)
     (setv self.halfWidth (java_divide (. (GameFeatureImageCacheFactory.getInstance) (getWithKey (. (LockedResources.getInstance) LOCKED_DEMO_GAME_FEATURE_RESOURCE)) (getWidth)) 2))
     None)
-  (defn paint [self graphics currentIndex x y]
+  (defn paint [self #^ Graphics graphics #^ int currentIndex #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.logic.system.security.licensing.LockedUtil [LockedUtil])
     (when (and (java_predicate (LockedUtil.getInstance) "isLocked") (>= (. (self.getPaintableForm) (getSelectedIndex)) (self.getLockedIndex)))

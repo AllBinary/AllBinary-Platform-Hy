@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison.motion
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MotionRectangles []
   (defn _init_fields [self]
     (when (not-in "name" (vars self))
@@ -23,7 +24,7 @@
       (setv self.imageComparisonResult None))
     (setv self.MAX_PIXEL_DISTANCE_THRESHOLD 2)
     None)
-  (defn __init__ [self name imageComparisonResult]
+  (defn __init__ [self #^ str name #^ ImageComparisonResult imageComparisonResult]
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.media.image.comparison.ImageComparisonResult [ImageComparisonResult])
     (__class__._init_fields self)
@@ -34,7 +35,7 @@
   (defn getVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.rectangleVector))
-  (defn setVector [self rectangleVector]
+  (defn setVector [self #^ BasicArrayList rectangleVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.rectangleVector rectangleVector)
     None)
@@ -43,7 +44,7 @@
   (defn getImageComparisonResult [self]
     (import org.allbinary.media.image.comparison.ImageComparisonResult [ImageComparisonResult])
     (return self.imageComparisonResult))
-  (defn setImageComparisonResult [self imageComparisonResult]
+  (defn setImageComparisonResult [self #^ ImageComparisonResult imageComparisonResult]
     (import org.allbinary.media.image.comparison.ImageComparisonResult [ImageComparisonResult])
     (setv self.imageComparisonResult imageComparisonResult)
     None))

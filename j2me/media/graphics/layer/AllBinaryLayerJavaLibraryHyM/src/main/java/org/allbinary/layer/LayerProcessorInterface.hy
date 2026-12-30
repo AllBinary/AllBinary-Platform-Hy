@@ -14,14 +14,15 @@
 ; package org.allbinary.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.layer.BasicLayerProcessorInterface [BasicLayerProcessorInterface])
 ; Java interface
 (defclass [java_inherited_overloads] LayerProcessorInterface [BasicLayerProcessorInterface]
   (defn getLayerManager [self]
     (raise (NotImplementedError)))
-  (defn processAt [self allBinaryLayerManager layerInterface index]
+  (defn processAt [self #^ AllBinaryLayerManager allBinaryLayerManager #^ AllBinaryLayer layerInterface #^ int index]
     (raise (NotImplementedError)))
-  (defn isProcessorLayer [self layerInterface]
+  (defn isProcessorLayer [self #^ AllBinaryLayer layerInterface]
     (raise (NotImplementedError))))
 
 

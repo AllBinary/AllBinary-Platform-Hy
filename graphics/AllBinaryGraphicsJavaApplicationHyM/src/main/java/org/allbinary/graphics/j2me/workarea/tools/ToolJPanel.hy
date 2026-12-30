@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.j2me.workarea.tools
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] ToolJPanel [JPanel]
   (defn _java_defaults [self]
@@ -105,7 +106,7 @@
     (self.lineJButton.setText (LinesGraphicItem.getStaticName))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66526 [MouseAdapter]
-      (defn mouseClicked [self evt]
+      (defn mouseClicked [self #^ MouseEvent evt]
         (. (if (hasattr self "lineJButtonMouseClicked") self _java_listener_owner) (lineJButtonMouseClicked evt))
         None))
     (self.lineJButton.addMouseListener (_JavaListenerN66526))
@@ -114,7 +115,7 @@
     (self.rectJButton.setText "Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66744 [MouseAdapter]
-      (defn mouseClicked [self evt]
+      (defn mouseClicked [self #^ MouseEvent evt]
         (. (if (hasattr self "rectJButtonMouseClicked") self _java_listener_owner) (rectJButtonMouseClicked evt))
         None))
     (self.rectJButton.addMouseListener (_JavaListenerN66744))
@@ -123,7 +124,7 @@
     (self.arcJButton.setText "Arc")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN66962 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "arcJButtonMousePressed") self _java_listener_owner) (arcJButtonMousePressed evt))
         None))
     (self.arcJButton.addMouseListener (_JavaListenerN66962))
@@ -132,7 +133,7 @@
     (self.stringJButton.setText "String")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67180 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "stringJButtonMousePressed") self _java_listener_owner) (stringJButtonMousePressed evt))
         None))
     (self.stringJButton.addMouseListener (_JavaListenerN67180))
@@ -141,7 +142,7 @@
     (self.charJButton.setText "Char")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67398 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "charJButtonMousePressed") self _java_listener_owner) (charJButtonMousePressed evt))
         None))
     (self.charJButton.addMouseListener (_JavaListenerN67398))
@@ -150,7 +151,7 @@
     (self.roundRectJButton.setText "Round Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67616 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "roundRectJButtonMousePressed") self _java_listener_owner) (roundRectJButtonMousePressed evt))
         None))
     (self.roundRectJButton.addMouseListener (_JavaListenerN67616))
@@ -159,7 +160,7 @@
     (self.imageJButton.setText "Image")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN67834 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "imageJButtonMousePressed") self _java_listener_owner) (imageJButtonMousePressed evt))
         None))
     (self.imageJButton.addMouseListener (_JavaListenerN67834))
@@ -168,7 +169,7 @@
     (self.fillArcJButton.setText "Fill Arc")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68052 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "fillArcJButtonMousePressed") self _java_listener_owner) (fillArcJButtonMousePressed evt))
         None))
     (self.fillArcJButton.addMouseListener (_JavaListenerN68052))
@@ -177,7 +178,7 @@
     (self.fillRectJButton.setText "Fill Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68270 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "fillRectJButtonMousePressed") self _java_listener_owner) (fillRectJButtonMousePressed evt))
         None))
     (self.fillRectJButton.addMouseListener (_JavaListenerN68270))
@@ -186,7 +187,7 @@
     (self.fillRoundRectJButton.setText "Fill Rnd Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68488 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "fillRoundRectJButtonMousePressed") self _java_listener_owner) (fillRoundRectJButtonMousePressed evt))
         None))
     (self.fillRoundRectJButton.addMouseListener (_JavaListenerN68488))
@@ -195,7 +196,7 @@
     (self.dottedLineJButton.setText "Dot Line")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68706 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedLineJButtonMousePressed") self _java_listener_owner) (dottedLineJButtonMousePressed evt))
         None))
     (self.dottedLineJButton.addMouseListener (_JavaListenerN68706))
@@ -204,7 +205,7 @@
     (self.dottedRectButton.setText "Dot Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN68924 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedRectButtonMousePressed") self _java_listener_owner) (dottedRectButtonMousePressed evt))
         None))
     (self.dottedRectButton.addMouseListener (_JavaListenerN68924))
@@ -213,7 +214,7 @@
     (self.dottedArcJButton.setText "Dot Arc")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69142 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedArcJButtonMousePressed") self _java_listener_owner) (dottedArcJButtonMousePressed evt))
         None))
     (self.dottedArcJButton.addMouseListener (_JavaListenerN69142))
@@ -222,7 +223,7 @@
     (self.dottedFillRectJButton.setText "Dot Fill Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69360 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedFillRectJButtonMousePressed") self _java_listener_owner) (dottedFillRectJButtonMousePressed evt))
         None))
     (self.dottedFillRectJButton.addMouseListener (_JavaListenerN69360))
@@ -231,7 +232,7 @@
     (self.dottedFillArcJButton.setText "Dot Fill Arc")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69578 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedFillArcJButtonMousePressed") self _java_listener_owner) (dottedFillArcJButtonMousePressed evt))
         None))
     (self.dottedFillArcJButton.addMouseListener (_JavaListenerN69578))
@@ -240,7 +241,7 @@
     (self.dottedFillRountRectJButton.setText "Dot Fill Rnd Rect")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69796 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "dottedFillRountRectJButtonMousePressed") self _java_listener_owner) (dottedFillRountRectJButtonMousePressed evt))
         None))
     (self.dottedFillRountRectJButton.addMouseListener (_JavaListenerN69796))
@@ -249,67 +250,67 @@
     (self.colorJPanel.add self.colorJList)
     (self.add self.colorJPanel)
     None)
-  (defn dottedFillRountRectJButtonMousePressed [self evt]
+  (defn dottedFillRountRectJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedFillRountRectJButton.getText)))
     None)
-  (defn dottedFillArcJButtonMousePressed [self evt]
+  (defn dottedFillArcJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedFillArcJButton.getText)))
     None)
-  (defn dottedFillRectJButtonMousePressed [self evt]
+  (defn dottedFillRectJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedFillRectJButton.getText)))
     None)
-  (defn dottedArcJButtonMousePressed [self evt]
+  (defn dottedArcJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedArcJButton.getText)))
     None)
-  (defn dottedRectButtonMousePressed [self evt]
+  (defn dottedRectButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedRectButton.getText)))
     None)
-  (defn dottedLineJButtonMousePressed [self evt]
+  (defn dottedLineJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.dottedLineJButton.getText)))
     None)
-  (defn fillRoundRectJButtonMousePressed [self evt]
+  (defn fillRoundRectJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.fillRoundRectJButton.getText)))
     None)
-  (defn fillRectJButtonMousePressed [self evt]
+  (defn fillRectJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.fillRectJButton.getText)))
     None)
-  (defn fillArcJButtonMousePressed [self evt]
+  (defn fillArcJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.fillArcJButton.getText)))
     None)
-  (defn imageJButtonMousePressed [self evt]
+  (defn imageJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.imageJButton.getText)))
     None)
-  (defn roundRectJButtonMousePressed [self evt]
+  (defn roundRectJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.roundRectJButton.getText)))
     None)
-  (defn charJButtonMousePressed [self evt]
+  (defn charJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.charJButton.getText)))
     None)
-  (defn stringJButtonMousePressed [self evt]
+  (defn stringJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.stringJButton.getText)))
     None)
-  (defn arcJButtonMousePressed [self evt]
+  (defn arcJButtonMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.arcJButton.getText)))
     None)
-  (defn rectJButtonMouseClicked [self evt]
+  (defn rectJButtonMouseClicked [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.rectJButton.getText)))
     None)
-  (defn lineJButtonMouseClicked [self evt]
+  (defn lineJButtonMouseClicked [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.tools.ToolFactory [ToolFactory])
     (. (ToolFactory.getInstance) (setSelectedTool (self.lineJButton.getText)))
     None))

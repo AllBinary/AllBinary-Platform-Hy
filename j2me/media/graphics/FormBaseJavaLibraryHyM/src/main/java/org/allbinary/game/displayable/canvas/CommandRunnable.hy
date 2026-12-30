@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable.canvas
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CommandRunnable [object]
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -24,7 +25,7 @@
     (when (not-in "command" (vars self))
       (setv self.command None))
     None)
-  (defn __init__ [self commandFormInputProcessor command]
+  (defn __init__ [self #^ CommandFormInputProcessor commandFormInputProcessor #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
     (__class__._init_fields self)
     (setv self.commandFormInputProcessor commandFormInputProcessor)

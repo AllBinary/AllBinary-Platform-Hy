@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.licensing
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.system.security.licensing.AbeLicenseInterface [AbeLicenseInterface])
 (defclass AbeNoLicense [AbeLicenseInterface]
@@ -28,7 +29,7 @@
     (return AbeNoLicense.abeNoLicense))
   (defn hasKey [self]
     (return False))
-  (defn getKey [self keyName]
+  (defn getKey [self #^ str keyName]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (. (StringUtil.getInstance) EMPTY_STRING)))
   (defn getLicenseId [self]

@@ -15,27 +15,28 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.ValidationTransformTag [ValidationTransformTag])
 (defclass [java_inherited_overloads] StoreValidationTransformTag [ValidationTransformTag]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "storeName" None))
+    (. (vars self) (setdefault "storeName_pStoreValidationTransformTag" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
-    (when (not-in "storeName" (vars self))
-      (setv self.storeName None))
+    (when (not-in "storeName_pStoreValidationTransformTag" (vars self))
+      (setv self.storeName_pStoreValidationTransformTag None))
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
-    (setv self.storeName value)
-    (. (self.getPropertiesHashMap) (put (. (StoreFrontData.getInstance) NAME) self.storeName))
+    (setv self.storeName_pStoreValidationTransformTag value)
+    (. (self.getPropertiesHashMap) (put (. (StoreFrontData.getInstance) NAME) self.storeName_pStoreValidationTransformTag))
     None)
   (defn doStartTag [self]
     (import org.allbinary.logic.communication.http.request.AbResponseHandler [AbResponseHandler])

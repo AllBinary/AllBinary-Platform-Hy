@@ -12,13 +12,14 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.part.weapon
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass SalvoInterface []
-  (defn process [self allbinaryLayerManager angle otherAngle]
+  (defn process [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (raise (NotImplementedError)))
-  (defn processScore [self allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface]
+  (defn processScore [self #^ AllBinaryLayerManager allbinaryLayerManager #^ int angle #^ int otherAngle #^ WeaponProperties weaponProperties #^ ScoreableInterface scoreableInterface]
     (import org.allbinary.game.combat.weapon.WeaponProperties [WeaponProperties])
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])

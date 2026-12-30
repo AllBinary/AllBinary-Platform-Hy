@@ -12,18 +12,19 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.direction
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass DirectionalInterface []
-  (defn setFrameByDirection [self direction]
+  (defn setFrameByDirection [self #^ Direction direction]
     (raise (NotImplementedError)))
-  (defn setFrameToAngle [self angle]
+  (defn setFrameToAngle [self #^ Angle angle]
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn adjustFrameToAngle [self newAngle]
+  (defn adjustFrameToAngle [self #^ Angle newAngle]
     (import org.allbinary.math.Angle [Angle])
     (raise (NotImplementedError)))
-  (defn adjustFrame [self angle]
+  (defn adjustFrame [self #^ int angle]
     (raise (NotImplementedError))))
 
 ; from org.allbinary.math.Angle import Angle

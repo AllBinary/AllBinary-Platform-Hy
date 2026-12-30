@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.j2me.workarea.tools
 (import __future__ [annotations])
 (import math)
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface [GraphicItemInterface])
 (defclass SelectionTool [GraphicItemInterface]
   (setv #^ str NAME "Selection Tool")
@@ -33,18 +34,18 @@
     (setv self.startPoint (. (PointFactory.getInstance) ZERO_ZERO))
     (setv self.endPoint self.startPoint)
     None)
-  (defn __init__ [self canvasJPanel]
+  (defn __init__ [self #^ CanvasJPanel canvasJPanel]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel [CanvasJPanel])
     (__class__._init_fields self)
     (setv self.canvasJPanel canvasJPanel)
     None)
-  (defn setColor [self color]
+  (defn setColor [self #^ Color color]
     None)
   (defn getTreeNode [self]
     (return None))
   (defn getPointsInterface [self]
     (return None))
-  (defn setPointsInterface [self points]
+  (defn setPointsInterface [self #^ Points points]
     None)
   (defn isValid [self]
     (return True))
@@ -54,18 +55,18 @@
     None)
   (defn activate [self]
     None)
-  (defn setFulcrumPoint [self point]
+  (defn setFulcrumPoint [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     None)
-  (defn translate [self x y]
+  (defn translate [self #^ int x #^ int y]
     None)
-  (defn setRotate [self theta]
+  (defn setRotate [self #^ float theta]
     None)
-  (defn addRotate [self theta]
+  (defn addRotate [self #^ float theta]
     None)
-  (defn setAngle [self angle]
+  (defn setAngle [self #^ float angle]
     None)
-  (defn addAngle [self angle]
+  (defn addAngle [self #^ float angle]
     None)
   (defn getAngle [self]
     (return 0.0))
@@ -105,7 +106,7 @@
     (when (< yDiff 0)
       (setv yRect (self.endPoint.getY)))
     (return yRect))
-  (defn paint [self g canvasAngle dimension x y]
+  (defn paint [self #^ Graphics g #^ float canvasAngle #^ IntegerDimension dimension #^ int x #^ int y]
     (import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension [IntegerDimension])
     (g.setColor self.rectColor)
     (setv xRect (self.getXRect))
@@ -114,36 +115,36 @@
     (setv height (abs (- (self.endPoint.getY) (self.startPoint.getY))))
     (g.drawRect xRect yRect width height)
     None)
-  (defn toDom [self canvasDom]
+  (defn toDom [self #^ CanvasDom canvasDom]
     (import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom [CanvasDom])
     (import org.w3c.dom.Node [Node])
     (return None))
   (defn removePoint [self]
     (import org.allbinary.graphics.GPoint [GPoint])
     (return None))
-  (defn addPoint [self point]
+  (defn addPoint [self #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     None)
   (defn getName [self]
     (return SelectionTool.NAME))
   (defn [staticmethod] getStaticName []
     (return SelectionTool.NAME))
-  (defn mouseClicked [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseClicked [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     None)
-  (defn mouseMoved [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseMoved [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     None)
-  (defn mouseEntered [self mouseEvent]
+  (defn mouseEntered [self #^ MouseEvent mouseEvent]
     None)
-  (defn mouseExited [self mouseEvent]
+  (defn mouseExited [self #^ MouseEvent mouseEvent]
     None)
-  (defn mousePressed [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mousePressed [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (self.logUtil.putF self.commonStrings.START self (. (MouseStrings.getInstance) MOUSE_PRESSED))
     (setv self.startPoint (. (PointFactory.getInstance) (createXY (mouseEvent.getX) (mouseEvent.getY))))
     (setv self.endPoint self.startPoint)
     None)
-  (defn mouseReleased [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseReleased [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (import org.allbinary.graphics.j2me.workarea.tools.MouseStrings [MouseStrings])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (self.logUtil.putF self.commonStrings.START self (. (MouseStrings.getInstance) MOUSE_RELEASED))
@@ -151,19 +152,19 @@
     (setv self.active False)
     (self.makeSelection)
     None)
-  (defn mouseDragged [self mouseEvent xPixelsPerCell yPixelsPerCell]
+  (defn mouseDragged [self #^ MouseEvent mouseEvent #^ int xPixelsPerCell #^ int yPixelsPerCell]
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (setv self.endPoint (. (PointFactory.getInstance) (createXY (mouseEvent.getX) (mouseEvent.getY))))
     None)
-  (defn keyPressed [self keyEvent]
+  (defn keyPressed [self #^ KeyEvent keyEvent]
     (when (= (keyEvent.getKeyCode) keyEvent.VK_CONTROL)
       (setv self.controlIdDown True))
     None)
-  (defn keyReleased [self keyEvent]
+  (defn keyReleased [self #^ KeyEvent keyEvent]
     (when (= (keyEvent.getKeyCode) keyEvent.VK_CONTROL)
       (setv self.controlIdDown False))
     None)
-  (defn keyTyped [self keyEvent]
+  (defn keyTyped [self #^ KeyEvent keyEvent]
     None)
   (defn duplicate [self]
     (return None)))

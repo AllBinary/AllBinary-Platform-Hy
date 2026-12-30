@@ -13,8 +13,13 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.file.upload.media
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import threading)
+(import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass UploadMediaSingleton []
+  (setv #^ SynchObject CLASS_LOCK_OBJECT None)
   (setv #^ UploadMediaSingleton uploadMedia None)
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
@@ -65,31 +70,29 @@
       (self.logUtil.putF (str stringBuffer) self self.commonStrings.CONSTRUCTOR))
     None)
   (defn [staticmethod] getInstance []
-    (with [UploadMediaSingleton._lock]
-      (return (UploadMediaSingleton._getInstance_unlocked)))
+    (with [(java_monitor UploadMediaSingleton.CLASS_LOCK_OBJECT)]
+      (when (is UploadMediaSingleton.uploadMedia None)
+        (setv UploadMediaSingleton.uploadMedia (UploadMediaSingleton)))
+      (return UploadMediaSingleton.uploadMedia))
     None)
-  (defn [staticmethod] _getInstance_unlocked []
-    (when (is UploadMediaSingleton.uploadMedia None)
-      (setv UploadMediaSingleton.uploadMedia (UploadMediaSingleton)))
-    (return UploadMediaSingleton.uploadMedia))
-  (defn isReaderSupported [self mediaFileType]
+  (defn isReaderSupported [self #^ str mediaFileType]
     (return (self.readerFileTypesHashMap.containsKey mediaFileType)))
-  (defn isWriterSupported [self mediaFileType]
+  (defn isWriterSupported [self #^ str mediaFileType]
     (return (self.readerFileTypesHashMap.containsKey mediaFileType)))
-  (defn isSupported [self mediaFileType]
+  (defn isSupported [self #^ str mediaFileType]
     (return (and (self.isReaderSupported mediaFileType) (self.isWriterSupported mediaFileType))))
-  (defn isMedia_j2 [self mediaFileType aMediaType]
+  (defn isMedia_j2 [self #^ str mediaFileType #^ str aMediaType]
     (return (and (self.isReaderMedia mediaFileType aMediaType) (self.isWriterMedia mediaFileType aMediaType))))
-  (defn isReaderMedia [self mediaFileType aMediaType]
+  (defn isReaderMedia [self #^ str mediaFileType #^ str aMediaType]
     (return (self.isMedia mediaFileType aMediaType self.readerFileTypesHashMap)))
-  (defn isWriterMedia [self mediaFileType aMediaType]
+  (defn isWriterMedia [self #^ str mediaFileType #^ str aMediaType]
     (return (self.isMedia mediaFileType aMediaType self.writerFileTypesHashMap)))
-  (defn isMedia_j3 [self mediaFileType aMediaType hashMap]
+  (defn isMedia_j3 [self #^ str mediaFileType #^ str aMediaType #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (if (hashMap.containsKey mediaFileType)
       (do
         (setv mediaType (hashMap.get mediaFileType))
-        (if (= (- (> mediaType aMediaType) (< mediaType aMediaType)) 0)
+        (if (= (java_compare_to mediaType aMediaType) 0)
           (return True)
           (return False)))
       (return False))
@@ -111,4 +114,10 @@
 ; from org.allbinary.string.CommonStrings import CommonStrings
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 ; from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+; from org.allbinary.thread.SynchObject import SynchObject
+(defn _UploadMediaSingleton_CLASS_LOCK_OBJECT []
+  (import org.allbinary.thread.SynchObject [SynchObject])
+  (return (SynchObject)))
+
+(lazy_static UploadMediaSingleton "CLASS_LOCK_OBJECT" _UploadMediaSingleton_CLASS_LOCK_OBJECT)
 

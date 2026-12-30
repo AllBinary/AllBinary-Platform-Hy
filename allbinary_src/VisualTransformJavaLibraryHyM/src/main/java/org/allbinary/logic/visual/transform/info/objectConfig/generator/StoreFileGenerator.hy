@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.transform.info.objectConfig.generator
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator [TransformInfoObjectConfigGenerator])
 (defclass [java_inherited_overloads] StoreFileGenerator [TransformInfoObjectConfigGenerator]
   (defn _java_defaults [self]
@@ -35,7 +37,7 @@
     (when (not-in "file" (vars self))
       (setv self.file None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
@@ -69,7 +71,7 @@
     (setv stringValidationUtil (StringValidationUtil.getInstance))
     (when (stringValidationUtil.isEmpty fileName)
       (setv transformInfoHttpStoreInterface transformInfoInterface)
-      (setv fileName (. (transformInfoInterface.getName) (substring (+ (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (transformInfoHttpStoreInterface.getStoreName))) 1))))
+      (setv fileName (java_substring (transformInfoInterface.getName) (if (and (<= (setx _jw (+ (len (transformInfoHttpStoreInterface.getStoreName)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
       (setv outputMappingHashMap (. (StdUtil.getInstance) (createHashMap)))
       (outputMappingHashMap.put (. (TransformInfosData.getInstance) PREVIEW) "Preview")
       (outputMappingHashMap.put (. (TransformInfosData.getInstance) SMALL_PREVIEW) "SmallPreview")
@@ -92,9 +94,9 @@
     (setv self.fileAbPath abPath)
     (setv self.file (AbFile.createAbFileFromAbPath self.fileAbPath))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "File: " (str self.fileAbPath)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "File: " (if (is-not (setx _js (str self.fileAbPath)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn process [self input]
+  (defn process [self #^ str input]
     (import java.io.ByteArrayInputStream [ByteArrayInputStream])
     (import java.io.InputStream [InputStream])
     (import org.allbinary.logic.io.file.FileUtil [FileUtil])
@@ -107,9 +109,9 @@
       (self.file.createNewFile))
     (if (self.file.exists)
       (do
-        (setv inputStream (ByteArrayInputStream (list (input.encode))))
+        (setv inputStream (ByteArrayInputStream (java_get_bytes input)))
         (. (FileUtil.getInstance) (write inputStream self.file)))
-      (raise (Exception (+ "Could Not Create: " (str self.fileAbPath)))))
+      (raise (Exception (+ "Could Not Create: " (if (is-not (setx _js (str self.fileAbPath)) None) _js "null")))))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
       (self.logUtil.putF "Processed" self self.commonStrings.PROCESS))
     (return (. (StringUtil.getInstance) EMPTY_STRING))))

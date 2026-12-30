@@ -14,16 +14,17 @@
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase [PathFindingNodeCostInfoFactoryBase])
 (defclass [java_inherited_overloads] PathFindingNodeCostInfoFactory [PathFindingNodeCostInfoFactoryBase]
-  (defn __init__ [self max]
+  (defn __init__ [self #^ int max]
     (. (super) (__init__))
     None)
-  (defn create [self geographicMapInterface goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd]
+  (defn create [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellPosition goingToGeographicMapCellPosition #^ GeographicMapCellPosition geographicMapCellPosition #^ long costFromStart #^ long costToEnd]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     None)
-  (defn getTotalCost [self geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition]
+  (defn getTotalCost [self #^ BasicGeographicMap geographicMapInterface #^ GeographicMapCellPosition comingFromGeographicMapCellPosition #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellType [GeographicMapCellType])

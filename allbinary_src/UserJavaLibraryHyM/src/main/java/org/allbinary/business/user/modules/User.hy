@@ -14,7 +14,11 @@
 ; package org.allbinary.business.user.modules
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import org.allbinary.business.user.UserInterface [UserInterface])
 (defclass User [UserInterface]
   (defn _init_fields [self]
@@ -87,21 +91,21 @@
     (setv self.userConfigurationInterface (UserConfigurationInterfaceFactory.getInstance))
     (setv self.password (Password (. (StringUtil.getInstance) EMPTY_STRING)))
     None)
-  (defn _constructor1_1 [self request]
+  (defn _constructor1_1 [self #^ HttpServletRequest request]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory [UserConfigurationInterfaceFactory])
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
     (__class__._init_fields self)
     (self.getFormData (. (RequestParams request) (toHashMap)))
-    (setv self.userConfigurationInterface (UserConfigurationInterfaceFactory.getInstance (self.getRole)))
+    (setv self.userConfigurationInterface ((getattr UserConfigurationInterfaceFactory "getInstance_j1_2" UserConfigurationInterfaceFactory.getInstance) (self.getRole)))
     None)
-  (defn _constructor1_2 [self userHashMap]
+  (defn _constructor1_2 [self #^ HashMap userHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory [UserConfigurationInterfaceFactory])
     (__class__._init_fields self)
     (self.getFormData userHashMap)
-    (setv self.userConfigurationInterface (UserConfigurationInterfaceFactory.getInstance (self.getRole)))
+    (setv self.userConfigurationInterface ((getattr UserConfigurationInterfaceFactory "getInstance_j1_2" UserConfigurationInterfaceFactory.getInstance) (self.getRole)))
     None)
-  (defn getFormData [self userHashMap]
+  (defn getFormData [self #^ HashMap userHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.entry.EntryData [EntryData])
@@ -138,10 +142,10 @@
     (setv self.otherContact (stringUtil.getNonNull (userHashMap.get UserData.OTHERCONTACT)))
     (setv self.electronicDevice (stringUtil.getNonNull (userHashMap.get UserData.ELECTRONICDEVICE)))
     (setv self.fax (stringUtil.getNonNull (userHashMap.get UserData.FAX)))
-    (setv self.role (UserRoleB.getRole (userHashMap.get (str UserRoleData.NAME))))
+    (setv self.role (UserRoleB.getRole (userHashMap.get UserRoleData.NAME)))
     (setv self.permissions (stringUtil.getNonNull (userHashMap.get UserData.PERMISSIONS)))
     (cond
-      (and (not (stringValidationUtil.isEmpty self.permissions)) (= (- (> self.permissions (. (StoreFrontData.getInstance) NAME)) (< self.permissions (. (StoreFrontData.getInstance) NAME))) 0))
+      (and (not (stringValidationUtil.isEmpty self.permissions)) (= (java_compare_to self.permissions (. (StoreFrontData.getInstance) NAME)) 0))
         (setv self.permissions (stringUtil.getNonNull (userHashMap.get (. (StoreFrontData.getInstance) NAME))))
       (is self.permissions None)
         (setv self.permissions "No Permissions"))
@@ -198,68 +202,68 @@
           (self.logUtil.put "Failed to generate validation error info" self "validationInfo()" e))
         (return "Error Validating Form")))
     None)
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (setv self.userName value)
     None)
-  (defn setPrefixName [self value]
+  (defn setPrefixName [self #^ str value]
     (setv self.prefixName value)
     None)
-  (defn setFirstName [self value]
+  (defn setFirstName [self #^ str value]
     (setv self.firstName value)
     None)
-  (defn setLastName [self value]
+  (defn setLastName [self #^ str value]
     (setv self.lastName value)
     None)
-  (defn setMiddleName [self value]
+  (defn setMiddleName [self #^ str value]
     (setv self.middleName value)
     None)
-  (defn setSuffixName [self value]
+  (defn setSuffixName [self #^ str value]
     (setv self.suffixName value)
     None)
-  (defn setCompany [self value]
+  (defn setCompany [self #^ str value]
     (setv self.company value)
     None)
-  (defn setPositionAtCompany [self value]
+  (defn setPositionAtCompany [self #^ str value]
     (setv self.positionAtCompany value)
     None)
-  (defn setMainEmail [self value]
+  (defn setMainEmail [self #^ str value]
     (setv self.mainEmail value)
     None)
-  (defn setSecondaryEmail [self value]
+  (defn setSecondaryEmail [self #^ str value]
     (setv self.secondaryEmail value)
     None)
-  (defn setHomePhone [self value]
+  (defn setHomePhone [self #^ str value]
     (setv self.homePhone value)
     None)
-  (defn setCellPhone [self value]
+  (defn setCellPhone [self #^ str value]
     (setv self.cellPhone value)
     None)
-  (defn setWorkPhone [self value]
+  (defn setWorkPhone [self #^ str value]
     (setv self.workPhone value)
     None)
-  (defn setOtherContact [self value]
+  (defn setOtherContact [self #^ str value]
     (setv self.otherContact value)
     None)
-  (defn setElectronicContact [self value]
+  (defn setElectronicContact [self #^ str value]
     (setv self.electronicDevice value)
     None)
-  (defn setFax [self value]
+  (defn setFax [self #^ str value]
     (setv self.fax value)
     None)
-  (defn setRole [self role]
+  (defn setRole [self #^ UserRole role]
     (import org.allbinary.business.user.role.UserRole [UserRole])
     (setv self.role role)
     None)
-  (defn setPermissions [self value]
+  (defn setPermissions [self #^ str value]
     (setv self.permissions value)
     None)
-  (defn setEncryption [self value]
+  (defn setEncryption [self #^ str value]
     (setv self.encryption value)
     None)
-  (defn setSecret [self value]
+  (defn setSecret [self #^ str value]
     (setv self.secret value)
     None)
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (self.password.set value)
     None)
   (defn enable [self]
@@ -268,7 +272,7 @@
   (defn disable [self]
     (self.setEnable "No")
     None)
-  (defn setEnable [self enable]
+  (defn setEnable [self #^ str enable]
     (setv self.enable_field enable)
     None)
   (defn getUserName [self]
@@ -341,8 +345,8 @@
     (values.add self.permissions)
     (values.addAllList (self.password.toVector self.secret))
     (values.add self.enable_field)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.add time)
     (values.add time)
     (return values))
@@ -371,26 +375,26 @@
     (values.put UserData.ELECTRONICDEVICE self.electronicDevice)
     (values.put UserData.FAX self.fax)
     (when (is-not (self.getRole) None)
-      (values.put (str UserRoleData.NAME) (str (self.getRole))))
+      (values.put UserRoleData.NAME (str (self.getRole))))
     (setv userConfigurationDomDocumentMapping (UserConfigurationDomDocumentMapping (self.getUserConfigurationInterface)))
     (values.put UserData.CONFIGURATION (userConfigurationDomDocumentMapping.toDomDocumentString))
     (values.put UserData.PERMISSIONS self.permissions)
     (values.putAll (self.password.toHashMap self.secret))
     (values.put (. (EntryData.getInstance) ENABLE) self.enable_field)
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return values))
   (defn toPasswordHashMap [self]
     (import java.util.HashMap [HashMap])
     (return (self.password.toHashMap self.secret)))
-  (defn validateSession [self weblisketSession]
+  (defn validateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     (weblisketSession.setAuthenticated)
     (weblisketSession.setRole (self.getRole))
     (weblisketSession.setUserName (self.getUserName))
     None)
-  (defn updateSession [self weblisketSession]
+  (defn updateSession [self #^ WeblisketSessionInterface weblisketSession]
     (import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface [WeblisketSessionInterface])
     None)
   (defn isSessionValid [self]
@@ -400,14 +404,14 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
   (defn getUserConfigurationInterface [self]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterface [UserConfigurationInterface])
     (return self.userConfigurationInterface))
-  (defn setUserConfigurationInterface [self userConfigurationInterface]
+  (defn setUserConfigurationInterface [self #^ UserConfigurationInterface userConfigurationInterface]
     (import org.allbinary.business.user.modules.configuration.UserConfigurationInterface [UserConfigurationInterface])
     (setv self.userConfigurationInterface userConfigurationInterface)
     None))

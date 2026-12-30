@@ -14,23 +14,24 @@
 ; package org.allbinary.data.tables.user.commerce.money.payment.gateway
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.BasicDataTableInterface [BasicDataTableInterface])
 ; Java interface
 (defclass [java_inherited_overloads] PaymentGatewayEntityInterface [BasicDataTableInterface]
-  (defn getPaymentGatewayInterface [self storeName paymentType]
+  (defn getPaymentGatewayInterface [self #^ str storeName #^ BasicPaymentType paymentType]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface [PaymentGatewayInterface])
     (import org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType [BasicPaymentType])
     (raise (NotImplementedError)))
-  (defn findPaymentTypeVectorByStore [self storeName]
+  (defn findPaymentTypeVectorByStore [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn remove [self storeName paymentType]
+  (defn remove [self #^ str storeName #^ BasicPaymentType paymentType]
     (import org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType [BasicPaymentType])
     (raise (NotImplementedError)))
-  (defn add [self paymentGatewayInterface]
+  (defn add [self #^ PaymentGatewayInterface paymentGatewayInterface]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface [PaymentGatewayInterface])
     (raise (NotImplementedError)))
-  (defn update [self paymentGatewayInterface]
+  (defn update [self #^ PaymentGatewayInterface paymentGatewayInterface]
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface [PaymentGatewayInterface])
     (raise (NotImplementedError))))
 

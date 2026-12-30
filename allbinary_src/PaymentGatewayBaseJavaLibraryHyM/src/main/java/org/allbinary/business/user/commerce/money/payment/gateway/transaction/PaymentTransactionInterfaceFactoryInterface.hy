@@ -12,28 +12,29 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass PaymentTransactionInterfaceFactoryInterface []
-  (defn getInstance [self orderHistory]
+  (defn getInstance [self #^ OrderHistory orderHistory]
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistory [OrderHistory])
     (raise (NotImplementedError)))
-  (defn getSaleTransaction [self tenderType]
+  (defn getSaleTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError)))
-  (defn getCreditTransaction [self tenderType]
+  (defn getCreditTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError)))
-  (defn getAuthorizationTransaction [self tenderType]
+  (defn getAuthorizationTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError)))
-  (defn getCaptureDelayedTransaction [self tenderType]
+  (defn getCaptureDelayedTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError)))
-  (defn getVoidTransaction [self tenderType]
+  (defn getVoidTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError)))
-  (defn getInquiryTransaction [self tenderType]
+  (defn getInquiryTransaction [self #^ TenderType tenderType]
     (import org.allbinary.business.user.commerce.money.payment.types.TenderType [TenderType])
     (raise (NotImplementedError))))
 

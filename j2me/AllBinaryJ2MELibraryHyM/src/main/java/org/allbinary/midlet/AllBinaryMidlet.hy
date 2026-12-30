@@ -14,6 +14,8 @@
 ; package org.allbinary.midlet
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import javax.microedition.lcdui.CommandListener [CommandListener])
@@ -46,7 +48,7 @@
     None)
   (defn [staticmethod] getNullInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= AllBinaryMidlet.NULL_ALLBINARY_MIDLET (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is AllBinaryMidlet.NULL_ALLBINARY_MIDLET (. (NullUtil.getInstance) NULL_OBJECT))
       (setv AllBinaryMidlet.NULL_ALLBINARY_MIDLET (AllBinaryMidlet)))
     (return AllBinaryMidlet.NULL_ALLBINARY_MIDLET))
   (defn __init__ [self]
@@ -55,15 +57,17 @@
     (__class__._init_fields self)
     (self.logUtil.putF self.commonStrings.CONSTRUCTOR self "AllBinaryMidlet::AllBinaryMidlet")
     None)
-  (defn setDisplay [self newDisplay]
+  (defn setDisplay [self #^ Displayable newDisplay]
     (import javax.microedition.lcdui.Display [Display])
     (import javax.microedition.lcdui.Displayable [Displayable])
     (import javax.microedition.lcdui.NullCanvas [NullCanvas])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (setv title (. (StringUtil.getInstance) EMPTY_STRING))
-    (when (!= newDisplay NullCanvas.NULL_CANVAS)
+    (when (is-not newDisplay NullCanvas.NULL_CANVAS)
       (setv title (newDisplay.getTitle))
+      (when (is title None)
+        (setv title (. (StringUtil.getInstance) EMPTY_STRING)))
       (self.logUtil.putF (str (. (StringMaker) (append self.SETTING_) (append title) (append self._DISPLAY_) (append (. (StringUtil.getInstance) (toString newDisplay))))) self self.SET_DISPLAY))
     (setv display (self.getDisplay))
     (display.setCurrent newDisplay)
@@ -75,7 +79,7 @@
     (import javax.microedition.lcdui.Display [Display])
     (import javax.microedition.lcdui.Displayable [Displayable])
     (return (. (Display.getDisplay self) (getCurrent))))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (setv self.midletDestroyed destroyed)
     None)
   (defn isDestroyed [self]
@@ -91,9 +95,9 @@
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn destroyAppInRunnable [self unconditional isProgress]
+  (defn destroyAppInRunnable [self #^ bool unconditional #^ bool isProgress]
     None)
-  (defn destroyApp [self unconditional]
+  (defn destroyApp [self #^ bool unconditional]
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.system.Memory [Memory])
     (setv METHOD_NAME "AllBinaryMidlet::destroyApp")
@@ -104,7 +108,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self METHOD_NAME e)))
     None)
-  (defn setStartStateHashtable [self hashtable]
+  (defn setStartStateHashtable [self #^ (get ABHashtable #(object object)) hashtable]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.string.CommonLabels [CommonLabels])
@@ -124,7 +128,7 @@
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (self.logUtil.putF self.commonStrings.START self "getStateHashtable")
     (return (. (StdUtil.getInstance) NULL_TABLE)))
-  (defn commandAction [self command displayable]
+  (defn commandAction [self #^ Command command #^ Displayable displayable]
     (import javax.microedition.lcdui.Command [Command])
     (import javax.microedition.lcdui.Displayable [Displayable])
     None))

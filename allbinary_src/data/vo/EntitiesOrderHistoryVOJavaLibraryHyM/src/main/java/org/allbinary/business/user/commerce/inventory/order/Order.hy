@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.order
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 ; from java.io.Serializable import Serializable
 (import org.allbinary.business.user.commerce.inventory.order.OrderInterface [OrderInterface])
@@ -46,7 +47,7 @@
       (= (len args) 6)
         (__class__._constructor6 self #* args))
     None)
-  (defn _constructor1 [self basket]
+  (defn _constructor1 [self #^ BasketInterface basket]
     (import org.allbinary.business.user.commerce.inventory.basket.BasketInterface [BasketInterface])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (__class__._init_fields self)
@@ -54,7 +55,7 @@
     (setv self.id None)
     (setv self.shippingType (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn _constructor6 [self storeName basket id shippingType special paymentMethod]
+  (defn _constructor6 [self #^ str storeName #^ BasketInterface basket #^ str id #^ str shippingType #^ str special #^ str paymentMethod]
     (import org.allbinary.business.user.commerce.inventory.basket.BasketInterface [BasketInterface])
     (__class__._init_fields self)
     (setv self.storeName storeName)
@@ -68,7 +69,7 @@
     (import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData [OrderHistoryData])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
-    (when (or (is (self.getId) None) (= (. (self.getId) (compareTo (. (StringUtil.getInstance) EMPTY_STRING))) 0) (> (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (self.getId))) OrderHistoryData.MAXIDLEN) (not (. (StringValidationUtil.getInstance) (isNumber (self.getId)))))
+    (when (or (is (self.getId) None) (= (java_compare_to (self.getId) (. (StringUtil.getInstance) EMPTY_STRING)) 0) (> (len (self.getId)) OrderHistoryData.MAXIDLEN) (not (. (StringValidationUtil.getInstance) (isNumber (self.getId)))))
       (return False))
     (return True))
   (defn isValid [self]
@@ -79,34 +80,34 @@
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.logic.string.StringValidationUtil [StringValidationUtil])
     (setv EMPTY_STRING (. (StringUtil.getInstance) EMPTY_STRING))
-    (when (or (is (self.getId) None) (= (. (self.getId) (compareTo EMPTY_STRING)) 0) (> (. (__import__ "java.lang.JavaRuntimeStatic" :fromlist ["java_length"]) (java_length (self.getId))) OrderHistoryData.MAXIDLEN) (not (. (StringValidationUtil.getInstance) (isNumber (self.getId)))))
+    (when (or (is (self.getId) None) (= (java_compare_to (self.getId) EMPTY_STRING) 0) (> (len (self.getId)) OrderHistoryData.MAXIDLEN) (not (. (StringValidationUtil.getInstance) (isNumber (self.getId)))))
       (return (+ "Please enter a valid order Id < " (str OrderHistoryData.MAXIDLEN) " digits in length.<br>")))
     (return EMPTY_STRING))
-  (defn setShippingMethod [self shippingType]
+  (defn setShippingMethod [self #^ str shippingType]
     (setv self.shippingType shippingType)
     None)
-  (defn setPaymentMethod [self value]
+  (defn setPaymentMethod [self #^ str value]
     (setv self.paymentMethod value)
     None)
-  (defn setSpecial [self special]
+  (defn setSpecial [self #^ str special]
     (setv self.special special)
     None)
-  (defn setId [self value]
+  (defn setId [self #^ str value]
     (setv self.id value)
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     (setv self.storeName value)
     None)
-  (defn setUserComments [self value]
+  (defn setUserComments [self #^ str value]
     (setv self.userComment value)
     None)
-  (defn setUserCancelComments [self value]
+  (defn setUserCancelComments [self #^ str value]
     (setv self.userCancelComment value)
     None)
-  (defn setStoreComments [self value]
+  (defn setStoreComments [self #^ str value]
     (setv self.storeComment value)
     None)
-  (defn setStoreCancelComments [self value]
+  (defn setStoreCancelComments [self #^ str value]
     (setv self.storeCancelComment value)
     None)
   (defn getBasket [self]
@@ -130,11 +131,11 @@
     (return self.storeComment))
   (defn getStoreCancelComments [self]
     (return self.storeCancelComment))
-  (defn reviewOrder [self paymentMethod]
+  (defn reviewOrder [self #^ str paymentMethod]
     (return "Create your own Order.reviewOrder"))
-  (defn viewOrder [self paymentMethod]
+  (defn viewOrder [self #^ str paymentMethod]
     (return "Create your own Order.viewOrder"))
-  (defn emailOrder [self userName paymentMethod storeFrontInterface]
+  (defn emailOrder [self #^ str userName #^ str paymentMethod #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
     (return "Create your own Order.emailOrder"))
   (defn toHashMapOrder [self]
@@ -160,7 +161,7 @@
     (hashMap.put OrderData.STORECOMMENT self.storeComment)
     (hashMap.put OrderData.STORECANCELCOMMENT self.storeCancelComment)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.commerce.inventory.order.OrderData [OrderData])
     (import java.util.HashMap [HashMap])
     (import java.util.Set [Set])
@@ -177,7 +178,7 @@
       (setv name (get keyArray i))
       (setv value (hashMap.get name))
       (setv value (. (StringUtil.getInstance) (getNonNull value)))
-      (node.appendChild (ModDomHelper.createNameValueNodes document name value)))
+      (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document name value)))
     (return node)))
 
 ; from java.util.HashMap import HashMap

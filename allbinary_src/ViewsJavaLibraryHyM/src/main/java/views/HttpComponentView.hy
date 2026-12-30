@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.visual.transform.TransformInterface [TransformInterface])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite [TransformInfoHttpComposite])
@@ -37,7 +39,7 @@
       (setv self.transformDocumentInterface None))
     (setv self.NO_TYPE 0)
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory [TransformHttpRequestDocumentFactory])
@@ -47,7 +49,7 @@
     (. (super) (__init__ transformInfoInterface))
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "View Name: " (transformInfoInterface.getName)) self self.commonStrings.CONSTRUCTOR))
+      (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (transformInfoInterface.getName)) None) _js "null")) self self.commonStrings.CONSTRUCTOR))
     (setv self.domNodeInterfaceVector (BasicArrayListD))
     (self.setTransformDocumentInterface (TransformHttpRequestDocumentFactory.getInstance (self.getPageContext) (self.getWeblisketSession)))
     None)
@@ -56,11 +58,11 @@
   (defn getTransformDocumentInterface [self]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (return self.transformDocumentInterface))
-  (defn setTransformDocumentInterface [self transformDocumentInterface]
+  (defn setTransformDocumentInterface [self #^ TransformDocumentInterface transformDocumentInterface]
     (import org.allbinary.logic.visual.transform.data.TransformDocumentInterface [TransformDocumentInterface])
     (setv self.transformDocumentInterface transformDocumentInterface)
     None)
-  (defn addDomNodeInterface [self domNodeInterface]
+  (defn addDomNodeInterface [self #^ DomNodeInterface domNodeInterface]
     (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
     (self.domNodeInterfaceVector.add domNodeInterface)
     None)

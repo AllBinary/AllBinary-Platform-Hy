@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.thread.BaseImageLoadingProcessor [BaseImageLoadingProcessor])
 (import org.allbinary.thread.ABRunnable [ABRunnable])
 (defclass [java_inherited_overloads] ConcurrentImageLoadingProcessor [BaseImageLoadingProcessor]
@@ -27,7 +28,7 @@
       (when (not-in "imageCache" (vars self))
         (setv self.imageCache None))
       None)
-    (defn __init__ [self imageCache]
+    (defn __init__ [self #^ ImageCache imageCache]
       (__class__._java_defaults self)
       (import org.allbinary.image.ImageCache [ImageCache])
       (. (super) (__init__))
@@ -64,7 +65,7 @@
     (when (not-in "runnable" (vars self))
       (setv self.runnable None))
     None)
-  (defn __init__ [self imageCache]
+  (defn __init__ [self #^ ImageCache imageCache]
     (__class__._java_defaults self)
     (import org.allbinary.image.ImageCache [ImageCache])
     (. (super) (__init__))

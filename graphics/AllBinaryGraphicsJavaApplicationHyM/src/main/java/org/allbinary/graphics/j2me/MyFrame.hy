@@ -15,6 +15,9 @@
 (import __future__ [annotations])
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import sys)
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
@@ -261,14 +264,14 @@
     (setv self.jMenu1 (JMenu))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69289 [WindowAdapter]
-      (defn windowClosing [self evt]
+      (defn windowClosing [self #^ WindowEvent evt]
         (. (if (hasattr self "exitForm") self _java_listener_owner) (exitForm evt))
         None))
     (self.addWindowListener (_JavaListenerN69289))
     (self.jButton2.setText "New")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69428 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jButton2ActionPerformed") self _java_listener_owner) (jButton2ActionPerformed evt))
         None))
     (self.jButton2.addActionListener (_JavaListenerN69428))
@@ -276,7 +279,7 @@
     (self.saveJButton.setText "Save")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69604 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "saveJButtonActionPerformed") self _java_listener_owner) (saveJButtonActionPerformed evt))
         None))
     (self.saveJButton.addActionListener (_JavaListenerN69604))
@@ -284,7 +287,7 @@
     (self.jButton1.setText "Export")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69780 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jButton1ActionPerformed") self _java_listener_owner) (jButton1ActionPerformed evt))
         None))
     (self.jButton1.addActionListener (_JavaListenerN69780))
@@ -292,7 +295,7 @@
     (self.openJButton.setText "Open")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69956 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "openJButtonActionPerformed") self _java_listener_owner) (openJButtonActionPerformed evt))
         None))
     (self.openJButton.addActionListener (_JavaListenerN69956))
@@ -310,7 +313,7 @@
     (self.playJButton.setText "Play")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70467 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "playJButtonMousePressed") self _java_listener_owner) (playJButtonMousePressed evt))
         None))
     (self.playJButton.addMouseListener (_JavaListenerN70467))
@@ -318,7 +321,7 @@
     (self.stopJjButton.setText "Stop")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70643 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "stopJjButtonMousePressed") self _java_listener_owner) (stopJjButtonMousePressed evt))
         None))
     (self.stopJjButton.addMouseListener (_JavaListenerN70643))
@@ -329,7 +332,7 @@
     (self.jTabbedPane.setMinimumSize (Dimension 550 400))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70986 [ChangeListener]
-      (defn stateChanged [self evt]
+      (defn stateChanged [self #^ ChangeEvent evt]
         (. (if (hasattr self "jTabbedPaneStateChanged") self _java_listener_owner) (jTabbedPaneStateChanged evt))
         None))
     (self.jTabbedPane.addChangeListener (_JavaListenerN70986))
@@ -343,14 +346,14 @@
     (self.fileJMenu.setText "File")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71425 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "fileJMenuActionPerformed") self _java_listener_owner) (fileJMenuActionPerformed evt))
         None))
     (self.fileJMenu.addActionListener (_JavaListenerN71425))
     (self.newJMenuItem.setText "New")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71564 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "newJMenuItemActionPerformed") self _java_listener_owner) (newJMenuItemActionPerformed evt))
         None))
     (self.newJMenuItem.addActionListener (_JavaListenerN71564))
@@ -358,7 +361,7 @@
     (self.openJMenuItem.setText "Open")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71740 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "openJMenuItemActionPerformed") self _java_listener_owner) (openJMenuItemActionPerformed evt))
         None))
     (self.openJMenuItem.addActionListener (_JavaListenerN71740))
@@ -366,7 +369,7 @@
     (self.saveJMenuItem.setText "Save")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71916 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "saveJMenuItemMousePressed") self _java_listener_owner) (saveJMenuItemMousePressed evt))
         None))
     (self.saveJMenuItem.addMouseListener (_JavaListenerN71916))
@@ -376,7 +379,7 @@
     (self.exportJMenuItem1.setText "Export")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72159 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "exportJMenuItem1ActionPerformed") self _java_listener_owner) (exportJMenuItem1ActionPerformed evt))
         None))
     (self.exportJMenuItem1.addActionListener (_JavaListenerN72159))
@@ -384,7 +387,7 @@
     (self.exitJMenuItem.setText "Exit")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72335 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "exitJMenuItemActionPerformed") self _java_listener_owner) (exitJMenuItemActionPerformed evt))
         None))
     (self.exitJMenuItem.addActionListener (_JavaListenerN72335))
@@ -394,7 +397,7 @@
     (self.zoomInJMenuItem.setText "Zoom In")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72578 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "zoomInJMenuItemMousePressed") self _java_listener_owner) (zoomInJMenuItemMousePressed evt))
         None))
     (self.zoomInJMenuItem.addMouseListener (_JavaListenerN72578))
@@ -402,7 +405,7 @@
     (self.zoomOutJMenuItem.setText "Zoom Out")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72754 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "zoomOutJMenuItemMousePressed") self _java_listener_owner) (zoomOutJMenuItemMousePressed evt))
         None))
     (self.zoomOutJMenuItem.addMouseListener (_JavaListenerN72754))
@@ -412,7 +415,7 @@
     (self.explodeAllJMenuItem.setText "Explode All")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72997 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "explodeAllJMenuItemMousePressed") self _java_listener_owner) (explodeAllJMenuItemMousePressed evt))
         None))
     (self.explodeAllJMenuItem.addMouseListener (_JavaListenerN72997))
@@ -421,7 +424,7 @@
     (self.frameJMenu.setText "Frame")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73210 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "frameJMenuActionPerformed") self _java_listener_owner) (frameJMenuActionPerformed evt))
         None))
     (self.frameJMenu.addActionListener (_JavaListenerN73210))
@@ -442,7 +445,7 @@
     (self.centerJMenuItem.setText "Center")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN73838 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "centerJMenuItemActionPerformed") self _java_listener_owner) (centerJMenuItemActionPerformed evt))
         None))
     (self.centerJMenuItem.addActionListener (_JavaListenerN73838))
@@ -452,7 +455,7 @@
     (self.autoExplodeJMenuItem.setText "Explode")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN74081 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "autoExplodeJMenuItemMousePressed") self _java_listener_owner) (autoExplodeJMenuItemMousePressed evt))
         None))
     (self.autoExplodeJMenuItem.addMouseListener (_JavaListenerN74081))
@@ -462,7 +465,7 @@
     (self.jMenuItem1.setText "Mirror")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN74324 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "jMenuItem1ActionPerformed") self _java_listener_owner) (jMenuItem1ActionPerformed evt))
         None))
     (self.jMenuItem1.addActionListener (_JavaListenerN74324))
@@ -470,7 +473,7 @@
     (self.autoRotateGenerationJMenuItem.setText "Rotate")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN74500 [MouseAdapter]
-      (defn mousePressed [self evt]
+      (defn mousePressed [self #^ MouseEvent evt]
         (. (if (hasattr self "autoRotateGenerationJMenuItemMousePressed") self _java_listener_owner) (autoRotateGenerationJMenuItemMousePressed evt))
         None))
     (self.autoRotateGenerationJMenuItem.addMouseListener (_JavaListenerN74500))
@@ -485,7 +488,7 @@
     (self.setJMenuBar self.menuJMenuBar)
     (self.pack)
     None)
-  (defn explodeAllJMenuItemMousePressed [self evt]
+  (defn explodeAllJMenuItemMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource [MyCanvasEventSource])
@@ -494,7 +497,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "explodeAllJMenuItemMousePressed" e)))
     None)
-  (defn autoExplodeJMenuItemMousePressed [self evt]
+  (defn autoExplodeJMenuItemMousePressed [self #^ MouseEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource [MyCanvasEventSource])
@@ -503,53 +506,53 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "autoExplodeJMenuItemMousePressed" e)))
     None)
-  (defn stopJjButtonMousePressed [self evt]
+  (defn stopJjButtonMousePressed [self #^ MouseEvent evt]
     (. (self.getSelectedWorkArea) (stop))
     None)
-  (defn playJButtonMousePressed [self evt]
+  (defn playJButtonMousePressed [self #^ MouseEvent evt]
     (. (self.getSelectedWorkArea) (play))
     None)
-  (defn autoRotateGenerationJMenuItemMousePressed [self evt]
+  (defn autoRotateGenerationJMenuItemMousePressed [self #^ MouseEvent evt]
     (self.rotateJDialog.setVisible True)
     None)
-  (defn zoomOutJMenuItemMousePressed [self evt]
+  (defn zoomOutJMenuItemMousePressed [self #^ MouseEvent evt]
     (. (self.getSelectedWorkArea) (changeZoom (- 1)))
     None)
-  (defn zoomInJMenuItemMousePressed [self evt]
+  (defn zoomInJMenuItemMousePressed [self #^ MouseEvent evt]
     (. (self.getSelectedWorkArea) (changeZoom 1))
     None)
-  (defn openJMenuItemActionPerformed [self evt]
+  (defn openJMenuItemActionPerformed [self #^ ActionEvent evt]
     (self.openGraphics)
     None)
-  (defn exportJMenuItem1ActionPerformed [self evt]
+  (defn exportJMenuItem1ActionPerformed [self #^ ActionEvent evt]
     (self.export)
     None)
-  (defn saveJMenuItemMousePressed [self evt]
+  (defn saveJMenuItemMousePressed [self #^ MouseEvent evt]
     (self.save)
     None)
-  (defn jTabbedPaneStateChanged [self evt]
+  (defn jTabbedPaneStateChanged [self #^ ChangeEvent evt]
     (self.updateSelectedWorkArea)
     None)
-  (defn frameJMenuActionPerformed [self evt]
+  (defn frameJMenuActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn exitJMenuItemActionPerformed [self evt]
+  (defn exitJMenuItemActionPerformed [self #^ ActionEvent evt]
     (. (__import__ "java.lang.System" :fromlist ["System"]) System (exit 0))
     None)
-  (defn newJMenuItemActionPerformed [self evt]
+  (defn newJMenuItemActionPerformed [self #^ ActionEvent evt]
     (self.newGraphics)
     None)
-  (defn fileJMenuActionPerformed [self evt]
+  (defn fileJMenuActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn exitForm [self evt]
+  (defn exitForm [self #^ WindowEvent evt]
     (. (__import__ "java.lang.System" :fromlist ["System"]) System (exit 0))
     None)
-  (defn openJButtonActionPerformed [self evt]
+  (defn openJButtonActionPerformed [self #^ ActionEvent evt]
     (self.openGraphics)
     None)
-  (defn jButton2ActionPerformed [self evt]
+  (defn jButton2ActionPerformed [self #^ ActionEvent evt]
     (self.newGraphics)
     None)
-  (defn centerJMenuItemActionPerformed [self evt]
+  (defn centerJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent [MyCanvasEvent])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService [MyCanvasEventService])
     (import org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource [MyCanvasEventSource])
@@ -558,19 +561,19 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "centerJMenuItemActionPerformed" e)))
     None)
-  (defn saveJButtonActionPerformed [self evt]
+  (defn saveJButtonActionPerformed [self #^ ActionEvent evt]
     (self.save)
     None)
-  (defn jButton1ActionPerformed [self evt]
+  (defn jButton1ActionPerformed [self #^ ActionEvent evt]
     (self.export)
     None)
-  (defn jMenuItem1ActionPerformed [self evt]
+  (defn jMenuItem1ActionPerformed [self #^ ActionEvent evt]
     (try
       (. (self.getSelectedWorkArea) (autoMirror))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "centerJMenuItemActionPerformed" e)))
     None)
-  (defn onFiles [self files]
+  (defn onFiles [self #^ (get list File) files]
     (import java.io.File [File])
     (import org.allbinary.dom.DomHelper [DomHelper])
     (import org.allbinary.graphics.j2me.workarea.WorkAreaDom [WorkAreaDom])
@@ -578,7 +581,7 @@
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface [WorkAreaJPanelInterface])
     (import org.w3c.dom.Document [Document])
     (try
-      (self.logUtil.putF (+ "Reading: " (str files)) self "onFiles")
+      (self.logUtil.putF (+ "Reading: " (java_str files)) self "onFiles")
       (for [index (range 0 (len files))]
         (setv document (. (DomHelper.getInstance) (createDocument (get files index))))
         (setv workAreaJPanel (WorkAreaJPanel (WorkAreaDom document) (self.getSize)))
@@ -597,7 +600,7 @@
       (setv newDialog (NewWorkAreaJDialog self False dim newName))
       (except [e Exception]
         (when (LOGGING.contains LOGGING.MENUEVENT)
-          (self.guiLog.put self.commonStrings.EXCEPTION self "newJMenuItemActionPerformed" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) self.commonStrings.EXCEPTION self "newJMenuItemActionPerformed" e))))
     None)
   (defn openGraphics [self]
     (import org.allbinary.log.LOGGING [LOGGING])
@@ -606,7 +609,7 @@
       (self.fileJDialog.setVisible True)
       (except [e Exception]
         (when (LOGGING.contains LOGGING.MENUEVENT)
-          (self.guiLog.put self.commonStrings.EXCEPTION self "open" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) self.commonStrings.EXCEPTION self "open" e))))
     None)
   (defn export [self]
     (import java.io.File [File])
@@ -616,13 +619,13 @@
     (import org.w3c.dom.Document [Document])
     (try
       (setv workAreaJPanel (self.jTabbedPane.getSelectedComponent))
-      (setv file (File (+ MyFrame.SAVE_PATH "/" (workAreaJPanel.getName) self.JAVAEXTENSION)))
+      (setv file (File (+ (if (is-not MyFrame.SAVE_PATH None) MyFrame.SAVE_PATH "null") "/" (if (is-not (setx _js (workAreaJPanel.getName)) None) _js "null") (if (is-not self.JAVAEXTENSION None) self.JAVAEXTENSION "null"))))
       (setv document (workAreaJPanel.toDocument))
-      (self.logUtil.putF (+ "Export: " (. (DomHelper.getInstance) (toString document))) self "exportJMenuItem1ActionPerformed")
-      (self.xslHelper.export file (+ (str MyFrame.TEMPLATE_EXPORT_PATH) "/" self.JAVA_TEMPLATE) document)
+      (self.logUtil.putF (+ "Export: " (if (is-not (setx _js (. (DomHelper.getInstance) (toString document))) None) _js "null")) self "exportJMenuItem1ActionPerformed")
+      (self.xslHelper.export file (+ (if (is-not MyFrame.TEMPLATE_EXPORT_PATH None) MyFrame.TEMPLATE_EXPORT_PATH "null") "/" (if (is-not self.JAVA_TEMPLATE None) self.JAVA_TEMPLATE "null")) document)
       (except [e Exception]
         (when (LOGGING.contains LOGGING.MENUEVENT)
-          (self.guiLog.put self.commonStrings.EXCEPTION self "export" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) self.commonStrings.EXCEPTION self "export" e))))
     None)
   (defn save [self]
     (import java.io.File [File])
@@ -631,15 +634,15 @@
     (import org.allbinary.log.LOGGING [LOGGING])
     (try
       (setv workAreaJPanel (self.jTabbedPane.getSelectedComponent))
-      (. (DomHelper.getInstance) (save (File (+ MyFrame.SAVE_PATH "/" (workAreaJPanel.getName) self.SAVEEXTENSION)) (workAreaJPanel.toDocument)))
+      (. (DomHelper.getInstance) (save (File (+ (if (is-not MyFrame.SAVE_PATH None) MyFrame.SAVE_PATH "null") "/" (if (is-not (setx _js (workAreaJPanel.getName)) None) _js "null") (if (is-not self.SAVEEXTENSION None) self.SAVEEXTENSION "null"))) (workAreaJPanel.toDocument)))
       (except [e Exception]
         (when (LOGGING.contains LOGGING.MENUEVENT)
-          (self.guiLog.put self.commonStrings.EXCEPTION self self.commonStrings.SAVE e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) self.commonStrings.EXCEPTION self self.commonStrings.SAVE e))))
     None)
-  (defn onHashMap [self hashMap]
+  (defn onHashMap [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
-    (setv angleIncrementInteger (hashMap.get (str 0)))
-    (setv totalRotationInteger (hashMap.get (str 1)))
+    (setv angleIncrementInteger (hashMap.get 0))
+    (setv totalRotationInteger (hashMap.get 1))
     (. (self.getSelectedWorkArea) (autoRotate (int angleIncrementInteger) (int totalRotationInteger)))
     None)
   (defn getSelectedWorkArea [self]
@@ -655,11 +658,11 @@
     (when (is-not workAreaJPanel None)
       (workAreaJPanel.select))
     None)
-  (defn add [self newCanvasInterface]
+  (defn add [self #^ WorkAreaJPanelInterface newCanvasInterface]
     (import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface [WorkAreaJPanelInterface])
     (import org.allbinary.log.LOGGING [LOGGING])
     (try
-      (+= MyFrame.numberOfWorkAreas 1)
+      (setv MyFrame.numberOfWorkAreas (if (!= MyFrame.numberOfWorkAreas 2147483647) (+ MyFrame.numberOfWorkAreas 1) (- 2147483648)))
       (when (= MyFrame.numberOfWorkAreas MyFrame.MAXWORKAREAS)
         (raise (Exception)))
       (self.jTabbedPane.addTab (newCanvasInterface.getName) newCanvasInterface)
@@ -669,16 +672,16 @@
       (self.updateSelectedWorkArea)
       (except [e Exception]
         (when (LOGGING.contains LOGGING.GRAPHICSCREATION)
-          (self.guiLog.put self.commonStrings.EXCEPTION self "addNewCanvas" e))))
+          ((if (= (. (type self.guiLog) __name__) "GuiLog") (getattr self.guiLog "put_j4_1" self.guiLog.put) self.guiLog.put) self.commonStrings.EXCEPTION self "addNewCanvas" e))))
     None)
-  (defn keyPressed [self keyEvent]
+  (defn keyPressed [self #^ KeyEvent keyEvent]
     (. (self.getSelectedWorkArea) (keyPressed keyEvent))
     None)
-  (defn keyReleased [self keyEvent]
+  (defn keyReleased [self #^ KeyEvent keyEvent]
     None)
-  (defn keyTyped [self keyEvent]
+  (defn keyTyped [self #^ KeyEvent keyEvent]
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])
     (import org.allbinary.math.AngleFactory [AngleFactory])
@@ -736,11 +739,11 @@
 ; from javax.swing.event.ChangeEvent import ChangeEvent
 ; from javax.swing.event.ChangeListener import ChangeListener
 (defn _MyFrame_SAVE_PATH []
-  (return (+ (str MyFrame.PATH) "/save")))
+  (return (+ (if (is-not MyFrame.PATH None) MyFrame.PATH "null") "/save")))
 
 (lazy_static MyFrame "SAVE_PATH" _MyFrame_SAVE_PATH)
 (defn _MyFrame_TEMPLATE_EXPORT_PATH []
-  (return (+ (str MyFrame.PATH) "/templates/export")))
+  (return (+ (if (is-not MyFrame.PATH None) MyFrame.PATH "null") "/templates/export")))
 
 (lazy_static MyFrame "TEMPLATE_EXPORT_PATH" _MyFrame_TEMPLATE_EXPORT_PATH)
 

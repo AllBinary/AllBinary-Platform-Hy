@@ -12,40 +12,41 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.robot
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass InputRobotInterface []
   (defn getName [self]
     (raise (NotImplementedError)))
   (defn getHelpSet [self]
     (raise (NotImplementedError)))
-  (defn createScreenCapture [self screenRect]
+  (defn createScreenCapture [self #^ Rectangle screenRect]
     (raise (NotImplementedError)))
-  (defn delay [self ms]
+  (defn delay [self #^ int ms]
     (raise (NotImplementedError)))
   (defn getAutoDelay [self]
     (raise (NotImplementedError)))
-  (defn getPixelColor [self x y]
+  (defn getPixelColor [self #^ int x #^ int y]
     (raise (NotImplementedError)))
   (defn isAutoWaitForIdle [self]
     (raise (NotImplementedError)))
-  (defn keyPress [self keycode]
+  (defn keyPress [self #^ int keycode]
     (raise (NotImplementedError)))
-  (defn keyRelease [self keycode]
+  (defn keyRelease [self #^ int keycode]
     (raise (NotImplementedError)))
   (defn getMousePoint [self]
     (raise (NotImplementedError)))
-  (defn mouseMove_j2 [self x y]
+  (defn mouseMove_j2 [self #^ int x #^ int y]
     (raise (NotImplementedError)))
-  (defn mousePress [self buttons]
+  (defn mousePress [self #^ int buttons]
     (raise (NotImplementedError)))
-  (defn mouseRelease [self buttons]
+  (defn mouseRelease [self #^ int buttons]
     (raise (NotImplementedError)))
-  (defn mouseWheel [self wheelAmt]
+  (defn mouseWheel [self #^ int wheelAmt]
     (raise (NotImplementedError)))
-  (defn setAutoDelay [self ms]
+  (defn setAutoDelay [self #^ int ms]
     (raise (NotImplementedError)))
-  (defn setAutoWaitForIdle [self isOn]
+  (defn setAutoWaitForIdle [self #^ bool isOn]
     (raise (NotImplementedError)))
   (defn toString [self]
     (raise (NotImplementedError)))
@@ -53,16 +54,16 @@
     (return (self.toString)))
   (defn waitForIdle [self]
     (raise (NotImplementedError)))
-  (defn mouseMove_j1 [self point]
+  (defn mouseMove_j1 [self #^ Point point]
     (raise (NotImplementedError)))
   (defn mouseMove [self #* args]
     (setv implementation (__class__.__dict__.get (+ "mouseMove_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (mouseMove #* args))))
-  (defn mouseMoveToTarget_j1 [self rectangle]
+  (defn mouseMoveToTarget_j1 [self #^ Rectangle rectangle]
     (raise (NotImplementedError)))
-  (defn mouseMoveToTarget_j3 [self rectangle x y]
+  (defn mouseMoveToTarget_j3 [self #^ Rectangle rectangle #^ int x #^ int y]
     (raise (NotImplementedError)))
   (defn mouseMoveToTarget [self #* args]
     (setv implementation (__class__.__dict__.get (+ "mouseMoveToTarget_j" (str (len args)))))

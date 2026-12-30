@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
 (defclass [java_inherited_overloads] AllBinaryGameLayerManager [AllBinaryLayerManager]
@@ -39,10 +40,10 @@
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER (. (NullUtil.getInstance) NULL_OBJECT))
       (setv AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER (AllBinaryGameLayerManager (. (BasicColorFactory.getInstance) BLACK) (. (BasicColorFactory.getInstance) WHITE) GameInfo.NONE)))
     (return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER))
-  (defn __init__ [self backgroundBasicColor foregroundBasicColor gameInfo]
+  (defn __init__ [self #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor #^ GameInfo gameInfo]
     (__class__._java_defaults self)
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.graphics.ItemColorFactory [ItemColorFactory])
@@ -63,29 +64,29 @@
   (defn getBackgroundBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.backgroundBasicColor))
-  (defn setBackgroundBasicColor [self backgroundBasicColor]
+  (defn setBackgroundBasicColor [self #^ BasicColor backgroundBasicColor]
     (import org.allbinary.graphics.ItemColorFactory [ItemColorFactory])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.backgroundBasicColor backgroundBasicColor)
-    (setv (. (ItemColorFactory.getInstance) INVERT_PAINT) (int self.backgroundBasicColor))
+    (setattr (setx _jt0 (ItemColorFactory.getInstance)) "INVERT_PAINT" (int self.backgroundBasicColor))
     None)
   (defn getForegroundBasicColor [self]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return self.foregroundBasicColor))
-  (defn setForegroundBasicColor [self foregroundBasicColor]
+  (defn setForegroundBasicColor [self #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.ItemColorFactory [ItemColorFactory])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.foregroundBasicColor foregroundBasicColor)
-    (setv (. (ItemColorFactory.getInstance) PAINT) (int self.foregroundBasicColor))
+    (setattr (setx _jt0 (ItemColorFactory.getInstance)) "PAINT" (int self.foregroundBasicColor))
     None)
   (defn getGameInfo [self]
     (import org.allbinary.game.GameInfo [GameInfo])
     (return self.gameInfo))
-  (defn setGameInfo [self gameInfo]
+  (defn setGameInfo [self #^ GameInfo gameInfo]
     (import org.allbinary.game.GameInfo [GameInfo])
     (setv self.gameInfo gameInfo)
     None)
-  (defn setLayerProcessorList [self list_]
+  (defn setLayerProcessorList [self #^ BasicArrayList list_]
     (import org.allbinary.layer.LayerProcessor [LayerProcessor])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv layerProcessorInterfaceArray (* [None] (list_.size)))
@@ -94,7 +95,7 @@
       (setv (get layerProcessorInterfaceArray index) (get list_.objectArray index)))
     (self.setLayerProcessorArray layerProcessorInterfaceArray)
     None)
-  (defn setPlayerGameInputCompositeInterface [self playerGameInputCompositeInterface]
+  (defn setPlayerGameInputCompositeInterface [self #^ PlayerGameInputCompositeInterface playerGameInputCompositeInterface]
     (import org.allbinary.game.input.PlayerGameInputCompositeInterface [PlayerGameInputCompositeInterface])
     (setv self.playerGameInputCompositeInterface playerGameInputCompositeInterface)
     None)

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.VehicleLayerInterface [VehicleLayerInterface])
 (defclass NullVehicleLayer [VehicleLayerInterface]
@@ -22,7 +23,7 @@
   (defn getGroupInterface [self]
     (import org.allbinary.game.identification.Group [Group])
     (raise (RuntimeError)))
-  (defn setPosition [self x y z]
+  (defn setPosition [self #^ int x #^ int y #^ int z]
     (raise (RuntimeError)))
   (defn getHeight [self]
     (raise (RuntimeError)))
@@ -46,9 +47,9 @@
     (raise (RuntimeError)))
   (defn isVisible [self]
     (raise (RuntimeError)))
-  (defn moveDXYZ [self dx dy dz]
+  (defn moveDXYZ [self #^ int dx #^ int dy #^ int dz]
     (raise (RuntimeError)))
-  (defn setVisible [self visible]
+  (defn setVisible [self #^ bool visible]
     (raise (RuntimeError)))
   (defn implmentsTickableInterface [self]
     (raise (RuntimeError)))
@@ -73,7 +74,7 @@
   (defn getRotationAnimationInterface [self]
     (import org.allbinary.animation.RotationAnimation [RotationAnimation])
     (raise (RuntimeError)))
-  (defn setRotationAnimationInterface [self animationInterface]
+  (defn setRotationAnimationInterface [self #^ RotationAnimation animationInterface]
     (import org.allbinary.animation.RotationAnimation [RotationAnimation])
     (raise (RuntimeError)))
   (defn isDestroyed [self]
@@ -90,13 +91,13 @@
   (defn getGeographicMapCellHistoryArray [self]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (raise (RuntimeError)))
-  (defn setGeographicMapCellHistoryArray [self geographicMapCellHistory]
+  (defn setGeographicMapCellHistoryArray [self #^ (get list GeographicMapCellHistory) geographicMapCellHistory]
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory [GeographicMapCellHistory])
     (raise (RuntimeError)))
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

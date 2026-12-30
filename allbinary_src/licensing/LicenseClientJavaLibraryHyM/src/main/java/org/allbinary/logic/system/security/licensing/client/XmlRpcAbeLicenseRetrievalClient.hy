@@ -14,6 +14,9 @@
 ; package org.allbinary.logic.system.security.licensing.client
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient [XmlRpcAbeClient])
 (defclass [java_inherited_overloads] XmlRpcAbeLicenseRetrievalClient [XmlRpcAbeClient]
   (defn _java_defaults [self]
@@ -23,13 +26,13 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self clientInfo]
+  (defn __init__ [self #^ AbeClientInformationInterface clientInfo]
     (__class__._java_defaults self)
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (. (super) (__init__ clientInfo "LicServ.getLicense"))
     (__class__._init_fields self)
     None)
-  (defn get [self anyType cryptInterface]
+  (defn get [self #^ object anyType #^ CryptInterface cryptInterface]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
@@ -49,28 +52,28 @@
       (stringBuffer.appendint (int (self.getServer)))
       (stringBuffer.append self.SEP)
       (stringBuffer.append server)
-      (self.logUtil.putF (+ (str (. (CommonLabels.getInstance) START_LABEL)) (str stringBuffer)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not (setx _js (. (CommonLabels.getInstance) START_LABEL)) None) _js "null") (if (is-not (setx _js (str stringBuffer)) None) _js "null")) self self.commonStrings.GET)
       (setv param (BasicArrayListD))
       (setv xmlRpcClient (XmlRpcClient server))
       (self.setClient xmlRpcClient)
       (xmlRpcClient.setBasicAuthentication (. (StringUtil.getInstance) EMPTY_STRING) (. (StringUtil.getInstance) EMPTY_STRING))
       (setv hashtable (. (self.getClientInfo) (toHashtable)))
-      (self.logUtil.putF (+ (str self.CLIENT_INFO) (str hashtable)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not self.CLIENT_INFO None) self.CLIENT_INFO "null") (if (is-not (setx _js (str hashtable)) None) _js "null")) self self.commonStrings.GET)
       (param.add hashtable)
       (setv result (xmlRpcClient.executeWithCrypt (self.getRemoteMethod) param cryptInterface))
-      (self.logUtil.putF (+ (str self.RESULT) (str result)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not self.RESULT None) self.RESULT "null") (if (is-not (setx _js (str result)) None) _js "null")) self self.commonStrings.GET)
       (setv resultHashtable result)
       (when (not (AbeClientLicense.hasRequiredKeys resultHashtable))
         (self.logUtil.putF self.INVALID self self.commonStrings.GET)
         (return (self.tryAnother anyType)))
       (setv abeLicenseInterface (AbeClientLicense resultHashtable))
-      (self.logUtil.putF (+ (str self.commonStrings.END) (str stringBuffer)) self self.commonStrings.GET)
+      (self.logUtil.putF (+ (if (is-not self.commonStrings.END None) self.commonStrings.END "null") (if (is-not (setx _js (str stringBuffer)) None) _js "null")) self self.commonStrings.GET)
       (setv self.isOnline True)
       (return abeLicenseInterface)
       (except [e OSError]
         (self.logUtil.put self.EXCEPTION_IN_CLIENT self self.commonStrings.GET e)
-        (self.logUtil.putF (+ self.TRYING_OTHER_SERVERS (. (ExceptionUtil.getInstance) (getStackTrace e))) self self.commonStrings.GET)
-        (if (not (. (str e) (startsWith self.HOST_NOT_RESOLVED)))
+        (self.logUtil.putF (+ (if (is-not self.TRYING_OTHER_SERVERS None) self.TRYING_OTHER_SERVERS "null") (if (is-not (setx _js (. (ExceptionUtil.getInstance) (getStackTrace e))) None) _js "null")) self self.commonStrings.GET)
+        (if (not (. (str e) (startswith self.HOST_NOT_RESOLVED)))
           (return (self.tryAnother anyType))
           (do
             (setv self.isOnline False)

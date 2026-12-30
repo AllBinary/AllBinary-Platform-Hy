@@ -13,6 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.map.racetrack
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_new_inner])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface [GeographicMapCellPositionFactoryInitVisitorInterface])
 (defclass BasePathFindingInfoFactory []
   (defn _init_fields [self]
@@ -22,7 +25,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn init [self geographicMapInterface pathFindingInfo mapArray]
+  (defn init [self #^ BasicGeographicMap geographicMapInterface #^ PathFindingInfo pathFindingInfo #^ (get list (get list int)) mapArray]
     (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory [RaceTrackRoadsGeographicMapCellHistoryFactory])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -46,7 +49,7 @@
         (when (not-in "mapArray" (vars self))
           (setv self.mapArray None))
         None)
-      (defn __init__ [self pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray]
+      (defn __init__ [self #^ BasePathFindingInfoFactory pathFindingInfoFactory #^ BasicGeographicMap geographicMapInterface #^ PathFindingInfo pathFindingInfo #^ (get list (get list int)) mapArray]
         (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
         (import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory [GeographicMapCellTypeFactory])
         (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
@@ -59,7 +62,7 @@
         (setv self.startLineId (raceTrackGeographicMapCellTypeFactory.getStartType))
         (setv self.finishLineId (raceTrackGeographicMapCellTypeFactory.getEndType))
         None)
-      (defn visit [self tiledLayer cellPosition]
+      (defn visit [self #^ AllBinaryTiledLayer tiledLayer #^ GeographicMapCellPosition cellPosition]
         (import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory [RaceTrackRoadsGeographicMapCellHistoryFactory])
         (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
         (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -89,21 +92,21 @@
         None))
     (. (geographicMapInterface.getGeographicMapCellPositionFactory) (visit (java_new_inner self RaceTrackGeographicMapCellPositionFactoryInitVisitor self geographicMapInterface pathFindingInfo mapArray)))
     None)
-  (defn addStartPathFindingNode [self pathFindingInfo startGeographicMapCellPosition]
+  (defn addStartPathFindingNode [self #^ PathFindingInfo pathFindingInfo #^ GeographicMapCellPosition startGeographicMapCellPosition]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode [PathFindingNode])
     (pathFindingInfo.addStartPathFindingNode (PathFindingNode (. (NullUtil.getInstance) NULL_OBJECT) startGeographicMapCellPosition))
     None)
-  (defn addEndPathFindingNode [self pathFindingInfo endGeographicMapCellPosition]
+  (defn addEndPathFindingNode [self #^ PathFindingInfo pathFindingInfo #^ GeographicMapCellPosition endGeographicMapCellPosition]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition [GeographicMapCellPosition])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode [PathFindingNode])
     (pathFindingInfo.addEndPathFindingNode (PathFindingNode (. (NullUtil.getInstance) NULL_OBJECT) endGeographicMapCellPosition))
     None)
-  (defn getInstancePathFindingInfo [self geographicMapInterface graphArray]
+  (defn getInstancePathFindingInfo [self #^ BasicGeographicMap geographicMapInterface #^ (get list (get list int)) graphArray]
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])
     (import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo [PathFindingInfo])
     (raise (RuntimeError))))

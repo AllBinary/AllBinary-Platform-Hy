@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.context.modules.storefront
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass StoreFrontView [DomNodeInterface]
   (defn _init_fields [self]
@@ -21,17 +22,17 @@
     (when (not-in "storeFrontInterface" (vars self))
       (setv self.storeFrontInterface None))
     None)
-  (defn __init__ [self storeFrontInterface]
+  (defn __init__ [self #^ StoreFrontInterface storeFrontInterface]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (__class__._init_fields self)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
       (setv commonStrings (CommonStrings.getInstance))
-      (self.logUtil.putF (+ "Constructing: StoreFrontView for: " (storeFrontInterface.getName)) self commonStrings.GET_INSTANCE))
+      (self.logUtil.putF (+ "Constructing: StoreFrontView for: " (if (is-not (setx _js (storeFrontInterface.getName)) None) _js "null")) self commonStrings.GET_INSTANCE))
     (setv self.storeFrontInterface storeFrontInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.commerce.inventory.basket.BasketData [BasketData])
@@ -45,7 +46,7 @@
     (hashMap.put storeFrontData.CURRENTHOSTNAME (self.storeFrontInterface.getCurrentHostName))
     (hashMap.put storeFrontData.CURRENTHOSTNAMEPATH (self.storeFrontInterface.getCurrentHostNamePath))
     (hashMap.put BasketData.NAME (self.storeFrontInterface.getBasketName))
-    (setv node (ModDomHelper.createNameValueNodes document storeFrontData.NAME hashMap))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document storeFrontData.NAME hashMap))
     (return node)))
 
 ; from java.util.HashMap import HashMap

@@ -14,28 +14,29 @@
 ; package org.allbinary.input.motion.gesture.observer
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener [BaseMotionGestureEventListener])
 ; Java interface
 (defclass [java_inherited_overloads] MotionGestureEventListener [BaseMotionGestureEventListener]
-  (defn onPressedMotionGestureEvent [self ev]
+  (defn onPressedMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onUpMotionGestureEvent [self ev]
+  (defn onUpMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onDownMotionGestureEvent [self ev]
+  (defn onDownMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onLeftMotionGestureEvent [self ev]
+  (defn onLeftMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onRightMotionGestureEvent [self ev]
+  (defn onRightMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onDiagonalDownRightMotionGestureEvent [self ev]
+  (defn onDiagonalDownRightMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onDiagonalDownLeftMotionGestureEvent [self ev]
+  (defn onDiagonalDownLeftMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onDiagonalUpRightMotionGestureEvent [self ev]
+  (defn onDiagonalUpRightMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn onDiagonalUpLeftMotionGestureEvent [self ev]
+  (defn onDiagonalUpLeftMotionGestureEvent [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError)))
-  (defn released [self ev]
+  (defn released [self #^ MotionGestureEvent ev]
     (raise (NotImplementedError))))
 
 

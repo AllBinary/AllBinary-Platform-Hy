@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.cache
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass BufferedImageInfo []
   (defn _init_fields [self]
     (when (not-in "width" (vars self))
@@ -22,7 +24,7 @@
     (when (not-in "type_" (vars self))
       (setv self.type_ 0))
     None)
-  (defn __init__ [self width height type_]
+  (defn __init__ [self #^ int width #^ int height #^ int type_]
     (__class__._init_fields self)
     (setv self.width width)
     (setv self.height height)
@@ -30,17 +32,17 @@
     None)
   (defn getWidth [self]
     (return self.width))
-  (defn setWidth [self width]
+  (defn setWidth [self #^ int width]
     (setv self.width width)
     None)
   (defn getHeight [self]
     (return self.height))
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     (setv self.height height)
     None)
   (defn getType [self]
     (return self.type_))
-  (defn setType [self type_]
+  (defn setType [self #^ int type_]
     (setv self.type_ type_)
     None)
   (defn toString [self]

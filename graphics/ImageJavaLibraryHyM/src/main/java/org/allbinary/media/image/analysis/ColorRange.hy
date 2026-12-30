@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.analysis
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.media.image.analysis.ColorRangeInterface [ColorRangeInterface])
 (defclass ColorRange [ColorRangeInterface]
   (defn _init_fields [self]
@@ -40,35 +42,35 @@
     None)
   (defn getMinRed [self]
     (return self.minRed))
-  (defn setMinRed [self minRed]
+  (defn setMinRed [self #^ int minRed]
     (setv self.minRed minRed)
     None)
   (defn getMaxRed [self]
     (return self.maxRed))
-  (defn setMaxRed [self maxRed]
+  (defn setMaxRed [self #^ int maxRed]
     (setv self.maxRed maxRed)
     None)
   (defn getMinGreen [self]
     (return self.minGreen))
-  (defn setMinGreen [self minGreen]
+  (defn setMinGreen [self #^ int minGreen]
     (setv self.minGreen minGreen)
     None)
   (defn getMaxGreen [self]
     (return self.maxGreen))
-  (defn setMaxGreen [self maxGreen]
+  (defn setMaxGreen [self #^ int maxGreen]
     (setv self.maxGreen maxGreen)
     None)
   (defn getMinBlue [self]
     (return self.minBlue))
-  (defn setMinBlue [self minBlue]
+  (defn setMinBlue [self #^ int minBlue]
     (setv self.minBlue minBlue)
     None)
   (defn getMaxBlue [self]
     (return self.maxBlue))
-  (defn setMaxBlue [self maxBlue]
+  (defn setMaxBlue [self #^ int maxBlue]
     (setv self.maxBlue maxBlue)
     None)
-  (defn isInRange [self color]
+  (defn isInRange [self #^ Color color]
     (if (and (>= (color.getRed) (self.getMinRed)) (<= (color.getRed) (self.getMaxRed)) (>= (color.getGreen) (self.getMinGreen)) (<= (color.getGreen) (self.getMaxGreen)) (>= (color.getBlue) (self.getMinBlue)) (<= (color.getBlue) (self.getMaxBlue)))
       (return True)
       (return False))

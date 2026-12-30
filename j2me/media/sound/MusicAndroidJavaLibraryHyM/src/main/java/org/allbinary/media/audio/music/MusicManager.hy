@@ -1,6 +1,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.audio.music
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass MusicManager []
   (defn _init_fields [self]
     (import org.allbinary.android.AndroidServicesUtil [AndroidServicesUtil])
@@ -33,17 +35,17 @@
     (when (not-in "currentIntent" (vars self))
       (setv self.currentIntent None))
     None)
-  (defn __init__ [self musicServiceClass songList]
+  (defn __init__ [self #^ type musicServiceClass #^ BasicArrayList songList]
     (import android.content.Intent [Intent])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (__class__._init_fields self)
-    (PreLogUtil.put (+ self.commonStateStrings.CONTEXT (self.resourceUtil.getContext)) self self.commonStrings.CONSTRUCTOR)
+    (PreLogUtil.put (+ (if (is-not self.commonStateStrings.CONTEXT None) self.commonStateStrings.CONTEXT "null") (java_str (self.resourceUtil.getContext))) self self.commonStrings.CONSTRUCTOR)
     (setv self.musicServiceClass musicServiceClass)
     (setv self.currentIntent (Intent (self.resourceUtil.getContext) musicServiceClass))
     (setv self.songList songList)
     None)
-  (defn nextSong [self nextSongSound leftVolume rightVolume]
+  (defn nextSong [self #^ Sound nextSongSound #^ int leftVolume #^ int rightVolume]
     (import org.allbinary.media.audio.NoSound [NoSound])
     (import org.allbinary.media.audio.Sound [Sound])
     (when (is nextSongSound None)
@@ -72,7 +74,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import org.allbinary.media.audio.Sound [Sound])
     (setv index (self.songList.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv sound (self.songList.get index))
       (setv duration (int (sound.getDuration)))
       (PreLogUtil.put (str (. (StringMaker) (append self.PLAY) (append (sound.getResource)) (append self.FOR) (appendlong duration))) self self.commonStrings.PROCESS))
@@ -85,14 +87,14 @@
     (import org.allbinary.media.audio.Sound [Sound])
     (try
       (. (self.resourceUtil.getContext) (stopService self.currentIntent))
-      (if (= self.nextSongSound (NoSound.getInstance))
+      (if (is self.nextSongSound (NoSound.getInstance))
         (setv self.currentSongSound (self.basicArrayListUtil.getRandom self.songList))
         (do
           (setv self.currentSongSound self.nextSongSound)
           (setv self.nextSongSound (NoSound.getInstance))))
       (setv duration (int (self.currentSongSound.getDuration)))
       (PreLogUtil.put (str (. (StringMaker) (append self.PLAY) (append (self.currentSongSound.getResource)) (append self.FOR) (appendlong duration))) self self.commonStrings.PROCESS)
-      (setv self.timeDelayHelper.delay duration)
+      (setv self.timeDelayHelper.delay (if (and (<= (setx _jw duration) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (self.currentIntent.putExtra self.musicStrings.SONG_EXTRA (int (self.resourceUtil.getResourceId (self.currentSongSound.getResource))))
       (self.currentIntent.putExtra self.musicStrings.LEFT_VOLUME self.leftVolume)
       (self.currentIntent.putExtra self.musicStrings.RIGHT_VOLUME self.rightVolume)
@@ -101,12 +103,12 @@
         (setv resource (. (StringUtil.getInstance) EMPTY_STRING))
         (when (is-not self.currentSongSound None)
           (setv resource (self.currentSongSound.getResource)))
-        (PreLogUtil.putOE (+ (str self.commonStrings.EXCEPTION_LABEL) resource) self self.commonStrings.PROCESS e)))
+        (PreLogUtil.putOE (+ (if (is-not self.commonStrings.EXCEPTION_LABEL None) self.commonStrings.EXCEPTION_LABEL "null") (if (is-not resource None) resource "null")) self self.commonStrings.PROCESS e)))
     None)
   (defn stop [self]
     (. (self.resourceUtil.getContext) (stopService self.currentIntent))
     None)
-  (defn [staticmethod] pause [activity musicServiceClass]
+  (defn [staticmethod] pause [#^ Activity activity #^ type musicServiceClass]
     (import android.app.Activity [Activity])
     (import android.content.Context [Context])
     (import android.content.Intent [Intent])
@@ -116,7 +118,7 @@
     (musicPauseIntent.putExtra commonStateStrings.ON_START_COMMAND 1)
     (activity.startService musicPauseIntent)
     None)
-  (defn [staticmethod] resume [activity musicServiceClass]
+  (defn [staticmethod] resume [#^ Activity activity #^ type musicServiceClass]
     (import android.app.Activity [Activity])
     (import android.content.Intent [Intent])
     (import org.allbinary.android.AndroidServicesUtil [AndroidServicesUtil])

@@ -16,6 +16,7 @@
 (import java.lang.JavaThread [JavaThread])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import java.lang.JavaRuntimeStatic [java_bases])
 ; from javax.help.event.HelpSetListener import HelpSetListener
@@ -119,17 +120,17 @@
     (__class__._init_fields self)
     (self.initComponents)
     (setv url (. (__import__ "java.lang.ClassLoader" :fromlist ["ClassLoader"]) ClassLoader (classResource (type self) "/help/Help.hs" False)))
-    (self.logUtil.putF (+ "URL: " (str url)) self self.commonStrings.CONSTRUCTOR)
+    (self.logUtil.putF (+ "URL: " (java_str url)) self self.commonStrings.CONSTRUCTOR)
     (setv self.helpSet (. (JavaHelpUtil.getInstance) (getHelpSet url)))
     (setv url (. (__import__ "java.lang.ClassLoader" :fromlist ["ClassLoader"]) ClassLoader (classResource (type self) "/resources/allbinaryicon8bit.jpg" False)))
     (setv imageIcon (ImageIcon url))
     (self.setIconImage (imageIcon.getImage))
     (self.init)
     None)
-  (defn helpSetAdded [self helpSetEvent]
+  (defn helpSetAdded [self #^ HelpSetEvent helpSetEvent]
     (self.helpSet.add (helpSetEvent.getHelpSet))
     None)
-  (defn helpSetRemoved [self helpSetEvent]
+  (defn helpSetRemoved [self #^ HelpSetEvent helpSetEvent]
     (self.helpSet.remove (helpSetEvent.getHelpSet))
     None)
   (defn init [self]
@@ -175,26 +176,26 @@
     (self.noModuleSelectedJLabel.setText "Please Select A Module")
     (setv noModuleSelectedJDialogLayout (GroupLayout (self.noModuleSelectedJDialog.getContentPane)))
     (. (self.noModuleSelectedJDialog.getContentPane) (setLayout noModuleSelectedJDialogLayout))
-    (noModuleSelectedJDialogLayout.setHorizontalGroup (. (noModuleSelectedJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (noModuleSelectedJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.noModuleSelectedJLabel) (addContainerGap GroupLayout.DEFAULT_SIZE Short.MAX_VALUE)))))
-    (noModuleSelectedJDialogLayout.setVerticalGroup (. (noModuleSelectedJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.noModuleSelectedJLabel GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 48 Short.MAX_VALUE)))
+    (noModuleSelectedJDialogLayout.setHorizontalGroup (. (noModuleSelectedJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (noModuleSelectedJDialogLayout.createSequentialGroup) (addContainerGap) (addComponent self.noModuleSelectedJLabel) (addContainerGap GroupLayout.DEFAULT_SIZE 32767)))))
+    (noModuleSelectedJDialogLayout.setVerticalGroup (. (noModuleSelectedJDialogLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.noModuleSelectedJLabel GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 48 32767)))
     (self.setDefaultCloseOperation WindowConstants.EXIT_ON_CLOSE)
     (self.setMinimumSize (Dimension 325 215))
     (self.setResizable False)
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69680 [WindowFocusListener]
-      (defn windowGainedFocus [self evt]
+      (defn windowGainedFocus [self #^ WindowEvent evt]
         (. (if (hasattr self "formWindowGainedFocus") self _java_listener_owner) (formWindowGainedFocus evt))
         None)
-      (defn windowLostFocus [self evt]
+      (defn windowLostFocus [self #^ WindowEvent evt]
         (. (if (hasattr self "formWindowLostFocus") self _java_listener_owner) (formWindowLostFocus evt))
         None))
     (self.addWindowFocusListener (_JavaListenerN69680))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN69846 [FocusAdapter]
-      (defn focusGained [self evt]
+      (defn focusGained [self #^ FocusEvent evt]
         (. (if (hasattr self "formFocusGained") self _java_listener_owner) (formFocusGained evt))
         None)
-      (defn focusLost [self evt]
+      (defn focusLost [self #^ FocusEvent evt]
         (. (if (hasattr self "formFocusLost") self _java_listener_owner) (formFocusLost evt))
         None))
     (self.addFocusListener (_JavaListenerN69846))
@@ -202,27 +203,27 @@
     (self.inputAutomationModuleJList.setMinimumSize (Dimension 200 0))
     (setv _java_listener_owner self)
     (defclass _JavaListenerN70121 [ListSelectionListener]
-      (defn valueChanged [self evt]
+      (defn valueChanged [self #^ ListSelectionEvent evt]
         (. (if (hasattr self "inputAutomationModuleJListValueChanged") self _java_listener_owner) (inputAutomationModuleJListValueChanged evt))
         None))
     (self.inputAutomationModuleJList.addListSelectionListener (_JavaListenerN70121))
     (self.jScrollPane1.setViewportView self.inputAutomationModuleJList)
     (setv inputAutomationModuleJPanelLayout (GroupLayout self.inputAutomationModuleJPanel))
     (self.inputAutomationModuleJPanel.setLayout inputAutomationModuleJPanelLayout)
-    (inputAutomationModuleJPanelLayout.setHorizontalGroup (. (inputAutomationModuleJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (inputAutomationModuleJPanelLayout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 199 GroupLayout.PREFERRED_SIZE) (addContainerGap 367 Short.MAX_VALUE)))))
-    (inputAutomationModuleJPanelLayout.setVerticalGroup (. (inputAutomationModuleJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (inputAutomationModuleJPanelLayout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 330 GroupLayout.PREFERRED_SIZE) (addContainerGap GroupLayout.DEFAULT_SIZE Short.MAX_VALUE)))))
+    (inputAutomationModuleJPanelLayout.setHorizontalGroup (. (inputAutomationModuleJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (inputAutomationModuleJPanelLayout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 199 GroupLayout.PREFERRED_SIZE) (addContainerGap 367 32767)))))
+    (inputAutomationModuleJPanelLayout.setVerticalGroup (. (inputAutomationModuleJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGroup (. (inputAutomationModuleJPanelLayout.createSequentialGroup) (addComponent self.jScrollPane1 GroupLayout.PREFERRED_SIZE 330 GroupLayout.PREFERRED_SIZE) (addContainerGap GroupLayout.DEFAULT_SIZE 32767)))))
     (self.gameRobotJTabbedPane.addTab "Modules" self.inputAutomationModuleJPanel)
     (setv automationModuleConfigurationJPanelLayout (GroupLayout self.automationModuleConfigurationJPanel))
     (self.automationModuleConfigurationJPanel.setLayout automationModuleConfigurationJPanelLayout)
-    (automationModuleConfigurationJPanelLayout.setHorizontalGroup (. (automationModuleConfigurationJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 566 Short.MAX_VALUE)))
-    (automationModuleConfigurationJPanelLayout.setVerticalGroup (. (automationModuleConfigurationJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 334 Short.MAX_VALUE)))
+    (automationModuleConfigurationJPanelLayout.setHorizontalGroup (. (automationModuleConfigurationJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 566 32767)))
+    (automationModuleConfigurationJPanelLayout.setVerticalGroup (. (automationModuleConfigurationJPanelLayout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 334 32767)))
     (self.gameRobotJTabbedPane.addTab "Configuration" self.automationModuleConfigurationJPanel)
     (self.processingJMenu.setText "Processing")
     (self.processingJMenu.setToolTipText "Set module processing state")
     (self.startJMenuItem.setText self.commonStrings.START)
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71194 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "startJMenuItemActionPerformed") self _java_listener_owner) (startJMenuItemActionPerformed evt))
         None))
     (self.startJMenuItem.addActionListener (_JavaListenerN71194))
@@ -230,7 +231,7 @@
     (self.stopJMenuItem.setText "Stop")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71370 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "stopJMenuItemActionPerformed") self _java_listener_owner) (stopJMenuItemActionPerformed evt))
         None))
     (self.stopJMenuItem.addActionListener (_JavaListenerN71370))
@@ -239,7 +240,7 @@
     (self.optionsJMenu.setText "Options")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71583 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "optionsJMenuActionPerformed") self _java_listener_owner) (optionsJMenuActionPerformed evt))
         None))
     (self.optionsJMenu.addActionListener (_JavaListenerN71583))
@@ -248,7 +249,7 @@
     (self.stopOnFocusJCheckBoxMenuItem.setLabel "Stop Module On Focus")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN71782 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "stopOnFocusJCheckBoxMenuItemActionPerformed") self _java_listener_owner) (stopOnFocusJCheckBoxMenuItemActionPerformed evt))
         None))
     (self.stopOnFocusJCheckBoxMenuItem.addActionListener (_JavaListenerN71782))
@@ -258,7 +259,7 @@
     (self.helpJMenuItem.setText "Help")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72025 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "helpJMenuItemActionPerformed") self _java_listener_owner) (helpJMenuItemActionPerformed evt))
         None))
     (self.helpJMenuItem.addActionListener (_JavaListenerN72025))
@@ -266,7 +267,7 @@
     (self.updatesJMenuItem.setText "Updates")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72201 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "updatesJMenuItemActionPerformed") self _java_listener_owner) (updatesJMenuItemActionPerformed evt))
         None))
     (self.updatesJMenuItem.addActionListener (_JavaListenerN72201))
@@ -274,7 +275,7 @@
     (self.subscriptionJMenuItem.setText "Subscription")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72377 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "subscriptionJMenuItemActionPerformed") self _java_listener_owner) (subscriptionJMenuItemActionPerformed evt))
         None))
     (self.subscriptionJMenuItem.addActionListener (_JavaListenerN72377))
@@ -282,7 +283,7 @@
     (self.modulesJMenuItem.setText "Module Manager")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72553 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "modulesJMenuItemActionPerformed") self _java_listener_owner) (modulesJMenuItemActionPerformed evt))
         None))
     (self.modulesJMenuItem.addActionListener (_JavaListenerN72553))
@@ -290,7 +291,7 @@
     (self.aboutJMenuItem.setText "About")
     (setv _java_listener_owner self)
     (defclass _JavaListenerN72729 [ActionListener]
-      (defn actionPerformed [self evt]
+      (defn actionPerformed [self #^ ActionEvent evt]
         (. (if (hasattr self "aboutJMenuItemActionPerformed") self _java_listener_owner) (aboutJMenuItemActionPerformed evt))
         None))
     (self.aboutJMenuItem.addActionListener (_JavaListenerN72729))
@@ -299,57 +300,57 @@
     (self.setJMenuBar self.mainJMenuBar)
     (setv layout (GroupLayout (self.getContentPane)))
     (. (self.getContentPane) (setLayout layout))
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.gameRobotJTabbedPane GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 571 Short.MAX_VALUE)))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.gameRobotJTabbedPane GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 359 Short.MAX_VALUE)))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.gameRobotJTabbedPane GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 571 32767)))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addComponent self.gameRobotJTabbedPane GroupLayout.Alignment.TRAILING GroupLayout.DEFAULT_SIZE 359 32767)))
     (self.pack)
     None)
-  (defn subscriptionJMenuItemActionPerformed [self evt]
+  (defn subscriptionJMenuItemActionPerformed [self #^ ActionEvent evt]
     (try
       (. (Desktop.getDesktop) (browse self.uri))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "subscriptionJMenuItemActionPerformed" e)))
     None)
-  (defn updatesJMenuItemActionPerformed [self evt]
+  (defn updatesJMenuItemActionPerformed [self #^ ActionEvent evt]
     (try
       (. (Desktop.getDesktop) (browse self.uri))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "updatesJMenuItemActionPerformed" e)))
     None)
-  (defn aboutJMenuItemActionPerformed [self evt]
+  (defn aboutJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.gui.dialog.BasicTextJDialog [BasicTextJDialog])
     (setv textJDialog (BasicTextJDialog "Copyright (c) 2002-2007 AllBinary"))
     (textJDialog.setVisible True)
     (textJDialog.setLocationRelativeTo self)
     None)
-  (defn modulesJMenuItemActionPerformed [self evt]
+  (defn modulesJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.input.automation.osgi.DesktopBundle [DesktopBundle])
     (try
       (. (DesktopBundle) (start))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "modulesJMenuItemActionPerformed" e)))
     None)
-  (defn helpJMenuItemActionPerformed [self evt]
+  (defn helpJMenuItemActionPerformed [self #^ ActionEvent evt]
     (import org.allbinary.logic.java.help.JavaHelpUtil [JavaHelpUtil])
     (. (JavaHelpUtil.getInstance) (show self.helpSet))
     None)
-  (defn stopOnFocusJCheckBoxMenuItemActionPerformed [self evt]
+  (defn stopOnFocusJCheckBoxMenuItemActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn optionsJMenuActionPerformed [self evt]
+  (defn optionsJMenuActionPerformed [self #^ ActionEvent evt]
     None)
-  (defn formWindowLostFocus [self evt]
+  (defn formWindowLostFocus [self #^ WindowEvent evt]
     (self.logUtil.putF "Nothing" self "focusLost")
     None)
-  (defn formWindowGainedFocus [self evt]
+  (defn formWindowGainedFocus [self #^ WindowEvent evt]
     (when (java_predicate self.stopOnFocusJCheckBoxMenuItem "isSelected")
       (self.logUtil.putF "Stopping" self "focusGained")
       (when (is-not self.runnableInterface None)
         (self.runnableInterface.setRunning False)))
     None)
-  (defn formFocusLost [self evt]
+  (defn formFocusLost [self #^ FocusEvent evt]
     None)
-  (defn formFocusGained [self evt]
+  (defn formFocusGained [self #^ FocusEvent evt]
     None)
-  (defn inputAutomationModuleJListValueChanged [self evt]
+  (defn inputAutomationModuleJListValueChanged [self #^ ListSelectionEvent evt]
     (try
       (setv gameAutomationRobotModuleNameString (self.inputAutomationModuleJList.getSelectedValue))
       (if (is-not gameAutomationRobotModuleNameString None)
@@ -357,24 +358,24 @@
           (setv self.inputAutomationModuleInterface (self.inputAutomationModuleFactory.getInstance gameAutomationRobotModuleNameString))
           (. (self.getAutomationModuleConfigurationJPanel) (removeAll))
           (setv layout (. (self.getAutomationModuleConfigurationJPanel) (getLayout)))
-          (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 Short.MAX_VALUE) (addComponent (self.inputAutomationModuleInterface.getConfigurationJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
-          (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 Short.MAX_VALUE) (addComponent (self.inputAutomationModuleInterface.getConfigurationJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+          (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 395 32767) (addComponent (self.inputAutomationModuleInterface.getConfigurationJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
+          (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 256 32767) (addComponent (self.inputAutomationModuleInterface.getConfigurationJPanel) GroupLayout.PREFERRED_SIZE GroupLayout.DEFAULT_SIZE GroupLayout.PREFERRED_SIZE)))
           (self.gameRobotJTabbedPane.setEnabledAt 1 True)
-          (self.logUtil.putF (+ "Setting Module: " gameAutomationRobotModuleNameString " and Configuration JPanel") self "gameAutomationRobotModuleJListValueChanged"))
+          (self.logUtil.putF (+ "Setting Module: " (if (is-not gameAutomationRobotModuleNameString None) gameAutomationRobotModuleNameString "null") " and Configuration JPanel") self "gameAutomationRobotModuleJListValueChanged"))
         (do
           (self.logUtil.putF "Module name was null" self "gameAutomationRobotModuleJListValueChanged")
           (self.gameRobotJTabbedPane.setEnabledAt 1 False)))
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "gameAutomationRobotModuleJListValueChanged" e)))
     None)
-  (defn stopJMenuItemActionPerformed [self evt]
+  (defn stopJMenuItemActionPerformed [self #^ ActionEvent evt]
     (if (is-not self.runnableInterface None)
       (self.runnableInterface.setRunning False)
       (do
         (self.noModuleSelectedJDialog.setVisible True)
         (self.noModuleSelectedJDialog.setLocationRelativeTo self)))
     None)
-  (defn startJMenuItemActionPerformed [self evt]
+  (defn startJMenuItemActionPerformed [self #^ ActionEvent evt]
     (try
       (self.logUtil.putF "Starting" self "startJMenuItemActionPerformed")
       (if (is-not self.inputAutomationModuleInterface None)
@@ -401,7 +402,7 @@
   (defn [staticmethod] destroy []
     (InputAutomationJFrame.INPUTAUTOMATION_JFRAME.setVisible False)
     None)
-  (defn [staticmethod] create [inputAutomationBundleActivatorListenerInterface]
+  (defn [staticmethod] create [#^ InputAutomationBundleActivatorListenerInterface inputAutomationBundleActivatorListenerInterface]
     (import org.allbinary.thread.ARunnable [ARunnable])
     (import bundle.input.automation.InputAutomationBundleActivatorListenerInterface [InputAutomationBundleActivatorListenerInterface])
     (import org.allbinary.globals.AppUrlGlobals [AppUrlGlobals])
@@ -436,15 +437,15 @@
         None))
     (EventQueue.invokeLater (_JavaListenerN76836))
     None)
-  (defn [staticmethod] main [args]
+  (defn [staticmethod] main [#^ (get list str) args]
     (InputAutomationJFrame.create None)
     None)
   (defn getAutomationModuleConfigurationJPanel [self]
     (return self.automationModuleConfigurationJPanel))
-  (defn setAutomationModuleConfigurationJPanel [self automationModuleConfigurationJPanel]
+  (defn setAutomationModuleConfigurationJPanel [self #^ JPanel automationModuleConfigurationJPanel]
     (setv self.automationModuleConfigurationJPanel automationModuleConfigurationJPanel)
     None)
-  (defn onAdd_j1_1 [self inputAutomationRobotChangeEvent]
+  (defn onAdd_j1_1 [self #^ InputAutomationRobotChangeEvent inputAutomationRobotChangeEvent]
     (import org.allbinary.input.automation.robot.InputRobotFactory [InputRobotFactory])
     (import org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent [InputAutomationRobotChangeEvent])
     (try
@@ -453,7 +454,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onAdd" e)))
     None)
-  (defn onRemove_j1_1 [self inputAutomationRobotChangeEvent]
+  (defn onRemove_j1_1 [self #^ InputAutomationRobotChangeEvent inputAutomationRobotChangeEvent]
     (import org.allbinary.input.automation.robot.InputRobotFactory [InputRobotFactory])
     (import org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent [InputAutomationRobotChangeEvent])
     (try
@@ -462,7 +463,7 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "onRemove" e)))
     None)
-  (defn onAdd_j1_2 [self inputAutomationConfigurationChangeEvent]
+  (defn onAdd_j1_2 [self #^ InputAutomationConfigurationModuleChangeEvent inputAutomationConfigurationChangeEvent]
     (import org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent [InputAutomationConfigurationModuleChangeEvent])
     (try
       (self.logUtil.putF self.commonStrings.START self "onAdd")
@@ -480,7 +481,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (onAdd #* args))))
-  (defn onRemove_j1_2 [self inputAutomationConfigurationChangeEvent]
+  (defn onRemove_j1_2 [self #^ InputAutomationConfigurationModuleChangeEvent inputAutomationConfigurationChangeEvent]
     (import java.util.List [List])
     (import org.allbinary.input.automation.configuration.InputAutomationConfiguration [InputAutomationConfiguration])
     (import org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory [InputAutomationConfigurationFactory])
@@ -496,7 +497,7 @@
       (when (is inputAutomationModuleConfigurationList None)
         (setv logUtil (LogUtil.getInstance))
         (setv commonStrings (CommonStrings.getInstance))
-        (logUtil.putF (+ "inputAutomationModuleConfigurationList: " (str inputAutomationModuleConfigurationList)) self commonStrings.INIT)
+        (logUtil.putF (+ "inputAutomationModuleConfigurationList: " (java_str inputAutomationModuleConfigurationList)) self commonStrings.INIT)
         (raise (Exception)))
       (setv inputAutomationModuleConfigurations (InputAutomationModuleConfigurations (inputAutomationConfiguration.getInputAutomationModuleConfigurationList)))
       (inputAutomationModuleConfigurations.remove (inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LevelLayersFinder []
   (setv #^ LevelLayersFinder instance None)
@@ -25,7 +26,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return LevelLayersFinder.instance))
-  (defn get [self hashtable]
+  (defn get [self #^ (get ABHashtable #(object object)) hashtable]
     (import java.util.Enumeration [Enumeration])
     (import org.allbinary.layer.Layer [Layer])
     (import org.allbinary.logic.math.SmallIntegerSingletonFactory [SmallIntegerSingletonFactory])

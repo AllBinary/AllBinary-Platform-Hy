@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass PathFindingNodeCostInfo [object]
   (defn _init_fields [self]
     (setv self.pathFindingNodeCostInfoData (PathFindingNodeCostInfoData.getInstance))
@@ -23,30 +25,30 @@
     (when (not-in "totalCostP" (vars self))
       (setv self.totalCostP 0))
     None)
-  (defn __init__ [self costFromStart costToGoal]
+  (defn __init__ [self #^ long costFromStart #^ long costToGoal]
     (__class__._init_fields self)
     (setv self.costFromStartP costFromStart)
     (setv self.costToEndP costToGoal)
     (self.setCalculatedTotalCost)
     None)
-  (defn setCostToEnd [self costToEnd]
+  (defn setCostToEnd [self #^ long costToEnd]
     (setv self.costToEndP costToEnd)
     None)
-  (defn setTotalCost [self totalCost]
+  (defn setTotalCost [self #^ long totalCost]
     (setv self.totalCostP totalCost)
     None)
   (defn setCalculatedTotalCost [self]
-    (setv self.totalCostP (+ self.costFromStartP self.costToEndP))
+    (setv self.totalCostP (if (and (<= (setx _jw (+ self.costFromStartP self.costToEndP)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (when (> self.totalCostP self.pathFindingNodeCostInfoData.MAX_NODE_COST)
       (raise (Exception "Max Cost Exceeded")))
     None)
-  (defn setCostFromStart [self cost]
+  (defn setCostFromStart [self #^ long cost]
     (setv self.costFromStartP cost)
     None)
-  (defn addCostFromStart [self cost]
-    (+= self.costFromStartP cost)
+  (defn addCostFromStart [self #^ long cost]
+    (setv self.costFromStartP (if (and (<= (setx _jw (+ self.costFromStartP cost)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     None)
-  (defn compareTo [self pathFindingNodeCostInfo]
+  (defn compareTo [self #^ PathFindingNodeCostInfo pathFindingNodeCostInfo]
     (cond
       (< self.totalCostP pathFindingNodeCostInfo.totalCostP)
         (return (- 1))

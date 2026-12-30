@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.category.store.theme
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.business.category.CategoryFactoryInterface [CategoryFactoryInterface])
 (defclass StoreThemeCategoryFactory [CategoryFactoryInterface]
   (defn _init_fields [self]
@@ -23,7 +24,7 @@
     (when (not-in "transformInfoInterface" (vars self))
       (setv self.transformInfoInterface None))
     None)
-  (defn __init__ [self transformInfoInterface]
+  (defn __init__ [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -47,7 +48,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getRootInstance()" e))
         (return None)))
     None)
-  (defn getRootInstance_j1 [self categoryAbPath]
+  (defn getRootInstance_j1 [self #^ AbPath categoryAbPath]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.CategoryUtil [CategoryUtil])
@@ -70,7 +71,7 @@
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))
     (return (. (super) (getRootInstance #* args))))
-  (defn getRootInstanceFromNode [self node]
+  (defn getRootInstanceFromNode [self #^ Node node]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.CategoryUtil [CategoryUtil])
@@ -91,7 +92,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getRootInstance(node)" e))
         (return None)))
     None)
-  (defn getInstance_j2_1 [self categoryPath level]
+  (defn getInstance_j2_1 [self #^ str categoryPath #^ int level]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactory [CategoryPropertiesFactory])
@@ -106,7 +107,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstance(String, int)" e))
         (return None)))
     None)
-  (defn getInstance_j3_1 [self rootCategoryInterface parentCategoryInterface categoryPath]
+  (defn getInstance_j3_1 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ str categoryPath]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactory [CategoryPropertiesFactory])
@@ -121,7 +122,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstance(CategoryInterface, CategoryInterface , String, int)" e))
         (return None)))
     None)
-  (defn getInstance_j2_2 [self node level]
+  (defn getInstance_j2_2 [self #^ Node node #^ int level]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactory [CategoryPropertiesFactory])
@@ -137,7 +138,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstance(Node, int)" e))
         (return None)))
     None)
-  (defn getInstance_j3_2 [self rootCategoryInterface parentCategoryInterface node]
+  (defn getInstance_j3_2 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ Node node]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
     (import org.allbinary.business.category.properties.CategoryPropertiesFactory [CategoryPropertiesFactory])
@@ -153,7 +154,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstance(CategoryInterface, CategoryInterface, Node, int)" e))
         (return None)))
     None)
-  (defn getInstance_j2_3 [self categoryPropertiesHashMap level]
+  (defn getInstance_j2_3 [self #^ HashMap categoryPropertiesHashMap #^ int level]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
@@ -169,7 +170,7 @@
           (self.logUtil.put self.commonStrings.EXCEPTION self "getInstance(HashMap)" e))
         (return None)))
     None)
-  (defn getInstance_j3_3 [self rootCategoryInterface parentCategoryInterface categoryPropertiesHashMap]
+  (defn getInstance_j3_3 [self #^ CategoryInterface rootCategoryInterface #^ CategoryInterface parentCategoryInterface #^ HashMap categoryPropertiesHashMap]
     (import org.allbinary.business.category.store.theme.StoreThemeCategory [StoreThemeCategory])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.category.CategoryInterface [CategoryInterface])
@@ -188,14 +189,14 @@
   (defn getInstance [self #* args]
     (when (and (= (len args) 2) True (or (is (get args 0) None) (isinstance (get args 0) str)) (isinstance (get args 1) int) (not (isinstance (get args 1) bool)))
       (return ((. (get __class__.__dict__ "getInstance_j2_1") (__get__ self __class__)) #* args)))
-    (when (and (= (len args) 3) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 2) None) (isinstance (get args 2) str)))
-      (return ((. (get __class__.__dict__ "getInstance_j3_1") (__get__ self __class__)) #* args)))
     (when (and (= (len args) 2) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "Node")))) (isinstance (get args 1) int) (not (isinstance (get args 1) bool)))
       (return ((. (get __class__.__dict__ "getInstance_j2_2") (__get__ self __class__)) #* args)))
-    (when (and (= (len args) 3) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "Node")))))
-      (return ((. (get __class__.__dict__ "getInstance_j3_2") (__get__ self __class__)) #* args)))
     (when (= (len args) 2)
       (return ((. (get __class__.__dict__ "getInstance_j2_3") (__get__ self __class__)) #* args)))
+    (when (and (= (len args) 3) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 2) None) (isinstance (get args 2) str)))
+      (return ((. (get __class__.__dict__ "getInstance_j3_1") (__get__ self __class__)) #* args)))
+    (when (and (= (len args) 3) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 1) None) (any (gfor base (. (type (get args 1)) __mro__) (= base.__name__ "CategoryInterface")))) (or (is (get args 2) None) (any (gfor base (. (type (get args 2)) __mro__) (= base.__name__ "Node")))))
+      (return ((. (get __class__.__dict__ "getInstance_j3_2") (__get__ self __class__)) #* args)))
     (when (= (len args) 3)
       (return ((. (get __class__.__dict__ "getInstance_j3_3") (__get__ self __class__)) #* args)))
     (setv implementation (__class__.__dict__.get (+ "getInstance_j" (str (len args)))))

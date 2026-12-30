@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.event.handler
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass EmailEventHandlerUtil []
   (setv #^ EmailEventHandlerUtil instance None)
@@ -25,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getEventHandler [self abeClientInformation userEmailEventNameData userVector]
+  (defn getEventHandler [self #^ AbeClientInformationInterface abeClientInformation #^ UserEmailEventNameData userEmailEventNameData #^ BasicArrayList userVector]
     (import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler [UserEmailEventHandler])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.UserInterface [UserInterface])
@@ -42,14 +44,14 @@
       (stringBuffer.append " users.")
       (self.logUtil.putF (str stringBuffer) self "getEventHandler"))
     (setv userEmailEventHandler (UserEmailEventHandler))
-    (userEmailEventHandler.addListener (LogUserEmailEventListenerModule))
+    ((if (= (. (type userEmailEventHandler) __name__) "UserEmailEventHandler") (getattr userEmailEventHandler "addListener_j1_2" userEmailEventHandler.addListener) userEmailEventHandler.addListener) (LogUserEmailEventListenerModule))
     (setv size (userVector.size))
     (for [index (range 0 size)]
       (setv userInterface (userVector.get index))
       (setv vector (EmailEventHandlerUtil.getUserEmailEventListenerVector abeClientInformation userEmailEventNameData userInterface))
-      (userEmailEventHandler.addListener vector))
+      ((if (= (. (type userEmailEventHandler) __name__) "UserEmailEventHandler") (getattr userEmailEventHandler "addListener_j1_1" userEmailEventHandler.addListener) userEmailEventHandler.addListener) vector))
     (return userEmailEventHandler))
-  (defn [staticmethod] getUserEmailEventListenerVector [abeClientInformation userEmailEventNameData userInterface]
+  (defn [staticmethod] getUserEmailEventListenerVector [#^ AbeClientInformationInterface abeClientInformation #^ UserEmailEventNameData userEmailEventNameData #^ UserInterface userInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.user.UserInterface [UserInterface])

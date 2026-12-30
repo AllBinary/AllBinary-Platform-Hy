@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] UserTag [StoreValidationTransformTag]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn setRole [self value]
+  (defn setRole [self #^ str value]
     (import org.allbinary.business.user.role.UserRoleData [UserRoleData])
     (setv self.role value)
     (. (self.getPropertiesHashMap) (put UserRoleData.NAME self.role))
@@ -39,44 +40,44 @@
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
     (try
       (when (is-not (self.getCommand) None)
-        (when (= (. (self.getCommand) (compareTo (+ GLOBALS2.EDIT GLOBALS2.EDIT))) 0)
+        (when (= (java_compare_to (self.getCommand) (+ (if (is-not GLOBALS2.EDIT None) GLOBALS2.EDIT "null") (if (is-not GLOBALS2.EDIT None) GLOBALS2.EDIT "null"))) 0)
           (self.setName "Edit Session Validation User View - i.e. User Profile Edit")
           (self.setObjectFile "views.generic.user.EditValidationView"))
         (cond
-          (= (. (self.getCommand) (compareTo GLOBALS2.NEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.NEW) 0)
             (do
               (self.setName "New User View")
               (self.setObjectFile "views.generic.user.NewUserView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0)
             (do
               (self.setName "Add Validation User View")
               (self.setObjectFile "views.generic.user.AddValidationUserView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEW) 0)
             (do
               (self.setName "Validation User View")
               (self.setObjectFile "views.generic.user.ViewValidationUserView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.EDIT)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.EDIT) 0)
             (do
               (self.setName "Validation User View")
               (self.setObjectFile "views.generic.user.EditValidationUserView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0)
             (do
               (self.setName "Update Validation User View")
               (self.setObjectFile "views.generic.user.UpdateValidationUserView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0)
             (do
               (self.setName "Delete Validation User View")
               (self.setObjectFile "views.generic.user.DeleteValidationUserView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.BACKUP)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.BACKUP) 0)
             (raise (Exception "View not implemented"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.RESTORE)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.RESTORE) 0)
             (raise (Exception "View not implemented"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.DROP)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.DROP) 0)
             (raise (Exception "View not implemented"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.CREATE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.CREATE) 0)
             (raise (Exception "View not implemented"))
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null")))))
         (return (java_super_call (super) "doStartTag")))
       (raise (Exception "Command Null"))
       (except [e Exception]

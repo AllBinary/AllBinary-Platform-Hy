@@ -14,6 +14,7 @@
 ; package org.allbinary.game.layer.hud.event
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
 (defclass [java_inherited_overloads] GameNotificationEvent [AllBinaryEventObject]
   (defn _java_defaults [self]
@@ -32,7 +33,7 @@
     (when (not-in "removeable" (vars self))
       (setv self.removeable None))
     None)
-  (defn __init__ [self anyType string seconds basicColor permanent]
+  (defn __init__ [self #^ object anyType #^ str string #^ int seconds #^ BasicColor basicColor #^ bool permanent]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ anyType))
@@ -51,10 +52,10 @@
     (return self.basicColor))
   (defn getPermanent [self]
     (return self.removeable))
-  (defn setString [self string]
+  (defn setString [self #^ str string]
     (setv self.string string)
     None)
-  (defn setBasicColorP [self basicColor]
+  (defn setBasicColorP [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (setv self.basicColor basicColor)
     None))

@@ -14,25 +14,26 @@
 ; package org.allbinary.data.tables.user.commerce.money.payment
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.BasicDataTableInterface [BasicDataTableInterface])
 ; Java interface
 (defclass [java_inherited_overloads] PaymentEntityInterface [BasicDataTableInterface]
-  (defn getLastId [self userName]
+  (defn getLastId [self #^ str userName]
     (raise (NotImplementedError)))
-  (defn setDefault [self userName index]
+  (defn setDefault [self #^ str userName #^ int index]
     (raise (NotImplementedError)))
-  (defn getDefault [self userName]
+  (defn getDefault [self #^ str userName]
     (import org.allbinary.business.user.commerce.money.payment.PaymentInterface [PaymentInterface])
     (raise (NotImplementedError)))
-  (defn get [self userName]
+  (defn get [self #^ str userName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn add [self userName paymentInterface]
+  (defn add [self #^ str userName #^ PaymentInterface paymentInterface]
     (import org.allbinary.business.user.commerce.money.payment.PaymentInterface [PaymentInterface])
     (raise (NotImplementedError)))
-  (defn remove [self userName index]
+  (defn remove [self #^ str userName #^ int index]
     (raise (NotImplementedError)))
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError))))
 

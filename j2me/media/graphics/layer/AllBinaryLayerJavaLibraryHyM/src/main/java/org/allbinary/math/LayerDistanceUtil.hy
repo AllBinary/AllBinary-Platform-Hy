@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.math
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass LayerDistanceUtil []
   (setv #^ LayerDistanceUtil instance None)
@@ -25,23 +26,23 @@
     None)
   (defn [staticmethod] getInstance []
     (return LayerDistanceUtil.instance))
-  (defn getDistance [self layerInterface layerInterface2]
+  (defn getDistance [self #^ AllBinaryLayer layerInterface #^ AllBinaryLayer layerInterface2]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv dx (- (+ (layerInterface.getXP) (layerInterface.getHalfWidth)) (+ (layerInterface2.getXP) (layerInterface2.getHalfWidth))))
     (setv dy (- (+ (layerInterface.getYP) (layerInterface.getHalfHeight)) (+ (layerInterface2.getYP) (layerInterface2.getHalfHeight))))
-    (return (int (self.mathUtil.sqrt (+ (* dx dx) (* dy dy))))))
-  (defn getDistance3D [self layerInterface layerInterface2]
+    (return (int (self.mathUtil.sqrt (if (and (<= (setx _jw (+ (* dx dx) (* dy dy))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))))
+  (defn getDistance3D [self #^ AllBinaryLayer layerInterface #^ AllBinaryLayer layerInterface2]
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv dx (- (+ (layerInterface.getXP) (layerInterface.getHalfWidth)) (+ (layerInterface2.getXP) (layerInterface2.getHalfWidth))))
     (setv dy (- (+ (layerInterface.getYP) (layerInterface.getHalfHeight)) (+ (layerInterface2.getYP) (layerInterface2.getHalfHeight))))
     (setv dz (- (+ (layerInterface.getZP) (layerInterface.getHalfDepth)) (+ (layerInterface2.getZP) (layerInterface2.getHalfDepth))))
-    (return (int (self.mathUtil.sqrt (+ (* dx dx) (* dy dy) (* dz dz))))))
-  (defn getDistanceAt [self layerInterface point]
+    (return (int (self.mathUtil.sqrt (if (and (<= (setx _jw (+ (* dx dx) (* dy dy) (* dz dz))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))))
+  (defn getDistanceAt [self #^ AllBinaryLayer layerInterface #^ GPoint point]
     (import org.allbinary.graphics.GPoint [GPoint])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (setv dx (- (layerInterface.getXP) (point.getX)))
     (setv dy (- (layerInterface.getYP) (point.getY)))
-    (return (int (self.mathUtil.sqrt (+ (* dx dx) (* dy dy)))))))
+    (return (int (self.mathUtil.sqrt (if (and (<= (setx _jw (+ (* dx dx) (* dy dy))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))))
 
 ; from org.allbinary.graphics.GPoint import GPoint
 ; from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer

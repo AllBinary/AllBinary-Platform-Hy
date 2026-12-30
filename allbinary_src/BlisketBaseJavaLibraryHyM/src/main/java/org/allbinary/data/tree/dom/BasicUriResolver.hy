@@ -12,8 +12,10 @@
 ;   
 ; Generated Code Do Not Modify
 ; package org.allbinary.data.tree.dom
-; from javax.xml.transform.URIResolver import URIResolver
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+; from javax.xml.transform.URIResolver import URIResolver
 (defclass BasicUriResolver [URIResolver]
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -22,13 +24,13 @@
     (when (not-in "extension" (vars self))
       (setv self.extension None))
     None)
-  (defn __init__ [self extension]
+  (defn __init__ [self #^ str extension]
     (__class__._init_fields self)
     (setv self.extension extension)
     None)
   (defn getExtension [self]
     (return self.extension))
-  (defn resolve [self href base]
+  (defn resolve [self #^ str href #^ str base]
     (import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS [FREEBLISKET_PATH_GLOBALS])
     (import org.allbinary.globals.URLGLOBALS [URLGLOBALS])
     (import org.allbinary.logic.control.crypt.file.CryptFileReader [CryptFileReader])

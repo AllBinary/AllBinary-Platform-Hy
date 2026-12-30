@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.installer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass InitializerDatabase []
   (setv #^ int MAXDB 30)
   (setv #^ int MAX 16)
@@ -45,7 +47,7 @@
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor2_1 [self abeClientInformation map]
+  (defn _constructor2_1 [self #^ AbeClientInformationInterface abeClientInformation #^ Map map]
     (import java.util.HashMap [HashMap])
     (import java.util.Map [Map])
     (import java.util.Set [Set])
@@ -61,7 +63,7 @@
     (for [index (range 0 size)]
       (setv key (get keyArray index))
       (setv values (map.get key))
-      (hashMap.put (str key) (str (get values 0)))
+      (hashMap.put (java_new_string key) (java_new_string (get values 0)))
       (stringBuffer.delete 0 (stringBuffer.length))
       (stringBuffer.append "key: ")
       (stringBuffer.append key)
@@ -70,13 +72,13 @@
       (self.logUtil.putF (str stringBuffer) self "getFormData()"))
     (self.getFormData abeClientInformation hashMap)
     None)
-  (defn _constructor2_2 [self abeClientInformation initHashMap]
+  (defn _constructor2_2 [self #^ AbeClientInformationInterface abeClientInformation #^ HashMap initHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (__class__._init_fields self)
     (self.getFormData abeClientInformation initHashMap)
     None)
-  (defn getFormData [self abeClientInformation hashMap]
+  (defn getFormData [self #^ AbeClientInformationInterface abeClientInformation #^ HashMap hashMap]
     (import org.allbinary.business.installer.InitializerData [InitializerData])
     (import org.allbinary.business.installer.DynamicInitDb [DynamicInitDb])
     (import java.util.HashMap [HashMap])
@@ -105,7 +107,7 @@
       (except [e Exception]
         (self.logUtil.put "Unable to get form data" self "getFormData()" e)))
     None)
-  (defn isJdbcDriverValid [self jdbcDriverClassPathString]
+  (defn isJdbcDriverValid [self #^ str jdbcDriverClassPathString]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -129,7 +131,7 @@
     (when (not (stringValidationUtil.isValidNotRequired self.adminDbPassword InitializerDatabase.MINPASSWORD InitializerDatabase.MAX))
       (setv isValid False))
     (return isValid))
-  (defn getJdbcDriverValidationInfo [self jdbcDriver]
+  (defn getJdbcDriverValidationInfo [self #^ str jdbcDriver]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
     (stringBuffer.append "The JDBC driver (")
@@ -180,32 +182,32 @@
     None)
   (defn getAdminDbUserName [self]
     (return self.adminDbUserName))
-  (defn setAdminDbUserName [self adminDbUserName]
+  (defn setAdminDbUserName [self #^ str adminDbUserName]
     (setv self.adminDbUserName adminDbUserName)
     None)
   (defn getAdminDbPassword [self]
     (return self.adminDbPassword))
-  (defn setAdminDbPassword [self adminDbPassword]
+  (defn setAdminDbPassword [self #^ str adminDbPassword]
     (setv self.adminDbPassword adminDbPassword)
     None)
   (defn getAdminJdbcDriver [self]
     (return self.adminJdbcDriver))
-  (defn setAdminJdbcDriver [self adminJdbcDriver]
+  (defn setAdminJdbcDriver [self #^ str adminJdbcDriver]
     (setv self.adminJdbcDriver adminJdbcDriver)
     None)
   (defn getAdminSchema [self]
     (return self.adminSchema))
-  (defn setAdminSchema [self adminSchema]
+  (defn setAdminSchema [self #^ str adminSchema]
     (setv self.adminSchema adminSchema)
     None)
   (defn getAdminServer [self]
     (return self.adminServer))
-  (defn setAdminServer [self adminServer]
+  (defn setAdminServer [self #^ str adminServer]
     (setv self.adminServer adminServer)
     None)
   (defn getAdminPort [self]
     (return self.adminPort))
-  (defn setAdminPort [self adminPort]
+  (defn setAdminPort [self #^ str adminPort]
     (setv self.adminPort adminPort)
     None))
 

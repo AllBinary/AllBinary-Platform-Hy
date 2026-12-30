@@ -14,6 +14,7 @@
 ; package org.allbinary.game.media.graphics.geography.map.racetrack
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory [BasePathFindingInfoFactory])
 (defclass [java_inherited_overloads] PathFindingInfoFactory [BasePathFindingInfoFactory]
@@ -23,7 +24,7 @@
   (defn __init__ [self]
     (. (super) (__init__))
     None)
-  (defn getInstancePathFindingInfo [self geographicMapInterface graphArray]
+  (defn getInstancePathFindingInfo [self #^ BasicGeographicMap geographicMapInterface #^ (get list (get list int)) graphArray]
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (import org.allbinary.media.graphics.geography.map.BasicGeographicMap [BasicGeographicMap])

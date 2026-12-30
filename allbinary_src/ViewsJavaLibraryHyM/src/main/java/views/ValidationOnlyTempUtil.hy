@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package views
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 ;Replace when validation node is added
 (defclass ValidationOnlyTempUtil []
@@ -26,7 +27,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn view [self validationComponentInterface]
+  (defn view [self #^ ValidationComponentInterface validationComponentInterface]
     (import org.allbinary.logic.control.validate.ValidationComponentInterface [ValidationComponentInterface])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -35,7 +36,7 @@
     (setv commonStrings (CommonStrings.getInstance))
     (try
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-        (self.logUtil.putF (+ "View Name: " (. (validationComponentInterface.getTransformInfoInterface) (getName))) self "view()"))
+        (self.logUtil.putF (+ "View Name: " (if (is-not (setx _js (. (validationComponentInterface.getTransformInfoInterface) (getName))) None) _js "null")) self "view()"))
       (return (. (StringUtil.getInstance) EMPTY_STRING))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEWERROR))

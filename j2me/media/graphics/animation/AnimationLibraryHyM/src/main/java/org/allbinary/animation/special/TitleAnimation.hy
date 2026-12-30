@@ -16,6 +16,7 @@
 (import time)
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.special.SpecialAnimation [SpecialAnimation])
 (defclass [java_inherited_overloads] TitleAnimation [SpecialAnimation]
   (defn _java_defaults [self]
@@ -64,12 +65,12 @@
     (setv self.displayInfoSingleton (DisplayInfoSingleton.getInstance))
     (setv self.CLEAR_COLOR (. (BasicColorFactory.getInstance) CLEAR_COLOR))
     None)
-  (defn [staticmethod] createAnimation [animationInterfaceArray basicColorArray dxArray dyArray y width]
+  (defn [staticmethod] createAnimation [#^ (get list IndexedAnimation) animationInterfaceArray #^ (get list BasicColor) basicColorArray #^ (get list int) dxArray #^ (get list int) dyArray #^ int y #^ int width]
     (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
     (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (return (TitleAnimation animationInterfaceArray basicColorArray dxArray dyArray y width (IndexedAnimationBehavior 1 250))))
-  (defn __init__ [self animationInterfaceArray basicColorArray dxArray dyArray y width animationBehavior]
+  (defn __init__ [self #^ (get list IndexedAnimation) animationInterfaceArray #^ (get list BasicColor) basicColorArray #^ (get list int) dxArray #^ (get list int) dyArray #^ int y #^ int width #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (import org.allbinary.animation.IndexedAnimation [IndexedAnimation])
@@ -89,13 +90,13 @@
   (defn nextFrame [self]
     (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
     (setv currentTime (self.systemWrapper.currentTimeMillis))
-    (setv totalTimeElapsed (- currentTime self.lastFrameStartTime))
+    (setv totalTimeElapsed (if (and (<= (setx _jw (- currentTime self.lastFrameStartTime)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x8000000000000000) 0xffffffffffffffff) 0x8000000000000000)))
     (setv indexedAnimationBehavior (self.getAnimationBehavior))
     (when (> totalTimeElapsed indexedAnimationBehavior.frameDelayTime)
       (self.previousFrame)
       (setv self.lastFrameStartTime currentTime))
     (when (= (. (get self.animationInterfaceArray 0) (getFrame)) 0)
-      (+= indexedAnimationBehavior.loopIndex 1))
+      (setv indexedAnimationBehavior.loopIndex (if (!= indexedAnimationBehavior.loopIndex 2147483647) (+ indexedAnimationBehavior.loopIndex 1) (- 2147483648))))
     None)
   (defn isComplete [self]
     (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
@@ -104,7 +105,7 @@
       (return False)
       (return True))
     None)
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     None)
   (defn getSequence [self]
     (import org.allbinary.logic.math.PrimitiveIntUtil [PrimitiveIntUtil])
@@ -113,12 +114,12 @@
     (return (. (get self.animationInterfaceArray 0) (getSize))))
   (defn getFrame [self]
     (return (. (get self.animationInterfaceArray 0) (getFrame))))
-  (defn setFrame [self frame]
+  (defn setFrame [self #^ int frame]
     (for [index (range 0 self.sizeP)]
       (. (get self.animationInterfaceArray index) (setFrame frame)))
     None)
   (defn setLastFrame [self]
-    (self.setFrame (- (self.getSize) 1))
+    (self.setFrame (if (and (<= (setx _jw (- (self.getSize) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
   (defn reset [self]
     (import org.allbinary.animation.IndexedAnimationBehavior [IndexedAnimationBehavior])
@@ -130,12 +131,12 @@
     (for [index (range 0 self.sizeP)]
       (. (get self.animationInterfaceArray index) (previousFrame)))
     None)
-  (defn paintFrameXY [self graphics frame x y]
+  (defn paintFrameXY [self #^ Graphics graphics #^ int frame #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.setFrame frame)
     (self.paintXY graphics x y)
     None)
-  (defn paintXY [self graphics ax ay]
+  (defn paintXY [self #^ Graphics graphics #^ int ax #^ int ay]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (setv x 0)
     (when (!= self.widthP (- 2147483648))
@@ -143,9 +144,9 @@
     (setv deltaX 0)
     (setv deltaY 0)
     (for [index (range 0 self.sizeP)]
-      (setv deltaX (+ (get self.dxArray index) x))
-      (setv deltaY (+ (get self.dyArray index) self.y))
-      (when (!= (get self.basicColorArray index) self.CLEAR_COLOR)
+      (setv deltaX (if (and (<= (setx _jw (+ (get self.dxArray index) x)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (setv deltaY (if (and (<= (setx _jw (+ (get self.dyArray index) self.y)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (when (is-not (get self.basicColorArray index) self.CLEAR_COLOR)
         (self.basicSetColorUtil.setBasicColorP graphics (get self.basicColorArray index)))
       (. (get self.animationInterfaceArray index) (paintXY graphics deltaX deltaY)))
     None))

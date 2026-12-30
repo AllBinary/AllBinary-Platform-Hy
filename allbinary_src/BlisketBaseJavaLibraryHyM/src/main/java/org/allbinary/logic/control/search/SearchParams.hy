@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.control.search
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass SearchParams []
   (defn _init_fields [self]
     (when (not-in "columnsAndSearchValues" (vars self))
@@ -28,7 +30,7 @@
     (when (not-in "endPage" (vars self))
       (setv self.endPage None))
     None)
-  (defn __init__ [self request]
+  (defn __init__ [self #^ HttpServletRequest request]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.logic.control.search.SearchData [SearchData])
@@ -47,30 +49,30 @@
     (self.setEndPage page)
     (self.setSortBy (request.getParameter SearchData.SORTBY))
     (setv index 0)
-    (setv columnName (request.getParameter (+ (str SearchData.COLUMNNAME) "[0]")))
-    (setv columnValue (request.getParameter (+ (str SearchData.COLUMNVALUE) "[0]")))
+    (setv columnName (request.getParameter (+ (if (is-not SearchData.COLUMNNAME None) SearchData.COLUMNNAME "null") "[0]")))
+    (setv columnValue (request.getParameter (+ (if (is-not SearchData.COLUMNVALUE None) SearchData.COLUMNVALUE "null") "[0]")))
     (while (is-not columnName None)
       (self.add columnName columnValue)
-      (+= index 1)
-      (setv columnName (request.getParameter (+ (str SearchData.COLUMNNAME) "[" (str index) "]")))
-      (setv columnValue (request.getParameter (+ (str SearchData.COLUMNVALUE) "[" (str index) "]"))))
+      (setv index (if (!= index 2147483647) (+ index 1) (- 2147483648)))
+      (setv columnName (request.getParameter (+ (if (is-not SearchData.COLUMNNAME None) SearchData.COLUMNNAME "null") "[" (str index) "]")))
+      (setv columnValue (request.getParameter (+ (if (is-not SearchData.COLUMNVALUE None) SearchData.COLUMNVALUE "null") "[" (str index) "]"))))
     None)
-  (defn add [self column value]
+  (defn add [self #^ str column #^ str value]
     (self.columnsAndSearchValues.put column value)
     None)
-  (defn setOrder [self value]
+  (defn setOrder [self #^ str value]
     (setv self.order value)
     None)
-  (defn setSortBy [self value]
+  (defn setSortBy [self #^ str value]
     (setv self.sortBy value)
     None)
-  (defn setLength [self value]
+  (defn setLength [self #^ str value]
     (setv self.listLength value)
     None)
-  (defn setStartPage [self value]
+  (defn setStartPage [self #^ str value]
     (setv self.startPage value)
     None)
-  (defn setEndPage [self value]
+  (defn setEndPage [self #^ str value]
     (setv self.endPage value)
     None)
   (defn get [self]
@@ -101,19 +103,19 @@
       (return (int self.endPage))
       (return (int 0)))
     None)
-  (defn getParamsNode [self document]
+  (defn getParamsNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv paramsNode (ModDomHelper.createNameValueNodes document SearchData.PARAMS SearchData.PARAMS))
+    (setv paramsNode ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.PARAMS SearchData.PARAMS))
     (paramsNode.appendChild (self.getFieldsNode document))
     (paramsNode.appendChild (self.getOrderNode document))
     (paramsNode.appendChild (self.getSortByNode document))
     (paramsNode.appendChild (self.getLengthNode document))
     (return paramsNode))
-  (defn getFieldsNode [self document]
+  (defn getFieldsNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import java.util.Set [Set])
@@ -121,36 +123,36 @@
     (import org.allbinary.data.tree.dom.ToDomHelper [ToDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv fieldsNode (ModDomHelper.createNameValueNodes document SearchData.FIELDS (str (int (self.columnsAndSearchValues.size)))))
+    (setv fieldsNode ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.FIELDS (str (int (self.columnsAndSearchValues.size)))))
     (setv set (self.columnsAndSearchValues.keySet))
     (setv searchValueArray (set.toArray))
     (setv size (len searchValueArray))
     (for [index (range 0 size)]
       (setv key (get searchValueArray index))
       (setv searchValue (self.columnsAndSearchValues.get key))
-      (fieldsNode.appendChild (ModDomHelper.createNameValueNodes document SearchData.FIELD key (ToDomHelper.convertNull searchValue))))
+      (fieldsNode.appendChild ((getattr ModDomHelper "createNameValueNodes_j4_1" ModDomHelper.createNameValueNodes) document SearchData.FIELD key (ToDomHelper.convertNull searchValue))))
     (return fieldsNode))
-  (defn getOrderNode [self document]
+  (defn getOrderNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.allbinary.data.tree.dom.ToDomHelper [ToDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (return (ModDomHelper.createNameValueNodes document SearchData.ORDER (ToDomHelper.convertNull (self.getOrder)))))
-  (defn getSortByNode [self document]
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.ORDER (ToDomHelper.convertNull (self.getOrder)))))
+  (defn getSortByNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.allbinary.data.tree.dom.ToDomHelper [ToDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (return (ModDomHelper.createNameValueNodes document SearchData.SORTBY (ToDomHelper.convertNull (self.getSortBy)))))
-  (defn getLengthNode [self document]
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.SORTBY (ToDomHelper.convertNull (self.getSortBy)))))
+  (defn getLengthNode [self #^ Document document]
     (import org.allbinary.logic.control.search.SearchData [SearchData])
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.allbinary.data.tree.dom.ToDomHelper [ToDomHelper])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (return (ModDomHelper.createNameValueNodes document SearchData.LENGTH (ToDomHelper.convertNull (self.getLength))))))
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_1" ModDomHelper.createNameValueNodes) document SearchData.LENGTH (ToDomHelper.convertNull (self.getLength))))))
 
 ; from java.util.HashMap import HashMap
 ; from java.util.Set import Set

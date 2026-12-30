@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.smtp.event.handler.factory
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass UserEmailEventHandlerSingletons []
   (setv #^ UserEmailEventHandlerSingletons instance None)
@@ -33,7 +34,7 @@
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) EMAILLOGGING))
       (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn getInstance_j3 [self abeClientInformation userEmailEventNameData userInterface]
+  (defn getInstance_j3 [self #^ AbeClientInformationInterface abeClientInformation #^ UserEmailEventNameData userEmailEventNameData #^ UserInterface userInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.user.UserInterface [UserInterface])
     (import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData [UserEmailEventNameData])
@@ -52,8 +53,8 @@
           (self.logUtil.putF "Creating New Named UserEmailEventHandler" self self.commonStrings.GET_INSTANCE))
         (setv newUserEmailEventHandler (UserEmailEventHandler))
         (setv vector (EmailEventHandlerUtil.getUserEmailEventListenerVector abeClientInformation userEmailEventNameData userInterface))
-        (newUserEmailEventHandler.addListener vector)
-        (newUserEmailEventHandler.addListener (LogUserEmailEventListenerModule))
+        ((if (= (. (type newUserEmailEventHandler) __name__) "UserEmailEventHandler") (getattr newUserEmailEventHandler "addListener_j1_1" newUserEmailEventHandler.addListener) newUserEmailEventHandler.addListener) vector)
+        ((if (= (. (type newUserEmailEventHandler) __name__) "UserEmailEventHandler") (getattr newUserEmailEventHandler "addListener_j1_2" newUserEmailEventHandler.addListener) newUserEmailEventHandler.addListener) (LogUserEmailEventListenerModule))
         (self.userEmailEventHandlerHashMap.put userEmailEventNameData newUserEmailEventHandler)
         (return newUserEmailEventHandler))
       (do

@@ -12,10 +12,11 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score.remote
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass RemoteHighScoresSubmissionProcessorInterface []
-  (defn process [self remoteHighScores abeClientInformation highScore]
+  (defn process [self #^ RemoteHighScores remoteHighScores #^ AbeClientInformationInterface abeClientInformation #^ HighScore highScore]
     (import org.allbinary.game.score.HighScore [HighScore])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (raise (NotImplementedError))))

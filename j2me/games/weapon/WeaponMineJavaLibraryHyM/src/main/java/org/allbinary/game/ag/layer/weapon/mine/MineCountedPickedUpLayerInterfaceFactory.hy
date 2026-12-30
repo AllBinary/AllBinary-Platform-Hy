@@ -14,6 +14,7 @@
 ; package org.allbinary.game.ag.layer.weapon.mine
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory [CountedPickedUpLayerInterfaceFactory])
 (defclass [java_inherited_overloads] MineCountedPickedUpLayerInterfaceFactory [CountedPickedUpLayerInterfaceFactory]
@@ -48,14 +49,14 @@
     (return MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface))
   (defn getTotal [self]
     (return 3))
-  (defn getNextInstance [self hashtable x y z]
+  (defn getNextInstance [self #^ (get ABHashtable #(object object)) hashtable #^ int x #^ int y #^ int z]
     (import org.allbinary.game.score.ScoreableInterface [ScoreableInterface])
     (import org.allbinary.layer.AllBinaryLayer [AllBinaryLayer])
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (setv sourceLayerInterface (hashtable.get (self.smallIntegerSingletonFactory.getAt 0)))
     (setv angle (hashtable.get (self.smallIntegerSingletonFactory.getAt 1)))
     (setv scoreableInterface sourceLayerInterface)
-    (return (self.weaponLayerCircularStaticPool.getInstanceWeaponLayer sourceLayerInterface x y z (int (int angle)) 0 self.weaponProperties scoreableInterface))))
+    (return (self.weaponLayerCircularStaticPool.getInstanceWeaponLayer sourceLayerInterface x y z (int angle) 0 self.weaponProperties scoreableInterface))))
 
 ; from org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory import FeaturedAnimationInterfaceFactoryInterfaceFactory
 ; from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties

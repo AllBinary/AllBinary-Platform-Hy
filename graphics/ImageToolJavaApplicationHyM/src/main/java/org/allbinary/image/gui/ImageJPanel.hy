@@ -14,6 +14,7 @@
 ; package org.allbinary.image.gui
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from javax.swing.JPanel import JPanel
 (defclass [java_inherited_overloads] ImageJPanel [JPanel]
   (defn _java_defaults [self]
@@ -34,7 +35,7 @@
     (when (not-in "bufferedImage" (vars self))
       (setv self.bufferedImage None))
     None)
-  (defn __init__ [self bufferedImage]
+  (defn __init__ [self #^ BufferedImage bufferedImage]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -42,7 +43,7 @@
     (setv self.bufferedImage bufferedImage)
     (self.setSize (self.bufferedImage.getWidth None) (self.bufferedImage.getHeight None))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (when (not self.isDrawn)
       (self.logUtil.putF self.commonStrings.START self self.canvasStrings.PAINT)
       (graphics.drawImage self.bufferedImage 0 0 (self.bufferedImage.getWidth None) (self.bufferedImage.getHeight None) None)
@@ -51,8 +52,8 @@
   (defn initComponents [self]
     (setv layout (GroupLayout self))
     (self.setLayout layout)
-    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 400 Short.MAX_VALUE)))
-    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 300 Short.MAX_VALUE)))
+    (layout.setHorizontalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 400 32767)))
+    (layout.setVerticalGroup (. (layout.createParallelGroup GroupLayout.Alignment.LEADING) (addGap 0 300 32767)))
     None))
 
 ; from java.awt.Graphics import Graphics

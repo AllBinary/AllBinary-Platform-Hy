@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.game.graphics.hud.BasicHud [BasicHud])
 ;super.paint(graphics, positionString, currentPostString, offset2, offset);
 (defclass [java_inherited_overloads] PositionWidget [BasicHud]
@@ -28,7 +30,7 @@
       (setv self.position 0))
     (setv self.positionString (. (StringUtil.getInstance) EMPTY_STRING))
     None)
-  (defn __init__ [self position location direction basicColor]
+  (defn __init__ [self #^ int position #^ int location #^ int direction #^ BasicColor basicColor]
     (__class__._java_defaults self)
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (. (super) (__init__ location direction 2 basicColor))
@@ -38,18 +40,18 @@
     None)
   (defn get [self]
     (return self.position))
-  (defn set [self position]
+  (defn set [self #^ int position]
     (setv self.position position)
     (setv self.positionString (PositionWidget.toString (self.get)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (java_super_call (super) "paintString" graphics self.positionString)
     None)
-  (defn [staticmethod] toString [position]
+  (defn [staticmethod] toString [#^ int position]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
-    (stringBuffer.append (str position))
+    (stringBuffer.append (java_str position))
     (cond
       (= position 1)
         (stringBuffer.append "st")

@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.business.context.AbContext [AbContext])
 (import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface [TransformInfoHttpInterface])
@@ -27,7 +28,7 @@
     (when (not-in "storeFrontInterface" (vars self))
       (setv self.storeFrontInterface None))
     None)
-  (defn __init__ [self storeFrontInterface propertiesHashMap pageContext]
+  (defn __init__ [self #^ StoreFrontInterface storeFrontInterface #^ HashMap propertiesHashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontInterface [StoreFrontInterface])
@@ -39,7 +40,7 @@
     (return (self.storeFrontInterface.getName)))
   (defn log [self]
     (return self.commonStrings.NOT_IMPLEMENTED))
-  (defn override [self hashMap]
+  (defn override [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     None)
   (defn getName [self]
@@ -51,7 +52,7 @@
   (defn getObjectConfigInterface [self]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     (return None))
-  (defn setObjectConfigInterface [self transformInfoObjectConfigInterface]
+  (defn setObjectConfigInterface [self #^ TransformInfoObjectConfigInterface transformInfoObjectConfigInterface]
     (import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface [TransformInfoObjectConfigInterface])
     None)
   (defn getTemplateFilePath [self]
@@ -69,23 +70,23 @@
   (defn getDataDocument [self]
     (import org.w3c.dom.Document [Document])
     (raise (Exception self.commonStrings.NOT_IMPLEMENTED)))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     None)
-  (defn setStoreName [self value]
+  (defn setStoreName [self #^ str value]
     None)
-  (defn setObjectFile [self value]
+  (defn setObjectFile [self #^ str value]
     None)
-  (defn setObject [self anyType]
+  (defn setObject [self #^ object anyType]
     None)
-  (defn setObjectConfigFile [self value]
+  (defn setObjectConfigFile [self #^ str value]
     None)
-  (defn setTemplateFile [self value]
+  (defn setTemplateFile [self #^ str value]
     None)
-  (defn setTemplate [self value]
+  (defn setTemplate [self #^ str value]
     None)
-  (defn setDataFile [self value]
+  (defn setDataFile [self #^ str value]
     None)
-  (defn setData [self value]
+  (defn setData [self #^ str value]
     None)
   (defn setChild [self]
     None)
@@ -93,7 +94,7 @@
     (return True))
   (defn getImportUriPath [self]
     (return None))
-  (defn setImportUriPath [self importUriPath]
+  (defn setImportUriPath [self #^ str importUriPath]
     None)
   (defn getKey [self]
     (return None))

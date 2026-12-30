@@ -13,9 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.animation.image
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_new_inner])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.animation.RotationAnimation [RotationAnimation])
 (defclass [java_inherited_overloads] LazyImageRotationAnimation [RotationAnimation]
   (setv #^ str SET_REAL_ANIMATION "setRealAnimation")
@@ -44,7 +47,7 @@
       (setv self.animation None))
     (setv self.scaleProperties ScaleProperties.instance)
     None)
-  (defn __init__ [self layoutIndex instanceId scaleProperties animationInterfaceFactoryInterface animationBehavior]
+  (defn __init__ [self #^ int layoutIndex #^ int instanceId #^ ScaleProperties scaleProperties #^ BaseImageAnimationFactory animationInterfaceFactoryInterface #^ AnimationBehavior animationBehavior]
     (__class__._java_defaults self)
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
@@ -77,37 +80,37 @@
         (when (not-in "index" (vars self))
           (setv self.index 0))
         None)
-      (defn __init__ [self lazyImageRotationAnimation]
+      (defn __init__ [self #^ LazyImageRotationAnimation lazyImageRotationAnimation]
         (__class__._java_defaults self)
         (import org.allbinary.math.AngleFactory [AngleFactory])
         (import org.allbinary.math.AngleInfo [AngleInfo])
         (import org.allbinary.util.CircularIndexUtil [CircularIndexUtil])
-        (. (super) (__init__ (AngleInfo.getInstance (. (AngleFactory.getInstance) QUARTER_TOTAL_ANGLE)) (CircularIndexUtil.createInstance 4) self.animationBehavior))
+        (. (super) (__init__ (AngleInfo.getInstance (. (AngleFactory.getInstance) QUARTER_TOTAL_ANGLE)) (CircularIndexUtil.createInstance 4) animationBehavior))
         (__class__._init_fields self)
         (setv self.lazyImageRotationAnimation lazyImageRotationAnimation)
         None)
-      (defn setFrame [self index]
+      (defn setFrame [self #^ int index]
         (setv self.index index)
         None)
       (defn getFrame [self]
         (return self.index))
-      (defn paintXY [self graphics x y]
+      (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
         (import javax.microedition.lcdui.Graphics [Graphics])
         (import org.allbinary.image.ImageCacheFactory [ImageCacheFactory])
         (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
         (try
-          (. (ImageCacheFactory.getInstance) (insertFirst self))
+          (. (ImageCacheFactory.getInstance) (insertFirst self._java_outer))
           (setv self.lazyImageRotationAnimation.animation self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION)
           (except [e Exception]
             (setv logUtil (LogUtil.getInstance))
             (logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.PROCESS e)))
         None)
-      (defn paintThreedXYZ [self graphics x y z]
+      (defn paintThreedXYZ [self #^ Graphics graphics #^ int x #^ int y #^ int z]
         (import javax.microedition.lcdui.Graphics [Graphics])
         (import org.allbinary.image.ImageCacheFactory [ImageCacheFactory])
         (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
         (try
-          (. (ImageCacheFactory.getInstance) (insertFirst self))
+          (. (ImageCacheFactory.getInstance) (insertFirst self._java_outer))
           (setv self.lazyImageRotationAnimation.animation self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION)
           (except [e Exception]
             (setv logUtil (LogUtil.getInstance))
@@ -125,26 +128,26 @@
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self LazyImageRotationAnimation.SET_REAL_ANIMATION e)))
     None)
-  (defn setScale [self scaleX scaleY]
+  (defn setScale [self #^ float scaleX #^ float scaleY]
     (self.animation.setScale scaleX scaleY)
     None)
   (defn getAnimationBehavior [self]
     (import org.allbinary.animation.AnimationBehavior [AnimationBehavior])
     (return (self.animation.getAnimationBehavior)))
-  (defn set [self gl]
+  (defn set [self #^ GL gl]
     (import javax.microedition.khronos.opengles.GL [GL])
     (self.animation.set gl)
     None)
-  (defn setAlpha [self alpha]
+  (defn setAlpha [self #^ int alpha]
     (self.animation.setAlpha alpha)
     None)
-  (defn setDx [self dx]
+  (defn setDx [self #^ int dx]
     (self.animation.setDx dx)
     None)
-  (defn setDy [self dy]
+  (defn setDy [self #^ int dy]
     (self.animation.setDy dy)
     None)
-  (defn setMaxScale [self maxScaleX maxScaleY]
+  (defn setMaxScale [self #^ float maxScaleX #^ float maxScaleY]
     (self.animation.setMaxScale maxScaleX maxScaleY)
     None)
   (defn nextRotation [self]
@@ -171,7 +174,7 @@
     (setv rotationAnimation self.animation)
     (rotationAnimation.previousRotationZ)
     None)
-  (defn changeBasicColor [self basicColor]
+  (defn changeBasicColor [self #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (self.animation.changeBasicColor basicColor)
     None)
@@ -197,7 +200,7 @@
   (defn reset [self]
     (self.animation.reset)
     None)
-  (defn setFrame [self index]
+  (defn setFrame [self #^ int index]
     (self.animation.setFrame index)
     None)
   (defn getFrame [self]
@@ -211,21 +214,21 @@
     None)
   (defn isLastFrame [self]
     (return (java_predicate self.animation "isLastFrame")))
-  (defn setSequence [self sequence]
+  (defn setSequence [self #^ (get list int) sequence]
     (self.animation.setSequence sequence)
     None)
   (defn getSequence [self]
     (return (self.animation.getSequence)))
   (defn getWidth [self]
     (return (self.animation.getWidth)))
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (try
       (self.animation.paintXY graphics x y)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self self.commonStrings.PROCESS e)))
     None)
-  (defn paintThreedXYZ [self graphics x y z]
+  (defn paintThreedXYZ [self #^ Graphics graphics #^ int x #^ int y #^ int z]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (try
       (self.animation.paintThreedXYZ graphics x y z)

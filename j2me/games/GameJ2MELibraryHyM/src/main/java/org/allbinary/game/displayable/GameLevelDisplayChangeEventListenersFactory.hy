@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.displayable
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameLevelDisplayChangeEventListenersFactory []
   (setv #^ GameLevelDisplayChangeEventListenersFactory instance None)
@@ -25,7 +26,7 @@
     None)
   (defn [staticmethod] getInstance []
     (return GameLevelDisplayChangeEventListenersFactory.instance))
-  (defn add [self displayChangeEventListener]
+  (defn add [self #^ DisplayChangeEventListener displayChangeEventListener]
     (import org.allbinary.graphics.displayable.event.DisplayChangeEventHandler [DisplayChangeEventHandler])
     (import org.allbinary.graphics.displayable.event.DisplayChangeEventListener [DisplayChangeEventListener])
     (self.list_.add displayChangeEventListener)
@@ -38,7 +39,7 @@
     (setv displayChangeEventHandler (DisplayChangeEventHandler.getInstance))
     (setv displayChangeEventListener None)
     (setv index (self.list_.size))
-    (while (>= (setx index (- index 1)) 0)
+    (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
       (setv displayChangeEventListener (get self.list_.objectArray index))
       (displayChangeEventHandler.removeListener displayChangeEventListener))
     (self.list_.clear)

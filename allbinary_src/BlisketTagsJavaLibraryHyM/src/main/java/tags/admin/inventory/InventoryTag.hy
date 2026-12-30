@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] InventoryTag [StoreValidationTransformTag]
   (defn __init__ [self]
@@ -27,30 +28,30 @@
     (try
       (when (is-not (self.getCommand) None)
         (cond
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEW)) 0)
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand)))))
-          (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEW) 0)
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null"))))
+          (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0)
             (do
               (self.setName "Add Inventory Item Validation View")
               (self.setObjectFile "views.admin.inventory.AddFileValidationView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.DELETE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.DELETE) 0)
             (do
               (self.setName "Delete Inventory Item Validation View")
               (self.setObjectFile "views.admin.inventory.DeleteFileValidationView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.EDIT)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.EDIT) 0)
             (do
               (self.setName "Edit Inventory Item Validation View")
               (self.setObjectFile "views.admin.inventory.EditValidationView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.NEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.NEW) 0)
             (do
               (self.setName "New Inventory Item Validation View")
               (self.setObjectFile "views.admin.inventory.NewValidationView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0)
             (do
               (self.setName "Update Inventory Item Validation View")
               (self.setObjectFile "views.admin.inventory.UpdateFileValidationView"))
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null")))))
         (return (java_super_call (super) "doStartTag")))
       (raise (Exception "Command Null"))
       (except [e LicensingException]

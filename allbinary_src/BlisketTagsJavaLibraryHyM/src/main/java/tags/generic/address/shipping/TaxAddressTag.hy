@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] TaxAddressTag [StoreValidationTransformTag]
   (defn __init__ [self]
@@ -27,24 +28,24 @@
     (try
       (when (is-not (self.getCommand) None)
         (cond
-          (= (. (self.getCommand) (compareTo GLOBALS2.VIEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.VIEW) 0)
             (do
               (self.setName "Basic Shipping Address View")
               (self.setObjectFile "views.generic.address.shipping.TaxValidationView"))
-          (= (. (self.getCommand) (compareTo GLOBALS2.NEW)) 0)
+          (= (java_compare_to (self.getCommand) GLOBALS2.NEW) 0)
             (do
               (self.setName "Basic Shipping Address View")
               (self.setObjectFile "views.generic.address.shipping.NewValidationView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.INSERT)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.INSERT) 0)
             (do
               (self.setName "Basic Shipping Address View")
               (self.setObjectFile "views.generic.address.shipping.AddTaxValidationView"))
-          (= (. (self.getCommand) (compareTo self.commonStrings.UPDATE)) 0)
+          (= (java_compare_to (self.getCommand) self.commonStrings.UPDATE) 0)
             (do
               (self.setName "Basic Shipping Address View")
               (self.setObjectFile "views.generic.address.shipping.UpdateTaxValidationView"))
           True
-            (raise (Exception (+ "No Such View Command: " (str (self.getCommand))))))
+            (raise (Exception (+ "No Such View Command: " (if (is-not (setx _js (self.getCommand)) None) _js "null")))))
         (return (java_super_call (super) "doStartTag")))
       (raise (Exception "Command Null"))
       (except [e LicensingException]

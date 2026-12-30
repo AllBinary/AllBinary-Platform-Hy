@@ -2,6 +2,7 @@
 ; package org.allbinary.graphics
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.platform.graphics.PlatformBitmapBaseFactory [PlatformBitmapBaseFactory])
 (defclass [java_inherited_overloads] OpenGLBitmapFactory [PlatformBitmapBaseFactory]
@@ -20,16 +21,16 @@
     None)
   (defn [staticmethod] getInstance []
     (return OpenGLBitmapFactory.instance))
-  (defn createBitmap_j3 [self width height config]
+  (defn createBitmap_j3 [self #^ int width #^ int height #^ OpenGLBitmapConfig config]
     (import org.allbinary.graphics.OpenGLBitmap [OpenGLBitmap])
     (import android.graphics.Bitmap [Bitmap])
     (return (OpenGLBitmap (Bitmap.createBitmap width height config.bitmapConfig))))
-  (defn decodeStream [self inputStream]
+  (defn decodeStream [self #^ InputStream inputStream]
     (import org.allbinary.graphics.OpenGLBitmap [OpenGLBitmap])
     (import java.io.InputStream [InputStream])
     (import android.graphics.BitmapFactory [BitmapFactory])
     (return (OpenGLBitmap (BitmapFactory.decodeStream inputStream))))
-  (defn createBitmap_j1 [self image]
+  (defn createBitmap_j1 [self #^ Image image]
     (import org.allbinary.graphics.OpenGLBitmap [OpenGLBitmap])
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.platform.graphics.PlatformBitmapBase [PlatformBitmapBase])

@@ -14,6 +14,8 @@
 ; package org.allbinary.business.category.properties.root.store.theme
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties [RootStoreCategoryProperties])
 (defclass [java_inherited_overloads] RootStoreThemeCategoryProperties [RootStoreCategoryProperties]
   (defn __init__ [self #* args]
@@ -32,21 +34,21 @@
       True
         (__class__._constructor2_3 self #* args))
     None)
-  (defn _constructor1 [self transformInfoInterface]
+  (defn _constructor1 [self #^ TransformInfoInterface transformInfoInterface]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface))
     None)
-  (defn _constructor2_1 [self transformInfoInterface abPath]
+  (defn _constructor2_1 [self #^ TransformInfoInterface transformInfoInterface #^ AbPath abPath]
     (import org.allbinary.logic.io.path.AbPath [AbPath])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface abPath))
     None)
-  (defn _constructor2_2 [self transformInfoInterface node]
+  (defn _constructor2_2 [self #^ TransformInfoInterface transformInfoInterface #^ Node node]
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (import org.w3c.dom.Node [Node])
     (. (super) (__init__ transformInfoInterface node))
     None)
-  (defn _constructor2_3 [self transformInfoInterface categoryPropertiesHashMap]
+  (defn _constructor2_3 [self #^ TransformInfoInterface transformInfoInterface #^ HashMap categoryPropertiesHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.visual.transform.info.TransformInfoInterface [TransformInfoInterface])
     (. (super) (__init__ transformInfoInterface categoryPropertiesHashMap))
@@ -71,8 +73,8 @@
     (stringBuffer.append (. (FREEBLISKET_PATH_GLOBALS.getInstance) THEMEPATH))
     (setv abPath (AbPath (str stringBuffer) (. (StringUtil.getInstance) EMPTY_STRING)))
     (setv httpServletRequest (. (transformInfoHttpStoreInterface.getPageContext) (getRequest)))
-    (setv self.webAppAbPath (AbPath (+ (str (httpServletRequest.getContextPath)) (str abPath)) (. (StringUtil.getInstance) EMPTY_STRING)))
-    (self.setRootFilePath (AbPath (+ (str (URLGLOBALS.getMainPath)) (str abPath)) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (setv self.webAppAbPath (AbPath (+ (java_str (httpServletRequest.getContextPath)) (if (is-not (setx _js (str abPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
+    (self.setRootFilePath (AbPath (+ (if (is-not (setx _js (URLGLOBALS.getMainPath)) None) _js "null") (if (is-not (setx _js (str abPath)) None) _js "null")) (. (StringUtil.getInstance) EMPTY_STRING)))
     None))
 
 ; from java.util.HashMap import HashMap

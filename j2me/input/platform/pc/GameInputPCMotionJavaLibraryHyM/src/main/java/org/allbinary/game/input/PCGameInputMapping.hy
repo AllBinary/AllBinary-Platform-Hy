@@ -16,13 +16,14 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.input.mapping.PersistentInputMapping [PersistentInputMapping])
 (defclass [java_inherited_overloads] PCGameInputMapping [PersistentInputMapping]
   (defn __init__ [self]
     (import org.allbinary.game.configuration.persistance.GamePersistanceStrings [GamePersistanceStrings])
     (. (super) (__init__ (. (GamePersistanceStrings.getInstance) SAVED_INPUT_CONFIGURATION_RECORD_ID)))
     None)
-  (defn init [self abeClientInformation]
+  (defn init [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.game.input.PCKeyFactory [PCKeyFactory])
     (import org.allbinary.input.motion.button.BasicTouchInputFactory [BasicTouchInputFactory])
     (import org.allbinary.input.motion.gesture.TouchMotionGestureFactory [TouchMotionGestureFactory])
@@ -38,13 +39,13 @@
       (. (self.getInputMapping) (addMapping (self.getDefault)))
       (self.save abeClientInformation))
     None)
-  (defn isDelete [self input]
+  (defn isDelete [self #^ Input input]
     (import org.allbinary.game.input.PCKeyFactory [PCKeyFactory])
-    (if (= input (. (PCKeyFactory.getInstance) DEL))
+    (if (is input (. (PCKeyFactory.getInstance) DEL))
       (return True)
       (return False))
     None)
-  (defn isSystemInput [self input]
+  (defn isSystemInput [self #^ Input input]
     (return False)))
 
 ; from org.allbinary.game.configuration.persistance.GamePersistanceStrings import GamePersistanceStrings

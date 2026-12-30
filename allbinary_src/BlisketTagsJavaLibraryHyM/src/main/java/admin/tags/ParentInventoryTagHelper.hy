@@ -13,12 +13,14 @@
 ; Generated Code Do Not Modify
 ; package admin.tags
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ParentInventoryTagHelper []
   (setv #^ ParentInventoryTagHelper instance None)
   (defn [staticmethod] getInstance []
     (return ParentInventoryTagHelper.instance))
-  (defn isValid [self tagClass parentTag]
+  (defn isValid [self #^ object tagClass #^ Tag parentTag]
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (import tags.HelperTag [HelperTag])
     (cond

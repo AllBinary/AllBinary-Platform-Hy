@@ -15,6 +15,8 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_equals])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.Validation [Validation])
@@ -45,7 +47,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor4 [self htmlMetaAttributeData label attributeValue contentValue]
+  (defn _constructor4 [self #^ HtmlMetaAttributeData htmlMetaAttributeData #^ str label #^ str attributeValue #^ str contentValue]
     (__class__._java_defaults self)
     (import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData [HtmlMetaAttributeData])
     (import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory [HtmlMetaAttributeDataFactory])
@@ -59,7 +61,7 @@
         (setv self.name attributeValue))
     (setv self.content contentValue)
     None)
-  (defn _constructor1 [self document]
+  (defn _constructor1 [self #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.w3c.dom.Document [Document])
@@ -92,7 +94,7 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
@@ -103,17 +105,17 @@
     (import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData [HtmlMetaData])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
     (setv htmlMetaAttributeDataFactory (HtmlMetaAttributeDataFactory.getInstance))
-    (hashMap.put (str (. (HtmlMetaData.getInstance) LABEL)) self.label)
+    (hashMap.put (. (HtmlMetaData.getInstance) LABEL) self.label)
     (hashMap.put (str htmlMetaAttributeDataFactory.NAME) self.name)
     (hashMap.put (str htmlMetaAttributeDataFactory.HTTP_EQUIV) self.httpEquiv)
     (hashMap.put (str htmlMetaAttributeDataFactory.CONTENT) self.content)
     (return hashMap))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.data.tree.dom.ModDomHelper [ModDomHelper])
     (import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData [HtmlMetaData])
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
-    (setv node (ModDomHelper.createNameValueNodes document (str (. (HtmlMetaData.getInstance) NAME)) (self.toHashMap)))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document (. (HtmlMetaData.getInstance) NAME) (self.toHashMap)))
     (return node)))
 
 ; from java.util.HashMap import HashMap

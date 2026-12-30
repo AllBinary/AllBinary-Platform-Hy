@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GameConfigurationSingleton []
   (setv #^ GameConfigurationSingleton SINGLETON None)
@@ -31,12 +32,12 @@
     (setv self.list_ (BasicArrayListD))
     (setv self.hashtable (. (StdUtil.getInstance) (createHashtable)))
     None)
-  (defn getInstanceByName [self name]
+  (defn getInstanceByName [self #^ str name]
     (return (self.hashtable.get name)))
   (defn getOptionsBasicArrayList [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.list_))
-  (defn add [self gameConfiguration]
+  (defn add [self #^ GameConfiguration gameConfiguration]
     (self.list_.add gameConfiguration)
     None)
   (defn getHashtable [self]

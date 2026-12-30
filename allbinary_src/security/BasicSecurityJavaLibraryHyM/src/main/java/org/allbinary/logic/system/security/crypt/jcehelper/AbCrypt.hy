@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.crypt.jcehelper
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.init.crypt.jcehelper.CryptInterface [CryptInterface])
 (defclass AbCrypt [CryptInterface]
   (defn _init_fields [self]
@@ -22,11 +23,11 @@
     (when (not-in "algorithm" (vars self))
       (setv self.algorithm None))
     None)
-  (defn __init__ [self algorithm]
+  (defn __init__ [self #^ str algorithm]
     (__class__._init_fields self)
     (setv self.algorithm algorithm)
     None)
-  (defn init [self keyAsString]
+  (defn init [self #^ str keyAsString]
     (import org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory [KeySpecFactory])
     (import org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite [SecretComposite])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -47,7 +48,7 @@
       (except [e Exception]
         (PreLogUtil.putOE "init Failed" self commonStrings.INIT e)))
     None)
-  (defn encrypt [self array]
+  (defn encrypt [self #^ (get list int) array]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (try
@@ -56,7 +57,7 @@
         (PreLogUtil.putOE "Encrypt Failed" self "encrypt" e)
         (return (. (NullUtil.getInstance) NULL_BYTE_ARRAY))))
     None)
-  (defn decrypt [self array]
+  (defn decrypt [self #^ (get list int) array]
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
     (try

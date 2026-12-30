@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.init.db
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass DatabaseConnectionInfoInterface []
   (defn getUrl [self]
     (raise (NotImplementedError)))
@@ -33,19 +34,19 @@
     (raise (NotImplementedError)))
   (defn getPort [self]
     (raise (NotImplementedError)))
-  (defn setJdbcDriver [self value]
+  (defn setJdbcDriver [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setName [self value]
+  (defn setName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setUserName [self value]
+  (defn setUserName [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPassword [self value]
+  (defn setPassword [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSchema [self value]
+  (defn setSchema [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setServer [self value]
+  (defn setServer [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPort [self value]
+  (defn setPort [self #^ str value]
     (raise (NotImplementedError)))
   (defn getUserNameKey [self]
     (raise (NotImplementedError)))

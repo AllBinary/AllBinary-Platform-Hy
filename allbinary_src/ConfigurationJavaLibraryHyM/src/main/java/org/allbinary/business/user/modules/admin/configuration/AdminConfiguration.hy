@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.modules.admin.configuration
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface [AdminConfigurationInterface])
 (defclass AdminConfiguration [AdminConfigurationInterface]
@@ -20,6 +22,8 @@
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.string.CommonStrings [CommonStrings])
+    (import org.allbinary.thread.SynchObject [SynchObject])
+    (setv self.lockObject (SynchObject))
     (setv self.logUtil (LogUtil.getInstance))
     (setv self.commonStrings (CommonStrings.getInstance))
     (when (not-in "contextConfigurationInterface" (vars self))
@@ -44,19 +48,19 @@
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR)
     (setv self.contextConfigurationInterface (. (ContextConfigurationInterfaceFactory.getInstance) (getInstance AdminConfigurationData.CONTEXTNAME)))
     None)
-  (defn _constructor1_1 [self request]
+  (defn _constructor1_1 [self #^ HttpServletRequest request]
     (import org.allbinary.logic.communication.http.request.RequestParams [RequestParams])
     (__class__._init_fields self)
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR)
     (self.getFormData (. (RequestParams request) (toHashMap)))
     None)
-  (defn _constructor1_2 [self storeHashMap]
+  (defn _constructor1_2 [self #^ HashMap storeHashMap]
     (import java.util.HashMap [HashMap])
     (__class__._init_fields self)
     (self.logUtil.putF self.commonStrings.START self self.commonStrings.CONSTRUCTOR)
     (self.getFormData storeHashMap)
     None)
-  (defn getFormData [self storeHashMap]
+  (defn getFormData [self #^ HashMap storeHashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.configuration.ContextConfiguration [ContextConfiguration])
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
@@ -64,23 +68,20 @@
     (self.setContextConfigurationInterface (ContextConfiguration storeHashMap))
     None)
   (defn write [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_write_unlocked") (__get__ self __class__)))))
-    None)
-  (defn _write_unlocked [self]
     (import org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData [AdminConfigurationData])
     (import org.allbinary.business.context.configuration.ContextConfigurationData [ContextConfigurationData])
     (import org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping [ContextConfigurationDomDocumentMapping])
     (import org.allbinary.business.context.configuration.ContextConfigurationPathUtil [ContextConfigurationPathUtil])
     (import org.allbinary.logic.control.crypt.file.CryptFileWriter [CryptFileWriter])
-    (setv contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping (self.getContextConfigurationInterface)))
-    (setv cryptFileWriter (CryptFileWriter (. (ContextConfigurationData.getInstance) UNCRYPTED_EXTENSION) (. (ContextConfigurationData.getInstance) ENCRYPTED_EXTENSION)))
-    (cryptFileWriter.write (ContextConfigurationPathUtil.getAbPath AdminConfigurationData.CONTEXTNAME) (contextConfigurationDomDocumentMapping.toXmlDoc))
+    (with [(java_monitor self.lockObject)]
+      (setv contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping (self.getContextConfigurationInterface)))
+      (setv cryptFileWriter (CryptFileWriter (. (ContextConfigurationData.getInstance) UNCRYPTED_EXTENSION) (. (ContextConfigurationData.getInstance) ENCRYPTED_EXTENSION)))
+      (cryptFileWriter.write (ContextConfigurationPathUtil.getAbPath AdminConfigurationData.CONTEXTNAME) (contextConfigurationDomDocumentMapping.toXmlDoc)))
     None)
   (defn getContextConfigurationInterface [self]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (return self.contextConfigurationInterface))
-  (defn setContextConfigurationInterface [self contextConfigurationInterface]
+  (defn setContextConfigurationInterface [self #^ ContextConfigurationInterface contextConfigurationInterface]
     (import org.allbinary.business.context.configuration.ContextConfigurationInterface [ContextConfigurationInterface])
     (setv self.contextConfigurationInterface contextConfigurationInterface)
     None))
@@ -97,4 +98,5 @@
 ; from org.allbinary.logic.communication.log.LogUtil import LogUtil
 ; from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 

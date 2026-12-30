@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.ag.vector
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass MineVectorData []
   (setv #^ (get list (get list (get list int))) points [[[10 5] [2 6] [1000 1000] [2 2] [10 9] [1000 1000] [10 2] [2 9] [1000 1000] [2 5] [10 6] [1000 1000] [7 9] [5 2] [1000 1000] [7 2] [5 9] [1000 1000]]])
   (defn __init__ [self]

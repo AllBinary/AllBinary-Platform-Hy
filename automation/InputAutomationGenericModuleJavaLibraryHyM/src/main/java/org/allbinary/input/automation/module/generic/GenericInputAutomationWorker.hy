@@ -14,6 +14,7 @@
 ; package org.allbinary.input.automation.module.generic
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.input.automation.module.AbstractInputAutomationWorker [AbstractInputAutomationWorker])
 (defclass [java_inherited_overloads] GenericInputAutomationWorker [AbstractInputAutomationWorker]
   (defn _java_defaults [self]
@@ -33,7 +34,7 @@
     (when (not-in "genericProfile" (vars self))
       (setv self.genericProfile None))
     None)
-  (defn __init__ [self inputAutomationActionInterface genericProfile motionRectangleConstraintsInterface imageComparatorConstraintsInterface]
+  (defn __init__ [self #^ InputAutomationActionInterface inputAutomationActionInterface #^ GenericProfile genericProfile #^ MotionRectangleConstraintsInterface motionRectangleConstraintsInterface #^ ImageComparatorConstraintsInterface imageComparatorConstraintsInterface]
     (__class__._java_defaults self)
     (import org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory [GenericProfileCaptureWorkerFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -56,11 +57,11 @@
     (setv size (vector.size))
     (for [index (range 0 size)]
       (setv genericProfileDataWorkerType (vector.get index))
-      (self.logUtil.putF (+ "Adding Listener: " (str genericProfileDataWorkerType)) self self.commonStrings.CONSTRUCTOR)
+      (self.logUtil.putF (+ "Adding Listener: " (java_str genericProfileDataWorkerType)) self self.commonStrings.CONSTRUCTOR)
       (cond
-        (= genericProfileDataWorkerType GenericProfileDataWorkerType.COMPARISON)
+        (is genericProfileDataWorkerType GenericProfileDataWorkerType.COMPARISON)
           (. (self.getCaptureWorker) (addListenerInterface (self.getImageComparisonWorker)))
-        (= genericProfileDataWorkerType GenericProfileDataWorkerType.MOTION)
+        (is genericProfileDataWorkerType GenericProfileDataWorkerType.MOTION)
           (. (self.getImageComparisonWorker) (addListenerInterface (self.getMotionRectanglesWorker)))))
     None)
   (defn processDataWorkerResults [self]
@@ -81,7 +82,7 @@
         (self.logUtil.putF "Image Available" self self.PROCESS_DATA_WORKER_RESULTS)
         (self.setFrame (get keyArray (- (len keyArray) 1)))
         (when (> (self.getFrame) self.lastFrame)
-          (self.logUtil.putF (+ "Processing new frame: " (str (self.getFrame))) self self.PROCESS_DATA_WORKER_RESULTS)
+          (self.logUtil.putF (+ "Processing new frame: " (java_str (self.getFrame))) self self.PROCESS_DATA_WORKER_RESULTS)
           (setv hashMap (. (self.getGenericProfile) (getGenericProfileActions) (getHashMap)))
           (setv set (hashMap.keySet))
           (self.logUtil.putF (+ "Processing " (str (set.size)) "Actions") self self.PROCESS_DATA_WORKER_RESULTS)
@@ -89,7 +90,7 @@
           (setv size (len actionNameArray))
           (for [index (range 0 size)]
             (setv actionNameString (get actionNameArray index))
-            (self.logUtil.putF (+ "Processing Action: " actionNameString) self self.PROCESS_DATA_WORKER_RESULTS)
+            (self.logUtil.putF (+ "Processing Action: " (if (is-not actionNameString None) actionNameString "null")) self self.PROCESS_DATA_WORKER_RESULTS)
             (setv genericProfileAction (hashMap.get actionNameString))
             (setv genericProfileActionScript (genericProfileAction.getGenericProfileActionScript))
             (setv vector (genericProfileActionScript.getProfileActionConditionInterfaceVector))
@@ -105,13 +106,13 @@
   (defn getGenericProfile [self]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile [GenericProfile])
     (return self.genericProfile))
-  (defn setGenericProfile [self genericProfile]
+  (defn setGenericProfile [self #^ GenericProfile genericProfile]
     (import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile [GenericProfile])
     (setv self.genericProfile genericProfile)
     None)
   (defn getFrame [self]
     (return self.frame))
-  (defn setFrame [self frame]
+  (defn setFrame [self #^ int frame]
     (setv self.frame frame)
     None))
 

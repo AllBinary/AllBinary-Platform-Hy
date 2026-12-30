@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.motion.gesture
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TrackballMotionGestureFactory []
   (setv #^ object instance None)
@@ -28,7 +29,7 @@
     None)
   (defn [staticmethod] getInstance []
     (import org.allbinary.logic.NullUtil [NullUtil])
-    (when (= TrackballMotionGestureFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is TrackballMotionGestureFactory.instance (. (NullUtil.getInstance) NULL_OBJECT))
       (setv TrackballMotionGestureFactory.instance (TrackballMotionGestureFactory)))
     (return TrackballMotionGestureFactory.instance))
   (defn __init__ [self]
@@ -39,10 +40,10 @@
     (import org.allbinary.game.input.InputFactory [InputFactory])
     (__class__._init_fields self)
     (setv MAX (. (InputFactory.getInstance) MAX))
-    (setv self.LEFT (MotionGestureInput (- MAX 26) "L Trackball"))
-    (setv self.RIGHT (MotionGestureInput (- MAX 27) "R Trackball"))
-    (setv self.UP (MotionGestureInput (- MAX 28) "Up Trackball"))
-    (setv self.DOWN (MotionGestureInput (- MAX 29) "D Trackball"))
+    (setv self.LEFT (MotionGestureInput (if (and (<= (setx _jw (- MAX 26)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "L Trackball"))
+    (setv self.RIGHT (MotionGestureInput (if (and (<= (setx _jw (- MAX 27)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "R Trackball"))
+    (setv self.UP (MotionGestureInput (if (and (<= (setx _jw (- MAX 28)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "Up Trackball"))
+    (setv self.DOWN (MotionGestureInput (if (and (<= (setx _jw (- MAX 29)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) "D Trackball"))
     None))
 
 ; from org.allbinary.game.input.InputFactory import InputFactory

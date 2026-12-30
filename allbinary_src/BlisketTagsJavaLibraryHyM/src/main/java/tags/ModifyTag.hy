@@ -14,6 +14,8 @@
 ; package tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import tags.HelperTag [HelperTag])
 (defclass [java_inherited_overloads] ModifyTag [HelperTag]
   (defn _java_defaults [self]
@@ -23,7 +25,7 @@
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
     None)
-  (defn __init__ [self tagHelperFactoryInterface]
+  (defn __init__ [self #^ TagHelperFactoryInterface tagHelperFactoryInterface]
     (__class__._java_defaults self)
     (import admin.taghelpers.TagHelperFactoryInterface [TagHelperFactoryInterface])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
@@ -100,21 +102,21 @@
         (self.setHelper)
         (setv commonStrings (CommonStrings.getInstance))
         (cond
-          (= (. (self.getCommand) (compareTo commonStrings.INSERT)) 0)
+          (= (java_compare_to (self.getCommand) commonStrings.INSERT) 0)
             (do
               (setv output (self.insert))
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                (. (self.pageContext.getOut) (print_ (+ output "<br />")))))
-          (= (. (self.getCommand) (compareTo commonStrings.DELETE)) 0)
+                (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />")))))
+          (= (java_compare_to (self.getCommand) commonStrings.DELETE) 0)
             (do
               (setv output (self.delete))
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                (. (self.pageContext.getOut) (print_ (+ output "<br />")))))
-          (= (. (self.getCommand) (compareTo commonStrings.UPDATE)) 0)
+                (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />")))))
+          (= (java_compare_to (self.getCommand) commonStrings.UPDATE) 0)
             (do
               (setv output (self.update))
               (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) JSPTAGEXTRAOUTPUT))
-                (. (self.pageContext.getOut) (print_ (+ output "<br />")))))))
+                (. (self.pageContext.getOut) (print_ (+ (if (is-not output None) output "null") "<br />")))))))
       (return self.EVAL_BODY_INCLUDE)
       (except [e LicensingException]
         (AbResponseHandler.sendJspTagLicensingRedirect self.pageContext e)

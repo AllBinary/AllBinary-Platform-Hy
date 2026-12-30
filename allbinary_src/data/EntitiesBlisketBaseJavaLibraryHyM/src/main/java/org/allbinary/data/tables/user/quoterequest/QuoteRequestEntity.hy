@@ -15,27 +15,29 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityInterface [QuoteRequestEntityInterface])
 (defclass [java_inherited_overloads] QuoteRequestEntity [#* (java_bases AbSqlBean QuoteRequestEntityInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pQuoteRequestEntity" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.tableName "quoterequest")
+    (setv self.tableName_pQuoteRequestEntity "quoterequest")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
     (import org.allbinary.business.init.db.UserDbInitInfo [UserDbInitInfo])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pQuoteRequestEntity)
     None)
-  (defn insert [self values]
+  (defn insert [self #^ BasicArrayList values]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
@@ -47,7 +49,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self self.INSERT e))))
     None)
-  (defn get [self userName id]
+  (defn get [self #^ str userName #^ int id]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.quoterequest.QuoteRequestData [QuoteRequestData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -55,18 +57,18 @@
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv row (. (StdUtil.getInstance) (createHashMap)))
     (row.put UserData.USERNAME userName)
-    (row.put (. (QuoteRequestData.getInstance) ID) (str id))
+    (row.put (. (QuoteRequestData.getInstance) ID) (java_str id))
     (setv quoteRequestHashMap (java_super_call (super) "getRow" row))
     (if (is-not quoteRequestHashMap None)
       (return (QuoteRequest quoteRequestHashMap))
       (return None))
     None)
-  (defn getIds [self userName]
+  (defn getIds [self #^ str userName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.business.quoterequest.QuoteRequestData [QuoteRequestData])
     (import org.allbinary.business.user.UserData [UserData])
     (return (java_super_call (super) "getColumnWhere" (. (QuoteRequestData.getInstance) ID) UserData.USERNAME userName)))
-  (defn deleteWhere [self key value]
+  (defn deleteWhere [self #^ str key #^ str value]
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
@@ -84,7 +86,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv quoteRequestData (QuoteRequestData.getInstance))
     (setv stringBuffer (StringMaker))
-    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName) (append self.sqlStrings.START))
+    (. (stringBuffer.append self.sqlStrings.CREATE_TABLE) (append self.tableName_pQuoteRequestEntity) (append self.sqlStrings.START))
     (. (stringBuffer.append quoteRequestData.ID) (append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL))
     (stringBuffer.append UserData.USERNAME)
     (stringBuffer.append self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
@@ -109,9 +111,9 @@
   (defn createTable [self]
     (return (java_super_call (super) "createTable" (self.createTableStatement))))
   (defn dropTable [self]
-    (setv result (str (java_super_call (super) "dropTable")))
+    (setv result (java_new_string (java_super_call (super) "dropTable")))
     (return result))
-  (defn update [self userName updatedValues]
+  (defn update [self #^ str userName #^ HashMap updatedValues]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.user.UserData [UserData])
     (java_super_call (super) "updateWhere" UserData.USERNAME userName updatedValues)

@@ -13,10 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.info
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass TransformInfoHttpFactory []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getInstance [propertiesHashMap pageContext]
+  (defn [staticmethod] getInstance [#^ HashMap propertiesHashMap #^ PageContext pageContext]
     (import org.allbinary.logic.visual.transform.info.TransformInfoHttpContext [TransformInfoHttpContext])
     (import org.allbinary.logic.visual.transform.info.TransformInfoHttpStore [TransformInfoHttpStore])
     (import java.util.HashMap [HashMap])
@@ -36,7 +37,7 @@
           (setv storeFrontInterface (StoreFrontFactory.getInstance (weblisketSession.getStoreName)))
           (if (is-not storeFrontInterface None)
             (return (TransformInfoHttpStore storeFrontInterface propertiesHashMap pageContext))
-            (raise (Exception (+ "No StoreFront with: " (str (weblisketSession.getStoreName)))))))
+            (raise (Exception (+ "No StoreFront with: " (if (is-not (setx _js (weblisketSession.getStoreName)) None) _js "null"))))))
         (return (TransformInfoHttpContext propertiesHashMap pageContext)))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) TAGHELPERFACTORYERROR))

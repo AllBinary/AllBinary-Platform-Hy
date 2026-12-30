@@ -13,8 +13,9 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.layer
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass RTSScrollSelectionFormFactory []
-  (defn [staticmethod] getInstance [formLabel items]
+  (defn [staticmethod] getInstance [#^ str formLabel #^ (get list ABCustomItem) items]
     (import org.allbinary.graphics.form.item.ABCustomItem [ABCustomItem])
     (import org.allbinary.graphics.PointFactory [PointFactory])
     (import org.allbinary.graphics.Rectangle [Rectangle])
@@ -29,7 +30,7 @@
     (setv touchButtonLocationHelper (TouchButtonLocationHelper))
     (setv displayInfo (DisplayInfoSingleton.getInstance))
     (setv menuX (+ (. (CommonButtons.getInstance) STANDARD_BUTTON_SIZE) (touchButtonLocationHelper.getColumnsRemainderHalf)))
-    (setv width (- (displayInfo.getLastWidth) (* menuX 2)))
+    (setv width (- (displayInfo.getLastWidth) (if (and (<= (setx _jw (* menuX 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     (setv menuRectangle (Rectangle (. (PointFactory.getInstance) (createXY menuX 16)) width (. (CommonButtons.getInstance) STANDARD_BUTTON_SIZE)))
     (return (MultipleScrollSelectionHorizontalForm.createForm formLabel items menuRectangle (. (FormTypeFactory.getInstance) HORIZONTAL_FORM) 0 basicColorFactory.BLACK basicColorFactory.WHITE))))
 

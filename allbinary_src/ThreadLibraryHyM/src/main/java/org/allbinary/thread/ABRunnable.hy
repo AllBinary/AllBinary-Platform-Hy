@@ -13,35 +13,34 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.thread
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaThread [JavaThread])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import threading)
 (import org.allbinary.thread.RunnableInterface [RunnableInterface])
 (defclass ABRunnable [RunnableInterface]
   (setv _lock (threading.RLock))
   (defn _init_fields [self]
+    (setv self.lockObject (SynchObject))
     (setv self.running False)
     None)
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn setThread [self thread]
+  (defn setThread [self #^ JavaThread thread]
     None)
   (defn isRunning [self]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_isRunning_unlocked") (__get__ self __class__)))))
+    (with [(java_monitor self.lockObject)]
+      (return self.running))
     None)
-  (defn _isRunning_unlocked [self]
-    (return self.running))
-  (defn setRunning [self running]
-    (with [self._lock]
-      (return ((. (get __class__.__dict__ "_setRunning_unlocked") (__get__ self __class__)) running)))
-    None)
-  (defn _setRunning_unlocked [self running]
-    (setv self.running running)
+  (defn setRunning [self #^ bool running]
+    (with [(java_monitor self.lockObject)]
+      (setv self.running running))
     None)
   (defn run [self]
     None)
   (defn getType [self]
     (return (- 1))))
 
+(import org.allbinary.thread.SynchObject [SynchObject])
 

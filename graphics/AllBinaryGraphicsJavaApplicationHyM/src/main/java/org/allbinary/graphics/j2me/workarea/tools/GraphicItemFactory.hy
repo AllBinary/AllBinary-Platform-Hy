@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.j2me.workarea.tools
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass GraphicItemFactory []
   (setv #^ GraphicItemFactory instance None)
@@ -31,12 +32,12 @@
     (setv self.graphicItems (. (StdUtil.getInstance) (createHashMap)))
     (self.graphicItems.put (LinesGraphicItem.getStaticName) (LinesGraphicItemFactory))
     None)
-  (defn getInstance_j1_1 [self itemName]
+  (defn getInstance_j1_1 [self #^ str itemName]
     (setv graphicsItemInterfaceFactoryInterface (self.graphicItems.get itemName))
     (when (is graphicsItemInterfaceFactoryInterface None)
       (setv graphicsItemInterfaceFactoryInterface self.DEFAULT))
     (return graphicsItemInterfaceFactoryInterface))
-  (defn getInstance_j1_2 [self graphicItemNodeList]
+  (defn getInstance_j1_2 [self #^ BasicArrayList graphicItemNodeList]
     (import org.allbinary.graphics.j2me.workarea.tools.GraphicItemBuilder [GraphicItemBuilder])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.log.LOGGING [LOGGING])

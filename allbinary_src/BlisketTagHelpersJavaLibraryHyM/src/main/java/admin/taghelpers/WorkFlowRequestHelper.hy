@@ -14,6 +14,7 @@
 ; package admin.taghelpers
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.taghelpers.ModifyTable [ModifyTable])
 (defclass [java_inherited_overloads] WorkFlowRequestHelper [ModifyTable]
   (defn _java_defaults [self]
@@ -29,7 +30,7 @@
     (when (not-in "workFlowInterface" (vars self))
       (setv self.workFlowInterface None))
     None)
-  (defn __init__ [self hashMap pageContext]
+  (defn __init__ [self #^ HashMap hashMap #^ PageContext pageContext]
     (__class__._java_defaults self)
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.control.workflow.NewWorkFlowFactory [NewWorkFlowFactory])
@@ -46,13 +47,13 @@
     (try
       (setv stringUtil (StringUtil.getInstance))
       (. (WorkFlowEntityFactory.getInstance) (create2) (delete (self.workFlowInterface.getName) stringUtil.EMPTY_STRING))
-      (setv success (+ "Successfully Removed the workflow with " (str (. (WorkFlowData.getInstance) NAME)) "= " (self.workFlowInterface.getName) " from "))
+      (setv success (+ "Successfully Removed the workflow with " (if (is-not (setx _js (. (WorkFlowData.getInstance) NAME)) None) _js "null") "= " (if (is-not (setx _js (self.workFlowInterface.getName)) None) _js "null") " from "))
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGS))
         (self.logUtil.putF success self "delete()"))
       (return success)
       (except [e Exception]
         (try
-          (setv error (+ "Failed to remove workflow with " (str (. (WorkFlowData.getInstance) NAME)) "= " (self.workFlowInterface.getName) " from "))
+          (setv error (+ "Failed to remove workflow with " (if (is-not (setx _js (. (WorkFlowData.getInstance) NAME)) None) _js "null") "= " (if (is-not (setx _js (self.workFlowInterface.getName)) None) _js "null") " from "))
           (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLTAGSERROR))
             (self.logUtil.put self.commonStrings.EXCEPTION self "delete()" e))
           (raise (Exception e))

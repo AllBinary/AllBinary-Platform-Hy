@@ -15,16 +15,17 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.layer.waypoint.Waypoint [Waypoint])
 (defclass [java_inherited_overloads] WorkWaypoint [Waypoint]
   (setv #^ int ID None)
-  (defn __init__ [self ownerLayer]
+  (defn __init__ [self #^ PathFindingLayerInterface ownerLayer]
     (import org.allbinary.game.layer.PathFindingLayerInterface [PathFindingLayerInterface])
     (import org.allbinary.media.audio.WorkSound [WorkSound])
     (. (super) (__init__ ownerLayer (WorkSound.getInstance)))
     None)
-  (defn visit [self unitLayer]
+  (defn visit [self #^ UnitLayer unitLayer]
     (import org.allbinary.game.layer.RTSLayer [RTSLayer])
     (import org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition [GeologicalGeographicMapCellPosition])
     (import org.allbinary.game.layer.geological.resources.GeologicalResource [GeologicalResource])
@@ -40,7 +41,7 @@
       (setv geologicalGeographicMapCellPosition None)
       (setv geologicalResource None)
       (setv index (occupyList.size))
-      (while (>= (setx index (- index 1)) 0)
+      (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
         (setv geologicalGeographicMapCellPosition (occupyList.get index))
         (setv geologicalResource (geologicalGeographicMapCellPosition.getGeologicalResource))
         (when (>= (geologicalResource.getTotal) 1)
@@ -49,7 +50,7 @@
           (geologicalResource.remove maxResourceLoad)
           (unitLayer.setLoad maxResourceLoad)))
       (setv waypointInfoHudPaintable (self.ownerLayer.getHudPaintable))
-      (when (= self.ownerLayer (waypointInfoHudPaintable.getRtsLayer))
+      (when (is self.ownerLayer (waypointInfoHudPaintable.getRtsLayer))
         (waypointInfoHudPaintable.updateSelectionInfo))
       (when (not outOfResources)
         (setv unitWaypointBehavior (unitLayer.getWaypointBehavior))

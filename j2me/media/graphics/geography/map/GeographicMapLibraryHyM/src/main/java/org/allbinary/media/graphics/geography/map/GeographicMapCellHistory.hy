@@ -14,6 +14,8 @@
 ; package org.allbinary.media.graphics.geography.map
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import org.allbinary.graphics.font.UpdateMyFontInterface [UpdateMyFontInterface])
 (defclass GeographicMapCellHistory [UpdateMyFontInterface]
   (setv #^ (get list GeographicMapCellHistory) NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY (* [None] 0))
@@ -46,7 +48,7 @@
     (setv self.visitedList (BasicArrayListD))
     (self.init)
     None)
-  (defn updateMeasurement [self graphics]
+  (defn updateMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Font [Font])
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.graphics.font.MyFontProcessor [MyFontProcessor])
@@ -57,10 +59,10 @@
   (defn getTotalVisited [self]
     (return self.totalVisited))
   (defn getTotalNotVisited [self]
-    (return (- (self.getSize) self.totalVisited)))
+    (return (if (and (<= (setx _jw (- (self.getSize) self.totalVisited)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
   (defn getSize [self]
     (return (self.list_.size)))
-  (defn trackAll [self list_]
+  (defn trackAll [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv size (list_.size))
     (self.list_.ensureCapacity size)
@@ -70,7 +72,7 @@
       (setv geographicMapCellPosition (list_.get index))
       (self.track geographicMapCellPosition))
     None)
-  (defn track [self geographicMapCellPosition]
+  (defn track [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (when (not (self.list_.contains geographicMapCellPosition))
       (self.list_.add geographicMapCellPosition)
       (self.visitedList.add self.booleanFactory.FALSE))
@@ -81,12 +83,12 @@
   (defn getVisited [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.visitedList))
-  (defn getAfterIfNotLast [self geographicMapCellPosition]
+  (defn getAfterIfNotLast [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv localList self.list_)
     (setv index (localList.indexOf geographicMapCellPosition))
-    (when (> (localList.size) (+ index 1))
-      (return (localList.get (+ index 1))))
+    (when (> (localList.size) (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (return (localList.get (if (and (<= (setx _jw (+ index 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
     (return geographicMapCellPosition))
   (defn getFirstUnvisited [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -96,7 +98,7 @@
     (setv value None)
     (for [index (range 0 size)]
       (setv value (self.visitedList.get index))
-      (when (= value self.booleanFactory.FALSE)
+      (when (java_box_same value self.booleanFactory.FALSE)
         (return (localList.get index))))
     (return (localList.get 0)))
   (defn getFirstUnvisitedIndex [self]
@@ -106,10 +108,10 @@
     (setv value None)
     (for [index (range 0 size)]
       (setv value (self.visitedList.get index))
-      (when (= value self.booleanFactory.FALSE)
+      (when (java_box_same value self.booleanFactory.FALSE)
         (return index)))
     (return 0))
-  (defn getInPathButNotTracked [self pathList]
+  (defn getInPathButNotTracked [self #^ BasicArrayList pathList]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (setv inPathButNotTrackedList (BasicArrayListD))
@@ -121,30 +123,30 @@
       (when (not (localList.contains geographicMapCellPosition))
         (inPathButNotTrackedList.add geographicMapCellPosition)))
     (return inPathButNotTrackedList))
-  (defn isVisited [self geographicMapCellPosition]
+  (defn isVisited [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (setv index (self.list_.indexOf geographicMapCellPosition))
     (if (!= index (- 1))
       (do
         (setv value (self.visitedList.get index))
-        (when (= value self.booleanFactory.TRUE)
+        (when (java_box_same value self.booleanFactory.TRUE)
           (return True)))
       None)
     (return False))
-  (defn visit [self geographicMapCellPosition]
+  (defn visit [self #^ GeographicMapCellPosition geographicMapCellPosition]
     (setv index (self.list_.indexOf geographicMapCellPosition))
     (setv value None)
     (if (!= index (- 1))
       (do
         (setv value (self.visitedList.get index))
         (setv TRUE self.booleanFactory.TRUE)
-        (when (!= value TRUE)
+        (when (not (java_box_same value TRUE))
           (self.visitedList.set index TRUE)
-          (+= self.totalVisited 1)
+          (setv self.totalVisited (if (!= self.totalVisited 2147483647) (+ self.totalVisited 1) (- 2147483648)))
           (return True)))
       None)
     (return False))
   (defn isAllVisited [self]
-    (if (= self.totalVisited (- (self.getSize) 1))
+    (if (= self.totalVisited (if (and (<= (setx _jw (- (self.getSize) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True)
       (return False))
     None)
@@ -153,12 +155,12 @@
       (return True)
       (return False))
     None)
-  (defn isPortionVisited [self basicDecimal]
+  (defn isPortionVisited [self #^ BasicDecimal basicDecimal]
     (import org.allbinary.logic.math.BasicDecimal [BasicDecimal])
     (setv size (self.getSize))
-    (setv numberRequired (int (/ (- (% (+ (<< size (& (basicDecimal.getScaledFactor) 31)) 0x80000000) 0x100000000) 0x80000000) (int (basicDecimal.getUnscaled)))))
-    (setv numberNotVisited (- (self.getSize) 1 self.totalVisited))
-    (if (> (- size numberNotVisited) numberRequired)
+    (setv numberRequired (java_idiv (- (% (+ (<< size (& (basicDecimal.getScaledFactor) 31)) 0x80000000) 0x100000000) 0x80000000) (int (basicDecimal.getUnscaled))))
+    (setv numberNotVisited (if (and (<= (setx _jw (- (self.getSize) 1 self.totalVisited)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (if (> (if (and (<= (setx _jw (- size numberNotVisited)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) numberRequired)
       (return True)
       (return False))
     None)
@@ -167,11 +169,11 @@
     (setv localVisitedList self.visitedList)
     (setv localFalseBoolean self.booleanFactory.FALSE)
     (setv size (localVisitedList.size))
-    (for [index (range (- size 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- size 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (localVisitedList.set index localFalseBoolean))
     (setv self.totalVisited 0)
     None)
-  (defn paintNotVisitedRelativeToPoint [self graphics tiledLayer point]
+  (defn paintNotVisitedRelativeToPoint [self #^ Graphics graphics #^ AllBinaryTiledLayer tiledLayer #^ GPoint point]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.game.layer.AllBinaryTiledLayer [AllBinaryTiledLayer])
     (import org.allbinary.graphics.GPoint [GPoint])
@@ -179,10 +181,10 @@
     (setv y (- (point.getY) (tiledLayer.getYP)))
     (when (= self.halfWidth 0)
       (setv self.halfWidth (>> (. (graphics.getFont) (stringWidth self.MISSED_INFO)) 1)))
-    (setv height (* 2 self.fontHeight))
-    (self.animation.paintXY graphics (+ x self.halfWidth) (+ y height))
+    (setv height (if (and (<= (setx _jw (* 2 self.fontHeight)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+    (self.animation.paintXY graphics (if (and (<= (setx _jw (+ x self.halfWidth)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (if (and (<= (setx _jw (+ y height)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
     None)
-  (defn paintNotVisited [self graphics geographicMapInterface]
+  (defn paintNotVisited [self #^ Graphics graphics #^ BasicGeographicMap geographicMapInterface]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.string.CommonStrings [CommonStrings])
@@ -194,7 +196,7 @@
       (setv geographicMapCellPosition None)
       (setv isCellVisitedBoolean None)
       (setv index size)
-      (while (>= (setx index (- index 1)) 0)
+      (while (>= (setx index (if (> index (- 1073741823)) (- index 1) (if (!= index (- 2147483648)) (- index 1) 2147483647))) 0)
         (setv geographicMapCellPosition (self.list_.get index))
         (setv isCellVisitedBoolean (localVisitedList.get index))
         (when (not isCellVisitedBoolean)

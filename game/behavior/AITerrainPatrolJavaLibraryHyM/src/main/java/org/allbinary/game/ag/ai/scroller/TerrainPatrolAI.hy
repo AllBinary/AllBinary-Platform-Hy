@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.ag.ai.scroller.PacePatrolAI [PacePatrolAI])
 (defclass [java_inherited_overloads] TerrainPatrolAI [PacePatrolAI]
   (defn _java_defaults [self]
@@ -30,7 +31,7 @@
     (setv self.DOWN (. (AngleFactory.getInstance) DOWN))
     (setv self.CLIFF (BasicTerrainInfo self.DOWN))
     None)
-  (defn __init__ [self hashtable ownerLayerInterface gameInput]
+  (defn __init__ [self #^ (get ABHashtable #(object object)) hashtable #^ AllBinaryLayer ownerLayerInterface #^ GameInput gameInput]
     (__class__._java_defaults self)
     (import org.allbinary.game.input.GameInput [GameInput])
     (import org.allbinary.game.terrain.TerrainEventCircularStaticPool [TerrainEventCircularStaticPool])
@@ -57,7 +58,7 @@
       (setv terrainEvent (list_.removeAt index))
       (setv basicTerrainInfo (terrainEvent.getBasicTerrainInfo))
       (setv angle (basicTerrainInfo.getAngle))
-      (when (= angle self.DOWN)
+      (when (is angle self.DOWN)
         (self.nextDirection)
         (when (not self.isFollowLimitedByTerrain)
           (self.logUtil.putF "Following Limited" self "onTerrainEvent")

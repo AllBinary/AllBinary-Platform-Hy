@@ -14,6 +14,7 @@
 ; package admin.tags
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import tags.StoreValidationTransformTag [StoreValidationTransformTag])
 (defclass [java_inherited_overloads] PaymentProcessTag [StoreValidationTransformTag]
   (defn _java_defaults [self]
@@ -52,10 +53,10 @@
     (import org.allbinary.logic.communication.http.request.AbResponseHandler [AbResponseHandler])
     (import org.allbinary.globals.GLOBALS2 [GLOBALS2])
     (try
-      (if (or (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDERANDEVALBODY)) 0) (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEFORMEVALBODYONERROR)) 0))
+      (if (or (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) 0) (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDERANDEVALBODY) 0) (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) 0))
         (do
-          (. (self.pageContext.getOut) (print_ (+ (str (self.process)) "<br />")))
-          (if (= (. (self.getCommand) (compareTo GLOBALS2.AUTHORIZEORDEREVALBODYONERROR)) 0)
+          (. (self.pageContext.getOut) (print_ (+ (if (is-not (setx _js (self.process)) None) _js "null") "<br />")))
+          (if (= (java_compare_to (self.getCommand) GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) 0)
             (return self.SKIP_BODY)
             (return self.EVAL_BODY_INCLUDE)))
         (raise (Exception "No Such Payment Processing Command")))

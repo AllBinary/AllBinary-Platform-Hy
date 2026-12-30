@@ -16,6 +16,7 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import admin.tags.TableTag [TableTag])
 (defclass [java_inherited_overloads] ShippingAddressTag [TableTag]
   (defn _java_defaults [self]
@@ -36,7 +37,7 @@
     (self.setTagHelperFactory (ShippingAddressHelperFactory))
     (self.setTagRequestHelperFactory (ShippingAddressHelperFactory))
     None)
-  (defn setValue [self value]
+  (defn setValue [self #^ str value]
     (setv self.value value)
     None)
   (defn set [self]
@@ -85,11 +86,11 @@
       (when (java_predicate self "isEnabled")
         (when (is-not (self.getCommand) None)
           (cond
-            (= (. (self.getCommand) (compareTo ShippingAddressData.SELECT)) 0)
+            (= (java_compare_to (self.getCommand) ShippingAddressData.SELECT) 0)
               (do
                 (self.set)
                 (return self.EVAL_BODY_INCLUDE))
-            (= (. (self.getCommand) (compareTo ShippingAddressData.SETTOBILLINGADDRESS)) 0)
+            (= (java_compare_to (self.getCommand) ShippingAddressData.SETTOBILLINGADDRESS) 0)
               (self.setToBillingAddress)
             True
               (return (java_super_call (super) "doStartTag")))))

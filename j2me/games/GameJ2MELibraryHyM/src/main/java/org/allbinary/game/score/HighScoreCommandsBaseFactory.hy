@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass HighScoreCommandsBaseFactory []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -20,21 +21,21 @@
     (when (not-in "HIGH_SCORE_COMMANDS" (vars self))
       (setv self.HIGH_SCORE_COMMANDS None))
     None)
-  (defn __init__ [self HIGH_SCORE_COMMANDS]
+  (defn __init__ [self #^ (get list Command) HIGH_SCORE_COMMANDS]
     (import javax.microedition.lcdui.Command [Command])
     (__class__._init_fields self)
     (setv self.HIGH_SCORE_COMMANDS HIGH_SCORE_COMMANDS)
     None)
-  (defn isHighScoreCommand [self command]
+  (defn isHighScoreCommand [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
-    (for [index (range (- (len self.HIGH_SCORE_COMMANDS) 1) (- 0 1) (- 1))]
-      (when (= command (get self.HIGH_SCORE_COMMANDS index))
+    (for [index (range (if (and (<= (setx _jw (- (len self.HIGH_SCORE_COMMANDS) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+      (when (is command (get self.HIGH_SCORE_COMMANDS index))
         (return True)))
     (return False))
-  (defn getIndex [self command]
+  (defn getIndex [self #^ Command command]
     (import javax.microedition.lcdui.Command [Command])
-    (for [index (range (- (len self.HIGH_SCORE_COMMANDS) 1) (- 0 1) (- 1))]
-      (when (= command (get self.HIGH_SCORE_COMMANDS index))
+    (for [index (range (if (and (<= (setx _jw (- (len self.HIGH_SCORE_COMMANDS) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+      (when (is command (get self.HIGH_SCORE_COMMANDS index))
         (return index)))
     (raise (Exception "No Such Command"))))
 

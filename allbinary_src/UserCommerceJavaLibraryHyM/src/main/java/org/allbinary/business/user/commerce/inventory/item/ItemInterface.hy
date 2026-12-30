@@ -14,67 +14,68 @@
 ; package org.allbinary.business.user.commerce.inventory.item
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
 ; Java interface
 (defclass [java_inherited_overloads] ItemInterface [TableMappingInterface]
-  (defn setId [self itemId]
+  (defn setId [self #^ str itemId]
     (raise (NotImplementedError)))
-  (defn setNumber [self number]
+  (defn setNumber [self #^ str number]
     (raise (NotImplementedError)))
-  (defn setInBaskets [self value]
+  (defn setInBaskets [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setWeight [self value]
+  (defn setWeight [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setEnabled [self value]
+  (defn setEnabled [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setNewOrUsed [self value]
+  (defn setNewOrUsed [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSummary [self value]
+  (defn setSummary [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setDistributor [self value]
+  (defn setDistributor [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setIdUsedByDistributor [self value]
+  (defn setIdUsedByDistributor [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProducedBy [self value]
+  (defn setProducedBy [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setProductionDate [self value]
+  (defn setProductionDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setStartProductionDate [self value]
+  (defn setStartProductionDate [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setDescription [self value]
+  (defn setDescription [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setKeywords [self value]
+  (defn setKeywords [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCategory [self value]
+  (defn setCategory [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setType [self value]
+  (defn setType [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSmallImage [self value]
+  (defn setSmallImage [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setMediumImage [self value]
+  (defn setMediumImage [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setLargeImage [self value]
+  (defn setLargeImage [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setTimeEntered [self value]
+  (defn setTimeEntered [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setLastModified [self value]
+  (defn setLastModified [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPrice [self value]
+  (defn setPrice [self #^ Money value]
     (import org.allbinary.business.user.commerce.money.Money [Money])
     (raise (NotImplementedError)))
-  (defn setComment [self value]
+  (defn setComment [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setCustoms [self value]
+  (defn setCustoms [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setDownloads [self value]
+  (defn setDownloads [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setGroups [self value]
+  (defn setGroups [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setOptions [self value]
+  (defn setOptions [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setPermissions [self value]
+  (defn setPermissions [self #^ str value]
     (raise (NotImplementedError)))
-  (defn setSpecials [self value]
+  (defn setSpecials [self #^ str value]
     (raise (NotImplementedError)))
   (defn getId [self]
     (raise (NotImplementedError)))

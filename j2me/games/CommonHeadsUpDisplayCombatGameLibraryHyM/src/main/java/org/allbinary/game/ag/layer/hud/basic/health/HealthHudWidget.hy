@@ -17,6 +17,7 @@
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.graphics.hud.BasicHud [BasicHud])
 (import org.allbinary.game.health.HealthListenerInterface [HealthListenerInterface])
@@ -54,7 +55,7 @@
     (setv self.mediumBeatTimeDelayHelper (TimeDelayHelper 640))
     (setv self.fastBeatTimeDelayHelper (TimeDelayHelper 320))
     None)
-  (defn __init__ [self animationInterface healthInterface location direction]
+  (defn __init__ [self #^ Animation animationInterface #^ Health healthInterface #^ int location #^ int direction]
     (__class__._java_defaults self)
     (import org.allbinary.animation.Animation [Animation])
     (import org.allbinary.game.health.Health [Health])
@@ -74,9 +75,9 @@
   (defn update [self]
     (when (is-not self.xArray None)
       (for [index (range 0 (len self.xArray))]
-        (setv (get self.xArray index) (+ (self.getX) (* index 16)))))
+        (self.xArray.__setitem__ index (+ (self.getX) (if (and (<= (setx _jw (* index 16)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))))
     None)
-  (defn setX [self x]
+  (defn setX [self #^ int x]
     (java_super_call (super) "setX" x)
     (self.update)
     None)
@@ -87,21 +88,21 @@
     (when (and (<= self.max 1) (java_predicate self.healthInterface "isAlive"))
       (setv self.max 1)
       (cond
-        (> (- self.healthScale (self.healthInterface.getHealth)) (int (/ (* self.healthScale 2) 3)))
+        (> (- self.healthScale (self.healthInterface.getHealth)) (java_idiv (if (and (<= (setx _jw (* self.healthScale 2)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) 3))
           (setv self.timeDelayHelper self.slowBeatTimeDelayHelper)
-        (> (- self.healthScale (self.healthInterface.getHealth)) (int (/ self.healthScale 3)))
+        (> (- self.healthScale (self.healthInterface.getHealth)) (java_idiv self.healthScale 3))
           (setv self.timeDelayHelper self.mediumBeatTimeDelayHelper)
         True
           (setv self.timeDelayHelper self.fastBeatTimeDelayHelper)))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.myFontProcessor.process graphics)
     (for [index (range 0 self.max)]
       (when (self.timeDelayHelper.isTime self.gameTickTimeDelayHelper.startTime)
         (self.animationInterface.paintXY graphics (get self.xArray index) (self.getY))))
     None)
-  (defn paintThreed [self graphics]
+  (defn paintThreed [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

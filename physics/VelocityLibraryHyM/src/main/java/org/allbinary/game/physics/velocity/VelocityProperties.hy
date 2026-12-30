@@ -15,6 +15,7 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.physics.velocity.BasicVelocityProperties [BasicVelocityProperties])
@@ -31,7 +32,7 @@
     (when (not-in "maxReverseVelocity" (vars self))
       (setv self.maxReverseVelocity 0))
     None)
-  (defn __init__ [self maxForwardVelocity maxReverseVelocity]
+  (defn __init__ [self #^ int maxForwardVelocity #^ int maxReverseVelocity]
     (__class__._java_defaults self)
     (. (super) (__init__))
     (__class__._init_fields self)
@@ -40,12 +41,12 @@
     None)
   (defn getMaxForwardVelocity [self]
     (return self.maxForwardVelocity))
-  (defn setMaxForwardVelocity [self maxForwardVelocity]
+  (defn setMaxForwardVelocity [self #^ int maxForwardVelocity]
     (setv self.maxForwardVelocity maxForwardVelocity)
     None)
   (defn getMaxReverseVelocity [self]
     (return self.maxReverseVelocity))
-  (defn setMaxReverseVelocity [self maxReverseVelocity]
+  (defn setMaxReverseVelocity [self #^ int maxReverseVelocity]
     (setv self.maxReverseVelocity maxReverseVelocity)
     None)
   (defn limitMaxXYForwardVelocity [self]
@@ -74,43 +75,43 @@
     (self.limitMaxXYForwardVelocity)
     (self.limitMaxXYReverseVelocity)
     None)
-  (defn limitMaxXYVelocity [self maxVelocity]
+  (defn limitMaxXYVelocity [self #^ int maxVelocity]
     (self.limitMaxXVelocity maxVelocity)
     (self.limitMaxYVelocity maxVelocity)
     None)
-  (defn limitMaxPositiveYVelocity [self maxVelocity]
+  (defn limitMaxPositiveYVelocity [self #^ int maxVelocity]
     (when (> (self.velocityYBasicDecimal.getUnscaled) maxVelocity)
       (self.velocityYBasicDecimal.setint maxVelocity))
     None)
-  (defn limitMaxNegativeYVelocity [self maxVelocity]
-    (when (< (self.velocityYBasicDecimal.getUnscaled) (- maxVelocity))
-      (self.velocityYBasicDecimal.setint (- maxVelocity)))
+  (defn limitMaxNegativeYVelocity [self #^ int maxVelocity]
+    (when (< (self.velocityYBasicDecimal.getUnscaled) (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (self.velocityYBasicDecimal.setint (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None)
-  (defn limitMaxYVelocity [self maxVelocity]
+  (defn limitMaxYVelocity [self #^ int maxVelocity]
     (self.limitMaxPositiveYVelocity maxVelocity)
     (self.limitMaxNegativeYVelocity maxVelocity)
     None)
-  (defn limitMaxXVelocity [self maxVelocity]
+  (defn limitMaxXVelocity [self #^ int maxVelocity]
     (when (> (self.velocityXBasicDecimal.getUnscaled) maxVelocity)
       (self.velocityXBasicDecimal.setint maxVelocity))
-    (when (< (self.velocityXBasicDecimal.getUnscaled) (- maxVelocity))
-      (self.velocityXBasicDecimal.setint (- maxVelocity)))
+    (when (< (self.velocityXBasicDecimal.getUnscaled) (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
+      (self.velocityXBasicDecimal.setint (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000))))
     None)
-  (defn isOverXYMaxVelocity [self maxVelocity]
+  (defn isOverXYMaxVelocity [self #^ int maxVelocity]
     (when (> (self.velocityXBasicDecimal.getUnscaled) maxVelocity)
       (return True))
-    (when (< (self.velocityXBasicDecimal.getUnscaled) (- maxVelocity))
+    (when (< (self.velocityXBasicDecimal.getUnscaled) (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True))
     (when (> (self.velocityYBasicDecimal.getUnscaled) maxVelocity)
       (return True))
-    (when (< (self.velocityYBasicDecimal.getUnscaled) (- maxVelocity))
+    (when (< (self.velocityYBasicDecimal.getUnscaled) (if (and (<= (setx _jw (- maxVelocity)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (return True))
     (return False))
-  (defn setVelocityi [self magnitude angle otherAngle]
+  (defn setVelocityi [self #^ long magnitude #^ int angle #^ int otherAngle]
     (java_super_call (super) "setVelocityi" magnitude angle otherAngle)
     (self.limitXYToForwardAndReverseMaxVelocity)
     None)
-  (defn addVelocityi [self magnitude angle otherAngle]
+  (defn addVelocityi [self #^ long magnitude #^ int angle #^ int otherAngle]
     (java_super_call (super) "addVelocityi" magnitude angle otherAngle)
     (self.limitXYToForwardAndReverseMaxVelocity)
     None))

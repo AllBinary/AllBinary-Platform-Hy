@@ -13,7 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user.commerce.inventory.item.download
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (defclass DownloadableItem []
   (defn _init_fields [self]
     (when (not-in "id" (vars self))
@@ -52,7 +56,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self id]
+  (defn _constructor1_1 [self #^ str id]
     (import org.allbinary.business.entry.EntryData [EntryData])
     (import org.allbinary.data.generator.ProductIdGenerator [ProductIdGenerator])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -68,11 +72,11 @@
     (setv self.changes EMPTY_STRING)
     (setv self.licenseFile EMPTY_STRING)
     (setv self.file EMPTY_STRING)
-    (setv self.size (str 0))
-    (setv self.validTime (str 0))
+    (setv self.size 0)
+    (setv self.validTime 0)
     (setv self.retries EMPTY_STRING)
     None)
-  (defn _constructor1_2 [self hashMap]
+  (defn _constructor1_2 [self #^ HashMap hashMap]
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
     (import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData [DownloadItemData])
@@ -108,11 +112,11 @@
     (setv self.file (hashMap.get DownloadItemData.FILE))
     (setv value (hashMap.get DownloadItemData.SIZE))
     (if (not (. (StringValidationUtil.getInstance) (isEmpty value)))
-      (setv self.size (str value))
+      (setv self.size (int value))
       (setv self.size (int 0)))
     (setv validTime (hashMap.get DownloadItemData.VALID_TIME))
     (if (not (. (StringValidationUtil.getInstance) (isEmpty validTime)))
-      (setv self.validTime (str validTime))
+      (setv self.validTime (int validTime))
       (do
         (setv totalYears (hashMap.get DownloadItemData.VALID_TIME_YEARS))
         (setv totalMonths (hashMap.get DownloadItemData.VALID_TIME_MONTHS))
@@ -127,7 +131,7 @@
   (defn toVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
-    (setv calendar (datetime.datetime.now))
+    (setv calendar (Calendar.getInstance))
     (setv time (str (int (calendar.getTimeInMillis))))
     (setv values (BasicArrayListD))
     (values.add (self.getId))
@@ -176,8 +180,8 @@
     (values.put DownloadItemData.SIZE (str (self.getSize)))
     (values.put DownloadItemData.VALID_TIME (str (self.getValidTime)))
     (values.put DownloadItemData.RETRIES (self.getRetries))
-    (setv calendar (datetime.datetime.now))
-    (setv time (str (str (int (calendar.getTimeInMillis)))))
+    (setv calendar (Calendar.getInstance))
+    (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
     (values.put (. (EntryData.getInstance) LASTMODIFIED) time)
     (return values))
   (defn getId [self]

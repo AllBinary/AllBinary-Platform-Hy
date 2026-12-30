@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.media.image.comparison.motion
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass MotionRectangleConstraintsInterface []
   (defn getMaxMotionRectangles [self]
     (raise (NotImplementedError)))
@@ -23,13 +24,13 @@
     (raise (NotImplementedError)))
   (defn getMaxDimension [self]
     (raise (NotImplementedError)))
-  (defn isTooSmall [self rectangle]
+  (defn isTooSmall [self #^ Rectangle rectangle]
     (raise (NotImplementedError)))
-  (defn isAreaTooSmall [self rectangle]
+  (defn isAreaTooSmall [self #^ Rectangle rectangle]
     (raise (NotImplementedError)))
-  (defn isTooBig [self rectangle]
+  (defn isTooBig [self #^ Rectangle rectangle]
     (raise (NotImplementedError)))
-  (defn isValid [self frame bufferedImage rectangle]
+  (defn isValid [self #^ int frame #^ BufferedImage bufferedImage #^ Rectangle rectangle]
     (raise (NotImplementedError))))
 
 ; from java.awt.Dimension import Dimension

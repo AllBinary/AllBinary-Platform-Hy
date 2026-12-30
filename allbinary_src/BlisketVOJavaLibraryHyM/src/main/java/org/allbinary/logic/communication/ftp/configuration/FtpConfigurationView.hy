@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.ftp.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass FtpConfigurationView [DomNodeInterface]
   (defn _init_fields [self]
@@ -28,7 +29,7 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self node]
+  (defn _constructor1_1 [self #^ Node node]
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfiguration [FtpConfiguration])
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
@@ -49,11 +50,11 @@
     (setv path (DomNodeHelper.getTextNodeValue FtpConfigurationData.PATH chileNodeList))
     (. (self.getFtpConfigurationInterface) (setPath path))
     None)
-  (defn _constructor1_2 [self ftpConfigurationInterface]
+  (defn _constructor1_2 [self #^ FtpConfigurationInterface ftpConfigurationInterface]
     (__class__._init_fields self)
     (self.setFtpConfigurationInterface ftpConfigurationInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping [FtpConfigurationMapping])
     (import org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData [FtpConfigurationData])
     (import java.util.HashMap [HashMap])
@@ -62,11 +63,11 @@
     (import org.w3c.dom.Node [Node])
     (setv ftpConfigurationMapping (FtpConfigurationMapping (self.getFtpConfigurationInterface)))
     (setv hashMap (ftpConfigurationMapping.toHashMap))
-    (setv node (ModDomHelper.createNameValueNodes document FtpConfigurationData.NAME hashMap))
+    (setv node ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document FtpConfigurationData.NAME hashMap))
     (return node))
   (defn getFtpConfigurationInterface [self]
     (return self.ftpConfigurationInterface))
-  (defn setFtpConfigurationInterface [self ftpConfigurationInterface]
+  (defn setFtpConfigurationInterface [self #^ FtpConfigurationInterface ftpConfigurationInterface]
     (setv self.ftpConfigurationInterface ftpConfigurationInterface)
     None))
 

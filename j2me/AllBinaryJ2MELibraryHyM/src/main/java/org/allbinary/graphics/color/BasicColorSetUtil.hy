@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.color
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass BasicColorSetUtil []
   (setv #^ BasicColorSetUtil instance None)
@@ -20,11 +21,11 @@
     (return BasicColorSetUtil.instance))
   (defn __init__ [self]
     None)
-  (defn setBasicColorP [self graphics basicColor]
+  (defn setBasicColorP [self #^ Graphics graphics #^ BasicColor basicColor]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.setColor (int basicColor))
     None)
-  (defn setBasicColorP3 [self graphics basicColor value]
+  (defn setBasicColorP3 [self #^ Graphics graphics #^ BasicColor basicColor #^ int value]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (graphics.setColor value)
     None))

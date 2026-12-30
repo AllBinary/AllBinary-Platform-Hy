@@ -14,6 +14,8 @@
 ; package org.allbinary.logic.visual.transform.template.customizer.includes.globals
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (import org.allbinary.logic.control.validate.Validation [Validation])
@@ -37,14 +39,14 @@
       (__class__._constructor1_1 self #* args)
       (__class__._constructor1_2 self #* args))
     None)
-  (defn _constructor1_1 [self storeName]
+  (defn _constructor1_1 [self #^ str storeName]
     (__class__._java_defaults self)
     (import org.allbinary.business.context.modules.storefront.StoreFrontFactory [StoreFrontFactory])
     (. (super) (__init__))
     (__class__._init_fields self)
     (setv self.storeFrontInterface (StoreFrontFactory.getInstance storeName))
     None)
-  (defn _constructor1_2 [self document]
+  (defn _constructor1_2 [self #^ Document document]
     (__class__._java_defaults self)
     (import org.allbinary.string.CommonStrings [CommonStrings])
     (import org.w3c.dom.Document [Document])
@@ -77,11 +79,11 @@
   (defn toValidationInfoDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))
-  (defn toValidationInfoNode [self document]
+  (defn toValidationInfoNode [self #^ Document document]
     (import org.w3c.dom.Document [Document])
     (import org.w3c.dom.Node [Node])
     (return None))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsData [GlobalsData])
     (import org.allbinary.business.context.modules.storefront.StoreFrontView [StoreFrontView])
     (import org.w3c.dom.Document [Document])

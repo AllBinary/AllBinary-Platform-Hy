@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.robot.osgi
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.osgi.OSGIServiceVisitorInterface [OSGIServiceVisitorInterface])
 (defclass InputAutomationRobotOSGIServiceVisitor [OSGIServiceVisitorInterface]
   (defn _init_fields [self]
@@ -24,10 +25,10 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn visit_j1_1 [self anyType]
+  (defn visit_j1_1 [self #^ object anyType]
     (import org.allbinary.osgi.OSGIServiceInterface [OSGIServiceInterface])
-    (return (self.visit anyType)))
-  (defn visit_j1_2 [self osgiServiceInterface]
+    (return ((if (= (. (type self) __name__) "InputAutomationRobotOSGIServiceVisitor") (getattr self "visit_j1_2" self.visit) self.visit) anyType)))
+  (defn visit_j1_2 [self #^ OSGIServiceInterface osgiServiceInterface]
     (import bundle.input.automation.robot.InputAutomationRobotServiceInterface [InputAutomationRobotServiceInterface])
     (import org.allbinary.input.automation.robot.InputRobotFactory [InputRobotFactory])
     (import org.allbinary.input.automation.robot.InputRobotInterface [InputRobotInterface])
@@ -37,7 +38,7 @@
       (setv inputAutomationRobotServiceInterface osgiServiceInterface)
       (setv inputRobotInterfaceArray (inputAutomationRobotServiceInterface.getInputRobotInterfaceArray))
       (for [index (range 0 (len inputRobotInterfaceArray))]
-        (self.logUtil.putF (+ "Adding: " (. (get inputRobotInterfaceArray index) (getName))) self "visit")
+        (self.logUtil.putF (+ "Adding: " (if (is-not (setx _js (. (get inputRobotInterfaceArray index) (getName))) None) _js "null")) self "visit")
         (. (InputRobotFactory.getInstance) (add (get inputRobotInterfaceArray index))))
       (return True)
       (except [e Exception]
@@ -45,10 +46,10 @@
         (return False)))
     None)
   (defn visit [self #* args]
-    (when (and (= (len args) 1) True)
-      (return ((. (get __class__.__dict__ "visit_j1_1") (__get__ self __class__)) #* args)))
-    (when (= (len args) 1)
+    (when (and (= (len args) 1) True (or (is (get args 0) None) (any (gfor base (. (type (get args 0)) __mro__) (= base.__name__ "OSGIServiceInterface")))))
       (return ((. (get __class__.__dict__ "visit_j1_2") (__get__ self __class__)) #* args)))
+    (when (= (len args) 1)
+      (return ((. (get __class__.__dict__ "visit_j1_1") (__get__ self __class__)) #* args)))
     (setv implementation (__class__.__dict__.get (+ "visit_j" (str (len args)))))
     (when (is-not implementation None)
       (return ((implementation.__get__ self __class__) #* args)))

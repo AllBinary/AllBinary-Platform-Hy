@@ -12,8 +12,9 @@
 ;  
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.system.security.licensing
-; Java interface
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+; Java interface
 (defclass AbeClientInformationInterface []
   (defn init [self]
     (raise (NotImplementedError)))
@@ -31,16 +32,16 @@
   (defn getLicenseServers [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
-  (defn getLicenseServer [self index]
+  (defn getLicenseServer [self #^ int index]
     (raise (NotImplementedError)))
   (defn getNumberOfLicenseServers [self]
     (raise (NotImplementedError)))
   (defn toHashtable [self]
     (import org.allbinary.util.ABHashtable [ABHashtable])
     (raise (NotImplementedError)))
-  (defn isSameId [self alicenseId]
+  (defn isSameId [self #^ str alicenseId]
     (raise (NotImplementedError)))
-  (defn isLargerOrDifferentServerList [self vector]
+  (defn isLargerOrDifferentServerList [self #^ BasicArrayList vector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (raise (NotImplementedError)))
   (defn isHardSale [self]

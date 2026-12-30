@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.configuration.persistance
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass BasicPersitance []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -28,16 +30,16 @@
     (setv self.valueList (BasicArrayListD))
     (setv self.idList (BasicArrayListD))
     None)
-  (defn __init__ [self recordId]
+  (defn __init__ [self #^ str recordId]
     (__class__._init_fields self)
     (setv self.recordId recordId)
     None)
-  (defn deleteRecoreStore [self abeClientInformation]
+  (defn deleteRecoreStore [self #^ AbeClientInformationInterface abeClientInformation]
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (RecordStore.deleteRecordStore (self.getRecordId abeClientInformation))
     None)
-  (defn deleteAll [self abeClientInformation]
+  (defn deleteAll [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (setv size (self.idList.size))
     (for [index (range 0 size)]
@@ -45,7 +47,7 @@
       (self.delete abeClientInformation (int integer)))
     (self.clear)
     None)
-  (defn delete [self abeClientInformation deleteId]
+  (defn delete [self #^ AbeClientInformationInterface abeClientInformation #^ int deleteId]
     (import org.allbinary.game.configuration.persistance.NullRecordStore [NullRecordStore])
     (import javax.microedition.rms.RecordStore [RecordStore])
     (import org.allbinary.logic.communication.log.PreLogUtil [PreLogUtil])
@@ -63,7 +65,7 @@
           (PreLogUtil.put self.persistanceStrings.CLOSING_RECORDSTORE self self.commonStrings.delete)
           (recordStore.closeRecordStore))))
     None)
-  (defn getRecordId [self abeClientInformation]
+  (defn getRecordId [self #^ AbeClientInformationInterface abeClientInformation]
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (return (self.platformRecordIdUtil.getRecordId abeClientInformation self.recordId)))
   (defn getList [self]

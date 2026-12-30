@@ -14,6 +14,7 @@
 ; package org.allbinary.graphics.j2me.workarea
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 ; from java.awt.event.KeyListener import KeyListener
 ; Java interface
 (defclass [java_inherited_overloads] WorkAreaJPanelInterface [KeyListener]
@@ -23,13 +24,13 @@
     (raise (NotImplementedError)))
   (defn select [self]
     (raise (NotImplementedError)))
-  (defn changeZoom [self factor]
+  (defn changeZoom [self #^ int factor]
     (raise (NotImplementedError)))
   (defn explodeAll [self]
     (raise (NotImplementedError)))
-  (defn autoRotate [self increments totalAngle]
+  (defn autoRotate [self #^ int increments #^ int totalAngle]
     (raise (NotImplementedError)))
-  (defn autoExplode [self numberOfFrames explodeType]
+  (defn autoExplode [self #^ int numberOfFrames #^ int explodeType]
     (raise (NotImplementedError)))
   (defn autoMirror [self]
     (raise (NotImplementedError)))

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.transform.template.util
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass TransformTemplateCustomizerUtil []
   (setv #^ TransformTemplateCustomizerUtil instance None)
@@ -48,16 +49,16 @@
     (__class__._init_fields self)
     (setv commonStrings (CommonStrings.getInstance))
     (setv SPACE (. (CommonSeps.getInstance) SPACE))
-    (setv self.CUSTOMIZER_NAME (+ SPACE (str CustomizerTransformInfoData.NAME)))
-    (setv self.BODY_VIEWNAMEKEY (+ SPACE (str (. (BodyData.getInstance) VIEWNAMEKEY))))
-    (setv self.TITLE_VIEWNAMEKEY (+ SPACE (str (. (TitleData.getInstance) VIEWNAMEKEY))))
-    (setv self.GLOBALS_NEW (+ (str GLOBALS2.NEW) SPACE))
-    (setv self.GLOBALS_INSERT (+ (str commonStrings.INSERT) SPACE))
-    (setv self.GLOBALS_DELETE (+ (str commonStrings.DELETE) SPACE))
-    (setv self.GLOBALS_EDIT (+ (str GLOBALS2.EDIT) SPACE))
-    (setv self.GLOBALS_UPDATE (+ (str commonStrings.UPDATE) SPACE))
+    (setv self.CUSTOMIZER_NAME (+ (if (is-not SPACE None) SPACE "null") (if (is-not CustomizerTransformInfoData.NAME None) CustomizerTransformInfoData.NAME "null")))
+    (setv self.BODY_VIEWNAMEKEY (+ (if (is-not SPACE None) SPACE "null") (if (is-not (setx _js (. (BodyData.getInstance) VIEWNAMEKEY)) None) _js "null")))
+    (setv self.TITLE_VIEWNAMEKEY (+ (if (is-not SPACE None) SPACE "null") (if (is-not (setx _js (. (TitleData.getInstance) VIEWNAMEKEY)) None) _js "null")))
+    (setv self.GLOBALS_NEW (+ (if (is-not GLOBALS2.NEW None) GLOBALS2.NEW "null") (if (is-not SPACE None) SPACE "null")))
+    (setv self.GLOBALS_INSERT (+ (if (is-not commonStrings.INSERT None) commonStrings.INSERT "null") (if (is-not SPACE None) SPACE "null")))
+    (setv self.GLOBALS_DELETE (+ (if (is-not commonStrings.DELETE None) commonStrings.DELETE "null") (if (is-not SPACE None) SPACE "null")))
+    (setv self.GLOBALS_EDIT (+ (if (is-not GLOBALS2.EDIT None) GLOBALS2.EDIT "null") (if (is-not SPACE None) SPACE "null")))
+    (setv self.GLOBALS_UPDATE (+ (if (is-not commonStrings.UPDATE None) commonStrings.UPDATE "null") (if (is-not SPACE None) SPACE "null")))
     None)
-  (defn getPageNameHack [self viewName storeName]
+  (defn getPageNameHack [self #^ str viewName #^ str storeName]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
@@ -68,8 +69,8 @@
     (setv SPACE (. (CommonSeps.getInstance) SPACE))
     (setv ONE_EMPTY_STRING_ARRAY (. (StringUtil.getInstance) ONE_EMPTY_STRING_ARRAY))
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (hashMap.put [(+ viewName SPACE)] ONE_EMPTY_STRING_ARRAY)
-    (hashMap.put [(+ storeName SPACE)] ONE_EMPTY_STRING_ARRAY)
+    (hashMap.put [(+ (if (is-not viewName None) viewName "null") (if (is-not SPACE None) SPACE "null"))] ONE_EMPTY_STRING_ARRAY)
+    (hashMap.put [(+ (if (is-not storeName None) storeName "null") (if (is-not SPACE None) SPACE "null"))] ONE_EMPTY_STRING_ARRAY)
     (hashMap.put [self.CUSTOMIZER_NAME] ONE_EMPTY_STRING_ARRAY)
     (hashMap.put [self.BODY_VIEWNAMEKEY] ONE_EMPTY_STRING_ARRAY)
     (hashMap.put [self.TITLE_VIEWNAMEKEY] ONE_EMPTY_STRING_ARRAY)
@@ -81,7 +82,7 @@
     (setv replace None)
     (setv rootViewName (replace.all viewName))
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) VIEW))
-      (self.logUtil.putF (+ "RootViewName for ObjectConfig: " rootViewName) self "getPageNameHack"))
+      (self.logUtil.putF (+ "RootViewName for ObjectConfig: " (if (is-not rootViewName None) rootViewName "null")) self "getPageNameHack"))
     (return rootViewName)))
 
 ; from java.util.HashMap import HashMap

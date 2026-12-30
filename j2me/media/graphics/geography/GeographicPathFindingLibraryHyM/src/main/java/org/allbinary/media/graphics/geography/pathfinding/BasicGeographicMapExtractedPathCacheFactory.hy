@@ -2,6 +2,7 @@
 ; package org.allbinary.media.graphics.geography.pathfinding
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.logic.util.cache.BaseBasicArrayListCache [BaseBasicArrayListCache])
 (defclass [java_inherited_overloads] BasicGeographicMapExtractedPathCacheFactory [BaseBasicArrayListCache]
@@ -23,7 +24,7 @@
     (. (super) (__init__))
     (__class__._init_fields self)
     None)
-  (defn init [self maxConcurrentPaths maxPaths]
+  (defn init [self #^ int maxConcurrentPaths #^ int maxPaths]
     (import org.allbinary.util.BasicArrayListS [BasicArrayListS])
     (when (!= maxConcurrentPaths self.maxConcurrentPaths)
       (for [index (range maxConcurrentPaths (- self.maxConcurrentPaths 1) (- 1))]
@@ -38,7 +39,7 @@
       (return (self.list_.removeAt 0))
       (return (BasicArrayListS self.maxPaths)))
     None)
-  (defn release [self list_]
+  (defn release [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (list_.clear)
     (self.list_.add list_)

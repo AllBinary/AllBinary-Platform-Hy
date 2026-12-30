@@ -13,6 +13,8 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.input.automation.module.configuration
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass InputAutomationModuleConfigurations []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -34,7 +36,7 @@
       (__class__._constructor2_1 self #* args)
       (__class__._constructor2_2 self #* args))
     None)
-  (defn _constructor2_1 [self abeClientInformation file]
+  (defn _constructor2_1 [self #^ AbeClientInformationInterface abeClientInformation #^ File file]
     (import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration [InputAutomationModuleConfiguration])
     (import java.io.File [File])
     (import java.io.FileInputStream [FileInputStream])
@@ -51,18 +53,20 @@
     (setv bytes (* [0] 100000))
     (setv idFile (FileInputStream file))
     (setv length (idFile.read bytes))
-    (setv data (. (bytes bytes) (decode)))
+    (setv data (java_new_string bytes))
     (setv endIndex (data.rfind ">"))
-    (setv document (DomDocumentHelper.create (cut data 0 (+ endIndex 1) None)))
+    (setv document ((getattr DomDocumentHelper "create_j1_2" DomDocumentHelper.create) (java_substring data 0 (if (and (<= (setx _jw (+ endIndex 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))))
     (setv nodeList (document.getElementsByTagName NewInputAutomationModulesData.NAME))
     (when (> (nodeList.getLength) 0)
       (setv nameNodeList (document.getElementsByTagName InputAutomationModuleData.NAME))
-      (self.logUtil.putF (+ "Number Of Module(s) Specified: " (str (nameNodeList.getLength))) self "Contructor")
-      (for [index (range 0 (nameNodeList.getLength))]
+      (self.logUtil.putF (+ "Number Of Module(s) Specified: " (java_str (nameNodeList.getLength))) self "Contructor")
+      (setv index 0)
+      (while (< index (nameNodeList.getLength))
         (setv node (nameNodeList.item index))
-        (self.add (InputAutomationModuleConfiguration abeClientInformation node))))
+        (self.add (InputAutomationModuleConfiguration abeClientInformation node))
+        (+= index 1)))
     None)
-  (defn _constructor2_2 [self abeClientInformation document]
+  (defn _constructor2_2 [self #^ AbeClientInformationInterface abeClientInformation #^ Document document]
     (import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration [InputAutomationModuleConfiguration])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.input.automation.module.InputAutomationModuleData [InputAutomationModuleData])
@@ -73,12 +77,14 @@
     (__class__._init_fields self)
     (self.setHashMap (HashMap))
     (setv nameNodeList (document.getElementsByTagName InputAutomationModuleData.NAME))
-    (self.logUtil.putF (+ "Number Of Module(s) Specified: " (str (nameNodeList.getLength))) self "Contructor")
-    (for [index (range 0 (nameNodeList.getLength))]
+    (self.logUtil.putF (+ "Number Of Module(s) Specified: " (java_str (nameNodeList.getLength))) self "Contructor")
+    (setv index 0)
+    (while (< index (nameNodeList.getLength))
       (setv node (nameNodeList.item index))
-      (self.add (InputAutomationModuleConfiguration abeClientInformation node)))
+      (self.add (InputAutomationModuleConfiguration abeClientInformation node))
+      (+= index 1))
     None)
-  (defn _constructor1 [self inputAutomationModuleConfigurationList]
+  (defn _constructor1 [self #^ (get List InputAutomationModuleConfiguration) inputAutomationModuleConfigurationList]
     (import java.util.HashMap [HashMap])
     (import java.util.List [List])
     (__class__._init_fields self)
@@ -94,16 +100,16 @@
     (__class__._init_fields self)
     (self.setHashMap (HashMap))
     None)
-  (defn add [self inputAutomationModuleConfiguration]
+  (defn add [self #^ InputAutomationModuleConfiguration inputAutomationModuleConfiguration]
     (. (self.getHashMap) (put (inputAutomationModuleConfiguration.getClassName) inputAutomationModuleConfiguration))
     None)
-  (defn remove [self inputAutomationModuleConfiguration]
+  (defn remove [self #^ InputAutomationModuleConfiguration inputAutomationModuleConfiguration]
     (. (self.getHashMap) (remove (inputAutomationModuleConfiguration.getClassName)))
     None)
   (defn getHashMap [self]
     (import java.util.HashMap [HashMap])
     (return self.hashMap))
-  (defn setHashMap [self hashMap]
+  (defn setHashMap [self #^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (setv self.hashMap hashMap)
     None))

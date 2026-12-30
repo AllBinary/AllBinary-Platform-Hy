@@ -13,18 +13,19 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.business.user
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.data.tree.dom.DomNodeInterface [DomNodeInterface])
 (defclass UserDomNode [DomNodeInterface]
   (defn _init_fields [self]
     (when (not-in "dataMappingInterface" (vars self))
       (setv self.dataMappingInterface None))
     None)
-  (defn __init__ [self dataMappingInterface]
+  (defn __init__ [self #^ TableMappingInterface dataMappingInterface]
     (import org.allbinary.data.tables.TableMappingInterface [TableMappingInterface])
     (__class__._init_fields self)
     (setv self.dataMappingInterface dataMappingInterface)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.business.user.UserData [UserData])
     (import org.allbinary.business.user.UserData [UserData])
     (import java.util.HashMap [HashMap])
@@ -38,7 +39,7 @@
     (hashMap.put (. (EntryData.getInstance) LASTMODIFIED) EMPTY_STRING)
     (hashMap.put (. (EntryData.getInstance) ENCRYPTION) EMPTY_STRING)
     (hashMap.put UserData.PASSWORD EMPTY_STRING)
-    (return (ModDomHelper.createNameValueNodes document UserData.NAME hashMap)))
+    (return ((getattr ModDomHelper "createNameValueNodes_j3_2" ModDomHelper.createNameValueNodes) document UserData.NAME hashMap)))
   (defn toXmlDoc [self]
     (import org.w3c.dom.Document [Document])
     (return None))

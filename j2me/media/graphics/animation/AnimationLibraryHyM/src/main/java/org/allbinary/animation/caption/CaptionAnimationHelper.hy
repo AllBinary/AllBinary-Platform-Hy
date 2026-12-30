@@ -14,6 +14,7 @@
 ; package org.allbinary.animation.caption
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.animation.caption.CaptionAnimationHelperBase [CaptionAnimationHelperBase])
 (defclass [java_inherited_overloads] CaptionAnimationHelper [CaptionAnimationHelperBase]
   (defn _java_defaults [self]
@@ -34,7 +35,7 @@
       (setv self.captionAnimation None))
     (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0)))
     None)
-  (defn __init__ [self captionAnimation captionDx captionDy dx dy]
+  (defn __init__ [self #^ Animation captionAnimation #^ int captionDx #^ int captionDy #^ int dx #^ int dy]
     (__class__._java_defaults self)
     (import org.allbinary.animation.caption.CaptionAnimation [CaptionAnimation])
     (import org.allbinary.animation.Animation [Animation])
@@ -43,7 +44,7 @@
     (setv self.captionAnimation (CaptionAnimation captionAnimation self.textAnimation captionDx captionDy dx dy))
     None)
   (defn isShowing [self]
-    (if (= self.animation self.captionAnimation)
+    (if (is self.animation self.captionAnimation)
       (return True)
       (return False))
     None)
@@ -53,14 +54,14 @@
     (when (self.timeHelper.isTime (. (GameTickTimeDelayHelperFactory.getInstance) startTime))
       (setv self.animation (. (NullAnimationFactory.getFactoryInstance) (getInstance 0))))
     None)
-  (defn update [self message basicColor]
+  (defn update [self #^ str message #^ BasicColor basicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     (self.textAnimation.setBasicColorP basicColor)
     (self.textAnimation.setText message)
     (setv self.animation self.captionAnimation)
     (self.timeHelper.setStartTimeTNT)
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.animation.paintXY graphics x y)
     None))

@@ -1,6 +1,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.graphics.form.item
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ABCustomItem []
   (setv #^ object NULL_CUSTOM_ITEM None)
@@ -8,19 +9,19 @@
     (import org.allbinary.graphics.color.BasicColorFactory [BasicColorFactory])
     (import org.allbinary.logic.NullUtil [NullUtil])
     (import org.allbinary.logic.string.StringUtil [StringUtil])
-    (when (= ABCustomItem.NULL_CUSTOM_ITEM (. (NullUtil.getInstance) NULL_OBJECT))
+    (when (is ABCustomItem.NULL_CUSTOM_ITEM (. (NullUtil.getInstance) NULL_OBJECT))
       (setv ABCustomItem.NULL_CUSTOM_ITEM (ABCustomItem (. (StringUtil.getInstance) EMPTY_STRING) (. (BasicColorFactory.getInstance) BLACK) (. (BasicColorFactory.getInstance) WHITE))))
     (return ABCustomItem.NULL_CUSTOM_ITEM))
-  (defn __init__ [self label backgroundBasicColor foregroundBasicColor]
+  (defn __init__ [self #^ str label #^ BasicColor backgroundBasicColor #^ BasicColor foregroundBasicColor]
     (import org.allbinary.graphics.color.BasicColor [BasicColor])
     None)
-  (defn setOwner [self owner]
+  (defn setOwner [self #^ Screen owner]
     (import javax.microedition.lcdui.Screen [Screen])
     None)
-  (defn paintXY [self graphics x y]
+  (defn paintXY [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
-  (defn paintUnselected [self graphics x y]
+  (defn paintUnselected [self #^ Graphics graphics #^ int x #^ int y]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None)
   (defn isFocusable [self]
@@ -28,21 +29,21 @@
   (defn getLabel [self]
     (import org.allbinary.logic.string.StringUtil [StringUtil])
     (return (. (StringUtil.getInstance) EMPTY_STRING)))
-  (defn setLabel [self label]
+  (defn setLabel [self #^ str label]
     None)
   (defn getHeight [self]
     (return 0))
-  (defn setHeight [self height]
+  (defn setHeight [self #^ int height]
     None)
   (defn getValue [self]
     (return 0.0))
-  (defn setValue [self value]
+  (defn setValue [self #^ float value]
     None)
   (defn getMinimumWidth [self]
     (return 0))
   (defn getMinimumHeight [self]
     (return 0))
-  (defn preMeasurement [self graphics]
+  (defn preMeasurement [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     None))
 

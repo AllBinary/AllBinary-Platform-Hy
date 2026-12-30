@@ -12,8 +12,10 @@
 ;   
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.communication.http.request
-;Note: if request is destroyed or messed up this will not work. Use fileRequestParams
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+;Note: if request is destroyed or messed up this will not work. Use fileRequestParams
 (defclass RequestParams []
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
@@ -41,24 +43,24 @@
     (__class__._init_fields self)
     (self.logUtil.putF "New RequestParams Size: 0" self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn _constructor1_1 [self request]
+  (defn _constructor1_1 [self #^ HttpServletRequest request]
     (__class__._init_fields self)
     (setv self.map (request.getParameterMap))
     (self.logUtil.putF (+ "RequestParams Size: " (str (. (self.getMap) (keySet) (size)))) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn _constructor1_2 [self pageContext]
+  (defn _constructor1_2 [self #^ PageContext pageContext]
     (__class__._init_fields self)
     (setv self.map (. (pageContext.getRequest) (getParameterMap)))
     (self.logUtil.putF (+ "Request Params Size: " (str (. (self.getMap) (keySet) (size)))) self self.commonStrings.CONSTRUCTOR)
     None)
-  (defn setMap [self map]
+  (defn setMap [self #^ Map map]
     (import java.util.Map [Map])
     (setv self.map map)
     None)
   (defn getMap [self]
     (import java.util.Map [Map])
     (return self.map))
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.logic.communication.http.request.RequestData [RequestData])
     (import org.allbinary.logic.communication.http.request.RequestData [RequestData])
     (import java.util.Set [Set])
@@ -81,7 +83,7 @@
         (stringBuffer.append self.VALUE)
         (stringBuffer.append (get values 0))
         (self.logUtil.putF (str stringBuffer) self "toXmlNode(document)")
-        (node.appendChild (ModDomHelper.createNameValueNodes document RequestData.PARAMETER (str key) (str (get values 0)))))
+        (node.appendChild ((getattr ModDomHelper "createNameValueNodes_j4_1" ModDomHelper.createNameValueNodes) document RequestData.PARAMETER (java_new_string key) (java_new_string (get values 0)))))
       (return node)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "toXmlNode(document)" e)
@@ -100,7 +102,7 @@
     (for [i (range 0 size)]
       (setv key (get keyArray i))
       (setv values (self.map.get key))
-      (hashMap.put (str key) (str (get values 0))))
+      (hashMap.put (java_new_string key) (java_new_string (get values 0))))
     (stringBuffer.delete 0 (stringBuffer.length))
     (stringBuffer.append "RequestParams: ")
     (stringBuffer.append (str self.map))

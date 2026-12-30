@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.control.workflow
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass DbWorkFlowFactory []
   (setv #^ DbWorkFlowFactory instance None)
@@ -25,7 +26,7 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn getInstance_j2 [self abeClientInformation hashMap]
+  (defn getInstance_j2 [self #^ AbeClientInformationInterface abeClientInformation #^ HashMap hashMap]
     (import org.allbinary.logic.control.workflow.WorkFlowWrapper [WorkFlowWrapper])
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.DynamicObjectData [DynamicObjectData])

@@ -13,6 +13,7 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.input.form
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.game.layer.building.event.BuildingEventListenerInterface [BuildingEventListenerInterface])
@@ -40,7 +41,7 @@
     (. (LocalPlayerBuildingEventHandler.getInstance) (addListenerInterface self))
     (. (ScrollMapEventHandler.getInstance) (addListenerInterface self))
     None)
-  (defn init [self simpleTiledLayer]
+  (defn init [self #^ SimpleTiledLayer simpleTiledLayer]
     (import javax.microedition.lcdui.game.SimpleTiledLayer [SimpleTiledLayer])
     (setv self.paintSimpleTiledLayer self.ALL_VISIBLE_TILEDLAYER)
     (setv self.currentIndex 0)
@@ -51,31 +52,31 @@
     (setv self.currentlyVisibleCellPositions (lfor _ (range rows) (* [0] columns)))
     (self.setSimpleTiledLayer simpleTiledLayer)
     None)
-  (defn onEvent [self eventObject]
+  (defn onEvent [self #^ AllBinaryEventObject eventObject]
     (import org.allbinary.logic.communication.log.ForcedLogUtil [ForcedLogUtil])
     (import org.allbinary.logic.util.event.AllBinaryEventObject [AllBinaryEventObject])
     (import org.allbinary.logic.util.event.EventStrings [EventStrings])
     (ForcedLogUtil.log (. (EventStrings.getInstance) PERFORMANCE_MESSAGE) self)
     None)
-  (defn onBuildingEvent [self event]
+  (defn onBuildingEvent [self #^ RTSLayerEvent event]
     (import org.allbinary.game.layer.RTSLayerEvent [RTSLayerEvent])
     (setv self.paintSimpleTiledLayer self.simpleTiledLayer)
     None)
-  (defn onMoveEvent [self scrollMapEvent]
+  (defn onMoveEvent [self #^ ScrollMapEvent scrollMapEvent]
     (import org.allbinary.layer.event.ScrollMapEvent [ScrollMapEvent])
     (self.move (scrollMapEvent.getDx) (scrollMapEvent.getDy))
     None)
-  (defn addStationaryCellPositions [self list_]
+  (defn addStationaryCellPositions [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.graphics.CellPosition [CellPosition])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv cellPosition (list_.get index))
       (+= (get (get self.stationaryVisibleCellPositions (cellPosition.getRow)) (cellPosition.getColumn)) 1))
     None)
-  (defn removeStationaryCellPositions [self list_]
+  (defn removeStationaryCellPositions [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.graphics.CellPosition [CellPosition])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv cellPosition (list_.get index))
       (-= (get (get self.stationaryVisibleCellPositions (cellPosition.getRow)) (cellPosition.getColumn)) 1))
     None)
@@ -84,10 +85,10 @@
       (setv temp self.currentlyVisibleCellPositions)
       (setv self.currentlyVisibleCellPositions self.visibleCellPositions)
       (setv self.visibleCellPositions temp)
-      (for [index (range (- (len self.visibleCellPositions) 1) (- 0 1) (- 1))]
-        (for [index2 (range (- (len (get self.visibleCellPositions 0)) 1) (- 0 1) (- 1))]
+      (for [index (range (if (and (<= (setx _jw (- (len self.visibleCellPositions) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
+        (for [index2 (range (if (and (<= (setx _jw (- (len (get self.visibleCellPositions 0)) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
           (setv (get (get self.visibleCellPositions index) index2) (get (get self.stationaryVisibleCellPositions index) index2)))))
-    (+= self.currentIndex 1)
+    (setv self.currentIndex (if (!= self.currentIndex 2147483647) (+ self.currentIndex 1) (- 2147483648)))
     (when (> self.currentIndex 10)
       (setv self.currentIndex 0))
     None)
@@ -96,27 +97,27 @@
       (return True)
       (return False))
     None)
-  (defn addCellPositions [self list_]
+  (defn addCellPositions [self #^ BasicArrayList list_]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.graphics.CellPosition [CellPosition])
-    (for [index (range (- (list_.size) 1) (- 0 1) (- 1))]
+    (for [index (range (if (and (<= (setx _jw (- (list_.size) 1)) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)) (- 0 1) (- 1))]
       (setv cellPosition (list_.get index))
       (+= (get (get self.visibleCellPositions (cellPosition.getRow)) (cellPosition.getColumn)) 1))
     None)
-  (defn isVisible [self cellPosition]
+  (defn isVisible [self #^ CellPosition cellPosition]
     (import org.allbinary.graphics.CellPosition [CellPosition])
     (if (> (get (get self.visibleCellPositions (cellPosition.getRow)) (cellPosition.getColumn)) 0)
       (return True)
       (return False))
     None)
-  (defn move [self dx dy]
+  (defn move [self #^ int dx #^ int dy]
     (. (self.getSimpleTiledLayer) (moveDXY dx dy))
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (self.paintSimpleTiledLayer.paint graphics self.currentlyVisibleCellPositions)
     None)
-  (defn setSimpleTiledLayer [self simpleTiledLayer]
+  (defn setSimpleTiledLayer [self #^ SimpleTiledLayer simpleTiledLayer]
     (import javax.microedition.lcdui.game.SimpleTiledLayer [SimpleTiledLayer])
     (setv self.simpleTiledLayer simpleTiledLayer)
     None)

@@ -13,11 +13,16 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.game.score.remote
 (import __future__ [annotations])
+(import java.lang.JavaMonitor [java_monitor java_wait])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
+(import java.lang.JavaRuntimeStatic [java_index_of java_trim java_new_string java_string_call java_parse_int])
 (import threading)
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (import org.allbinary.game.score.HighScores [HighScores])
 (defclass [java_inherited_overloads] RemoteHighScores [HighScores]
+  (setv #^ SynchObject CLASS_LOCK_OBJECT None)
   (setv #^ (get ABHashtable #(object object)) hashTable None)
   (setv _lock (threading.RLock))
   (defn _java_defaults [self]
@@ -41,7 +46,7 @@
       (setv self.ascending None))
     (setv self.ASCENDING "ASCENDING")
     None)
-  (defn __init__ [self abeClientInformation softwareInformation gameInfo heading columnTwoHeading ascending preload]
+  (defn __init__ [self #^ AbeClientInformationInterface abeClientInformation #^ SoftwareInformation softwareInformation #^ GameInfo gameInfo #^ str heading #^ str columnTwoHeading #^ bool ascending #^ bool preload]
     (__class__._java_defaults self)
     (import org.allbinary.game.score.remote.RemoteHighScoresProcessorFactory [RemoteHighScoresProcessorFactory])
     (import org.allbinary.game.GameInfo [GameInfo])
@@ -55,44 +60,39 @@
     (when preload
       (. (RemoteHighScoresProcessorFactory.getInstance) (process self self.abeClientInformation gameInfo)))
     None)
-  (defn [staticmethod] getInstance [abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending]
-    (with [RemoteHighScores._lock]
-      (return (RemoteHighScores._getInstance_unlocked abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending)))
-    None)
-  (defn [staticmethod] _getInstance_unlocked [abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending]
+  (defn [staticmethod] getInstance [#^ AbeClientInformationInterface abeClientInformation #^ SoftwareInformation softwareInformation #^ GameInfo gameInfo #^ str heading #^ str columnTwoHeading #^ bool isAscending]
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.logic.system.SoftwareInformation [SoftwareInformation])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
-    (return (RemoteHighScores.getInstancePreload abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending True)))
-  (defn [staticmethod] getInstancePreload [abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload]
-    (with [RemoteHighScores._lock]
-      (return (RemoteHighScores._getInstancePreload_unlocked abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload)))
+    (with [(java_monitor RemoteHighScores.CLASS_LOCK_OBJECT)]
+      (return (RemoteHighScores.getInstancePreload abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending True)))
     None)
-  (defn [staticmethod] _getInstancePreload_unlocked [abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload]
+  (defn [staticmethod] getInstancePreload [#^ AbeClientInformationInterface abeClientInformation #^ SoftwareInformation softwareInformation #^ GameInfo gameInfo #^ str heading #^ str columnTwoHeading #^ bool isAscending #^ bool preload]
     (import org.allbinary.game.GameInfo [GameInfo])
     (import org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory [RemoteErrorHighScoresSingletonFactory])
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (import org.allbinary.logic.system.SoftwareInformation [SoftwareInformation])
     (import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface [AbeClientInformationInterface])
     (import org.allbinary.string.CommonStrings [CommonStrings])
-    (setv logUtil (LogUtil.getInstance))
-    (try
-      (setv highScores (RemoteHighScores.hashTable.get gameInfo))
-      (when (is highScores None)
-        (setv highScores (RemoteHighScores abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload))
-        (RemoteHighScores.hashTable.put gameInfo highScores))
-      (return highScores)
-      (except [e Exception]
-        (setv commonStrings (CommonStrings.getInstance))
-        (logUtil.put commonStrings.EXCEPTION (RemoteErrorHighScoresSingletonFactory.getInstance) commonStrings.GET_INSTANCE e)
-        (return (RemoteErrorHighScoresSingletonFactory.getInstance))))
+    (with [(java_monitor RemoteHighScores.CLASS_LOCK_OBJECT)]
+      (setv logUtil (LogUtil.getInstance))
+      (try
+        (setv highScores (RemoteHighScores.hashTable.get gameInfo))
+        (when (is highScores None)
+          (setv highScores (RemoteHighScores abeClientInformation softwareInformation gameInfo heading columnTwoHeading isAscending preload))
+          (RemoteHighScores.hashTable.put gameInfo highScores))
+        (return highScores)
+        (except [e Exception]
+          (setv commonStrings (CommonStrings.getInstance))
+          (logUtil.put commonStrings.EXCEPTION (RemoteErrorHighScoresSingletonFactory.getInstance) commonStrings.GET_INSTANCE e)
+          (return (RemoteErrorHighScoresSingletonFactory.getInstance)))))
     None)
-  (defn addHighScore [self newHighScore]
+  (defn addHighScore [self #^ HighScore newHighScore]
     (import org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorFactory [RemoteHighScoresSubmissionProcessorFactory])
     (import org.allbinary.game.score.HighScore [HighScore])
     (. (RemoteHighScoresSubmissionProcessorFactory.getInstance) (process self self.abeClientInformation newHighScore))
     None)
-  (defn update [self hashtable]
+  (defn update [self #^ (get ABHashtable #(object object)) hashtable]
     (import org.allbinary.game.score.remote.RemoteHighScoresData [RemoteHighScoresData])
     (import java.util.Enumeration [Enumeration])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -110,7 +110,7 @@
           (setv highScoreVector (vector.get index))
           (setv displayName (highScoreVector.get 0))
           (setv score (highScoreVector.get 1))
-          (setv longScore (int score))
+          (setv longScore (java_parse_int score 10 64))
           (setv highScore (HighScore (- 1) displayName None longScore))
           (. (self.getList) (add highScore))))
       (do
@@ -120,9 +120,9 @@
         (setv nextElement None)
         (while (self.enumerationUtil.hasMoreElements enumeration)
           (setv nextElement (self.enumerationUtil.nextElement enumeration))
-          (self.logUtil.putF (+ NEXT_ELEMENT (str nextElement)) self commonStrings.PROCESS))))
+          (self.logUtil.putF (+ (if (is-not NEXT_ELEMENT None) NEXT_ELEMENT "null") (java_str nextElement)) self commonStrings.PROCESS))))
     None)
-  (defn setAscending [self ascending]
+  (defn setAscending [self #^ bool ascending]
     (setv self.ascending ascending)
     None)
   (defn getAscending [self]
@@ -143,8 +143,14 @@
 ; from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
 ; from org.allbinary.string.CommonLabels import CommonLabels
 ; from org.allbinary.string.CommonStrings import CommonStrings
+; from org.allbinary.thread.SynchObject import SynchObject
 ; from org.allbinary.util.ABHashtable import ABHashtable
 ; from org.allbinary.util.EnumerationUtil import EnumerationUtil
+(defn _RemoteHighScores_CLASS_LOCK_OBJECT []
+  (import org.allbinary.thread.SynchObject [SynchObject])
+  (return (SynchObject)))
+
+(lazy_static RemoteHighScores "CLASS_LOCK_OBJECT" _RemoteHighScores_CLASS_LOCK_OBJECT)
 (defn _RemoteHighScores_hashTable []
   (import org.allbinary.logic.StdUtil [StdUtil])
   (import org.allbinary.util.ABHashtable [ABHashtable])

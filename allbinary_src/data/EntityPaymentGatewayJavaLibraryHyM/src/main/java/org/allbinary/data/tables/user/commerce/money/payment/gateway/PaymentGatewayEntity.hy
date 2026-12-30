@@ -15,19 +15,22 @@
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import datetime)
+(import java.util.Calendar [Calendar])
 (import java.lang.JavaRuntimeStatic [java_bases])
 (import org.allbinary.logic.communication.sql.AbSqlBean [AbSqlBean])
 (import org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface [PaymentGatewayEntityInterface])
 (defclass [java_inherited_overloads] PaymentGatewayEntity [#* (java_bases AbSqlBean PaymentGatewayEntityInterface)]
   (defn _java_defaults [self]
     (. (vars self) (setdefault "logUtil" None))
-    (. (vars self) (setdefault "tableName" None))
+    (. (vars self) (setdefault "tableName_pPaymentGatewayEntity" None))
     None)
   (defn _init_fields [self]
     (import org.allbinary.logic.communication.log.LogUtil [LogUtil])
     (setv self.logUtil (LogUtil.getInstance))
-    (setv self.tableName "paymentgateways")
+    (setv self.tableName_pPaymentGatewayEntity "paymentgateways")
     None)
   (defn __init__ [self]
     (__class__._java_defaults self)
@@ -36,11 +39,11 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (. (super) (__init__ (UserDbInitInfo)))
     (__class__._init_fields self)
-    (self.setTableName self.tableName)
+    (self.setTableName self.tableName_pPaymentGatewayEntity)
     (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
       (self.logUtil.putF self.commonStrings.CONSTRUCTOR self self.commonStrings.CONSTRUCTOR))
     None)
-  (defn add [self paymentGatewayInterface]
+  (defn add [self #^ PaymentGatewayInterface paymentGatewayInterface]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayEncryptedMapping [PaymentGatewayEncryptedMapping])
@@ -54,8 +57,8 @@
       (setv vector (BasicArrayListD))
       (vector.add (. (PaymentGatewayIdGenerator) (getNext)))
       (vector.addAllList (. (PaymentGatewayEncryptedMapping paymentGatewayInterface) (toVector)))
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (vector.add time)
       (vector.add time)
       (java_super_call (super) "insert" vector)
@@ -65,7 +68,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "add" e))))
     None)
-  (defn update [self paymentGatewayInterface]
+  (defn update [self #^ PaymentGatewayInterface paymentGatewayInterface]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.entry.EntryData [EntryData])
@@ -76,11 +79,11 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory [LogConfigTypeFactory])
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
-      (setv calendar (datetime.datetime.now))
-      (setv time (str (str (int (calendar.getTimeInMillis)))))
+      (setv calendar (Calendar.getInstance))
+      (setv time (java_new_string (str (int (calendar.getTimeInMillis)))))
       (paymentGatewayInterface.setLastModified time)
       (setv whereKeyValuePairs (. (StdUtil.getInstance) (createHashMap)))
-      (whereKeyValuePairs.put (str (. (StoreFrontData.getInstance) NAME)) (paymentGatewayInterface.getStoreName))
+      (whereKeyValuePairs.put (. (StoreFrontData.getInstance) NAME) (paymentGatewayInterface.getStoreName))
       (whereKeyValuePairs.put (str PaymentGatewayData.NAME) (paymentGatewayInterface.getName))
       (when (is-not (whereKeyValuePairs.get (. (EntryData.getInstance) TIMECREATED)) None)
         (raise (Exception "Don't update TimeCreated for update")))
@@ -92,7 +95,7 @@
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
           (self.logUtil.put self.commonStrings.FAILURE self "update" e))))
     None)
-  (defn getPaymentGatewayInterface [self storeName paymentType]
+  (defn getPaymentGatewayInterface [self #^ str storeName #^ BasicPaymentType paymentType]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.user.UserData [UserData])
@@ -107,13 +110,13 @@
     (try
       (setv paymentGatewayHashMap (. (StdUtil.getInstance) (createHashMap)))
       (setv whereKeyAndValue (. (StdUtil.getInstance) (createHashMap)))
-      (whereKeyAndValue.put (str (. (StoreFrontData.getInstance) NAME)) storeName)
+      (whereKeyAndValue.put (. (StoreFrontData.getInstance) NAME) storeName)
       (whereKeyAndValue.put (str PaymentGatewayData.NAME) (paymentType.getName))
       (setv paymentGatewayHashMap (java_super_call (super) "getRow" whereKeyAndValue))
       (if (is-not paymentGatewayHashMap None)
         (do
-          (setv userName (paymentGatewayHashMap.get (str UserData.USERNAME)))
-          (setv password (paymentGatewayHashMap.get (str UserData.PASSWORD)))
+          (setv userName (paymentGatewayHashMap.get UserData.USERNAME))
+          (setv password (paymentGatewayHashMap.get UserData.PASSWORD))
           (setv special1 (paymentGatewayHashMap.get (str PaymentGatewayData.SPECIAL1)))
           (setv special2 (paymentGatewayHashMap.get (str PaymentGatewayData.SPECIAL2)))
           (setv special3 (paymentGatewayHashMap.get (str PaymentGatewayData.SPECIAL3)))
@@ -124,8 +127,8 @@
           (setv special8 (paymentGatewayHashMap.get (str PaymentGatewayData.SPECIAL8)))
           (setv special9 (paymentGatewayHashMap.get (str PaymentGatewayData.SPECIAL9)))
           (setv superCrypt (SuperCrypt PaymentGatewayData.CRYPTNUM))
-          (paymentGatewayHashMap.put (str UserData.USERNAME) (superCrypt.decrypt userName))
-          (paymentGatewayHashMap.put (str UserData.PASSWORD) (superCrypt.decrypt password))
+          (paymentGatewayHashMap.put UserData.USERNAME (superCrypt.decrypt userName))
+          (paymentGatewayHashMap.put UserData.PASSWORD (superCrypt.decrypt password))
           (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL1) (superCrypt.decrypt special1))
           (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL2) (superCrypt.decrypt special2))
           (paymentGatewayHashMap.put (str PaymentGatewayData.SPECIAL3) (superCrypt.decrypt special3))
@@ -142,10 +145,10 @@
         (return (. (PaymentGatewayInterfaceFactory) (getInstance paymentType))))
       (except [e Exception]
         (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
-          (self.logUtil.put (+ "Command Failed for paymentType: " (paymentType.getName)) self "getPaymentGatewayInterface" e))
+          (self.logUtil.put (+ "Command Failed for paymentType: " (if (is-not (setx _js (paymentType.getName)) None) _js "null")) self "getPaymentGatewayInterface" e))
         (return None)))
     None)
-  (defn findPaymentTypeVectorByStore [self storeName]
+  (defn findPaymentTypeVectorByStore [self #^ str storeName]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
@@ -156,7 +159,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv paymentGatewayNameVector (BasicArrayListD))
-      (setv paymentGatewayNameVector (java_super_call (super) "getColumnWhere" (str PaymentGatewayData.NAME) (str (. (StoreFrontData.getInstance) NAME)) storeName))
+      (setv paymentGatewayNameVector (java_super_call (super) "getColumnWhere" (str PaymentGatewayData.NAME) (. (StoreFrontData.getInstance) NAME) storeName))
       (if (is-not paymentGatewayNameVector None)
         (do
           (setv paymentGatewayVector (BasicArrayListD))
@@ -174,7 +177,7 @@
           (self.logUtil.put self.commonStrings.FAILURE self "findPaymentTypeVectorByStore" e))
         (return None)))
     None)
-  (defn remove [self storeName paymentType]
+  (defn remove [self #^ str storeName #^ BasicPaymentType paymentType]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.business.context.modules.storefront.StoreFrontData [StoreFrontData])
     (import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData [PaymentGatewayData])
@@ -184,7 +187,7 @@
     (import org.allbinary.logic.communication.log.config.type.LogConfigTypes [LogConfigTypes])
     (try
       (setv whereHashMap (. (StdUtil.getInstance) (createHashMap)))
-      (whereHashMap.put (str (. (StoreFrontData.getInstance) NAME)) storeName)
+      (whereHashMap.put (. (StoreFrontData.getInstance) NAME) storeName)
       (whereHashMap.put (str PaymentGatewayData.NAME) (paymentType.getName))
       (java_super_call (super) "deleteWhere" whereHashMap)
       (when (LogConfigTypes.LOGGING.contains (. (LogConfigTypeFactory.getInstance) SQLLOGGING))
@@ -202,7 +205,7 @@
     (import org.allbinary.logic.string.StringMaker [StringMaker])
     (setv stringBuffer (StringMaker))
     (stringBuffer.append self.sqlStrings.CREATE_TABLE)
-    (stringBuffer.append self.tableName)
+    (stringBuffer.append self.tableName_pPaymentGatewayEntity)
     (stringBuffer.append self.sqlStrings.START)
     (stringBuffer.append (str PaymentGatewayData.ID))
     (stringBuffer.append self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)

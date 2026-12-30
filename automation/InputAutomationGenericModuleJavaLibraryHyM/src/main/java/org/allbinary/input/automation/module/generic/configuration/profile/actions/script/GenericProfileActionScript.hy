@@ -14,6 +14,8 @@
 ; package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (import java.lang.JavaRuntimeStatic [java_bases])
 ; from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
 (import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface [ProfileActionScriptNodeInterface])
@@ -42,7 +44,7 @@
       (= (len args) 1)
         (__class__._constructor1 self #* args))
     None)
-  (defn _constructor2 [self genericProfileActionJPanel node]
+  (defn _constructor2 [self #^ GenericProfileActionJPanel genericProfileActionJPanel #^ Node node]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.data.tree.dom.DomSearchHelper [DomSearchHelper])
@@ -59,13 +61,15 @@
     (if (is-not actionScriptNode None)
       (do
         (setv nodeList (actionScriptNode.getChildNodes))
-        (for [index (range 0 (nodeList.getLength))]
+        (setv index 0)
+        (while (< index (nodeList.getLength))
           (setv actionConditionNode (nodeList.item index))
           (when (= (actionConditionNode.getNodeType) Node.ELEMENT_NODE)
-            (self.addCondition (ProfileActionScriptConditionFactory.getInstance actionConditionNode)))))
+            (self.addCondition (ProfileActionScriptConditionFactory.getInstance actionConditionNode)))
+          (+= index 1)))
       (raise (Exception "Profile Action Script Node Null")))
     None)
-  (defn _constructor1 [self genericProfileActionJPanel]
+  (defn _constructor1 [self #^ GenericProfileActionJPanel genericProfileActionJPanel]
     (__class__._java_defaults self)
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel [GenericProfileActionJPanel])
@@ -74,12 +78,12 @@
     (setv self.genericProfileActionJPanel genericProfileActionJPanel)
     (self.setProfileActionConditionInterfaceVector (BasicArrayListD))
     None)
-  (defn addCondition [self profileActionScriptNodeInterface]
+  (defn addCondition [self #^ ProfileActionScriptNodeInterface profileActionScriptNodeInterface]
     (self.logUtil.putF self.commonStrings.START self "addCondition")
     (. (self.getProfileActionConditionInterfaceVector) (add profileActionScriptNodeInterface))
     (self.add profileActionScriptNodeInterface)
     None)
-  (defn removeCondition [self profileActionScriptNodeInterface]
+  (defn removeCondition [self #^ ProfileActionScriptNodeInterface profileActionScriptNodeInterface]
     (self.logUtil.putF self.commonStrings.START self "removeCondition")
     (. (self.getProfileActionConditionInterfaceVector) (remove profileActionScriptNodeInterface))
     (self.remove profileActionScriptNodeInterface)
@@ -88,16 +92,16 @@
     (import java.util.HashMap [HashMap])
     (import org.allbinary.logic.StdUtil [StdUtil])
     (setv hashMap (. (StdUtil.getInstance) (createHashMap)))
-    (self.logUtil.putF (+ "HashMap: " (str hashMap)) self "toHashMap()")
+    (self.logUtil.putF (+ "HashMap: " (if (is-not (setx _js (str hashMap)) None) _js "null")) self "toHashMap()")
     (return hashMap))
   (defn getProfileActionConditionInterfaceVector [self]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (return self.profileActionConditionInterfaceVector))
-  (defn setProfileActionConditionInterfaceVector [self profileActionConditionInterfaceVector]
+  (defn setProfileActionConditionInterfaceVector [self #^ BasicArrayList profileActionConditionInterfaceVector]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (setv self.profileActionConditionInterfaceVector profileActionConditionInterfaceVector)
     None)
-  (defn toXmlNode [self document]
+  (defn toXmlNode [self #^ Document document]
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface [ProfileActionScriptConditionInterface])
     (import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData [GenericProfileActionData])

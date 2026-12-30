@@ -16,9 +16,10 @@
 (import java.lang.JavaRuntimeStatic [java_super_call])
 (import java.lang.JavaRuntimeStatic [java_inherited_overloads])
 (import java.lang.JavaRuntimeStatic [java_predicate])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import org.allbinary.game.layer.AdvancedRTSGameLayer [AdvancedRTSGameLayer])
 (defclass [java_inherited_overloads] WaypointLayer [AdvancedRTSGameLayer]
-  (defn __init__ [self remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y]
+  (defn __init__ [self #^ RemoteInfo remoteInfo #^ PathFindingLayerInterface parentLayer #^ (get list Group) groupInterface #^ str rootName #^ str name #^ AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface #^ ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface #^ Rectangle rectangle #^ int x #^ int y]
     (import org.allbinary.game.layer.waypoint.CollidableWaypointBehavior [CollidableWaypointBehavior])
     (import org.allbinary.game.layer.waypoint.Waypoint [Waypoint])
     (import org.allbinary.animation.AnimationInterfaceFactoryInterface [AnimationInterfaceFactoryInterface])
@@ -37,28 +38,28 @@
     (. (self.getWaypointBehavior) (setWaypoint (Waypoint self (AttackSound.getInstance))))
     (self.setAnimationInterface self.indexedButShouldBeRotationAnimationInterface)
     None)
-  (defn construct [self rtsPlayerLayerInterface]
+  (defn construct [self #^ RTSPlayerLayerInterface rtsPlayerLayerInterface]
     (import org.allbinary.game.layer.RTSPlayerLayerInterface [RTSPlayerLayerInterface])
     (setv self.percentCompleteP 100)
     (self.initVisibility rtsPlayerLayerInterface)
     None)
-  (defn paint [self graphics]
+  (defn paint [self #^ Graphics graphics]
     (import javax.microedition.lcdui.Graphics [Graphics])
     (when (java_predicate self "isVisible")
       (java_super_call (super) "paint" graphics))
     None)
-  (defn processTick [self allBinaryLayerManager]
+  (defn processTick [self #^ AllBinaryLayerManager allBinaryLayerManager]
     (import org.allbinary.layer.AllBinaryLayerManager [AllBinaryLayerManager])
     (try
       (self.indexedButShouldBeRotationAnimationInterface.nextFrame)
       (except [e Exception]
         (self.logUtil.put self.commonStrings.EXCEPTION self "processTick" e)))
     None)
-  (defn damage [self damage damageType]
+  (defn damage [self #^ int damage #^ int damageType]
     None)
-  (defn getDamage [self damageType]
+  (defn getDamage [self #^ int damageType]
     (return 0))
-  (defn setDestroyed [self destroyed]
+  (defn setDestroyed [self #^ bool destroyed]
     (import org.allbinary.game.layer.waypoint.WaypointCellPositionHistory [WaypointCellPositionHistory])
     (java_super_call (super) "setDestroyed" destroyed)
     (when (java_predicate self "isDestroyed")

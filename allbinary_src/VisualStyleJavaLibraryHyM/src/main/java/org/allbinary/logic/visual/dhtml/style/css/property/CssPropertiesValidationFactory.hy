@@ -13,10 +13,11 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.visual.dhtml.style.css.property
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (defclass CssPropertiesValidationFactory []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] getInstance_j1_1 [nodeList]
+  (defn [staticmethod] getInstance_j1_1 [#^ NodeList nodeList]
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData [CssPropertyData])
     (import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValidationFactory [CssPropertyValidationFactory])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
@@ -25,13 +26,15 @@
     (import org.w3c.dom.Node [Node])
     (import org.w3c.dom.NodeList [NodeList])
     (setv propertiesVector (BasicArrayListD))
-    (for [index (range 0 (nodeList.getLength))]
+    (setv index 0)
+    (while (< index (nodeList.getLength))
       (setv node (nodeList.item index))
-      (when (= (. (node.getNodeName) (compareTo (. (CssPropertyData.getInstance) NAME))) 0)
+      (when (= (java_compare_to (node.getNodeName) (. (CssPropertyData.getInstance) NAME)) 0)
         (setv cssPropertyValidationInterface (CssPropertyValidationFactory.getInstance node))
-        (propertiesVector.add cssPropertyValidationInterface)))
+        (propertiesVector.add cssPropertyValidationInterface))
+      (+= index 1))
     (return propertiesVector))
-  (defn [staticmethod] getInstance_j1_2 [hashMap]
+  (defn [staticmethod] getInstance_j1_2 [#^ HashMap hashMap]
     (import java.util.HashMap [HashMap])
     (import org.allbinary.util.BasicArrayList [BasicArrayList])
     (import org.allbinary.util.BasicArrayListD [BasicArrayListD])

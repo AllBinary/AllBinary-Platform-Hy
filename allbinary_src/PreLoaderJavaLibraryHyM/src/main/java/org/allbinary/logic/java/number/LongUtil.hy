@@ -13,10 +13,12 @@
 ; Generated Code Do Not Modify
 ; package org.allbinary.logic.java.number
 (import __future__ [annotations])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
+(import java.lang.JavaRuntimeStatic [java_substring java_last_index_of java_split java_get_bytes java_new_string java_int_to_string])
 (defclass LongUtil []
   (defn __init__ [self]
     None)
-  (defn [staticmethod] fillIn [end]
+  (defn [staticmethod] fillIn [#^ str end]
     (import org.allbinary.logic.java.number.LongData [LongData])
     (import org.allbinary.logic.java.number.LongData [LongData])
     (import org.allbinary.logic.string.StringMaker [StringMaker])
@@ -24,7 +26,7 @@
     (setv frameStringBuffer (StringMaker))
     (when (< (frameStringBuffer.length) LongData.MAX_LONG_LENGTH)
       (setv commonPhoneStrings (CommonPhoneStrings.getInstance))
-      (setv size (- LongData.MAX_LONG_LENGTH (frameStringBuffer.length)))
+      (setv size (if (and (<= (setx _jw (- LongData.MAX_LONG_LENGTH (frameStringBuffer.length))) 1073741823) (>= _jw (- 1073741823))) _jw (- (& (+ _jw 0x80000000) 0xffffffff) 0x80000000)))
       (for [index (range 0 size)]
         (frameStringBuffer.append commonPhoneStrings.ZERO)))
     (frameStringBuffer.append end)

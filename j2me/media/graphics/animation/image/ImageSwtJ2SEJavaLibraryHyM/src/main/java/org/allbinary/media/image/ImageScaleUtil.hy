@@ -14,6 +14,7 @@
 ; package org.allbinary.media.image
 (import __future__ [annotations])
 (import java.lang.JavaRuntimeStatic [java_divide])
+(import java.lang.JavaRuntimeStatic [java_str java_float_str java_double_str java_idiv java_ldiv java_irem java_fdiv java_frem java_d2i java_d2l java_string_hash java_compare_to java_box_same java_box_hash java_unbox java_round])
 (import java.lang.JavaRuntimeStatic [lazy_static])
 (defclass ImageScaleUtil []
   (setv #^ ImageScaleUtil instance None)
@@ -34,11 +35,11 @@
   (defn __init__ [self]
     (__class__._init_fields self)
     None)
-  (defn createImage2 [self imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached]
+  (defn createImage2 [self #^ ImageCache imageCache #^ Image originalImage #^ float scaleNominatorX #^ float scaleDenominatorX #^ float scaleNominatorY #^ float scaleDenominatorY #^ bool cached]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.image.ImageCache [ImageCache])
     (return (self.createImage3 imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached True)))
-  (defn createImage3 [self imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached mutable]
+  (defn createImage3 [self #^ ImageCache imageCache #^ Image originalImage #^ float scaleNominatorX #^ float scaleDenominatorX #^ float scaleNominatorY #^ float scaleDenominatorY #^ bool cached #^ bool mutable]
     (import javax.microedition.lcdui.Image [Image])
     (import org.allbinary.image.ImageCache [ImageCache])
     (when (not (self.features.isFeature self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
@@ -46,19 +47,19 @@
       (return originalImage))
     (setv width (originalImage.getWidth))
     (setv height (originalImage.getHeight))
-    (setv scaleX (/ scaleNominatorX scaleDenominatorX))
-    (setv scaleY (/ scaleNominatorY scaleDenominatorY))
-    (setv scaledImage (self.imageCopyUtil.createImageWH originalImage (int (* scaleX (float width))) (int (* scaleY (float height))) mutable))
+    (setv scaleX (if scaleDenominatorX (/ scaleNominatorX scaleDenominatorX) (java_fdiv scaleNominatorX scaleDenominatorX)))
+    (setv scaleY (if scaleDenominatorY (/ scaleNominatorY scaleDenominatorY) (java_fdiv scaleNominatorY scaleDenominatorY)))
+    (setv scaledImage (self.imageCopyUtil.createImageWH originalImage (java_d2i (* scaleX (float width))) (java_d2i (* scaleY (float height))) mutable))
     (return scaledImage))
-  (defn scale2 [self originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY]
+  (defn scale2 [self #^ Image originalImage #^ (get list Image) originalImageArray #^ (get list Image) ximageToShowArray #^ int unused #^ float scaleX #^ float scaleY #^ float maxScaleX #^ float maxScaleY]
     (import javax.microedition.lcdui.Image [Image])
     (self.scale originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY True)
     None)
-  (defn scale [self originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY mutable]
+  (defn scale [self #^ Image originalImage #^ (get list Image) originalImageArray #^ (get list Image) ximageToShowArray #^ int unused #^ float scaleX #^ float scaleY #^ float maxScaleX #^ float maxScaleY #^ bool mutable]
     (import javax.microedition.lcdui.Image [Image])
     (setv width (originalImage.getWidth))
     (setv height (originalImage.getHeight))
-    (setv scaledImage (self.imageCopyUtil.createImageWH originalImage (int (* scaleX (float width))) (int (* scaleY (float height))) mutable))
+    (setv scaledImage (self.imageCopyUtil.createImageWH originalImage (java_d2i (* scaleX (float width))) (java_d2i (* scaleY (float height))) mutable))
     (setv (get originalImageArray 0) scaledImage)
     None))
 
